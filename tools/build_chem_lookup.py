@@ -208,6 +208,77 @@ def title_city(v):
     return " ".join(w.capitalize() if w.isalpha() else w for w in v.split())
 
 
+GULF = {"TX", "LA", "MS", "AL"}
+BIG_BANDS = {"1 – 10 million lb", "10 – 50 million lb", "50 – 100 million lb", "100 million – 1 billion lb", "Over 1 billion lb", WITHHELD}
+
+
+def nat_bounds(v):
+    """(low, high) pounds for a national volume label, or None."""
+    if not v or v == WITHHELD:
+        return None
+    nums = [float(x.replace(",", "")) for x in re.findall(r"[\d,]*\d", v)]
+    if not nums:
+        return None
+    if v.startswith("<"):
+        return (0.0, nums[0])
+    if len(nums) >= 2:
+        return (nums[0], nums[1])
+    return (nums[0], nums[0])
+
+
+def supply_facts(ch, sites, years):
+    """Plain supply facts from the public CDR data (no risk score):
+      producers   - companies with a US manufacturing site on record; every site whose company
+                    is withheld counts as its own producer, since it may be a different company
+      sole        - True when exactly one producer is on record (shown as a red flag)
+      sig         - manufacturing sites that reported 1 million lb or more in the latest year or
+                    withheld their volume (every site counts for chemicals under 1 million lb)
+      topState    - the state with most of those sites, and its share; gulfShare = TX, LA, MS, AL
+      trend       - national volume, first vs latest year: up, flat (ranges overlap) or down
+      withheld    - manufacturing sites that withheld their volume or identity"""
+    latest = years[-1]
+    mfg = [s for s in sites if is_mfg(s["act"])]
+    named = {s["co"].upper() for s in mfg if not s["co"].startswith("Company withheld")}
+    producers = len(named) + sum(1 for s in mfg if s["co"].startswith("Company withheld"))
+    nat_now = nat_bounds(ch["nat"].get(latest))
+    small = nat_now is not None and nat_now[1] <= 1_000_000
+    sig = mfg if small else [s for s in mfg if s["pv"].get(latest) in BIG_BANDS]
+    known_act = [s for s in sites if s["act"] in ("Manufacture", "Import", "Manufacture + import")]
+    imp_share = sum(1 for s in known_act if s["act"] == "Import") / len(known_act) if known_act else None
+    states = [s["st"] for s in sig if s["st"]]
+    top_state = top_share = gulf_share = None
+    if states:
+        cnt = {}
+        for st in states:
+            cnt[st] = cnt.get(st, 0) + 1
+        top_state = max(cnt, key=cnt.get)
+        top_share = cnt[top_state] / len(states)
+        gulf_share = sum(1 for st in states if st in GULF) / len(states)
+    withheld = sum(1 for s in mfg if s["pv"].get(latest) == WITHHELD or s["site"].startswith("Site withheld"))
+    trend = None
+    b0, b1 = nat_bounds(ch["nat"].get(years[0])), nat_bounds(ch["nat"].get(latest))
+    if b0 and b1:
+        if b1[1] <= b0[0] and b1 != b0:
+            trend = "down"
+        elif b1[0] >= b0[1] and b1 != b0:
+            trend = "up"
+        else:
+            trend = "flat"
+    return {
+        "mfg": len(mfg),
+        "producers": producers,
+        "sole": producers == 1,
+        "sig": len(sig),
+        "topState": top_state,
+        "topShare": round(top_share, 2) if top_share is not None else None,
+        "gulfShare": round(gulf_share, 2) if gulf_share is not None else None,
+        "importShare": round(imp_share, 2) if imp_share is not None else None,
+        "trend": trend,
+        "trendYears": [years[0], latest],
+        "withheld": withheld,
+    }
+
+
 def main():
     global OUT
     ap = argparse.ArgumentParser()
@@ -307,9 +378,11 @@ def main():
                     if nv:
                         ch["nat"][y] = nv
 
-    aliases = {}
+    aliases, biocides = {}, set()
     if ALIASES.exists():
-        for al in json.loads(ALIASES.read_text(encoding="utf-8")).get("aliases", []):
+        alias_file = json.loads(ALIASES.read_text(encoding="utf-8"))
+        biocides = {cas_key(c) for c in alias_file.get("biocides", {}).get("cas", [])}
+        for al in alias_file.get("aliases", []):
             k = cas_key(al.get("cas"))
             if k in chems and al.get("name"):
                 aliases.setdefault(k, []).append(clean(al["name"]))
@@ -322,8 +395,11 @@ def main():
         sites = sorted(ch["sites"].values(), key=lambda s: (not is_mfg(s["act"]), s["site"].startswith("Site withheld"), s["st"], s["city"], s["co"].lower()))
         mfg = sum(1 for s in sites if is_mfg(s["act"]))
         sh = shard_of(key)
-        shards[sh][key] = {"name": ch["name"], "idType": ch["idType"], "nat": ch["nat"], "sites": sites}
-        index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, [])])
+        facts = supply_facts(ch, sites, years)
+        shards[sh][key] = {"name": ch["name"], "idType": ch["idType"], "nat": ch["nat"], "sites": sites, "facts": facts}
+        if key in biocides:
+            shards[sh][key]["biocide"] = True
+        index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, []), 1 if facts["sole"] else 0])
     for i, sh in enumerate(shards):
         (OUT / "s" / f"{i:02d}.json").write_text(json.dumps(sh, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     meta = {

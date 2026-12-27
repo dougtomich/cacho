@@ -21,9 +21,10 @@
     if (!r.ok) throw new Error('no data');
     const d = await r.json();
     META = d.meta;
-    IDX = d.chems.map(([id, name, sites, mfg, shard, aliases]) => ({
-      id, name, sites, mfg, shard, aliases: aliases || [],
-      digits: casDigits(id), key: norm([name, id].concat(aliases || []).join(' | '))
+    IDX = d.chems.map(([id, name, sites, mfg, shard, aliases, sole]) => ({
+      id, name, sites, mfg, shard, aliases: aliases || [], sole: sole === 1,
+      digits: casDigits(id), key: norm([name, id].concat(aliases || []).join(' | ')),
+      fields: [name, id].concat(aliases || []).map(norm)
     }));
     status.textContent = '';
     const v = $('vintage');
@@ -41,12 +42,43 @@
     return shards[n];
   }
 
+  // A full CAS number has a check digit: the last digit = sum of the other digits, each times its place from the right, mod 10.
+  const casValid = d => d.length >= 5 && d.length <= 10 && [...d.slice(0, -1)].reverse().reduce((t, x, i) => t + x * (i + 1), 0) % 10 === Number(d.slice(-1));
+  const fmtCas = d => d.slice(0, -3) + '-' + d.slice(-3, -1) + '-' + d.slice(-1);
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const hasWild = s => /[*?]/.test(s);
+  // Turn "iso*one" or "2682-*" into a regular expression: * is any run of characters, ? is one character.
+  const wildRe = (s, any, one) => s.split(/([*?])/).map(p => p === '*' ? any : p === '?' ? one : reEsc(p)).join('');
+  let lastMiss = null;
+
   function search(raw) {
     const s = raw.trim();
+    lastMiss = null;
     if (!s) return [];
-    if (looksCas(s)) {
-      const d = casDigits(s);
-      return IDX.filter(c => c.digits === d);
+    if (/^[\d\s*?-]+$/.test(s) && /\d/.test(s)) {           // a CAS number, whole or in part
+      const compact = s.replace(/\s+/g, '');
+      if (hasWild(compact)) {
+        const dashed = new RegExp('^' + wildRe(compact, '[0-9-]*', '[0-9]') + '$');
+        const plain = new RegExp('^' + wildRe(compact.replace(/-/g, ''), '[0-9]*', '[0-9]') + '$');
+        return IDX.filter(c => c.id.includes('-') && (dashed.test(c.id) || plain.test(c.digits))).slice(0, 30);
+      }
+      const d = casDigits(compact);
+      const exact = IDX.filter(c => c.digits === d);
+      if (exact.length) return exact;
+      const whole = d.length >= 5 && casValid(d);
+      if (whole && looksCas(compact) && compact.includes('-')) { lastMiss = { cas: fmtCas(d), valid: true }; return []; }
+      if (d.length >= 3) {                                    // part of a number: show the CAS numbers that start with it
+        const part = IDX.filter(c => c.id.startsWith(compact) || c.digits.startsWith(d)).slice(0, 30);
+        if (part.length) return part;
+      }
+      lastMiss = whole ? { cas: fmtCas(d), valid: true } : { cas: compact, valid: false };
+      return [];
+    }
+    if (hasWild(s)) {
+      const parts = s.split(/([*?])/).map(p => (p === '*' || p === '?') ? p : norm(p)).join('').replace(/^[*?\s]+$/, '');
+      if (parts.replace(/[*?\s]/g, '').length < 2) return [];
+      const re = new RegExp(wildRe(parts, '.*', '.'));
+      return IDX.filter(c => c.fields.some(f => re.test(f))).sort((a, b) => b.mfg - a.mfg || a.name.length - b.name.length).slice(0, 30);
     }
     const t = norm(s);
     if (t.length < 2) return [];
@@ -61,17 +93,53 @@
     hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     const common = hits.filter(h => h[0] === -1);
     if (common.length === 1) return [common[0][2]];  // a common name typed in full (e.g. toluene) opens straight away
+    if (common.length > 1) return common.map(h => h[2]);  // a group name (e.g. ISO) lists just its members
     return hits.slice(0, 30).map(h => h[2]);
+  }
+
+  // Shown when nothing matches, so a visitor knows why a chemical can be missing from CDR.
+  function missHtml(query) {
+    const m = lastMiss;
+    const head = m && m.cas
+      ? (m.valid ? '<h2>CAS ' + esc(m.cas) + ' isn\'t in EPA\'s CDR data</h2>' : '<h2>No CAS number in the CDR data matches ' + esc(m.cas) + '</h2><p>Its check digit doesn\'t add up, so there may be a typo. You can put * in place of digits you\'re not sure of, like 2682-*.</p>')
+      : '<h2>No match for “' + esc(query) + '”</h2><p>CDR lists chemicals by EPA\'s inventory name, so try the CAS number, or part of the name with *, like isothiaz*.</p>';
+    return head +
+      '<p>A real chemical can be missing from CDR for a few reasons:</p><ul class="cl-why">' +
+      '<li><b>It\'s a pesticide or biocide active ingredient.</b> When it\'s made for that use, EPA\'s pesticide office registers it under a different law (FIFRA), and it isn\'t reported to CDR.</li>' +
+      '<li><b>Each US site makes or imports under 25,000 lb a year</b> (2,500 lb for some chemicals EPA regulates more closely). CDR doesn\'t collect smaller amounts.</li>' +
+      '<li><b>It\'s a type CDR leaves out</b>, such as a polymer or a naturally occurring substance, or it\'s made only for food, drug or cosmetic use, which falls under FDA.</li>' +
+      '<li><b>No one makes or imports it in the US.</b></li></ul>' +
+      '<p class="cl-small"><a href="#alerts">Ask about it in your free supply report</a>, and we\'ll check other sources.</p>';
   }
 
   function showMatches(list) {
     matches.innerHTML = list.map(c => '<li><button type="button" data-id="' + esc(c.id) + '"><span class="m-name">' + esc(c.aliases[0] ? c.aliases[0] + ' (' + c.name + ')' : c.name) +
-      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's') + '</span></button></li>').join('');
+      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's') + (c.sole ? ' ' + FLAG + '<span class="sr-only"> Sole US source</span>' : '') + '</span></button></li>').join('');
     matches.hidden = list.length === 0;
   }
 
   const latestOf = obj => { const ys = Object.keys(obj || {}).sort(); return ys.length ? [ys[ys.length - 1], obj[ys[ys.length - 1]]] : [null, null]; };
   const isMfg = s => !s.act || /manufact|^both$/i.test(s.act);
+
+
+  const pct = x => Math.round(x * 100) + '%';
+  const TREND = { up: 'Up', flat: 'No clear change', down: 'Down' };
+  const FLAG = '<svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg>';
+  function factsHtml(f, d) {
+    if (!f) return '';
+    const yrs = f.trendYears || [], rows = [];
+    if (f.mfg === 0) rows.push('No US manufacturing site is on record. US supply depends on imports or on sites EPA keeps confidential.');
+    else {
+      rows.push('<b>' + f.producers + '</b> US producer' + (f.producers === 1 ? '' : 's') + ' on record, at ' + f.mfg + ' manufacturing site' + (f.mfg === 1 ? '' : 's') + (f.sig && f.sig !== f.mfg ? ' (' + f.sig + ' reported 1 million lb or more, or kept their volume confidential)' : '') + '.');
+      if (f.topState && f.sig > 1) rows.push('Most in one state: <b>' + esc(f.topState) + '</b>, ' + pct(f.topShare) + ' of those sites' + (f.gulfShare >= 0.5 ? '; ' + pct(f.gulfShare) + ' are on the Gulf Coast (TX, LA, MS, AL).' : '.'));
+    }
+    rows.push('US volume ' + esc(yrs[0]) + ' to ' + esc(yrs[1]) + ': <b>' + (TREND[f.trend] || 'Not comparable') + '</b>' + (d.nat[yrs[0]] && d.nat[yrs[1]] ? ' (' + esc(d.nat[yrs[0]]) + ' to ' + esc(d.nat[yrs[1]]) + ')' : '') + '.');
+    if (f.importShare != null) rows.push('Import-only sites: ' + pct(f.importShare) + ' of sites that reported their activity.');
+    if (f.mfg) rows.push('Kept confidential: ' + f.withheld + ' of ' + f.mfg + ' manufacturing sites withheld their volume or identity.');
+    return '<div class="cl-supply">' + (f.sole ? '<p class="cl-sole">' + FLAG + ' <b>Sole US source</b></p>' : '') +
+      '<p class="cl-supply-head">US supply at a glance <a href="#method">How we count</a></p>' +
+      '<ul>' + rows.map(r => '<li>' + r + '</li>').join('') + '</ul></div>';
+  }
 
   async function open(id, push) {
     const c = IDX.find(x => x.id === id);
@@ -98,6 +166,8 @@
       '<h2>' + esc(c.aliases[0] || d.name) + '</h2>' +
       (c.aliases[0] ? '<p class="cl-epaname">EPA inventory name: ' + esc(d.name) + '</p>' : '') +
       '<p class="cl-id">' + (accession ? 'EPA accession no. ' : 'CAS ') + esc(id) + (accession ? ' <span class="cl-muted">(exact identity is confidential)</span>' : '') + '</p>' +
+      (d.biocide ? '<p class="cl-note">This is also a pesticide or biocide active ingredient. Plants that make it for that use register with EPA\'s pesticide office instead of reporting to CDR, so this list can miss them.</p>' : '') +
+      factsHtml(d.facts, d) +
       '<dl class="cl-facts">' +
       '<div><dt>US manufacturing sites on record</dt><dd>' + c.mfg + '</dd></div>' +
       '<div><dt>US production + imports, ' + esc(ny || yr) + '</dt><dd>' + (nv ? esc(nv) : '<span class="cl-muted">Not published</span>') + '</dd></div>' +
@@ -114,22 +184,141 @@
     if (typeof gtag === 'function') gtag('event', 'chem_lookup', { chem_id: id });
   }
 
+
+  // ---- Search by company: CDR parent companies and site names, plus EPA pesticide registrants ----
+  let COS = null;
+  const isCoMode = () => !!($('mode-co') && $('mode-co').checked);
+  async function loadCos() {
+    if (COS) return COS;
+    status.textContent = 'Loading the company list…';
+    const r = await fetch(BASE + 'companies.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('no companies');
+    const d = await r.json();
+    const groups = new Map();
+    d.cdr.sites.forEach((st, i) => {
+      const [co] = st;
+      if (!groups.has(co)) groups.set(co, { kind: 'cdr', name: co, sites: [], recs: {} });
+      groups.get(co).sites.push(i);
+    });
+    const siteRecs = {};
+    for (const [si, ci, ai] of d.cdr.recs) (siteRecs[si] = siteRecs[si] || []).push([ci, d.cdr.acts[ai]]);
+    const list = [];
+    for (const g of groups.values()) {
+      g.siteRows = g.sites.map(i => ({ site: d.cdr.sites[i][1], city: d.cdr.sites[i][2], st: d.cdr.sites[i][3], chems: siteRecs[i] || [] }));
+      g.n = g.siteRows.reduce((t, x) => t + x.chems.length, 0);
+      g.fields = [norm(g.name)].concat(g.siteRows.map(x => norm(x.site)));
+      list.push(g);
+    }
+    for (const [name, name2, city, st, prods] of (d.epa ? d.epa.companies : [])) {
+      list.push({ kind: 'epa', name, name2, city, st, prods, n: prods.length, fields: [norm(name), norm(name2)] });
+    }
+    COS = { list, epaSource: d.epa && d.epa.source };
+    status.textContent = '';
+    return COS;
+  }
+
+  function searchCos(raw) {
+    const s = raw.trim();
+    if (!s) return [];
+    let test;
+    if (hasWild(s)) {
+      const parts = s.split(/([*?])/).map(p => (p === '*' || p === '?') ? p : norm(p)).join('');
+      if (parts.replace(/[*?\s]/g, '').length < 2) return [];
+      const re = new RegExp('(^| )' + wildRe(parts, '.*', '.'));
+      test = f => re.test(f) ? 2 : -1;
+    } else {
+      const t = norm(s);
+      if (t.length < 2) return [];
+      test = f => f === t ? 0 : f.startsWith(t) ? 1 : (' ' + f).includes(' ' + t) ? 2 : -1;
+    }
+    const hits = [];
+    for (const c of COS.list) {
+      const rn = test(c.fields[0]);
+      const rs = rn === -1 ? (c.fields.slice(1).some(f => test(f) !== -1) ? 3 : -1) : rn;
+      if (rs !== -1) hits.push([rs, -c.n, c]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return hits.slice(0, 40).map(h => h[2]);
+  }
+
+  const coLabel = c => c.kind === 'cdr' ? 'Reported to CDR · ' + c.siteRows.length + ' site' + (c.siteRows.length === 1 ? '' : 's') + ', ' + c.n + ' chemical record' + (c.n === 1 ? '' : 's')
+    : 'EPA pesticide registrant' + (c.city ? ', ' + c.city + (c.st ? ', ' + c.st : '') : '') + ' · ' + c.n + ' active product' + (c.n === 1 ? '' : 's');
+  let coShown = [];
+  function showCoMatches(list) {
+    coShown = list;
+    matches.innerHTML = list.map((c, i) => '<li><button type="button" data-co="' + i + '"><span class="m-name">' + esc(c.name) + '</span> <span class="m-n">' + esc(coLabel(c)) + '</span></button></li>').join('');
+    matches.hidden = list.length === 0;
+  }
+
+  const chemName = ci => { const c = IDX[ci]; return c ? (c.aliases[0] || c.name) : ''; };
+  function openCo(c) {
+    matches.hidden = true;
+    let body;
+    if (c.kind === 'cdr') {
+      const many = c.siteRows.length > 3;
+      body = '<p class="cl-id">Parent company in EPA\'s Chemical Data Reporting · ' + c.siteRows.length + ' named site' + (c.siteRows.length === 1 ? '' : 's') + '</p>' +
+        c.siteRows.slice().sort((a, b) => (a.st + a.city).localeCompare(b.st + b.city)).map(x =>
+          '<details class="cl-cosite"' + (many ? '' : ' open') + '><summary><b>' + esc(x.site) + '</b> <span class="cl-muted">' + esc([x.city, x.st].filter(Boolean).join(', ')) + ' · ' + x.chems.length + ' chemical' + (x.chems.length === 1 ? '' : 's') + '</span></summary>' +
+          '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Chemical</th><th scope="col">CAS or EPA no.</th><th scope="col">Activity</th></tr></thead><tbody>' +
+          x.chems.map(([ci, act]) => '<tr><td><button type="button" class="cl-link" data-id="' + esc(IDX[ci].id) + '">' + esc(chemName(ci)) + '</button>' + (IDX[ci].sole ? ' ' + FLAG : '') + '</td><td>' + esc(IDX[ci].id) + '</td><td>' + esc(act) + '</td></tr>').join('') +
+          '</tbody></table></div></details>').join('') +
+        '<p class="cl-small">Source: EPA Chemical Data Reporting, ' + esc(META.cycle) + ' cycle. Sites whose company EPA keeps confidential can\'t be searched by company.</p>';
+    } else {
+      body = '<p class="cl-id">EPA pesticide registrant' + (c.name2 ? ' · ' + esc(c.name2) : '') + (c.city ? ' · ' + esc(c.city + (c.st ? ', ' + c.st : '')) : '') + '</p>' +
+        '<p class="cl-note">These are the company\'s registered pesticide products. The address is the registrant\'s office, not a plant. EPA doesn\'t publish which plant makes each product.</p>' +
+        '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">EPA Reg. No.</th><th scope="col">Product</th></tr></thead><tbody>' +
+        c.prods.map(([r, n]) => '<tr><td>' + esc(r) + '</td><td>' + esc(n) + '</td></tr>').join('') + '</tbody></table></div>' +
+        '<p class="cl-small">Source: ' + esc(COS.epaSource || 'US EPA pesticide product data') + '.</p>';
+    }
+    result.innerHTML = '<h2>' + esc(c.name) + '</h2>' + body;
+    result.hidden = false;
+    setTallyChem('Company: ' + c.name);
+    if (typeof gtag === 'function') gtag('event', 'company_lookup', { company: c.name });
+  }
+
+  async function runCo(push) {
+    try { await loadIndex(); await loadCos(); } catch (_) { status.textContent = 'The company list isn\'t loaded yet. Please check back soon.'; return; }
+    const list = searchCos(q.value);
+    result.hidden = true;
+    if (!q.value.trim()) { matches.hidden = true; status.textContent = ''; return; }
+    if (push) { try { history.replaceState(null, '', location.pathname + '?co=' + encodeURIComponent(q.value.trim())); } catch (_) {} }
+    if (list.length === 0) { matches.hidden = true; status.textContent = 'No company by that name in the CDR or EPA pesticide data. Try part of the name, or * like dow*.'; return; }
+    if (list.length === 1) { status.textContent = ''; return openCo(list[0]); }
+    status.textContent = list.length + (list.length === 40 ? '+' : '') + ' companies. Pick one:';
+    showCoMatches(list);
+  }
+
+  function setMode() {
+    const co = isCoMode();
+    const l = $('q-label');
+    if (l) l.textContent = co ? 'Company name' : 'CAS number or chemical name';
+    q.placeholder = co ? 'e.g. Lanxess or dow*' : 'e.g. 108-88-3 or toluene';
+  }
+
   async function run(push) {
+    if (isCoMode()) return runCo(push);
     try { await loadIndex(); } catch (_) { status.textContent = 'The chemical data isn\'t loaded yet. Please check back soon.'; return; }
     const list = search(q.value);
     result.hidden = true;
     if (!q.value.trim()) { matches.hidden = true; status.textContent = ''; return; }
-    if (list.length === 0) { matches.hidden = true; status.textContent = 'No match in the public CDR data. Try the CAS number, or a different spelling.'; return; }
+    if (list.length === 0) { matches.hidden = true; status.textContent = ''; result.innerHTML = missHtml(q.value.trim()); result.hidden = false; setTallyChem(q.value.trim()); return; }
     if (list.length === 1) { status.textContent = ''; return open(list[0].id, push); }
     status.textContent = list.length + (list.length === 30 ? '+' : '') + ' matches. Pick one:';
     showMatches(list);
   }
 
   form.addEventListener('submit', e => { e.preventDefault(); run(true); });
-  matches.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) open(b.dataset.id, true); });
+  matches.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if (b) return open(b.dataset.id, true);
+    const c = e.target.closest('button[data-co]'); if (c) openCo(coShown[Number(c.dataset.co)]);
+  });
+  result.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) { open(b.dataset.id, true); window.scrollTo && window.scrollTo(0, result.offsetTop || 0); } });
+  ['mode-chem', 'mode-co'].forEach(id => { const r = $(id); if (r) r.addEventListener('change', () => { setMode(); if (q.value.trim()) run(true); }); });
   q.addEventListener('focus', () => { loadIndex().catch(() => {}); }, { once: true });
   const p = new URLSearchParams(location.search).get('q');
-  if (p) { q.value = p; run(false); }
+  const pc = new URLSearchParams(location.search).get('co');
+  if (pc) { const r = $('mode-co'); if (r) r.checked = true; setMode(); q.value = pc; run(false); }
+  else if (p) { q.value = p; run(false); }
 
   // Free report sign-up: a Tally form (BEByPK). The chemical a visitor opens is passed in as the "cas" hidden field,
   // which pre-fills the "Which raw materials" answer.
