@@ -176,8 +176,10 @@
       (nImp ? '<p><label class="cl-toggle"><input type="checkbox" id="imp-toggle"' + (showImp ? ' checked' : '') + '> Also show ' + nImp + ' other site' + (nImp === 1 ? '' : 's') + ' (import only, or activity withheld or not reported)</label></p>' : '') +
       (rows ? '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ' + esc(yr) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         : '<p>No US manufacturing site is on record for this chemical in the public data' + (nImp ? '. Tick the box above to see the sites that reported it another way.' : '. EPA publishes only its national volume.') + '</p>') +
-      '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. <a href="#alerts">Get a free supply report on this chemical</a>.</p>';
+      '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. <a href="#alerts">Get a free supply report on this chemical</a>.</p>' +
+      '<div id="pest-slot"></div>';
     result.hidden = false;
+    if (!accession) addPest(id);
     const t = $('imp-toggle');
     if (t) t.addEventListener('change', () => { result.dataset.imports = t.checked ? '1' : ''; open(id, false); });
     if (push) { try { history.replaceState(null, '', location.pathname + '?q=' + encodeURIComponent(id)); } catch (_) {} }
@@ -295,13 +297,60 @@
     q.placeholder = co ? 'e.g. Lanxess or dow*' : 'e.g. 108-88-3 or toluene';
   }
 
+
+  // ---- EPA pesticide registrations for a CAS number (lookup/data/pesticides.json) ----
+  let PEST = null;
+  async function loadPest() {
+    if (PEST) return PEST;
+    const r = await fetch(BASE + 'pesticides.json');
+    if (!r.ok) throw new Error('no pesticides');
+    PEST = await r.json();
+    return PEST;
+  }
+  const pctTxt = v => (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2)).replace(/\.?0+$/, '') + '%';
+  function pestHtml(cas) {
+    const rows = PEST && PEST.cas[cas];
+    if (!rows || !rows.length) return '';
+    const by = new Map();
+    for (const [pi, pct] of rows) {
+      const [reg, name, ri] = PEST.products[pi];
+      if (!by.has(ri)) by.set(ri, { r: PEST.registrants[ri], prods: [], top: 0 });
+      const g = by.get(ri); g.prods.push([reg, name, pct]); g.top = Math.max(g.top, pct);
+    }
+    const gs = [...by.values()].sort((a, b) => (b.top >= 90) - (a.top >= 90) || b.prods.length - a.prods.length);
+    const tech = gs.filter(g => g.top >= 90).length;
+    return '<section class="cl-pest"><h3>EPA-registered pesticide products</h3>' +
+      '<p><b>' + rows.length + '</b> active product' + (rows.length === 1 ? '' : 's') + ' from <b>' + gs.length + '</b> registrant' + (gs.length === 1 ? '' : 's') + ' contain this ingredient' +
+      (tech ? '. <b>' + tech + '</b> hold' + (tech === 1 ? 's' : '') + ' a technical-grade registration (90% or more active ingredient), listed first' : '') + '.</p>' +
+      '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Registrant</th><th scope="col">Office</th><th scope="col">Products</th></tr></thead><tbody>' +
+      gs.map(g => '<tr><td>' + esc(g.r[0]) + (g.top >= 90 ? ' <span class="cl-tag">Technical grade</span>' : '') + '</td><td>' + esc([g.r[1], g.r[2]].filter(Boolean).join(', ')) + '</td><td><details><summary>' + g.prods.length + ' product' + (g.prods.length === 1 ? '' : 's') + '</summary><ul class="cl-prods">' +
+        g.prods.map(([reg, name, pct]) => '<li>' + esc(name) + ' <span class="cl-muted">EPA Reg. No. ' + esc(reg) + ' · ' + pctTxt(pct) + '</span></li>').join('') + '</ul></details></td></tr>').join('') +
+      '</tbody></table></div><p class="cl-small">Source: ' + esc(PEST.source) + '. The office is the registrant\'s address, not a plant. EPA doesn\'t publish which plant makes each product.</p></section>';
+  }
+  async function addPest(cas) {
+    try { await loadPest(); } catch (_) { return; }
+    const h = pestHtml(cas), slot = $('pest-slot');
+    if (h && slot) slot.innerHTML = h;
+  }
+  function openPestOnly(cas) {
+    matches.hidden = true;
+    result.innerHTML = '<h2>CAS ' + esc(cas) + '</h2>' +
+      '<p class="cl-note">This CAS number isn\'t in EPA\'s CDR data, which leaves out pesticide and biocide active ingredients made for that use. EPA\'s pesticide office lists these registered products for it.</p>' + pestHtml(cas);
+    result.hidden = false;
+    setTallyChem(cas);
+  }
+
   async function run(push) {
     if (isCoMode()) return runCo(push);
     try { await loadIndex(); } catch (_) { status.textContent = 'The chemical data isn\'t loaded yet. Please check back soon.'; return; }
     const list = search(q.value);
     result.hidden = true;
     if (!q.value.trim()) { matches.hidden = true; status.textContent = ''; return; }
-    if (list.length === 0) { matches.hidden = true; status.textContent = ''; result.innerHTML = missHtml(q.value.trim()); result.hidden = false; setTallyChem(q.value.trim()); return; }
+    if (list.length === 0) {
+      matches.hidden = true; status.textContent = '';
+      if (lastMiss && lastMiss.valid) { try { await loadPest(); if (PEST.cas[lastMiss.cas]) return openPestOnly(lastMiss.cas); } catch (_) {} }
+      result.innerHTML = missHtml(q.value.trim()); result.hidden = false; setTallyChem(q.value.trim()); return;
+    }
     if (list.length === 1) { status.textContent = ''; return open(list[0].id, push); }
     status.textContent = list.length + (list.length === 30 ? '+' : '') + ' matches. Pick one:';
     showMatches(list);
