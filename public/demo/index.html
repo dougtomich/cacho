@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coatings Supply Chain Analytics â Demo</title>
+<meta name="description" content="Interactive demo: AI-assisted raw-material supply-risk monitoring for specialty coatings formulators.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<style>
+  :root{
+    --bg:#f3f2f1; --card:#ffffff; --ink:#201f1e; --muted:#605e5c; --line:#e1dfdd;
+    --navy:#243a5e; --blue:#118DFF; --blue2:#0b6cc4;
+    --red:#d13438; --redbg:#fde7e9; --amber:#ca5010; --amberbg:#fdf0e3;
+    --green:#107c10; --greenbg:#e5f2e5; --excess:#8661c5; --excessbg:#efeaf7;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;}
+  .demobar{background:#243a5e;color:#fff;padding:9px 16px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .demobar b{font-weight:700;}
+  .demobar a{color:#f2c811;text-decoration:none;font-weight:600;}
+  .demobar a:hover{text-decoration:underline;}
+  .topbar{height:44px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:10px;}
+  .logo{width:22px;height:22px;border-radius:4px;background:linear-gradient(135deg,#f2c811,#e8a200);display:flex;align-items:center;justify-content:center;font-weight:800;color:#3b3b00;font-size:13px;}
+  .topbar .crumbs{color:var(--muted);font-size:12px;}
+  .topbar .crumbs b{color:var(--ink);font-weight:600;}
+  .topbar .spacer{flex:1;}
+  .topbar .refresh{color:var(--muted);font-size:12px;}
+  .wrap{max-width:1280px;margin:0 auto;padding:16px 18px 72px;}
+  .titlebar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+  .titlebar h1{font-size:22px;margin:0;font-weight:700;color:var(--ink);}
+  .titlebar .sub{color:var(--muted);font-size:12.5px;margin-top:3px;}
+  .filters{display:flex;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:14px;}
+  .filt label{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:3px;text-transform:uppercase;letter-spacing:.3px;}
+  .filt select{font-family:inherit;font-size:13px;padding:5px 26px 5px 9px;border:1px solid var(--line);border-radius:5px;background:#fff;min-width:150px;color:var(--ink);cursor:pointer;
+    appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23605e5c' fill='none' stroke-width='1.5'/></svg>");background-repeat:no-repeat;background-position:right 9px center;}
+  .filt select:focus{outline:2px solid var(--blue);border-color:var(--blue);}
+  .assumptions{font-size:11.5px;color:var(--muted);background:#eef6fc;border:1px solid #cfe6f7;border-radius:6px;padding:6px 10px;align-self:center;}
+  .assumptions b{color:var(--navy);}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 15px;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+  .kpi .k-label{font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:6px;}
+  .kpi .k-val{font-size:27px;font-weight:700;line-height:1.05;color:var(--ink);}
+  .kpi .k-unit{font-size:13px;font-weight:600;color:var(--muted);}
+  .kpi .k-sub{font-size:11.5px;color:var(--muted);margin-top:5px;}
+  .pill{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:11px;}
+  .pill.red{background:var(--redbg);color:var(--red);}
+  .pill.amber{background:var(--amberbg);color:var(--amber);}
+  .pill.green{background:var(--greenbg);color:var(--green);}
+  .pill.excess{background:var(--excessbg);color:var(--excess);}
+  .pill.blue{background:#e5f1fb;color:var(--blue2);}
+  .row{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:14px;}
+  .panel h3{margin:0 0 2px;font-size:15px;font-weight:700;}
+  .panel .psub{color:var(--muted);font-size:11.5px;margin-bottom:10px;}
+  .chartbox{position:relative;height:320px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--line);padding:7px 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.2px;}
+  td{padding:7px 8px;border-bottom:1px solid #f0eeec;}
+  tr:hover td{background:#f7fbff;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:10px;}
+  .badge.Critical{background:var(--redbg);color:var(--red);}
+  .badge.Watch{background:#fdf6e3;color:#9a6700;}
+  .badge.Optimal{background:var(--greenbg);color:var(--green);}
+  .badge.Excess{background:var(--excessbg);color:var(--excess);}
+  .badge.AtRisk{background:var(--redbg);color:var(--red);}
+  .badge.Monitor{background:#fdf6e3;color:#9a6700;}
+  .badge.Stable{background:#e5f1fb;color:var(--blue2);}
+  .badge.OnTrack{background:var(--greenbg);color:var(--green);}
+  .ss{color:var(--red);font-weight:700;}
+  .tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:0 14px;box-shadow:0 -1px 4px rgba(0,0,0,.04);z-index:5;}
+  .tab{padding:11px 16px;font-size:12.5px;color:var(--muted);cursor:pointer;border-top:3px solid transparent;margin-top:-1px;font-weight:600;}
+  .tab:hover{color:var(--ink);background:#faf9f8;}
+  .tab.active{color:var(--navy);border-top-color:var(--blue);background:#f7fbff;}
+  .page{display:none;}
+  .page.active{display:block;}
+  .legend-row{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px;}
+  .legend-row span{display:inline-flex;align-items:center;gap:5px;}
+  .swatch{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}.row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="demobar">
+  <div><b>Live demo</b> â sample data. This is what we'd build on <i>your</i> raw materials and customers, free, before you commit a dollar.</div>
+  <div>Interested? <a href="mailto:doug@tomich.co?subject=Supply-Risk%20Demo">doug@tomich.co</a></div>
+</div>
+<div class="topbar">
+  <div class="logo">Ä±Ä±</div>
+  <div class="crumbs">Specialty Coatings Operations &nbsp;âº&nbsp; <b>Supply Chain Analytics</b></div>
+  <div class="spacer"></div>
+  <div class="refresh" id="refreshLabel">Last refreshed: â</div>
+</div>
+
+<div class="wrap">
+  <div class="titlebar">
+    <div>
+      <h1 id="pageTitle">Inventory Health, Days-on-Hand &amp; Stockout Risk</h1>
+      <div class="sub" id="pageSub">Specialty coatings manufacturing Â· Working capital &amp; stockout-risk monitor Â· Sample data</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="filt"><label>Facility</label>
+      <select id="fFacility"><option>Houston Plant 1</option></select></div>
+    <div class="filt"><label>Material Group</label>
+      <select id="fGroup">
+        <option value="All">All materials</option>
+        <option>Pigment</option><option>Resin</option><option>Solvent</option>
+        <option>Additive</option><option>Filler</option><option>Crosslinker</option>
+      </select></div>
+    <div class="filt"><label>Status</label>
+      <select id="fStatus">
+        <option value="All">All statuses</option>
+        <option>Critical</option><option>Watch</option><option>Optimal</option><option>Excess</option>
+      </select></div>
+    <div class="assumptions" id="assumptionsBox"><b>Assumptions:</b> DOH basis forward usage Â· Min safe = lead time + 7-day QC/service buffer Â· Single-source flags no qualified backup</div>
+  </div>
+
+  <div class="page active" id="page-inventory">
+    <div class="kpis" id="kpiInv"></div>
+    <div class="row">
+      <div class="panel">
+        <h3>Days on Hand (DOH) vs. Annual Spend</h3>
+        <div class="psub">Danger zone (below min safe) and excess zone (&gt;120 DOH) highlighted</div>
+        <div class="chartbox"><canvas id="scatter"></canvas></div>
+        <div class="legend-row">
+          <span><i class="swatch" style="background:#d13438"></i>Critical</span>
+          <span><i class="swatch" style="background:#ca5010"></i>Watch</span>
+          <span><i class="swatch" style="background:#107c10"></i>Optimal</span>
+          <span><i class="swatch" style="background:#8661c5"></i>Excess</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Risky Raws Watchlist</h3>
+        <div class="psub" id="watchSub">Materials flagged Critical, Watch or Excess</div>
+        <div style="max-height:340px;overflow:auto;">
+          <table id="watchTable">
+            <thead><tr>
+              <th>Raw Material</th><th class="num">On-Hand (kg)</th><th class="num">Value</th>
+              <th class="num">DOH</th><th class="num">Min Safe</th><th>Status</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-supplier">
+    <div class="kpis" id="kpiSup"></div>
+    <div class="row">
+      <div class="panel">
+        <h3>Quoted vs. Actual Lead Time by Supplier</h3>
+        <div class="psub">90-day rolling actual lead time against quoted (days)</div>
+        <div class="chartbox"><canvas id="ltchart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Vendor Performance Scorecard</h3>
+        <div class="psub">Lead-time drift, OTIF and dual-source status</div>
+        <div style="max-height:340px;overflow:auto;">
+          <table id="supTable">
+            <thead><tr>
+              <th>Supplier</th><th>Category</th><th class="num">Quoted</th>
+              <th class="num">Actual</th><th class="num">OTIF %</th><th>Status</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-demand">
+    <div class="kpis" id="kpiDem"></div>
+    <div class="row">
+      <div class="panel">
+        <h3>Revenue Exposure by Customer</h3>
+        <div class="psub">Monthly revenue by customer, split by whether the underlying raws are at risk</div>
+        <div class="chartbox"><canvas id="demChart"></canvas></div>
+        <div class="legend-row">
+          <span><i class="swatch" style="background:#d13438"></i>Revenue from at-risk raws</span>
+          <span><i class="swatch" style="background:#243a5e"></i>Revenue from stable raws</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Customer Â· SKU Â· Raw Material Map</h3>
+        <div class="psub">Which customers lose revenue if a specific raw goes down</div>
+        <div style="max-height:340px;overflow:auto;">
+          <table id="demTable">
+            <thead><tr>
+              <th>Customer</th><th>SKU</th><th class="num">$/mo</th>
+              <th>At-Risk Raws</th><th>Status</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-disruption">
+    <div class="kpis" id="kpiDis"></div>
+    <div class="row">
+      <div class="panel">
+        <h3>Active Disruptions by Horizon</h3>
+        <div class="psub">Monthly revenue at risk, grouped by expected resolution timeframe</div>
+        <div class="chartbox"><canvas id="disChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>De-Risking Action Log</h3>
+        <div class="psub">Active disruptions with owner and target resolution date</div>
+        <div style="max-height:340px;overflow:auto;">
+          <table id="disTable">
+            <thead><tr>
+              <th>Material</th><th>Root Cause</th><th>Horizon</th>
+              <th class="num">$/mo at Risk</th><th>Action Â· Owner</th><th>ETA</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-page="inventory" data-title="Inventory Health, Days-on-Hand &amp; Stockout Risk" data-sub="Specialty coatings manufacturing Â· Working capital &amp; stockout-risk monitor Â· Sample data">Inventory &amp; Stockout Risk</div>
+  <div class="tab" data-page="supplier" data-title="Supplier Lead-Time Performance &amp; Dual-Source" data-sub="Supplier lead-time drift and single-source chokepoints Â· Sample data">Supplier Lead-Time</div>
+  <div class="tab" data-page="demand" data-title="Raw Material Demand &amp; Customer Exposure" data-sub="Customer revenue exposure linked to raw-material supply risk Â· Sample data">Demand &amp; Exposure</div>
+  <div class="tab" data-page="disruption" data-title="Supply Disruption &amp; De-Risking Action Log" data-sub="Active disruptions, revenue at risk, and de-risking actions Â· Sample data">Disruption Log</div>
+</div>
+
+<script>
+const RAW = [
+  {name:"Titanium Dioxide", cat:"Pigment", supplier:"Chemours", country:"USA", onHand:6000, cost:3.20, usage:5000, lead:60, single:true, rev:85000},
+  {name:"Acrylic Resin", cat:"Resin", supplier:"Univar Solutions", country:"USA", onHand:12000, cost:2.10, usage:4000, lead:30, single:false, rev:60000},
+  {name:"Epoxy Resin", cat:"Resin", supplier:"Olin", country:"USA", onHand:5000, cost:4.50, usage:3000, lead:40, single:false, rev:48000},
+  {name:"Xylene", cat:"Solvent", supplier:"Brenntag", country:"USA", onHand:9000, cost:1.40, usage:6000, lead:20, single:false, rev:30000},
+  {name:"Methyl Ethyl Ketone", cat:"Solvent", supplier:"Brenntag", country:"USA", onHand:2000, cost:2.30, usage:3500, lead:35, single:false, rev:22000},
+  {name:"Isocyanate (HDI)", cat:"Crosslinker", supplier:"Covestro", country:"Germany", onHand:1500, cost:8.50, usage:1200, lead:75, single:true, rev:95000},
+  {name:"Carbon Black", cat:"Pigment", supplier:"Cabot", country:"USA", onHand:7000, cost:1.90, usage:2000, lead:30, single:false, rev:18000},
+  {name:"Calcium Carbonate", cat:"Filler", supplier:"Imerys", country:"USA", onHand:45000, cost:0.35, usage:10000, lead:15, single:false, rev:12000},
+  {name:"Zinc Oxide", cat:"Additive", supplier:"Brenntag", country:"China", onHand:2200, cost:2.80, usage:1500, lead:55, single:true, rev:26000},
+  {name:"Iron Oxide Red", cat:"Pigment", supplier:"Lanxess", country:"Germany", onHand:4000, cost:2.20, usage:1800, lead:50, single:false, rev:20000},
+  {name:"Butyl Acetate", cat:"Solvent", supplier:"Eastman", country:"USA", onHand:10000, cost:1.75, usage:5500, lead:20, single:false, rev:28000},
+  {name:"Silicone Defoamer", cat:"Additive", supplier:"Evonik", country:"USA", onHand:900, cost:12.00, usage:400, lead:35, single:true, rev:15000},
+];
+RAW.forEach(m=>{
+  m.value = m.onHand * m.cost;
+  m.doh = Math.round(m.onHand / m.usage * 30);
+  m.minSafe = m.lead + 7;
+  m.annualSpend = m.usage * m.cost * 12;
+  if(m.doh > 120) m.status = "Excess";
+  else if(m.doh < m.minSafe) m.status = "Critical";
+  else if(m.doh < m.minSafe * 1.5) m.status = "Watch";
+  else m.status = "Optimal";
+});
+
+const SUP = [
+  {supplier:"Brenntag", cat:"Solvents & Additives", quoted:25, actual:37, otif:74.2, status:"AtRisk"},
+  {supplier:"Covestro", cat:"Isocyanates", quoted:60, actual:75, otif:78.1, status:"AtRisk"},
+  {supplier:"Chemours", cat:"Pigments (TiO2)", quoted:48, actual:60, otif:80.5, status:"Monitor"},
+  {supplier:"Lanxess", cat:"Pigments", quoted:42, actual:50, otif:85.0, status:"Stable"},
+  {supplier:"Olin", cat:"Resins", quoted:32, actual:40, otif:83.5, status:"Stable"},
+  {supplier:"Univar Solutions", cat:"Resins", quoted:24, actual:30, otif:82.0, status:"Stable"},
+  {supplier:"Evonik", cat:"Additives", quoted:30, actual:35, otif:84.0, status:"Monitor"},
+  {supplier:"Cabot", cat:"Pigments", quoted:26, actual:30, otif:88.0, status:"OnTrack"},
+  {supplier:"Eastman", cat:"Solvents", quoted:18, actual:20, otif:87.0, status:"OnTrack"},
+  {supplier:"Imerys", cat:"Fillers", quoted:12, actual:15, otif:90.1, status:"OnTrack"},
+];
+
+const PRODUCTS = [
+  {sku:"CP-2000 White", customer:"Acme Industrial Coatings", monthlyRev:48000, raws:["Titanium Dioxide","Acrylic Resin","Xylene"]},
+  {sku:"EP-500 Marine Primer", customer:"GulfShore Marine", monthlyRev:42000, raws:["Epoxy Resin","Iron Oxide Red","Zinc Oxide"]},
+  {sku:"PU-900 Industrial", customer:"BridgeWorks Infrastructure", monthlyRev:65000, raws:["Isocyanate (HDI)","Acrylic Resin","Butyl Acetate"]},
+  {sku:"CP-2000 Black", customer:"FleetCoat Services", monthlyRev:22000, raws:["Carbon Black","Acrylic Resin","Xylene"]},
+  {sku:"PU-750 Flexible", customer:"BridgeWorks Infrastructure", monthlyRev:30000, raws:["Isocyanate (HDI)","Silicone Defoamer","Butyl Acetate"]},
+  {sku:"EP-300 Chemical Tank", customer:"PetroChem Linings LLC", monthlyRev:38000, raws:["Epoxy Resin","Calcium Carbonate","Methyl Ethyl Ketone"]},
+  {sku:"CP-2000 Red Oxide", customer:"Acme Industrial Coatings", monthlyRev:25000, raws:["Iron Oxide Red","Acrylic Resin","Xylene"]},
+  {sku:"PU-900 Clear", customer:"AutoFinish Specialty", monthlyRev:18000, raws:["Isocyanate (HDI)","Silicone Defoamer","Butyl Acetate"]},
+];
+
+const DISRUPT = [
+  {date:"2026-12-10", material:"Isocyanate (HDI)", supplier:"Covestro", cause:"Force majeure \u2014 Leverkusen plant shutdown", horizon:"Medium", revAtRisk:95000, action:"Spot buy via distributor; PU-750 reformulation trial", owner:"Procurement", eta:"2027-02-15", status:"Active"},
+  {date:"2026-12-05", material:"Titanium Dioxide", supplier:"Chemours", cause:"Capacity allocation \u2014 customers over contract", horizon:"Short", revAtRisk:85000, action:"Kronos sample in lab qualification", owner:"R&D", eta:"2027-01-20", status:"Active"},
+  {date:"2026-11-28", material:"Zinc Oxide", supplier:"Brenntag (China)", cause:"Tariff + Red Sea shipping delay", horizon:"Chronic", revAtRisk:26000, action:"Qualify US Zinc as domestic source", owner:"Procurement", eta:"2027-03-01", status:"Active"},
+  {date:"2026-10-30", material:"Silicone Defoamer", supplier:"Evonik", cause:"Single-source dependency flagged in audit", horizon:"Medium", revAtRisk:15000, action:"Dow and Momentive alternate qualification", owner:"R&D", eta:"2027-02-28", status:"Active"},
+  {date:"2026-11-15", material:"Methyl Ethyl Ketone", supplier:"Brenntag", cause:"Rail service disruption", horizon:"Short", revAtRisk:22000, action:"Resolved \u2014 truck shipments restored", owner:"Logistics", eta:"2026-12-01", status:"Resolved"},
+];
+
+const COLORS = {Critical:"#d13438", Watch:"#ca5010", Optimal:"#107c10", Excess:"#8661c5"};
+const fmtUSD = v => "$" + Math.round(v).toLocaleString();
+const fmtUSDk = v => v>=1000 ? "$"+(v/1000).toFixed(0)+"K" : "$"+Math.round(v);
+const fmtK = v => Math.round(v).toLocaleString();
+
+let state = {group:"All", status:"All"};
+let scatterChart, ltChart, demChart, disChart;
+
+function filtered(){
+  return RAW.filter(m =>
+    (state.group==="All" || m.cat===state.group) &&
+    (state.status==="All" || m.status===state.status));
+}
+
+function kpiCard(label, val, unit, sub, pillText, pillClass){
+  return `<div class="kpi">
+    ${pillText?`<span class="pill ${pillClass}">${pillText}</span>`:""}
+    <div class="k-label">${label}</div>
+    <div class="k-val">${val}${unit?`<span class="k-unit"> ${unit}</span>`:""}</div>
+    ${sub?`<div class="k-sub">${sub}</div>`:""}
+  </div>`;
+}
+
+function renderInventory(){
+  const data = filtered();
+  const totVal = data.reduce((s,m)=>s+m.value,0);
+  const totKg  = data.reduce((s,m)=>s+m.onHand,0);
+  const crit   = data.filter(m=>m.status==="Critical");
+  const excess = data.filter(m=>m.status==="Excess");
+  const excessVal = excess.reduce((s,m)=>s+m.value,0);
+  const single = data.filter(m=>m.single);
+  const singleCrit = single.filter(m=>m.status==="Critical").length;
+
+  document.getElementById("kpiInv").innerHTML =
+    kpiCard("Total Raw Inventory", fmtUSD(totVal), "", fmtK(totKg)+" kg \u00b7 "+data.length+" materials", "", "") +
+    kpiCard("Risky Raws Flagged", crit.length, "items", "Critical stockout risk (DOH &lt; min safe)", crit.length?"Critical":"OK", crit.length?"red":"green") +
+    kpiCard("Excess Inventory", fmtUSD(excessVal), "", excess.length+" materials over 120 DOH", excess.length?">120 DOH":"None", excess.length?"excess":"green") +
+    kpiCard("Single-Source Chokepoints", single.length, "raws", singleCrit+" of them currently Critical", singleCrit?"Exposure":"", singleCrit?"amber":"blue");
+
+  const pts = data.map(m=>({x:m.doh, y:m.annualSpend, m}));
+  const ds = ["Critical","Watch","Optimal","Excess"].map(st=>({
+    label:st,
+    data:pts.filter(p=>p.m.status===st).map(p=>({x:p.x,y:p.y,name:p.m.name})),
+    backgroundColor:COLORS[st], borderColor:"#fff", borderWidth:1, pointRadius:7, pointHoverRadius:9
+  }));
+  if(scatterChart) scatterChart.destroy();
+  scatterChart = new Chart(document.getElementById("scatter"),{
+    type:"scatter",
+    data:{datasets:ds},
+    options:{
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:c=>`${c.raw.name}: ${c.raw.x} DOH, ${fmtUSD(c.raw.y)}/yr spend`}},
+        annotation:{annotations:{
+          danger:{type:"box", xMin:0, xMax:40, backgroundColor:"rgba(209,52,56,0.06)", borderWidth:0},
+          excess:{type:"box", xMin:120, xMax:200, backgroundColor:"rgba(134,97,197,0.07)", borderWidth:0},
+          l15:{type:"line", xMin:40, xMax:40, borderColor:"#d13438", borderWidth:1, borderDash:[5,4],
+               label:{display:true, content:"Danger zone", position:"start", color:"#d13438", font:{size:10}, backgroundColor:"rgba(255,255,255,0.8)"}},
+          l120:{type:"line", xMin:120, xMax:120, borderColor:"#8661c5", borderWidth:1, borderDash:[5,4],
+                label:{display:true, content:"Excess", position:"start", color:"#8661c5", font:{size:10}, backgroundColor:"rgba(255,255,255,0.8)"}}
+        }}
+      },
+      scales:{
+        x:{title:{display:true, text:"Days on Hand (DOH)"}, min:0, max:160, grid:{color:"#f0eeec"}},
+        y:{title:{display:true, text:"Annual spend ($)"}, ticks:{callback:v=>fmtUSDk(v)}, grid:{color:"#f0eeec"}}
+      }
+    }
+  });
+
+  const watch = data.filter(m=>m.status!=="Optimal")
+    .sort((a,b)=>(a.doh-a.minSafe)-(b.doh-b.minSafe));
+  document.getElementById("watchSub").textContent =
+    watch.length+" of "+data.length+" materials flagged (Critical, Watch or Excess)";
+  document.querySelector("#watchTable tbody").innerHTML = watch.map(m=>`
+    <tr>
+      <td>${m.single?'<span class="ss" title="Single source">\u25cf</span> ':''}${m.name}</td>
+      <td class="num">${fmtK(m.onHand)}</td>
+      <td class="num">${fmtUSD(m.value)}</td>
+      <td class="num">${m.doh}</td>
+      <td class="num">${m.minSafe}</td>
+      <td><span class="badge ${m.status}">${m.status}</span></td>
+    </tr>`).join("") || `<tr><td colspan="6" style="color:#888;padding:16px;">No materials match the current filters.</td></tr>`;
+}
+
+function renderSupplier(){
+  const chokepoints = RAW.filter(m=>m.single).length;
+  const avgQ = (SUP.reduce((s,x)=>s+x.quoted,0)/SUP.length);
+  const avgA = (SUP.reduce((s,x)=>s+x.actual,0)/SUP.length);
+  const avgOtif = (SUP.reduce((s,x)=>s+x.otif,0)/SUP.length);
+  document.getElementById("kpiSup").innerHTML =
+    kpiCard("Avg Quoted vs Actual LT", avgQ.toFixed(0)+" / "+avgA.toFixed(0), "days", "+"+(avgA-avgQ).toFixed(0)+" day drift", "Drift", "amber") +
+    kpiCard("On-Time In-Full (OTIF)", avgOtif.toFixed(1), "%", "vs 85.0% target", "Below target", "red") +
+    kpiCard("Single-Source Chokepoints", chokepoints, "raws", "no qualified backup supplier", "Exposure", "amber") +
+    kpiCard("Alternates in Lab Trial", 4, "active", "materials under backup qualification", "In progress", "blue");
+
+  const labels = SUP.map(s=>s.supplier);
+  if(ltChart) ltChart.destroy();
+  ltChart = new Chart(document.getElementById("ltchart"),{
+    type:"bar",
+    data:{labels, datasets:[
+      {label:"Quoted", data:SUP.map(s=>s.quoted), backgroundColor:"#9bb8d6"},
+      {label:"Actual", data:SUP.map(s=>s.actual), backgroundColor:"#243a5e"}
+    ]},
+    options:{
+      indexAxis:"y", maintainAspectRatio:false,
+      plugins:{legend:{position:"top", labels:{boxWidth:12, font:{size:11}}},
+        tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw} days`}}},
+      scales:{x:{title:{display:true, text:"Lead time (days)"}, grid:{color:"#f0eeec"}}, y:{grid:{display:false}}}
+    }
+  });
+
+  const labelMap={AtRisk:"At Risk", Monitor:"Monitor", Stable:"Stable", OnTrack:"On Track"};
+  document.querySelector("#supTable tbody").innerHTML = SUP.map(s=>`
+    <tr>
+      <td>${s.supplier}</td><td>${s.cat}</td>
+      <td class="num">${s.quoted}d</td>
+      <td class="num">${s.actual}d</td>
+      <td class="num">${s.otif.toFixed(1)}</td>
+      <td><span class="badge ${s.status}">${labelMap[s.status]}</span></td>
+    </tr>`).join("");
+}
+
+function renderDemand(){
+  const riskySet = new Set(RAW.filter(m=>m.status==="Critical"||m.status==="Watch").map(m=>m.name));
+  const byCust = {};
+  PRODUCTS.forEach(p=>{
+    if(!byCust[p.customer]) byCust[p.customer] = {total:0, atRisk:0};
+    byCust[p.customer].total += p.monthlyRev;
+    if(p.raws.some(r=>riskySet.has(r))) byCust[p.customer].atRisk += p.monthlyRev;
+  });
+  const customers = Object.keys(byCust).sort((a,b)=>byCust[b].total-byCust[a].total);
+  const totalRev = customers.reduce((s,c)=>s+byCust[c].total, 0);
+  const atRiskRev = customers.reduce((s,c)=>s+byCust[c].atRisk, 0);
+  const topCust = customers[0];
+  const topPct = Math.round(byCust[topCust].total/totalRev*100);
+  const atRiskSkus = PRODUCTS.filter(p=>p.raws.some(r=>riskySet.has(r))).length;
+
+  document.getElementById("kpiDem").innerHTML =
+    kpiCard("Monthly Revenue", fmtUSD(totalRev), "", customers.length+" customers \u00b7 "+PRODUCTS.length+" SKUs", "", "") +
+    kpiCard("Revenue at Risk", fmtUSD(atRiskRev), "/mo", "from SKUs touching Critical/Watch raws", atRiskRev?"Exposure":"OK", atRiskRev?"red":"green") +
+    kpiCard("Top Customer Concentration", topPct+"%", "", topCust+" \u00b7 "+fmtUSD(byCust[topCust].total)+"/mo", "Concentration", "amber") +
+    kpiCard("At-Risk SKUs", atRiskSkus, "of "+PRODUCTS.length, "finished goods with exposed raws", "Exposed", "red");
+
+  if(demChart) demChart.destroy();
+  demChart = new Chart(document.getElementById("demChart"),{
+    type:"bar",
+    data:{labels:customers, datasets:[
+      {label:"At-risk revenue", data:customers.map(c=>byCust[c].atRisk), backgroundColor:"#d13438", stack:"s"},
+      {label:"Stable revenue", data:customers.map(c=>byCust[c].total-byCust[c].atRisk), backgroundColor:"#243a5e", stack:"s"}
+    ]},
+    options:{
+      indexAxis:"y", maintainAspectRatio:false,
+      plugins:{legend:{position:"top", labels:{boxWidth:12, font:{size:11}}},
+        tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtUSD(c.raw)}/mo`}}},
+      scales:{x:{stacked:true, title:{display:true, text:"Monthly revenue ($)"}, ticks:{callback:v=>fmtUSDk(v)}, grid:{color:"#f0eeec"}},
+              y:{stacked:true, grid:{display:false}}}
+    }
+  });
+
+  const sorted = [...PRODUCTS].sort((a,b)=>b.monthlyRev-a.monthlyRev);
+  document.querySelector("#demTable tbody").innerHTML = sorted.map(p=>{
+    const risky = p.raws.filter(r=>riskySet.has(r));
+    const st = risky.length ? "AtRisk" : "Stable";
+    const stLabel = risky.length ? "Exposed" : "Stable";
+    return `<tr>
+      <td>${p.customer}</td><td>${p.sku}</td>
+      <td class="num">${fmtUSD(p.monthlyRev)}</td>
+      <td>${risky.length ? risky.join(", ") : '<span style="color:#888">\u2014</span>'}</td>
+      <td><span class="badge ${st}">${stLabel}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+function renderDisruption(){
+  const active = DISRUPT.filter(d=>d.status==="Active");
+  const resolved = DISRUPT.filter(d=>d.status==="Resolved");
+  const totalRisk = active.reduce((s,d)=>s+d.revAtRisk, 0);
+  const horizons = {Short:0, Medium:0, Chronic:0};
+  active.forEach(d=>horizons[d.horizon] += d.revAtRisk);
+  const chronic = active.filter(d=>d.horizon==="Chronic")[0];
+
+  document.getElementById("kpiDis").innerHTML =
+    kpiCard("Active Disruptions", active.length, "", "unresolved supply events", active.length?"Active":"Clear", active.length?"red":"green") +
+    kpiCard("Revenue at Risk", fmtUSD(totalRisk), "/mo", "across active disruptions", "Monthly", "amber") +
+    kpiCard("Resolved YTD", resolved.length, "", "disruptions closed this year", "Resolved", "green") +
+    kpiCard("Longest Open", chronic ? chronic.horizon : "None", "", chronic ? chronic.material+" \u00b7 "+chronic.supplier : "no chronic disruptions", chronic?"Chronic":"OK", chronic?"excess":"green");
+
+  if(disChart) disChart.destroy();
+  disChart = new Chart(document.getElementById("disChart"),{
+    type:"bar",
+    data:{labels:["Short (< 60d)","Medium (60\u2013180d)","Chronic (> 180d)"], datasets:[{
+      label:"Revenue at risk ($/mo)",
+      data:[horizons.Short, horizons.Medium, horizons.Chronic],
+      backgroundColor:["#ca5010","#d13438","#8661c5"]
+    }]},
+    options:{
+      maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>fmtUSD(c.raw)+"/mo at risk"}}},
+      scales:{y:{title:{display:true, text:"Revenue at risk ($/mo)"}, ticks:{callback:v=>fmtUSDk(v)}, grid:{color:"#f0eeec"}},
+              x:{grid:{display:false}}}
+    }
+  });
+
+  const horizonBadge = {Short:"Watch", Medium:"Critical", Chronic:"Excess"};
+  document.querySelector("#disTable tbody").innerHTML = active.map(d=>`
+    <tr>
+      <td><b>${d.material}</b><div style="color:#888;font-size:11px;">${d.supplier}</div></td>
+      <td>${d.cause}</td>
+      <td><span class="badge ${horizonBadge[d.horizon]}">${d.horizon}</span></td>
+      <td class="num">${fmtUSD(d.revAtRisk)}</td>
+      <td>${d.action}<div style="color:#888;font-size:11px;">${d.owner}</div></td>
+      <td>${d.eta}</td>
+    </tr>`).join("");
+}
+
+document.getElementById("fGroup").addEventListener("change", e=>{state.group=e.target.value; renderInventory();});
+document.getElementById("fStatus").addEventListener("change", e=>{state.status=e.target.value; renderInventory();});
+
+document.querySelectorAll(".tab").forEach(t=>{
+  t.addEventListener("click", ()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+    t.classList.add("active");
+    const pg = t.dataset.page;
+    document.getElementById("page-"+pg).classList.add("active");
+    document.getElementById("pageTitle").innerHTML = t.dataset.title;
+    document.getElementById("pageSub").innerHTML = t.dataset.sub;
+    document.querySelector(".filters").style.display = (pg==="inventory") ? "flex" : "none";
+    if(pg==="supplier") renderSupplier();
+    if(pg==="demand") renderDemand();
+    if(pg==="disruption") renderDisruption();
+  });
+});
+
+const d = new Date();
+document.getElementById("refreshLabel").textContent =
+  "Last refreshed: " + d.toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"});
+
+renderInventory();
+</script>
+</body>
+</html>
