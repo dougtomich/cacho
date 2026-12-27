@@ -7,6 +7,7 @@ and, optionally, EPA's pesticide product files (PPIS, www.epa.gov/pesticides/PPI
   company.txt or company.zip   registrant names and addresses (fixed width)
   formula.txt or formula.zip   active ingredients (PC codes) of each product
   chemcas.txt or chemcas.zip   PC code to CAS number
+  chemname.txt or chemname.zip ingredient names (common, systematic and trade) by PC code
   establishments (.xlsx, .csv or tab-separated text)  EPA's national list of registered
                                pesticide-producing establishments (plants), exported from epa.gov
 Layouts follow EPA's PPIS data dictionary. With formula and chemcas it also writes
@@ -72,6 +73,7 @@ def main():
     ap.add_argument("--formula")
     ap.add_argument("--chemcas")
     ap.add_argument("--establishments")
+    ap.add_argument("--chemname")
     a = ap.parse_args()
 
     idx = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
@@ -173,6 +175,23 @@ def main():
                     "registrants": regs, "products": prods, "plants": plants,
                     "cas": {c: sorted(([p, v] for p, v in e.items()), key=lambda x: (regs[prods[x[0]][2]][0].lower(), prods[x[0]][1].lower()))
                             for c, e in sorted(by_cas.items())}}
+            if a.chemname:
+                names = {}
+                for l in lines(a.chemname):
+                    if len(l) < 27 or not l[:6].isdigit():
+                        continue
+                    nm = tidy(l[26:278])
+                    if not nm or "not selected for" in nm.lower():
+                        continue
+                    for cas in pc_cas.get(l[:6], ()):
+                        if cas in by_cas:
+                            lst = names.setdefault(cas, [])
+                            if nm.lower() not in (x.lower() for x in lst):
+                                (lst.insert(0, nm) if l[278:279] == "Y" else lst.append(nm))
+                (DATA / "pestnames.json").write_text(json.dumps({"source": "US EPA PPIS chemical vocabulary (chemname)", "names": names},
+                    separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+                print(f"Names: {sum(len(v) for v in names.values())} for {len(names)} CAS numbers; pestnames.json "
+                      f"{(DATA / 'pestnames.json').stat().st_size / 1e6:.1f} MB", file=sys.stderr)
             (DATA / "pesticides.json").write_text(json.dumps(pest, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
             print(f"Pesticides: {len(by_cas)} CAS numbers in {len(prods)} active products; pesticides.json "
                   f"{(DATA / 'pesticides.json').stat().st_size / 1e6:.1f} MB", file=sys.stderr)
