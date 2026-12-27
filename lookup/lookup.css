@@ -33,6 +33,7 @@
 .cl .m-cas{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;color:var(--muted)}
 .cl .m-n{font-size:.85rem;color:var(--muted);margin-left:auto}
 .cl .cl-result{margin-top:1.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cl .cl-epaname{color:var(--muted);margin:-.2rem 0 .2rem;font-size:.92rem}
 .cl .cl-id{font-family:ui-monospace,Menlo,monospace;color:var(--muted);margin:0 0 1rem}
 .cl .cl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:0 0 1rem}
 .cl .cl-facts div{padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:#fafbfc}

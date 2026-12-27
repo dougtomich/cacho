@@ -54,15 +54,18 @@
     for (const c of IDX) {
       const i = c.key.indexOf(t);
       if (i === -1) continue;
-      const rank = norm(c.name) === t ? 0 : i === 0 ? 1 : c.key.includes(' ' + t) ? 2 : 3;
+      const viaAlias = c.aliases.some(a => norm(a) === t);
+      const rank = viaAlias ? -1 : norm(c.name) === t ? 0 : i === 0 ? 1 : c.key.includes(' ' + t) ? 2 : 3;
       hits.push([rank, c.name.length, c]);
     }
     hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const common = hits.filter(h => h[0] === -1);
+    if (common.length === 1) return [common[0][2]];  // a common name typed in full (e.g. toluene) opens straight away
     return hits.slice(0, 30).map(h => h[2]);
   }
 
   function showMatches(list) {
-    matches.innerHTML = list.map(c => '<li><button type="button" data-id="' + esc(c.id) + '"><span class="m-name">' + esc(c.name) +
+    matches.innerHTML = list.map(c => '<li><button type="button" data-id="' + esc(c.id) + '"><span class="m-name">' + esc(c.aliases[0] ? c.aliases[0] + ' (' + c.name + ')' : c.name) +
       '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's') + '</span></button></li>').join('');
     matches.hidden = list.length === 0;
   }
@@ -92,16 +95,17 @@
       return '<tr><td>' + co + '</td><td>' + esc([s.city, s.st].filter(Boolean).join(', ')) + '</td><td>' + esc(s.act || '') + (s.never ? ' <span class="cl-muted">(never on site)</span>' : '') + '</td><td>' + vol + '</td></tr>';
     }).join('');
     result.innerHTML =
-      '<h2>' + esc(d.name) + '</h2>' +
+      '<h2>' + esc(c.aliases[0] || d.name) + '</h2>' +
+      (c.aliases[0] ? '<p class="cl-epaname">EPA inventory name: ' + esc(d.name) + '</p>' : '') +
       '<p class="cl-id">' + (accession ? 'EPA accession no. ' : 'CAS ') + esc(id) + (accession ? ' <span class="cl-muted">(exact identity is confidential)</span>' : '') + '</p>' +
       '<dl class="cl-facts">' +
       '<div><dt>US manufacturing sites on record</dt><dd>' + c.mfg + '</dd></div>' +
       '<div><dt>US production + imports, ' + esc(ny || yr) + '</dt><dd>' + (nv ? esc(nv) : '<span class="cl-muted">Not published</span>') + '</dd></div>' +
       '<div><dt>Last verified</dt><dd>Reported to EPA for ' + esc(yr) + ' · ' + esc(META.cycle) + ' CDR, published ' + esc(fmtDate(META.published)) + '</dd></div>' +
       '</dl>' +
-      (nImp ? '<p><label class="cl-toggle"><input type="checkbox" id="imp-toggle"' + (showImp ? ' checked' : '') + '> Also show ' + nImp + ' import-only site' + (nImp === 1 ? '' : 's') + '</label></p>' : '') +
+      (nImp ? '<p><label class="cl-toggle"><input type="checkbox" id="imp-toggle"' + (showImp ? ' checked' : '') + '> Also show ' + nImp + ' other site' + (nImp === 1 ? '' : 's') + ' (import only, or activity withheld or not reported)</label></p>' : '') +
       (rows ? '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ' + esc(yr) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-        : '<p>No US manufacturing site is on record for this chemical in the public data' + (nImp ? '. It shows up only as an import.' : '.') + '</p>') +
+        : '<p>No US manufacturing site is on record for this chemical in the public data' + (nImp ? '. Tick the box above to see the sites that reported it another way.' : '. EPA publishes only its national volume.') + '</p>') +
       '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. <a href="#alerts">Get alerts when this changes</a>.</p>';
     result.hidden = false;
     const t = $('imp-toggle');
