@@ -43,14 +43,41 @@ SEGMENTS = [
         ("Cocamidopropyl betaine", "61789-40-0"), ("Triethanolamine", "102-71-6"), ("Citric acid", "77-92-9"),
         ("Phenoxyethanol", "122-99-6"), ("Benzyl alcohol", "100-51-6"), ("Methylparaben", "99-76-3"), ("Propylparaben", "94-13-3"),
         ("Sodium benzoate", "532-32-1"), ("Potassium sorbate", "24634-61-5"), ("Benzoic acid", "65-85-0"), ("Petrolatum", "8009-03-8"),
-        ("Mineral oil", "8042-47-5"), ("Zinc oxide", "1314-13-2"), ("Titanium dioxide", "13463-67-7"), ("MIT", "2682-20-4"),
+        ("Mineral oil", "8042-47-5"), ("Zinc oxide", "1314-13-2"), ("Titanium dioxide", "13463-67-7"),
     ]),
 ]
+# Biocide actives get their own section, from EPA pesticide registrations, because CDR
+# leaves out production for pesticide use.
+BIOCIDES = [("DBNPA", "10222-01-2"), ("MIT", "2682-20-4"), ("CMIT", "26172-55-4"), ("BIT", "2634-33-5"),
+            ("OIT", "26530-20-1"), ("DCOIT", "64359-81-5"), ("Glutaraldehyde", "111-30-8"), ("Bronopol", "52-51-7")]
 SHARDS = 32
 TREND = {"up": "Up", "down": "Down", "flat": "No clear change"}
 FLAG = ('<svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" '
         'stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg>')
 e = html.escape
+
+
+KEEP_UPPER = {"LLC", "AG", "SA", "BV", "NV", "USA", "US", "ICL-IP", "OSP", "SPA", "LP", "LTD", "II", "III"}
+FIXED = {"GMBH": "GmbH", "INC": "Inc", "INC.": "Inc.", "CO.": "Co.", "OF": "of", "AND": "and", "THE": "The"}
+
+
+def co_name(n):
+    """EPA lists registrants in capitals; write them the way a reader expects."""
+    out = []
+    for i, w in enumerate(n.split()):
+        core = w.rstrip(",.")
+        tail = w[len(core):]
+        if core.upper() in KEEP_UPPER:
+            out.append(core.upper() + tail)
+        elif w.upper() in FIXED and not (i == 0 and FIXED[w.upper()] in ("of", "and")):
+            out.append(FIXED[w.upper()])
+        else:
+            out.append(core.capitalize() + tail if core.isupper() or core.islower() else w)
+    return " ".join(out)
+
+
+def pct_txt(v):
+    return (f"{v:.0f}%" if v >= 10 else f"{v:.1f}%")
 
 
 def shard_of(key):
@@ -84,6 +111,8 @@ def main():
             if cas not in rows:
                 raise SystemExit(f"{label} {cas} is not in the data")
             d = chem(cas)
+            if d.get("biocide"):
+                continue
             f = d["facts"]
             lines.append({"label": label, "cas": cas, "f": f, "nat": d.get("nat", {}), "tech": tech_registrants(cas),
                           "biocide": bool(d.get("biocide"))})
@@ -138,10 +167,36 @@ def main():
             es.append("No US manufacturing site in CDR (imports only, a confidential site, or a pesticide use):\n" + plain(none))
         email_sections.append("\n\n".join(es))
 
+    bio_rows, bio_email = [], []
+    if pest:
+        for label, cas in BIOCIDES:
+            rows_ = pest["cas"].get(cas, [])
+            if not rows_:
+                continue
+            best = {}
+            for p, pct in rows_:
+                ri = pest["products"][p][2]
+                best[ri] = max(best.get(ri, 0), pct)
+            top = sorted(best.items(), key=lambda kv: -kv[1])
+            tech = sum(1 for _, v in top if v >= 90)
+            lead = ", ".join(f"{co_name(pest['registrants'][ri][0])} ({pct_txt(v)})" for ri, v in top[:4])
+            bio_rows.append(f'<tr><td><a href="/?q={e(cas)}">{e(label)}</a><br><span class="cl-muted">CAS {e(cas)}</span></td>'
+                            f'<td>{len(best)} compan{"ies" if len(best) != 1 else "y"}, {len(rows_)} product{"s" if len(rows_) != 1 else ""}</td>'
+                            f'<td>{tech}</td><td>{e(lead)}</td></tr>')
+            bio_email.append(f"- {label} (CAS {cas}): {len(best)} registered companies, {tech} with technical grade. Strongest: {lead}")
+    bio_section = ("" if not bio_rows else
+        '<section class="cl-rsec" id="biocides"><h2>Biocides</h2>'
+        '<p>Biocide actives made for pesticide use report to EPA\'s pesticide office, not to CDR, so CDR plant counts would mislead here. '
+        'Instead, this lists the companies registered with EPA to sell products that contain each one, and the strongest registration each holds, the highest share of the ingredient in any of its products. '
+        'A registrant isn\'t always the maker: EPA doesn\'t say which plant makes each product, and some registrants also have registered plants outside the US.</p>'
+        '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Biocide</th><th scope="col">EPA registrants with active products</th>'
+        '<th scope="col">With technical grade (90% or more)</th><th scope="col">Strongest registrations</th></tr></thead><tbody>' + "".join(bio_rows) +
+        '</tbody></table></div></section>')
+
     today = date.today()
     month = today.strftime("%B %Y")
     published = date.fromisoformat(meta["published"]).strftime("%b %-d, %Y")
-    n_items = len({c for _, _, items in SEGMENTS for _, c in items})
+    n_items = len({c for _, _, items in SEGMENTS for _, c in items if not chem(c).get("biocide")})
     page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,7 +221,7 @@ def main():
       <section class="cl-hero">
         <p class="eyebrow">Free US Chemical Supply Report · {e(month)}</p>
         <h1>Which of your raw materials have only one US producer?</h1>
-        <p class="cl-lede">We checked {n_items} raw materials that coatings, adhesives and personal care formulators buy every day against EPA's latest Chemical Data Reporting. {FLAG} marks a sole US source: only one company reported making it in the US.</p>
+        <p class="cl-lede">We checked {n_items} raw materials that coatings, adhesives and personal care formulators buy every day against EPA's latest Chemical Data Reporting. {FLAG} marks a sole US source: only one company reported making it in the US. Biocides have their own section, based on EPA pesticide registrations.</p>
       </section>
       <section class="cl-stats" aria-label="Headline numbers">
         <div><b>{total:,}</b><span>chemicals in EPA's {e(meta["cycle"])} CDR data</span></div>
@@ -174,14 +229,15 @@ def main():
         <div><b>{sole_all:,}</b><span>have a single US producer on record {FLAG}</span></div>
         <div><b>{len(seen_sole)}</b><span>of the {n_items} raw materials below are sole US source</span></div>
       </section>
-      <nav class="cl-rnav" aria-label="Sections">{" · ".join(f'<a href="#{s}">{e(t)}</a>' for s, t, _ in SEGMENTS)}</nav>
+      <nav class="cl-rnav" aria-label="Sections">{" · ".join([f'<a href="#{s}">{e(t)}</a>' for s, t, _ in SEGMENTS] + (['<a href="#biocides">Biocides</a>'] if bio_rows else []))}</nav>
       {"".join(sections)}
+      {bio_section}
       <section class="cl-rsec">
         <h2>How to read this</h2>
         <ul class="cl-why">
           <li><b>Producers on record</b> are companies that reported making the chemical at a US site to EPA for {e(meta["latestYear"])} or earlier years in the {e(meta["cycle"])} cycle (published {e(published)}). A site whose company EPA keeps confidential counts as its own producer.</li>
           <li><b>These are facts, not a forecast.</b> A single producer doesn't mean a shortage, and many producers don't rule one out. Imports, toll makers and sites below EPA's 25,000 lb reporting threshold aren't counted.</li>
-          <li><b>Biocides</b> made for pesticide use report to EPA's pesticide office instead, so we also show how many companies hold a technical-grade registration.</li>
+          <li><b>Biocides</b> made for pesticide use report to EPA's pesticide office instead of CDR, so they're in their own section, counted by EPA registrations and not by CDR plants.</li>
           <li>Open any raw material for the full list of US plants, or <a href="/">look up your own</a>.</li>
         </ul>
       </section>
@@ -211,6 +267,10 @@ Thanks for signing up. Here's the short version of this month's report. The full
 We checked {n_items} everyday coatings, adhesives and personal care raw materials against EPA's latest Chemical Data Reporting. {len(seen_sole)} of them have only one US producer on record.
 
 {chr(10).join(chr(10) + s + chr(10) for s in email_sections).strip()}
+
+BIOCIDES
+Biocides made for pesticide use report to EPA's pesticide office, so these are counted by EPA registrations, not US plants:
+{chr(10).join(bio_email)}
 
 These are facts from EPA's data, not a forecast: one producer doesn't mean a shortage. To see every US plant for any chemical, including the ones you buy, search it here:
 {SITE}/

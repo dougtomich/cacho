@@ -128,8 +128,9 @@
   function factsHtml(f, d) {
     if (!f) return '';
     const yrs = f.trendYears || [], rows = [];
-    if (f.mfg === 0) rows.push('No US manufacturing site is on record. US supply depends on imports or on sites EPA keeps confidential.');
-    else {
+    if (d.biocide) rows.push(f.mfg ? '<b>' + f.producers + '</b> US producer' + (f.producers === 1 ? '' : 's') + ' reported it to CDR for non-pesticide uses. Production for biocide use is registered with EPA\'s pesticide office instead: see the registrations below.' : 'No US plant reported it to CDR for non-pesticide uses. Production for biocide use is registered with EPA\'s pesticide office instead: see the registrations below.');
+    else if (f.mfg === 0) rows.push('No US manufacturing site is on record. US supply depends on imports or on sites EPA keeps confidential.');
+    else if (!d.biocide) {
       rows.push('<b>' + f.producers + '</b> US producer' + (f.producers === 1 ? '' : 's') + ' on record, at ' + f.mfg + ' manufacturing site' + (f.mfg === 1 ? '' : 's') + (f.sig && f.sig !== f.mfg ? ' (' + f.sig + ' reported 1 million lb or more, or kept their volume confidential)' : '') + '.');
       if (f.topState && f.sig > 1) rows.push('Most in one state: <b>' + esc(f.topState) + '</b>, ' + pct(f.topShare) + ' of those sites' + (f.gulfShare >= 0.5 ? '; ' + pct(f.gulfShare) + ' are on the Gulf Coast (TX, LA, MS, AL).' : '.'));
     }
@@ -166,7 +167,7 @@
       '<h2>' + esc(c.aliases[0] || d.name) + '</h2>' +
       (c.aliases[0] ? '<p class="cl-epaname">EPA inventory name: ' + esc(d.name) + '</p>' : '') +
       '<p class="cl-id">' + (accession ? 'EPA accession no. ' : 'CAS ') + esc(id) + (accession ? ' <span class="cl-muted">(exact identity is confidential)</span>' : '') + '</p>' +
-      (d.biocide ? '<p class="cl-note">This is also a pesticide or biocide active ingredient. Plants that make it for that use register with EPA\'s pesticide office instead of reporting to CDR, so this list can miss them.</p>' : '') +
+      (d.biocide ? '<p class="cl-note">This is a biocide active ingredient. Plants that make it for biocide use register with EPA\'s pesticide office instead of reporting to CDR, so the CDR sites below are only part of the picture, and we don\'t give it a sole-source flag. The EPA registrations further down show who is registered to sell it.</p>' : '') +
       factsHtml(d.facts, d) +
       '<dl class="cl-facts">' +
       '<div><dt>US manufacturing sites on record</dt><dd>' + c.mfg + '</dd></div>' +
@@ -324,13 +325,14 @@
       if (!by.has(ri)) by.set(ri, { ri, r: PEST.registrants[ri], prods: [], top: 0 });
       const g = by.get(ri); g.prods.push([reg, name, pct]); g.top = Math.max(g.top, pct);
     }
-    const gs = [...by.values()].sort((a, b) => (b.top >= 90) - (a.top >= 90) || b.prods.length - a.prods.length);
+    const gs = [...by.values()].sort((a, b) => b.top - a.top || b.prods.length - a.prods.length);
     const tech = gs.filter(g => g.top >= 90).length;
+    gs.forEach(g => g.prods.sort((a, b) => b[2] - a[2]));
     return '<section class="cl-pest"><h3>EPA-registered pesticide products</h3>' +
       '<p><b>' + rows.length + '</b> active product' + (rows.length === 1 ? '' : 's') + ' from <b>' + gs.length + '</b> registrant' + (gs.length === 1 ? '' : 's') + ' contain this ingredient' +
-      (tech ? '. <b>' + tech + '</b> hold' + (tech === 1 ? 's' : '') + ' a technical-grade registration (90% or more active ingredient), listed first' : '') + '.</p>' +
-      '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Registrant</th><th scope="col">Office</th><th scope="col">Products</th><th scope="col">Registered plants</th></tr></thead><tbody>' +
-      gs.map(g => '<tr><td>' + esc(g.r[0]) + (g.top >= 90 ? ' <span class="cl-tag">Technical grade</span>' : '') + '</td><td>' + esc([g.r[1], g.r[2]].filter(Boolean).join(', ')) + '</td><td><details><summary>' + g.prods.length + ' product' + (g.prods.length === 1 ? '' : 's') + '</summary><ul class="cl-prods">' +
+      '. Registrants are listed by their strongest registration, the highest share of this ingredient in any of their products' + (tech ? '; <b>' + tech + '</b> hold' + (tech === 1 ? 's' : '') + ' a technical grade (90% or more)' : '') + '.</p>' +
+      '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Registrant</th><th scope="col">Strongest registration</th><th scope="col">Office</th><th scope="col">Products</th><th scope="col">Registered plants</th></tr></thead><tbody>' +
+      gs.map(g => '<tr><td>' + esc(g.r[0]) + (g.top >= 90 ? ' <span class="cl-tag">Technical grade</span>' : '') + '</td><td>' + pctTxt(g.top) + '</td><td>' + esc([g.r[1], g.r[2]].filter(Boolean).join(', ')) + '</td><td><details><summary>' + g.prods.length + ' product' + (g.prods.length === 1 ? '' : 's') + '</summary><ul class="cl-prods">' +
         g.prods.map(([reg, name, pct]) => '<li>' + esc(name) + ' <span class="cl-muted">EPA Reg. No. ' + esc(reg) + ' · ' + pctTxt(pct) + '</span></li>').join('') + '</ul></details></td><td>' +
         (plantsOf(g.ri).length ? '<details><summary>' + plantsOf(g.ri).length + ' plant' + (plantsOf(g.ri).length === 1 ? '' : 's') + '</summary>' + plantList(plantsOf(g.ri)) + '</details>' : '<span class="cl-muted">None on file</span>') + '</td></tr>').join('') +
       '</tbody></table></div><p class="cl-small">Source: ' + esc(PEST.source) + (PEST.epaDate ? ', downloaded ' + esc(fmtDate(PEST.epaDate)) : '') + (PEST.plantsSource ? '; ' + esc(PEST.plantsSource) : '') + '. The office is the registrant\'s address. Registered plants are every plant the company has registered with EPA to make pesticides, not just this product, since EPA doesn\'t publish which plant makes each product.</p></section>';
