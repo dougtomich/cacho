@@ -1,0 +1,85 @@
+# Monthly refresh of the EPA pesticide data behind cacho55.com (registered products,
+# registrants, ingredient names and CAS links). Downloads EPA's PPIS files, rebuilds
+# lookup/data with tools/build_company_index.py, checks the result against the current
+# data, and commits only if every step passed. Netlify then rebuilds the live site.
+#
+# Not refreshed here:
+#   - EPA CDR (the chemical site data): EPA publishes it every four years; rebuild by hand.
+#   - The pesticide plant list (data/epa-establishments.csv): EPA offers it only as a table
+#     export on epa.gov, so it is refreshed by hand when a new export is saved over that file.
+name: Refresh EPA pesticide data
+
+on:
+  schedule:
+    - cron: "0 13 5 * *"   # 5th of each month, 13:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-epa-pesticides
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download EPA PPIS files
+        env:
+          BASE: https://www3.epa.gov/pesticides/PPISdata
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/epa"
+          for f in product formula company chemcas chemname; do
+            curl -fsSL --retry 4 --retry-delay 20 --max-time 300 \
+              -A "Mozilla/5.0 (compatible; cacho55-data-refresh)" \
+              -o "$RUNNER_TEMP/epa/$f.zip" "$BASE/$f.zip"
+            unzip -tq "$RUNNER_TEMP/epa/$f.zip"
+            echo "$f.zip: $(stat -c %s "$RUNNER_TEMP/epa/$f.zip") bytes"
+          done
+
+      - name: Keep a copy of the current data
+        run: |
+          mkdir -p "$RUNNER_TEMP/old"
+          cp lookup/data/pesticides.json lookup/data/pestnames.json lookup/data/companies.json "$RUNNER_TEMP/old/"
+
+      - name: Rebuild pesticide and company data
+        run: |
+          python3 -I tools/build_company_index.py \
+            --product "$RUNNER_TEMP/epa/product.zip" \
+            --company "$RUNNER_TEMP/epa/company.zip" \
+            --formula "$RUNNER_TEMP/epa/formula.zip" \
+            --chemcas "$RUNNER_TEMP/epa/chemcas.zip" \
+            --chemname "$RUNNER_TEMP/epa/chemname.zip" \
+            --establishments data/epa-establishments.csv \
+            --epa-date "$(date -u +%F)"
+
+      - name: Check the new data against the current data
+        run: python3 -I tools/check_pesticide_refresh.py "$RUNNER_TEMP/old" lookup/data
+
+      - name: Check the site still builds
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit the refreshed data
+        run: |
+          git add lookup/data/pesticides.json lookup/data/pestnames.json lookup/data/companies.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh EPA pesticide data ($(date -u +%F))"
+          git push origin HEAD:master

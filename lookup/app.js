@@ -333,7 +333,7 @@
       gs.map(g => '<tr><td>' + esc(g.r[0]) + (g.top >= 90 ? ' <span class="cl-tag">Technical grade</span>' : '') + '</td><td>' + esc([g.r[1], g.r[2]].filter(Boolean).join(', ')) + '</td><td><details><summary>' + g.prods.length + ' product' + (g.prods.length === 1 ? '' : 's') + '</summary><ul class="cl-prods">' +
         g.prods.map(([reg, name, pct]) => '<li>' + esc(name) + ' <span class="cl-muted">EPA Reg. No. ' + esc(reg) + ' · ' + pctTxt(pct) + '</span></li>').join('') + '</ul></details></td><td>' +
         (plantsOf(g.ri).length ? '<details><summary>' + plantsOf(g.ri).length + ' plant' + (plantsOf(g.ri).length === 1 ? '' : 's') + '</summary>' + plantList(plantsOf(g.ri)) + '</details>' : '<span class="cl-muted">None on file</span>') + '</td></tr>').join('') +
-      '</tbody></table></div><p class="cl-small">Source: ' + esc(PEST.source) + (PEST.plantsSource ? '; ' + esc(PEST.plantsSource) : '') + '. The office is the registrant\'s address. Registered plants are every plant the company has registered with EPA to make pesticides, not just this product, since EPA doesn\'t publish which plant makes each product.</p></section>';
+      '</tbody></table></div><p class="cl-small">Source: ' + esc(PEST.source) + (PEST.epaDate ? ', downloaded ' + esc(fmtDate(PEST.epaDate)) : '') + (PEST.plantsSource ? '; ' + esc(PEST.plantsSource) : '') + '. The office is the registrant\'s address. Registered plants are every plant the company has registered with EPA to make pesticides, not just this product, since EPA doesn\'t publish which plant makes each product.</p></section>';
   }
   let PNAMES = null;
   async function loadPestNames() {

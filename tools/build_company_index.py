@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--chemcas")
     ap.add_argument("--establishments")
     ap.add_argument("--chemname")
+    ap.add_argument("--epa-date", help="date the EPA pesticide files were downloaded, YYYY-MM-DD")
     a = ap.parse_args()
 
     idx = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
@@ -127,6 +128,7 @@ def main():
         groups.sort(key=lambda g: g[0].lower())
         conums = [g.pop() for g in groups]    # company numbers behind each registrant, kept out of companies.json
         out["epa"] = {"source": "US EPA Pesticide Product Information System (PPIS), active FIFRA Section 3 registrations",
+                      "epaDate": a.epa_date,
                       "companies": groups}
         print(f"EPA: {n} active products from {len(groups)} registrants", file=sys.stderr)
 
@@ -171,7 +173,7 @@ def main():
                 print(f"Establishments: {n_est} read; {sum(len(v) for v in plants.values())} matched to {len(plants)} registrants", file=sys.stderr)
             pest = {"source": "US EPA Pesticide Product Information System (PPIS), active FIFRA Section 3 registrations",
                     "plantsSource": "US EPA national list of active registered pesticide-producing establishments" if plants else None,
-                    "plantRows": n_est,
+                    "plantRows": n_est, "epaDate": a.epa_date,
                     "registrants": regs, "products": prods, "plants": plants,
                     "cas": {c: sorted(([p, v] for p, v in e.items()), key=lambda x: (regs[prods[x[0]][2]][0].lower(), prods[x[0]][1].lower()))
                             for c, e in sorted(by_cas.items())}}
