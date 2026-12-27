@@ -1,0 +1,58 @@
+# Builds the site (Vite hair page at /old/, the lookup, the report and ~12,600 static
+# chemical and company pages) and publishes it to GitHub Pages at cacho55.com.
+# Runs on every push to master, after each monthly EPA data refresh, and by hand.
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_run:
+    workflows: ["Refresh EPA pesticide data"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check the build before publishing
+        run: |
+          test -f dist/index.html
+          test -f dist/old/index.html
+          test -f dist/report/index.html
+          test -f dist/chemical/108-88-3/index.html
+          test -f dist/sitemap.xml
+          echo "files: $(find dist -type f | wc -l), size: $(du -sh --apparent-size dist | cut -f1)"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
