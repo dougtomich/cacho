@@ -21,8 +21,8 @@
     if (!r.ok) throw new Error('no data');
     const d = await r.json();
     META = d.meta;
-    IDX = d.chems.map(([id, name, sites, mfg, shard, aliases]) => ({
-      id, name, sites, mfg, shard, aliases: aliases || [],
+    IDX = d.chems.map(([id, name, sites, mfg, shard, aliases, risk]) => ({
+      id, name, sites, mfg, shard, aliases: aliases || [], risk: { H: 'High', M: 'Medium', L: 'Low' }[risk] || '',
       digits: casDigits(id), key: norm([name, id].concat(aliases || []).join(' | '))
     }));
     status.textContent = '';
@@ -66,12 +66,35 @@
 
   function showMatches(list) {
     matches.innerHTML = list.map(c => '<li><button type="button" data-id="' + esc(c.id) + '"><span class="m-name">' + esc(c.aliases[0] ? c.aliases[0] + ' (' + c.name + ')' : c.name) +
-      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's') + '</span></button></li>').join('');
+      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's') + (c.risk ? ' · <span class="cl-risk cl-risk-' + c.risk.toLowerCase() + '">' + c.risk + ' risk</span>' : '') + '</span></button></li>').join('');
     matches.hidden = list.length === 0;
   }
 
   const latestOf = obj => { const ys = Object.keys(obj || {}).sort(); return ys.length ? [ys[ys.length - 1], obj[ys[ys.length - 1]]] : [null, null]; };
   const isMfg = s => !s.act || /manufact|^both$/i.test(s.act);
+
+
+  const pct = x => Math.round(x * 100) + '%';
+  const TREND = { up: 'Up', flat: 'No clear change', down: 'Down' };
+  function scoreHtml(sc, d) {
+    if (!sc) return '';
+    const L = sc.label, lc = L.toLowerCase(), yrs = sc.trendYears || [];
+    const rows = [];
+    if (sc.sig === 0) {
+      rows.push(sc.mfg ? 'No US site reported making 1 million lb or more in ' + esc(yrs[1]) + ' (' + sc.mfg + ' smaller site' + (sc.mfg === 1 ? '' : 's') + ' on record).'
+                       : 'No US manufacturing site is on record. US supply depends on imports or on sites EPA keeps confidential.');
+    } else {
+      rows.push('<b>' + sc.sig + '</b> significant US manufacturing site' + (sc.sig === 1 ? '' : 's') + (sc.mfg !== sc.sig ? ' (of ' + sc.mfg + ' on record)' : '') + '.');
+      if (sc.topState) rows.push('Most in one state: <b>' + esc(sc.topState) + '</b>, ' + pct(sc.topShare) + ' of those sites' + (sc.gulfShare >= 0.5 ? '; ' + pct(sc.gulfShare) + ' are on the Gulf Coast (TX, LA, MS, AL).' : '.'));
+    }
+    rows.push('US volume ' + esc(yrs[0]) + ' to ' + esc(yrs[1]) + ': <b>' + (TREND[sc.trend] || 'Not comparable') + '</b>' + (d.nat[yrs[0]] && d.nat[yrs[1]] ? ' (' + esc(d.nat[yrs[0]]) + ' to ' + esc(d.nat[yrs[1]]) + ')' : '') + '.');
+    if (sc.importShare != null) rows.push('Import-only sites: ' + pct(sc.importShare) + ' of sites that reported their activity.');
+    rows.push('Data confidence: <b>' + esc(sc.confidence) + '</b>' + (sc.mfg ? ' (' + sc.withheld + ' of ' + sc.mfg + ' manufacturing sites withheld their volume or identity).' : '.'));
+    const model = sc.model ? '<p class="cl-model"><b>Tomich analyst rating: ' + esc(sc.model.rating) + '.</b> From our Dec 2026 coatings supply-risk model, which also weighs how hard the material is to substitute and how much its price swings.' + (sc.model.rating !== L ? ' The public-data score above only sees EPA filings.' : '') + '</p>' : '';
+    return '<div class="cl-score cl-score-' + lc + '"><div class="cl-score-head"><span class="cl-risk cl-risk-' + lc + '">' + L + ' supply risk</span>' +
+      (sc.points != null ? '<span class="cl-muted">Score ' + sc.points + ' of 11</span>' : '') + '<a href="#method">How this is scored</a></div>' +
+      '<ul>' + rows.map(r => '<li>' + r + '</li>').join('') + '</ul>' + model + '</div>';
+  }
 
   async function open(id, push) {
     const c = IDX.find(x => x.id === id);
@@ -98,6 +121,7 @@
       '<h2>' + esc(c.aliases[0] || d.name) + '</h2>' +
       (c.aliases[0] ? '<p class="cl-epaname">EPA inventory name: ' + esc(d.name) + '</p>' : '') +
       '<p class="cl-id">' + (accession ? 'EPA accession no. ' : 'CAS ') + esc(id) + (accession ? ' <span class="cl-muted">(exact identity is confidential)</span>' : '') + '</p>' +
+      scoreHtml(d.score, d) +
       '<dl class="cl-facts">' +
       '<div><dt>US manufacturing sites on record</dt><dd>' + c.mfg + '</dd></div>' +
       '<div><dt>US production + imports, ' + esc(ny || yr) + '</dt><dd>' + (nv ? esc(nv) : '<span class="cl-muted">Not published</span>') + '</dd></div>' +
