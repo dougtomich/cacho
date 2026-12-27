@@ -23,7 +23,8 @@
     META = d.meta;
     IDX = d.chems.map(([id, name, sites, mfg, shard, aliases, sole]) => ({
       id, name, sites, mfg, shard, aliases: aliases || [], sole: sole === 1,
-      digits: casDigits(id), key: norm([name, id].concat(aliases || []).join(' | '))
+      digits: casDigits(id), key: norm([name, id].concat(aliases || []).join(' | ')),
+      fields: [name, id].concat(aliases || []).map(norm)
     }));
     status.textContent = '';
     const v = $('vintage');
@@ -41,12 +42,43 @@
     return shards[n];
   }
 
+  // A full CAS number has a check digit: the last digit = sum of the other digits, each times its place from the right, mod 10.
+  const casValid = d => d.length >= 5 && d.length <= 10 && [...d.slice(0, -1)].reverse().reduce((t, x, i) => t + x * (i + 1), 0) % 10 === Number(d.slice(-1));
+  const fmtCas = d => d.slice(0, -3) + '-' + d.slice(-3, -1) + '-' + d.slice(-1);
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const hasWild = s => /[*?]/.test(s);
+  // Turn "iso*one" or "2682-*" into a regular expression: * is any run of characters, ? is one character.
+  const wildRe = (s, any, one) => s.split(/([*?])/).map(p => p === '*' ? any : p === '?' ? one : reEsc(p)).join('');
+  let lastMiss = null;
+
   function search(raw) {
     const s = raw.trim();
+    lastMiss = null;
     if (!s) return [];
-    if (looksCas(s)) {
-      const d = casDigits(s);
-      return IDX.filter(c => c.digits === d);
+    if (/^[\d\s*?-]+$/.test(s) && /\d/.test(s)) {           // a CAS number, whole or in part
+      const compact = s.replace(/\s+/g, '');
+      if (hasWild(compact)) {
+        const dashed = new RegExp('^' + wildRe(compact, '[0-9-]*', '[0-9]') + '$');
+        const plain = new RegExp('^' + wildRe(compact.replace(/-/g, ''), '[0-9]*', '[0-9]') + '$');
+        return IDX.filter(c => c.id.includes('-') && (dashed.test(c.id) || plain.test(c.digits))).slice(0, 30);
+      }
+      const d = casDigits(compact);
+      const exact = IDX.filter(c => c.digits === d);
+      if (exact.length) return exact;
+      const whole = d.length >= 5 && casValid(d);
+      if (whole && looksCas(compact) && compact.includes('-')) { lastMiss = { cas: fmtCas(d), valid: true }; return []; }
+      if (d.length >= 3) {                                    // part of a number: show the CAS numbers that start with it
+        const part = IDX.filter(c => c.id.startsWith(compact) || c.digits.startsWith(d)).slice(0, 30);
+        if (part.length) return part;
+      }
+      lastMiss = whole ? { cas: fmtCas(d), valid: true } : { cas: compact, valid: false };
+      return [];
+    }
+    if (hasWild(s)) {
+      const parts = s.split(/([*?])/).map(p => (p === '*' || p === '?') ? p : norm(p)).join('').replace(/^[*?\s]+$/, '');
+      if (parts.replace(/[*?\s]/g, '').length < 2) return [];
+      const re = new RegExp(wildRe(parts, '.*', '.'));
+      return IDX.filter(c => c.fields.some(f => re.test(f))).sort((a, b) => b.mfg - a.mfg || a.name.length - b.name.length).slice(0, 30);
     }
     const t = norm(s);
     if (t.length < 2) return [];
@@ -61,7 +93,23 @@
     hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     const common = hits.filter(h => h[0] === -1);
     if (common.length === 1) return [common[0][2]];  // a common name typed in full (e.g. toluene) opens straight away
+    if (common.length > 1) return common.map(h => h[2]);  // a group name (e.g. ISO) lists just its members
     return hits.slice(0, 30).map(h => h[2]);
+  }
+
+  // Shown when nothing matches, so a visitor knows why a chemical can be missing from CDR.
+  function missHtml(query) {
+    const m = lastMiss;
+    const head = m && m.cas
+      ? (m.valid ? '<h2>CAS ' + esc(m.cas) + ' isn\'t in EPA\'s CDR data</h2>' : '<h2>No CAS number in the CDR data matches ' + esc(m.cas) + '</h2><p>Its check digit doesn\'t add up, so there may be a typo. You can put * in place of digits you\'re not sure of, like 2682-*.</p>')
+      : '<h2>No match for “' + esc(query) + '”</h2><p>CDR lists chemicals by EPA\'s inventory name, so try the CAS number, or part of the name with *, like isothiaz*.</p>';
+    return head +
+      '<p>A real chemical can be missing from CDR for a few reasons:</p><ul class="cl-why">' +
+      '<li><b>It\'s a pesticide or biocide active ingredient.</b> When it\'s made for that use, EPA\'s pesticide office registers it under a different law (FIFRA), and it isn\'t reported to CDR.</li>' +
+      '<li><b>Each US site makes or imports under 25,000 lb a year</b> (2,500 lb for some chemicals EPA regulates more closely). CDR doesn\'t collect smaller amounts.</li>' +
+      '<li><b>It\'s a type CDR leaves out</b>, such as a polymer or a naturally occurring substance, or it\'s made only for food, drug or cosmetic use, which falls under FDA.</li>' +
+      '<li><b>No one makes or imports it in the US.</b></li></ul>' +
+      '<p class="cl-small"><a href="#alerts">Ask about it in your free supply report</a>, and we\'ll check other sources.</p>';
   }
 
   function showMatches(list) {
@@ -118,6 +166,7 @@
       '<h2>' + esc(c.aliases[0] || d.name) + '</h2>' +
       (c.aliases[0] ? '<p class="cl-epaname">EPA inventory name: ' + esc(d.name) + '</p>' : '') +
       '<p class="cl-id">' + (accession ? 'EPA accession no. ' : 'CAS ') + esc(id) + (accession ? ' <span class="cl-muted">(exact identity is confidential)</span>' : '') + '</p>' +
+      (d.biocide ? '<p class="cl-note">This is also a pesticide or biocide active ingredient. Plants that make it for that use register with EPA\'s pesticide office instead of reporting to CDR, so this list can miss them.</p>' : '') +
       factsHtml(d.facts, d) +
       '<dl class="cl-facts">' +
       '<div><dt>US manufacturing sites on record</dt><dd>' + c.mfg + '</dd></div>' +
@@ -140,7 +189,7 @@
     const list = search(q.value);
     result.hidden = true;
     if (!q.value.trim()) { matches.hidden = true; status.textContent = ''; return; }
-    if (list.length === 0) { matches.hidden = true; status.textContent = 'No match in the public CDR data. Try the CAS number, or a different spelling.'; return; }
+    if (list.length === 0) { matches.hidden = true; status.textContent = ''; result.innerHTML = missHtml(q.value.trim()); result.hidden = false; setTallyChem(q.value.trim()); return; }
     if (list.length === 1) { status.textContent = ''; return open(list[0].id, push); }
     status.textContent = list.length + (list.length === 30 ? '+' : '') + ' matches. Pick one:';
     showMatches(list);

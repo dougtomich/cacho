@@ -378,9 +378,11 @@ def main():
                     if nv:
                         ch["nat"][y] = nv
 
-    aliases = {}
+    aliases, biocides = {}, set()
     if ALIASES.exists():
-        for al in json.loads(ALIASES.read_text(encoding="utf-8")).get("aliases", []):
+        alias_file = json.loads(ALIASES.read_text(encoding="utf-8"))
+        biocides = {cas_key(c) for c in alias_file.get("biocides", {}).get("cas", [])}
+        for al in alias_file.get("aliases", []):
             k = cas_key(al.get("cas"))
             if k in chems and al.get("name"):
                 aliases.setdefault(k, []).append(clean(al["name"]))
@@ -395,6 +397,8 @@ def main():
         sh = shard_of(key)
         facts = supply_facts(ch, sites, years)
         shards[sh][key] = {"name": ch["name"], "idType": ch["idType"], "nat": ch["nat"], "sites": sites, "facts": facts}
+        if key in biocides:
+            shards[sh][key]["biocide"] = True
         index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, []), 1 if facts["sole"] else 0])
     for i, sh in enumerate(shards):
         (OUT / "s" / f"{i:02d}.json").write_text(json.dumps(sh, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")

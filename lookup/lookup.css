@@ -74,3 +74,7 @@ body.cl-page main{padding:0 1.25rem}
 .cl .cl-supply-head a{font-weight:400;font-size:.88rem}
 .cl .cl-supply ul{margin:.4rem 0 0;padding-left:1.2rem;font-size:.95rem}
 .cl .cl-supply li{margin:.2rem 0}
+
+.cl .cl-note{background:#fff8e6;border-left:3px solid #e0a800;padding:.6rem .8rem;margin:.75rem 0;font-size:.95rem}
+.cl .cl-why{margin:.5rem 0 1rem 1.2rem;list-style:disc}
+.cl .cl-why li{margin:.35rem 0}
