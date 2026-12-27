@@ -132,7 +132,7 @@ def main():
             note = ""
             if x["biocide"] and x["tech"] is not None:
                 note = f'<br><span class="cl-muted">EPA pesticide registrants with technical grade: {x["tech"]}</span>'
-            return (f'<tr><td>{FLAG + " " if f["sole"] else ""}<a href="/?q={e(x["cas"])}">{e(x["label"])}</a>'
+            return (f'<tr><td>{FLAG + " " if f["sole"] else ""}<a href="/chemical/{e(x["cas"])}/">{e(x["label"])}</a>'
                     f'<br><span class="cl-muted">CAS {e(x["cas"])}</span>{note}</td><td>{prod}</td><td>{state}</td>'
                     f'<td>{TREND.get(f.get("trend"), "Not comparable")}</td></tr>')
 
@@ -180,7 +180,7 @@ def main():
             top = sorted(best.items(), key=lambda kv: -kv[1])
             tech = sum(1 for _, v in top if v >= 90)
             lead = ", ".join(f"{co_name(pest['registrants'][ri][0])} ({pct_txt(v)})" for ri, v in top[:4])
-            bio_rows.append(f'<tr><td><a href="/?q={e(cas)}">{e(label)}</a><br><span class="cl-muted">CAS {e(cas)}</span></td>'
+            bio_rows.append(f'<tr><td><a href="/chemical/{e(cas)}/">{e(label)}</a><br><span class="cl-muted">CAS {e(cas)}</span></td>'
                             f'<td>{len(best)} compan{"ies" if len(best) != 1 else "y"}, {len(rows_)} product{"s" if len(rows_) != 1 else ""}</td>'
                             f'<td>{tech}</td><td>{e(lead)}</td></tr>')
             bio_email.append(f"- {label} (CAS {cas}): {len(best)} registered companies, {tech} with technical grade. Strongest: {lead}")
@@ -249,7 +249,8 @@ def main():
     </div>
   </main>
   <footer class="cl-foot">
-    <p>&copy; 2026 Tomich LLC · Data: US EPA Chemical Data Reporting and EPA pesticide registrations · <a href="mailto:doug@tomich.co">Contact</a></p>
+    <p>&copy; 2026 Tomich LLC · <a href="/">Lookup</a> · <a href="/chemicals/">All chemicals</a> · <a href="/companies/">All companies</a> · <a href="mailto:doug@tomich.co">Contact</a></p>
+    <p>Data: US EPA Chemical Data Reporting and EPA pesticide registrations.</p>
   </footer>
 </body>
 </html>
