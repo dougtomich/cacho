@@ -7,6 +7,8 @@ and, optionally, EPA's pesticide product files (PPIS, www.epa.gov/pesticides/PPI
   company.txt or company.zip   registrant names and addresses (fixed width)
   formula.txt or formula.zip   active ingredients (PC codes) of each product
   chemcas.txt or chemcas.zip   PC code to CAS number
+  establishments (.xlsx, .csv or tab-separated text)  EPA's national list of registered
+                               pesticide-producing establishments (plants), exported from epa.gov
 Layouts follow EPA's PPIS data dictionary. With formula and chemcas it also writes
 lookup/data/pesticides.json: active registered products for each CAS number.
 
@@ -37,6 +39,23 @@ def lines(path):
     return text.splitlines()
 
 
+def read_table(path):
+    """Rows (as dicts) of EPA's establishment export: .xlsx, .csv, or tab-separated text."""
+    import csv
+    p = Path(path)
+    if p.suffix.lower() == ".xlsx":
+        import openpyxl
+        ws = openpyxl.load_workbook(p, read_only=True, data_only=True).active
+        rows = [["" if v is None else str(v) for v in r] for r in ws.iter_rows(values_only=True)]
+    else:
+        text = "\n".join(l for l in lines(p) if not l.startswith("## ") and not l.startswith("... ("))
+        delim = "\t" if text.count("\t") > text.count(",") else ","
+        rows = list(csv.reader(io.StringIO(text), delimiter=delim))
+    rows = [r for r in rows if any(c.strip() for c in r)]
+    head = [h.strip().upper() for h in rows[0]]
+    return [dict(zip(head, r)) for r in rows[1:]]
+
+
 def tidy(s):
     return " ".join(s.split())
 
@@ -52,6 +71,7 @@ def main():
     ap.add_argument("--company")
     ap.add_argument("--formula")
     ap.add_argument("--chemcas")
+    ap.add_argument("--establishments")
     a = ap.parse_args()
 
     idx = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
@@ -94,13 +114,16 @@ def main():
             gk = (co[0].upper(), co[2].upper(), co[3])
             if gk not in gix:
                 gix[gk] = len(groups)
-                groups.append([co[0], co[1] if not co[1].upper().startswith("AGENT FOR") else "", co[2], co[3], []])
+                groups.append([co[0], co[1] if not co[1].upper().startswith("AGENT FOR") else "", co[2], co[3], [], set()])
+            groups[gix[gk]][5].add(int(l[:6]))
             groups[gix[gk]][4].append([reg_no(l[:11]), tidy(l[32:102])])
+            groups[gix[gk]][5].add(int(l[:6]))
             active[l[:11]] = (gk, tidy(l[32:102]))
             n += 1
         for g in groups:
             g[4].sort(key=lambda p: p[1].lower())
         groups.sort(key=lambda g: g[0].lower())
+        conums = [g.pop() for g in groups]    # company numbers behind each registrant, kept out of companies.json
         out["epa"] = {"source": "US EPA Pesticide Product Information System (PPIS), active FIFRA Section 3 registrations",
                       "companies": groups}
         print(f"EPA: {n} active products from {len(groups)} registrants", file=sys.stderr)
@@ -127,8 +150,27 @@ def main():
                     entry = by_cas.setdefault(cas, {})
                     entry[pidx[r]] = max(entry.get(pidx[r], 0), pct)
             regs = [[g[0], g[2], g[3]] for g in groups]
+            plants, n_est = {}, 0
+            if a.establishments:
+                blank = lambda v: "" if v.strip() in ("-", "(UNKNOWN DATA ELEMENT)") else tidy(v)
+                by_co = {}
+                for r in read_table(a.establishments):
+                    est = tidy(r.get("ESTABLISHMENT NUMBER", ""))
+                    co_no = est.split("-")[0]
+                    if not co_no.isdigit():
+                        continue
+                    n_est += 1
+                    by_co.setdefault(int(co_no), []).append([est, blank(r.get("ESTABLISHMENT NAME", "")),
+                        blank(r.get("EST. SITE CITY", "")).title(), blank(r.get("EST. SITE STATE", "")), blank(r.get("EST. SITE COUNTRY", ""))])
+                for i, nums in enumerate(conums):
+                    ps = [e for n in sorted(nums) for e in by_co.get(n, [])]
+                    if ps:
+                        plants[i] = sorted(ps, key=lambda e: (e[4] != "USA", e[3], e[2]))
+                print(f"Establishments: {n_est} read; {sum(len(v) for v in plants.values())} matched to {len(plants)} registrants", file=sys.stderr)
             pest = {"source": "US EPA Pesticide Product Information System (PPIS), active FIFRA Section 3 registrations",
-                    "registrants": regs, "products": prods,
+                    "plantsSource": "US EPA national list of active registered pesticide-producing establishments" if plants else None,
+                    "plantRows": n_est,
+                    "registrants": regs, "products": prods, "plants": plants,
                     "cas": {c: sorted(([p, v] for p, v in e.items()), key=lambda x: (regs[prods[x[0]][2]][0].lower(), prods[x[0]][1].lower()))
                             for c, e in sorted(by_cas.items())}}
             (DATA / "pesticides.json").write_text(json.dumps(pest, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
