@@ -29,7 +29,7 @@
     status.textContent = '';
     const v = $('vintage');
     if (v && META) v.innerHTML = 'This lookup uses the <strong>' + esc(META.cycle) + ' CDR</strong> cycle, which EPA published on ' + esc(fmtDate(META.published)) +
-      '. It covers production years ' + esc(META.years[0]) + '–' + esc(META.latestYear) + ' and ' + Number(META.chemicals).toLocaleString() + ' chemicals. We last rebuilt it from EPA\'s files on ' + esc(fmtDate(META.built)) + '.';
+      '. It covers production years ' + esc(META.years[0]) + ' to ' + esc(META.latestYear) + ' and ' + Number(META.chemicals).toLocaleString() + ' chemicals. Last rebuilt from EPA\'s files on ' + esc(fmtDate(META.built)) + '.';
     return IDX;
   }
 

@@ -115,7 +115,7 @@ body.cl-page main{padding:0 1.25rem}
 .cl .cl-rsec{padding:1.3rem 1.4rem;margin:1rem auto}
 .cl .cl-rsec h2{font-size:1.15rem;padding-bottom:.45rem;border-bottom:1px solid var(--line);margin:0 0 .8rem}
 .cl .cl-rsec > p{max-width:80ch}
-.cl .cl-rnav{font-size:.9rem;margin:0 auto 1rem;padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.cl .cl-rnav{max-width:var(--wrap);font-size:.9rem;margin:0 auto 1rem;padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 .cl .cl-rnav a{text-decoration:none;font-weight:500}
 .cl .cl-cta{margin-top:1.2rem;padding:1.5rem 1.4rem;background:var(--sky);border-color:var(--sky2);border-left:4px solid var(--blue)}
 .cl .cl-cta h2{border:0;padding:0}

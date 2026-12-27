@@ -393,7 +393,7 @@ const STATS = `<section class="cl-stats" aria-label="Key figures">
         <div><b>${nf(chems.length)}</b><span>chemicals in EPA's ${esc(META.cycle)} CDR public data</span></div>
         <div><b>${nf(mfgSiteIdx.size)}</b><span>US sites that reported manufacturing</span></div>
         <div><b>${nf(soleTotal)}</b><span>chemicals with one US producer on record ${FLAG}</span></div>
-        <div><b>${pest ? nf(pest.products.length) : '0'}</b><span>active EPA pesticide products${pest ? `, ${nf(pest.registrants.length)} registrants` : ''}</span></div>
+        <div><b>${pest ? nf(pest.products.length) : '0'}</b><span>active EPA pesticide products with a listed active ingredient${pest ? `, from ${nf(pest.registrants.length)} registrants` : ''}</span></div>
       </section>`;
 const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         <h2 id="charts-h">US supply at a glance</h2>
@@ -408,7 +408,8 @@ for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'r
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
-  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--CHARTS-->', CHARTS);
+  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--CHARTS-->', CHARTS)
+    .replace('<p id="vintage">Data vintage loads with the lookup.</p>', `<p id="vintage">This lookup uses the <strong>${esc(META.cycle)} CDR</strong> cycle, which EPA published on ${esc(fmtDate(META.published))}. It covers production years ${esc(META.years[0])} to ${esc(META.latestYear)} and ${nf(META.chemicals)} chemicals. Last rebuilt from EPA's files on ${esc(fmtDate(META.built))}.</p>`);
   fs.writeFileSync(f, html);
 }
 console.log(`pages: ${written} (chemicals ${chems.length + pestOnly.length}, companies ${coPages.size}); sitemap ${urls.length + top.length} URLs`);
