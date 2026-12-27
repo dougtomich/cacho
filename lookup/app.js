@@ -390,7 +390,7 @@
     let list = search(q.value);
     result.hidden = true;
     if (!q.value.trim()) { matches.hidden = true; status.textContent = ''; return; }
-    if (!lastMiss && !/^[\d\s*?-]+$/.test(q.value.trim()) && !(list.length === 1 && list[0].aliases.some(a => norm(a) === norm(q.value)))) {
+    if (!lastMiss && !/^[\d\s*?-]+$/.test(q.value.trim()) && !(list.length && list.every(c => c.aliases.some(a => norm(a) === norm(q.value))))) {
       try {
         await loadPestNames();
         const seen = new Set(list.map(c => c.id)), extra = [];
