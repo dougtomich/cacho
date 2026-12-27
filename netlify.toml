@@ -1,0 +1,4 @@
+# cacho55.com: the chemical lookup is the site root; the original Cacho hair page is at /old/.
+[build]
+  command = "npm run build"
+  publish = "dist"
