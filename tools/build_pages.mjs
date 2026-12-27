@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { shellHeader, shellFooter, shellFonts, reshell } from './site_shell.mjs';
 
 const OUT = path.resolve(process.argv[2] || 'dist');
 const DATA = path.resolve('lookup/data');
@@ -49,6 +50,8 @@ const coName = n => String(n).split(/\s+/).map((w, i) => {
   return core === U || core === core.toLowerCase() ? core.charAt(0).toUpperCase() + core.slice(1).toLowerCase() + tail : w;
 }).join(' ');
 
+const SOURCE = `Source: <b>US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle</b> (published ${esc(fmtDate(META.published))})${pest ? ` and <b>EPA pesticide product registrations</b>${pest.epaDate ? ` (downloaded ${esc(fmtDate(pest.epaDate))})` : ''}` : ''}`;
+
 let written = 0;
 const urls = [];
 function writePage(rel, html, priority) {
@@ -59,7 +62,7 @@ function writePage(rel, html, priority) {
   urls.push([`${SITE}/${rel}/`, priority]);
 }
 
-function page({ title, desc, canonical, h1, eyebrow, body, jsonld }) {
+function page({ title, desc, canonical, h1, eyebrow, body, jsonld, crumbs = [], current = '', sub = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,33 +75,30 @@ function page({ title, desc, canonical, h1, eyebrow, body, jsonld }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${esc(canonical)}">
+  ${shellFonts}
   <link rel="stylesheet" href="/lookup.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLYPCP9PD"></script>
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-FSLYPCP9PD');</script>
   ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="cl-page">
-  <header class="cl-top">
-    <a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a>
-    <span class="cl-beta">Free beta</span>
-  </header>
+  ${shellHeader({ current, source: SOURCE })}
   <main>
     <div class="cl">
       <section class="cl-hero">
+        ${crumbs.length ? `<p class="cl-crumbs">${[['/', 'Home']].concat(crumbs).map(([u, t]) => u ? `<a href="${u}">${esc(t)}</a>` : esc(t)).join(' › ')}</p>` : ''}
         <p class="eyebrow">${eyebrow}</p>
         <h1>${h1}</h1>
+        ${sub ? `<p class="cl-id">${sub}</p>` : ''}
       </section>
       ${body}
       <section class="cl-cta">
-        <h2>Get monthly alerts when your chemicals' supply status changes</h2>
-        <p>Free beta. <a href="/#alerts">Sign up</a>, or read the <a href="/report/">free US Chemical Supply Report</a>.</p>
+        <h2>Supply report and change alerts</h2>
+        <p>Get the free US supply report for the raw materials you buy, plus a monthly note when a producer, plant or EPA registration changes (beta). <a href="/#alerts">Sign up</a> or <a href="/report/">read this month's report</a>.</p>
       </section>
     </div>
   </main>
-  <footer class="cl-foot">
-    <p>&copy; 2026 Tomich LLC · <a href="/">Lookup</a> · <a href="/chemicals/">All chemicals</a> · <a href="/companies/">All companies</a> · <a href="/report/">Free report</a> · <a href="mailto:doug@tomich.co">Contact</a></p>
-    <p>Data: US EPA Chemical Data Reporting (${esc(META.cycle)} cycle, published ${esc(fmtDate(META.published))})${pest ? ' and EPA pesticide product registrations' + (pest.epaDate ? ' (downloaded ' + esc(fmtDate(pest.epaDate)) + ')' : '') : ''}.</p>
-  </footer>
+  ${shellFooter()}
 </body>
 </html>
 `;
@@ -192,7 +192,7 @@ for (const c of chems) {
       : `${shown} (${idLabel}): no US manufacturing site on record with EPA's Chemical Data Reporting. Importers and EPA's national volume, free.`;
   const body = `
       <section class="cl-rsec">
-        <p class="cl-id">${esc(idLabel)}${shown !== d.name ? ` · EPA inventory name: ${esc(d.name)}` : ''}</p>
+        ${shown !== d.name ? `<p class="cl-muted">EPA inventory name: ${esc(d.name)}</p>` : ''}
         ${otherNames.length ? `<p class="cl-muted">Also known as: ${otherNames.map(esc).join(', ')}</p>` : ''}
         ${f.sole ? `<p class="cl-sole">${FLAG} <b>Sole US source</b>: only one company reported making it in the US.</p>` : ''}
         ${d.biocide ? '<p class="cl-note">This is a biocide active ingredient. Plants that make it for biocide use register with EPA\'s pesticide office instead of reporting to CDR, so the CDR sites below are only part of the picture.</p>' : ''}
@@ -204,7 +204,7 @@ for (const c of chems) {
           <div><dt>Last verified</dt><dd>Reported to EPA for ${esc(yr)} · ${esc(META.cycle)} CDR, published ${esc(fmtDate(META.published))}</dd></div>
         </dl>
       </section>
-      ${mfgSites.length ? `<section class="cl-rsec"><h2>US manufacturing sites</h2><div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ${esc(yr)}</th></tr></thead><tbody>
+      ${mfgSites.length ? `<section class="cl-rsec"><h2>US manufacturers of ${esc(shown)}</h2><div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ${esc(yr)}</th></tr></thead><tbody>
 ${mfgSites.map(siteRow).join('\n')}
 </tbody></table></div></section>` : ''}
       ${other ? `<section class="cl-rsec"><h2>Other sites that reported it</h2><p>Import only, or activity withheld or not reported.</p><div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ${esc(yr)}</th></tr></thead><tbody>
@@ -224,8 +224,8 @@ ${d.sites.filter(s => !isMfg(s.act)).map(siteRow).join('\n')}
   };
   writePage(`chemical/${encodeURIComponent(c.id)}`, page({
     title: `${shown} (${idLabel}): US manufacturers and plants`,
-    desc: descr, canonical: `${SITE}${chemUrl(c.id)}`, eyebrow: 'Made in America Chemicals · chemical',
-    h1: `Who makes ${esc(shown)} in the US?`, body, jsonld,
+    desc: descr, canonical: `${SITE}${chemUrl(c.id)}`, eyebrow: 'Chemical profile',
+    h1: esc(shown), sub: esc(idLabel), crumbs: [['/chemicals/', 'Chemicals']].concat([[null, shown]]), current: 'chemicals', body, jsonld,
   }), f.sole || f.mfg > 0 ? '0.7' : '0.5');
 }
 
@@ -236,15 +236,15 @@ for (const cas of pestOnly) {
   const names = pnames[cas] || [];
   const shown = pestTitle(names) || `CAS ${cas}`;
   const descr = `${shown} (CAS ${cas}): EPA-registered pesticide and biocide products and registrants. Not in EPA's Chemical Data Reporting, which leaves out pesticide uses.`;
-  const body = `<section class="cl-rsec"><p class="cl-id">CAS ${esc(cas)}</p>
+  const body = `<section class="cl-rsec">
     ${names.length > 1 ? `<p class="cl-muted">Also known as: ${names.filter(n => n !== shown).slice(0, 12).map(esc).join(', ')}</p>` : ''}
     <p class="cl-note">This chemical isn't in EPA's Chemical Data Reporting, which leaves out pesticide and biocide active ingredients made for that use. EPA's pesticide office lists these registered products for it.</p></section>
     ${pestSection(cas)}
     <section class="cl-rsec"><p><a href="/?q=${encodeURIComponent(cas)}">Open it in the interactive lookup</a> · <a href="/chemicals/">All chemicals</a></p></section>`;
   writePage(`chemical/${encodeURIComponent(cas)}`, page({
     title: `${shown} (CAS ${cas}): EPA-registered products and registrants`, desc: descr,
-    canonical: `${SITE}${chemUrl(cas)}`, eyebrow: 'Made in America Chemicals · pesticide ingredient',
-    h1: `Who is registered to sell ${esc(shown)} in the US?`, body,
+    canonical: `${SITE}${chemUrl(cas)}`, eyebrow: 'Pesticide ingredient profile',
+    h1: esc(shown), sub: `CAS ${esc(cas)}`, crumbs: [['/chemicals/', 'Chemicals'], [null, shown]], current: 'chemicals', body,
     jsonld: { '@context': 'https://schema.org', '@type': 'Dataset', name: `EPA registrations for ${shown} (CAS ${cas})`, description: descr, url: `${SITE}${chemUrl(cas)}`,
       isBasedOn: 'https://www.epa.gov/pesticides', creator: { '@type': 'Organization', name: 'Tomich LLC' }, spatialCoverage: 'United States',
       about: { '@type': 'ChemicalSubstance', name: shown, identifier: cas, alternateName: names.filter(n => n !== shown).slice(0, 12) } },
@@ -283,7 +283,7 @@ ${pl.length ? `<h3>Registered pesticide plants</h3><p>Plants this company has re
   const descr = `${nm}: ${co.cdr.length ? `${co.cdr.length} US site${co.cdr.length === 1 ? '' : 's'} and the chemicals reported to EPA's Chemical Data Reporting` : ''}${co.cdr.length && co.epa != null ? ', and ' : ''}${co.epa != null ? 'EPA pesticide product registrations' : ''}. Free from Made in America Chemicals.`;
   writePage(`company/${s}`, page({
     title: `${nm}: US chemical sites and EPA registrations`, desc: descr, canonical: `${SITE}/company/${s}/`,
-    eyebrow: 'Made in America Chemicals · company', h1: esc(nm),
+    eyebrow: 'Company profile', h1: esc(nm), crumbs: [['/companies/', 'Companies'], [null, nm]], current: 'companies',
     body: parts.join('\n') + `<section class="cl-rsec"><p><a href="/companies/">All companies</a></p></section>`,
     jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: nm, url: `${SITE}/company/${s}/`, description: descr },
   }), n > 20 ? '0.6' : '0.4');
@@ -297,12 +297,12 @@ function azIndex(kind, items, title) {   // items: [label, url, note]
   const letters = Object.keys(groups).sort((a, b) => (a === '0-9') - (b === '0-9') || a.localeCompare(b));
   const nav = `<nav class="cl-rnav" aria-label="Letters">${letters.map(l => `<a href="/${kind}/${l.toLowerCase()}/">${l}</a>`).join(' · ')}</nav>`;
   writePage(kind, page({ title: `${title} A to Z | Made in America Chemicals`, desc: `${title} in EPA's Chemical Data Reporting and pesticide registrations, A to Z.`,
-    canonical: `${SITE}/${kind}/`, eyebrow: 'Made in America Chemicals', h1: `${title}, A to Z`,
+    canonical: `${SITE}/${kind}/`, eyebrow: 'Index', h1: `${title}, A to Z`, current: kind, crumbs: [[null, title]],
     body: `<section class="cl-rsec"><p>${items.length.toLocaleString('en-US')} ${kind}. Pick a letter.</p>${nav}</section>` }), '0.6');
   for (const l of letters) {
     const list = groups[l].sort((a, b) => a[0].localeCompare(b[0]));
     writePage(`${kind}/${l.toLowerCase()}`, page({ title: `${title}: ${l} | Made in America Chemicals`, desc: `${title} starting with ${l}, from EPA data.`,
-      canonical: `${SITE}/${kind}/${l.toLowerCase()}/`, eyebrow: 'Made in America Chemicals', h1: `${title}: ${l}`,
+      canonical: `${SITE}/${kind}/${l.toLowerCase()}/`, eyebrow: 'Index', h1: `${title}: ${l}`, current: kind, crumbs: [[`/${kind}/`, title], [null, l]],
       body: `<section class="cl-rsec">${nav}<ul class="cl-prods">${list.map(([lab, url, note]) => `<li><a href="${url}">${esc(lab)}</a>${note ? ` <span class="cl-muted">${note}</span>` : ''}</li>`).join('')}</ul></section>` }), '0.5');
   }
 }
@@ -366,4 +366,49 @@ How to read it: "Sole US source" means only one company reported making the chem
 
 Made in America Chemicals (Tomich LLC), from US EPA Chemical Data Reporting ${META.cycle} and EPA pesticide registrations. ${SITE}/
 `);
+// ---------- home page key figures and charts, and the shared shell on the copied pages ----------
+const nf = n => n.toLocaleString('en-US');
+const mfgSiteIdx = new Set();
+for (const [si, , ai] of cos.cdr.recs) if (isMfg(cos.cdr.acts[ai])) mfgSiteIdx.add(si);
+const byState = {};
+let siteWithheld = 0;
+for (const si of mfgSiteIdx) { const st = cos.cdr.sites[si][3]; if (st) byState[st] = (byState[st] || 0) + 1; else siteWithheld++; }
+const buckets = [['1 (sole US source)', 0, 'red'], ['2', 0], ['3 to 5', 0], ['6 to 10', 0], ['11 or more', 0]];
+const soleByState = {};
+let withMfg = 0;
+for (const c of chems) {
+  const d = chemData(c.id); if (!d || d.biocide) continue;
+  const f = d.facts || {}; if (!f.mfg) continue;
+  withMfg++;
+  const p = f.producers;
+  buckets[p <= 1 ? 0 : p === 2 ? 1 : p <= 5 ? 2 : p <= 10 ? 3 : 4][1]++;
+  if (f.sole) for (const st of new Set(d.sites.filter(x => isMfg(x.act) && x.st).map(x => x.st))) soleByState[st] = (soleByState[st] || 0) + 1;
+}
+const bars = (rows, unit) => { const max = Math.max(...rows.map(r => r[1])) || 1;
+  return `<div class="cl-bars" role="img" aria-label="${esc(rows.map(r => `${r[0]}: ${nf(r[1])} ${unit}`).join('; '))}">${rows.map(([lab, v, cls]) =>
+    `<span class="lab" aria-hidden="true">${esc(lab)}</span><span class="trk" aria-hidden="true"><span class="bar${cls ? ' ' + cls : ''}" style="width:${(v / max * 100).toFixed(1)}%"></span></span><span class="val" aria-hidden="true">${nf(v)}</span>`).join('')}</div>`; };
+const top10 = o => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
+const soleTotal = chems.filter(c => c.sole).length;
+const STATS = `<section class="cl-stats" aria-label="Key figures">
+        <div><b>${nf(chems.length)}</b><span>chemicals in EPA's ${esc(META.cycle)} CDR public data</span></div>
+        <div><b>${nf(mfgSiteIdx.size)}</b><span>US sites that reported manufacturing</span></div>
+        <div><b>${nf(soleTotal)}</b><span>chemicals with one US producer on record ${FLAG}</span></div>
+        <div><b>${pest ? nf(pest.products.length) : '0'}</b><span>active EPA pesticide products${pest ? `, ${nf(pest.registrants.length)} registrants` : ''}</span></div>
+      </section>`;
+const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
+        <h2 id="charts-h">US supply at a glance</h2>
+        <div class="cl-chartgrid">
+          <div class="cl-chart"><h3>Chemicals by number of US producers</h3><p class="cl-small">${nf(withMfg)} chemicals with a US manufacturing site on record. Biocides are left out.</p>${bars(buckets, 'chemicals')}</div>
+          <div class="cl-chart"><h3>US manufacturing sites by state</h3><p class="cl-small">Top 10 states. ${nf(siteWithheld)} sites kept their location confidential.</p>${bars(top10(byState).map(([k, v]) => [k, v]), 'sites')}</div>
+          <div class="cl-chart"><h3>Sole-source chemicals by state</h3><p class="cl-small">Top 10 states where a chemical's only US producer has a site.</p>${bars(top10(soleByState).map(([k, v]) => [k, v, 'red']), 'chemicals')}</div>
+        </div>
+        <p class="cl-small">Source: US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle. Counts are of reports to EPA, not of current capacity.</p>
+      </section>`;
+for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report']]) {
+  const f = path.join(OUT, rel);
+  if (!fs.existsSync(f)) continue;
+  let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
+  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--CHARTS-->', CHARTS);
+  fs.writeFileSync(f, html);
+}
 console.log(`pages: ${written} (chemicals ${chems.length + pestOnly.length}, companies ${coPages.size}); sitemap ${urls.length + top.length} URLs`);

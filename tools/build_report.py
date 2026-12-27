@@ -104,7 +104,7 @@ def main():
     total = len(rows)
     with_mfg = sum(1 for r in rows.values() if r[3] > 0)
     sole_all = sum(1 for r in rows.values() if r[6])
-    sections, email_sections, seen_sole = [], [], set()
+    sections, email_sections, seen_sole, seg_counts = [], [], set(), []
     for slug, title, items in SEGMENTS:
         lines = []
         for label, cas in items:
@@ -121,6 +121,7 @@ def main():
         none = [x for x in lines if not x["f"]["mfg"]]
         thin = [x for x in lines if x["f"]["mfg"] and not x["f"]["sole"] and x["f"]["producers"] <= 3]
         seen_sole.update(x["cas"] for x in sole)
+        seg_counts.append((title, len(lines), len(sole), len(thin)))
 
         def row(x):
             f = x["f"]
@@ -193,6 +194,21 @@ def main():
         '<th scope="col">With technical grade (90% or more)</th><th scope="col">Strongest registrations</th></tr></thead><tbody>' + "".join(bio_rows) +
         '</tbody></table></div></section>')
 
+    def bars(rows, cls=""):
+        mx = max([v for _, v in rows] + [1])
+        return ('<div class="cl-bars">' + "".join(
+            f'<span class="lab">{e(lab)}</span><span class="trk"><span class="bar{" " + cls if cls else ""}" style="width:{v / mx * 100:.1f}%"></span></span><span class="val">{v}</span>'
+            for lab, v in rows) + '</div>')
+    seg_short = lambda t: t
+    charts = ('<section class="cl-charts" aria-labelledby="charts-h"><h2 id="charts-h">By segment</h2><div class="cl-chartgrid">'
+              '<div class="cl-chart"><h3>One US producer on record</h3><p class="cl-small">Raw materials in each segment that are a sole US source.</p>'
+              + bars([(seg_short(t), so) for t, n, so, th in seg_counts], "red") + '</div>'
+              '<div class="cl-chart"><h3>Two or three US producers</h3><p class="cl-small">Raw materials in each segment with thin US supply.</p>'
+              + bars([(seg_short(t), th) for t, n, so, th in seg_counts]) + '</div>'
+              '<div class="cl-chart"><h3>Raw materials checked</h3><p class="cl-small">Biocides are counted separately below.</p>'
+              + bars([(seg_short(t), n) for t, n, so, th in seg_counts], "alt") + '</div>'
+              '</div></section>')
+
     today = date.today()
     month = today.strftime("%B %Y")
     published = date.fromisoformat(meta["published"]).strftime("%b %-d, %Y")
@@ -212,16 +228,13 @@ def main():
   <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-FSLYPCP9PD');</script>
 </head>
 <body class="cl-page">
-  <header class="cl-top">
-    <a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a>
-    <span class="cl-beta">Free beta</span>
-  </header>
+  <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a></div></header>
   <main>
     <div class="cl">
       <section class="cl-hero">
-        <p class="eyebrow">Free US Chemical Supply Report · {e(month)}</p>
-        <h1>Which of your raw materials have only one US producer?</h1>
-        <p class="cl-lede">We checked {n_items} raw materials that coatings, adhesives and personal care formulators buy every day against EPA's latest Chemical Data Reporting. {FLAG} marks a sole US source: only one company reported making it in the US. Biocides have their own section, based on EPA pesticide registrations.</p>
+        <p class="eyebrow">US Chemical Supply Report · {e(month)}</p>
+        <h1>Sole-source and thin-supply raw materials in the US</h1>
+        <p class="cl-lede">{n_items} common coatings, adhesives and personal care raw materials, checked against EPA's latest Chemical Data Reporting. {FLAG} marks a sole US source: one company reported making it in the US. Biocides are covered separately, from EPA pesticide registrations.</p>
       </section>
       <section class="cl-stats" aria-label="Headline numbers">
         <div><b>{total:,}</b><span>chemicals in EPA's {e(meta["cycle"])} CDR data</span></div>
@@ -229,11 +242,12 @@ def main():
         <div><b>{sole_all:,}</b><span>have a single US producer on record {FLAG}</span></div>
         <div><b>{len(seen_sole)}</b><span>of the {n_items} raw materials below are sole US source</span></div>
       </section>
+      {charts}
       <nav class="cl-rnav" aria-label="Sections">{" · ".join([f'<a href="#{s}">{e(t)}</a>' for s, t, _ in SEGMENTS] + (['<a href="#biocides">Biocides</a>'] if bio_rows else []))}</nav>
       {"".join(sections)}
       {bio_section}
       <section class="cl-rsec">
-        <h2>How to read this</h2>
+        <h2>Methodology</h2>
         <ul class="cl-why">
           <li><b>Producers on record</b> are companies that reported making the chemical at a US site to EPA for {e(meta["latestYear"])} or earlier years in the {e(meta["cycle"])} cycle (published {e(published)}). A site whose company EPA keeps confidential counts as its own producer.</li>
           <li><b>These are facts, not a forecast.</b> A single producer doesn't mean a shortage, and many producers don't rule one out. Imports, toll makers and sites below EPA's 25,000 lb reporting threshold aren't counted.</li>
@@ -242,9 +256,9 @@ def main():
         </ul>
       </section>
       <section class="cl-cta" id="alerts">
-        <h2>Get monthly alerts when your chemicals' supply status changes</h2>
-        <p>Free beta. Tell us the raw materials you buy and we'll let you know when a producer, plant or registration changes.</p>
-        <p><a class="cl-btn" href="/#alerts">Sign up for free alerts</a></p>
+        <h2>A report for your own raw materials</h2>
+        <p>List the raw materials you buy and we'll send the same view for each one, plus a monthly note when a producer, plant or EPA registration changes (beta).</p>
+        <p><a class="cl-btn" href="/#alerts">Request your report</a></p>
       </section>
     </div>
   </main>

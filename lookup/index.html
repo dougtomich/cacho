@@ -12,8 +12,7 @@
   <meta property="og:description" content="Who makes your raw material in the US? Search by CAS number or chemical name. Free, from EPA Chemical Data Reporting.">
   <meta property="og:url" content="https://cacho55.com/">
   <meta name="twitter:card" content="summary">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/lookup.css">
   <!-- Google tag (gtag.js): same cacho55.com property as the original page -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLYPCP9PD"></script>
@@ -28,19 +27,16 @@
 <body class="cl-page">
 <div class="cl"><a class="skip-link" href="#lookup">Skip to the lookup</a></div>
 
-  <header class="cl-top">
-    <a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a>
-    <span class="cl-beta">Free beta</span>
-  </header>
+  <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a></div></header>
 
   <main>
     <div class="cl">
 
       <section class="cl-hero">
-        <p class="eyebrow">Made in America Chemicals · Free beta</p>
-        <h1>Who makes your raw material in the US?</h1>
-        <p class="cl-lede">Enter a CAS number, chemical name or company. You'll see every US site that reported it to EPA, where the plant is, and how much it reported making.</p>
-        <p class="cl-for">Built for coatings, adhesives and personal care formulators who need a second source without a $50K data subscription. <a href="/report/">Read this month's free supply report</a>, or <a href="#alerts">get one</a> for the raw materials you buy.</p>
+        <p class="eyebrow">US chemical supply data</p>
+        <h1>US manufacturers by CAS number</h1>
+        <p class="cl-lede">Search EPA filings for every US site that reported making or importing a chemical, with plant location, reported volume band and EPA pesticide registrations.</p>
+        <p class="cl-for">For coatings, adhesives and personal care buyers qualifying a second source. Free to use, no sign-up.</p>
       </section>
 
       <section id="lookup" class="cl-search" aria-label="Chemical lookup">
@@ -54,7 +50,10 @@
             <input id="q" name="q" type="search" placeholder="e.g. 108-88-3 or toluene" spellcheck="false" aria-describedby="q-help">
             <button type="submit">Look up</button>
           </div>
-          <p id="q-help" class="cl-help"><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> = sole US source.</span> Dashes in the CAS number are optional. Use * for digits or letters you're not sure of, like 2682-* or isothiaz*. Common names like toluene, TiO2, DBNPA or ISO (the isothiazolinones) work for about 120 everyday raw materials, and EPA's pesticide names and trade names like PHMB or Vantocil work too. For anything else, use the CAS number or EPA's inventory name.</p>
+          <p id="q-help" class="cl-help"><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> Sole US source: one company reported making it in the US.</span></p>
+          <details class="cl-tips"><summary>Search tips</summary>
+            <p>Dashes in a CAS number are optional. Use * for characters you're not sure of, such as 2682-* or isothiaz*. Common names work for about 120 everyday raw materials (toluene, TiO2, DBNPA, ISO for the isothiazolinones), and so do EPA pesticide names and trade names such as PHMB or Vantocil. For anything else, use the CAS number or EPA's inventory name.</p>
+          </details>
         </form>
         <p id="status" class="cl-status" role="status" aria-live="polite"></p>
         <ul id="matches" class="cl-matches" hidden></ul>
@@ -62,11 +61,14 @@
 
       <section id="result" class="cl-result" hidden aria-live="polite"></section>
 
+      <!--STATS-->
+      <!--CHARTS-->
+
       <section id="alerts" class="cl-cta" aria-labelledby="cta-h">
         <p class="eyebrow">Free report</p>
-        <h2 id="cta-h">Get a free US supply report for your raw materials</h2>
-        <p>Tell us what you buy. We'll email you who makes it in the US, where the plants are and how much they report to EPA.</p>
-        <p class="cl-cta-sub"><strong>Plus:</strong> get monthly alerts when your chemicals' supply status changes — free beta.</p>
+        <h2 id="cta-h">US supply report for your raw materials</h2>
+        <p>List the raw materials you buy. We'll send the US producers, plant locations and reported volumes for each one.</p>
+        <p class="cl-cta-sub">Monthly change alerts are in beta: a short note when a producer, plant or EPA registration changes for something on your list.</p>
         <div class="cl-tally">
           <iframe id="tally-form" data-tally-src="https://tally.so/embed/BEByPK?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1&amp;utm_source=lookup" loading="lazy" width="100%" height="620" frameborder="0" marginheight="0" marginwidth="0" title="Free US Chemical Supply Report sign-up"></iframe>
         </div>
@@ -74,7 +76,7 @@
       </section>
 
       <section class="cl-about" aria-labelledby="about-h">
-        <h2 id="about-h">Where this data comes from</h2>
+        <h2 id="about-h">Data sources</h2>
         <p>Every result comes from the public version of EPA's <a href="https://www.epa.gov/chemical-data-reporting" target="_blank" rel="noopener noreferrer">Chemical Data Reporting (CDR)</a> database. Under the Toxic Substances Control Act, US sites that make or import a listed chemical above a set volume report it to EPA every four years.</p>
         <p id="vintage">Data vintage loads with the lookup.</p>
         <ul>
@@ -85,23 +87,20 @@
           <li><strong>It's a starting point.</strong> A site on this list reported the chemical for the years shown. Confirm current supply with the producer before you qualify a source.</li>
           <li><strong>Names follow EPA's chemical inventory</strong>, so toluene is listed as "Benzene, methyl-". We've added common names for about 120 everyday raw materials. Trade names are not in CDR.</li>
         </ul>
-        <h2 id="method">How we count</h2>
+        <h2 id="method">Methodology</h2>
         <ul>
           <li><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> <strong>Sole US source:</strong></span> only one company reported making the chemical in the US. A site whose company EPA keeps confidential counts as its own producer, since it may be a different company.</li>
           <li><strong>Producers and sites:</strong> companies and plants that reported manufacturing the chemical in the US. Importers are listed separately.</li>
           <li><strong>Most in one state:</strong> counts the sites that reported 1 million lb or more, or kept their volume confidential. For chemicals made in small amounts, every site counts.</li>
           <li><strong>US volume trend:</strong> compares EPA's national volume range for the first and latest reporting years. "No clear change" means the ranges overlap.</li>
         </ul>
-        <p>These are facts from public filings, not a forecast. They don't show outages, weather, plant news or prices. That's what our monitoring watches for.</p>
-        <p class="cl-small">Tomich LLC is not affiliated with EPA. Nothing here is a recommendation of any supplier.</p>
+        <p>These are facts from public filings, not a forecast. They don't show outages, weather, plant news or prices.</p>
       </section>
 
     </div>
   </main>
 
-  <footer class="cl-foot">
-    <p>&copy; 2026 Tomich LLC · <a href="/chemicals/">All chemicals A to Z</a> · <a href="/companies/">All companies A to Z</a> · <a href="/report/">Free report</a> · <a href="mailto:doug@tomich.co">Contact</a></p>
-  </footer>
+  <footer class="cl-foot"><div class="cl-foot-in"><p>&copy; 2026 Tomich LLC</p></div></footer>
 
   <script src="https://tally.so/widgets/embed.js" async></script>
   <script src="/app.js" defer></script>
