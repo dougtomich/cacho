@@ -1,5 +1,5 @@
 /* Made in America Chemicals lookup. Static: reads /data/*.json built by tools/build_chem_lookup.py.
-   No accounts, no third-party requests. The alerts form sends nothing until data-endpoint is set. */
+   No accounts. The only third-party piece is the Tally sign-up form embedded at #alerts. */
 (() => {
   'use strict';
   const BASE = '/data/';
@@ -81,7 +81,7 @@
     let d;
     try { d = (await loadShard(c.shard))[id]; } catch (_) { status.textContent = 'Sorry, that record didn\'t load. Please try again.'; return; }
     status.textContent = '';
-    $('alert-cas').value = id;
+    setTallyChem(id + ' ' + (c.aliases[0] || d.name));
     const accession = /accession/i.test(d.idType || '');
     const [ny, nv] = latestOf(d.nat);
     const yr = META.latestYear;
@@ -106,7 +106,7 @@
       (nImp ? '<p><label class="cl-toggle"><input type="checkbox" id="imp-toggle"' + (showImp ? ' checked' : '') + '> Also show ' + nImp + ' other site' + (nImp === 1 ? '' : 's') + ' (import only, or activity withheld or not reported)</label></p>' : '') +
       (rows ? '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ' + esc(yr) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         : '<p>No US manufacturing site is on record for this chemical in the public data' + (nImp ? '. Tick the box above to see the sites that reported it another way.' : '. EPA publishes only its national volume.') + '</p>') +
-      '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. <a href="#alerts">Get alerts when this changes</a>.</p>';
+      '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. <a href="#alerts">Get a free supply report on this chemical</a>.</p>';
     result.hidden = false;
     const t = $('imp-toggle');
     if (t) t.addEventListener('change', () => { result.dataset.imports = t.checked ? '1' : ''; open(id, false); });
@@ -131,18 +131,18 @@
   const p = new URLSearchParams(location.search).get('q');
   if (p) { q.value = p; run(false); }
 
-  // Alerts sign-up. Sends nothing until the form's data-endpoint is set to a chosen service.
-  const af = $('alerts-form'), am = $('alerts-msg');
-  af.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = $('alert-email');
-    if (!email.checkValidity()) { am.textContent = 'Please enter a valid email address.'; email.focus(); return; }
-    const ep = af.dataset.endpoint;
-    if (!ep) { am.textContent = 'Thanks! The beta list opens shortly. Please check back soon.'; return; }
-    try {
-      const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value, cas: $('alert-cas').value }) });
-      am.textContent = r.ok ? 'You\'re on the list. Watch your inbox for the first alert.' : 'That didn\'t go through. Please try again.';
-      if (r.ok && typeof gtag === 'function') gtag('event', 'alerts_signup');
-    } catch (_) { am.textContent = 'That didn\'t go through. Please try again.'; }
+  // Free report sign-up: a Tally form (BEByPK). The chemical a visitor opens is passed in as the "cas" hidden field,
+  // which pre-fills the "Which raw materials" answer.
+  const TALLY = 'https://tally.so/embed/BEByPK?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&utm_source=lookup';
+  function setTallyChem(label) {
+    const f = $('tally-form');
+    if (!f) return;
+    const src = TALLY + '&cas=' + encodeURIComponent(label);
+    f.dataset.tallySrc = src;
+    if (f.src) f.src = src;
+    if (window.Tally && typeof Tally.loadEmbeds === 'function') Tally.loadEmbeds();
+  }
+  window.addEventListener('message', e => {
+    if (e.origin === 'https://tally.so' && typeof e.data === 'string' && e.data.includes('Tally.FormSubmitted') && typeof gtag === 'function') gtag('event', 'report_signup');
   });
 })();
