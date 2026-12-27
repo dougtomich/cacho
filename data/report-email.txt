@@ -1,0 +1,82 @@
+Subject: Your free US Chemical Supply Report
+
+Hi,
+
+Thanks for signing up. Here's the short version of this month's report. The full report, with every raw material and its US producers, is here:
+https://cacho55.com/report/
+
+We checked 64 everyday coatings, adhesives and personal care raw materials against EPA's latest Chemical Data Reporting. 5 of them have only one US producer on record.
+
+COATINGS
+
+Single US producer on record (3 of 31):
+- AMP (CAS 124-68-5)
+- HDI (CAS 822-06-0)
+- MIT (CAS 2682-20-4): 1 company hold an EPA technical-grade pesticide registration
+
+Three or fewer US producers:
+- Barium sulfate (CAS 7727-43-7)
+- Butyl acrylate (CAS 141-32-2)
+- DPnB (CAS 29911-28-2)
+- Fumed silica (CAS 112945-52-5)
+- IPDI (CAS 4098-71-9)
+- Kaolin (CAS 1332-58-7)
+- Methyl methacrylate (CAS 80-62-6)
+- Mineral spirits (CAS 64742-88-7)
+- Talc (CAS 14807-96-6)
+- Texanol (CAS 25265-77-4)
+
+No US manufacturing site in CDR (imports only, a confidential site, or a pesticide use):
+- BIT (CAS 2634-33-5)
+- CMIT (CAS 26172-55-4)
+- DCOIT (CAS 64359-81-5): 3 companies hold an EPA technical-grade pesticide registration
+- OIT (CAS 26530-20-1): 4 companies hold an EPA technical-grade pesticide registration
+
+
+ADHESIVES AND SEALANTS
+
+Single US producer on record (1 of 24):
+- HDI (CAS 822-06-0)
+
+Three or fewer US producers:
+- 1,4-Butanediol (CAS 110-63-4)
+- Butyl acrylate (CAS 141-32-2)
+- DINP (CAS 28553-12-0)
+- DOTP (CAS 6422-86-2)
+- Epichlorohydrin (CAS 106-89-8)
+- Fumed silica (CAS 112945-52-5)
+- IPDI (CAS 4098-71-9)
+- Methyl methacrylate (CAS 80-62-6)
+- Neopentyl glycol (CAS 126-30-7)
+- Phthalic anhydride (CAS 85-44-9)
+- TDI (CAS 26471-62-5)
+- Trimethylolpropane (CAS 77-99-6)
+
+
+PERSONAL CARE
+
+Single US producer on record (3 of 22):
+- Benzoic acid (CAS 65-85-0)
+- MIT (CAS 2682-20-4): 1 company hold an EPA technical-grade pesticide registration
+- Potassium sorbate (CAS 24634-61-5)
+
+Three or fewer US producers:
+- Benzyl alcohol (CAS 100-51-6)
+- Cetyl alcohol (CAS 36653-82-4)
+- Cyclopentasiloxane (D5) (CAS 541-02-6)
+- Phenoxyethanol (CAS 122-99-6)
+- Stearic acid (CAS 57-11-4)
+
+No US manufacturing site in CDR (imports only, a confidential site, or a pesticide use):
+- Cetearyl alcohol (CAS 67762-27-0)
+- Methylparaben (CAS 99-76-3)
+- Propylparaben (CAS 94-13-3)
+- SLS (CAS 151-21-3)
+
+These are facts from EPA's data, not a forecast: one producer doesn't mean a shortage. To see every US plant for any chemical, including the ones you buy, search it here:
+https://cacho55.com/
+
+Reply to this email with the raw materials you'd like us to watch, and we'll include them in your monthly alerts.
+
+Doug Tomich
+Made in America Chemicals, Tomich LLC
