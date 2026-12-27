@@ -398,7 +398,10 @@ def main():
         facts = supply_facts(ch, sites, years)
         shards[sh][key] = {"name": ch["name"], "idType": ch["idType"], "nat": ch["nat"], "sites": sites, "facts": facts}
         if key in biocides:
+            # Production for pesticide use isn't reported to CDR, so a CDR producer count says little
+            # about a biocide's supply: no sole-source flag; the page shows EPA registrations instead.
             shards[sh][key]["biocide"] = True
+            facts["sole"] = False
         index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, []), 1 if facts["sole"] else 0])
     for i, sh in enumerate(shards):
         (OUT / "s" / f"{i:02d}.json").write_text(json.dumps(sh, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
