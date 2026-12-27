@@ -83,3 +83,8 @@ body.cl-page main{padding:0 1.25rem}
 .cl .cl-cosite{border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:.5rem 0;background:#fff}
 .cl .cl-cosite summary{cursor:pointer}
 .cl .cl-link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;text-align:left}
+.cl .cl-pest{margin-top:1.5rem}
+.cl .cl-pest h3{font-size:1.1rem;margin:0 0 .5rem}
+.cl .cl-tag{display:inline-block;font-size:.72rem;font-weight:650;padding:.05rem .4rem;border-radius:6px;background:#e7f1ff;color:#1d4f91;vertical-align:middle}
+.cl .cl-prods{margin:.4rem 0 0 1rem;list-style:disc;font-size:.9rem}
+.cl .cl-prods li{margin:.2rem 0}

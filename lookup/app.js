@@ -114,7 +114,7 @@
 
   function showMatches(list) {
     matches.innerHTML = list.map(c => '<li><button type="button" data-id="' + esc(c.id) + '"><span class="m-name">' + esc(c.aliases[0] ? c.aliases[0] + ' (' + c.name + ')' : c.name) +
-      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's') + (c.sole ? ' ' + FLAG + '<span class="sr-only"> Sole US source</span>' : '') + '</span></button></li>').join('');
+      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + (c.pestOnly ? 'EPA pesticide registrations' + (c.label && c.label !== c.name ? ' · ' + esc(c.label) : '') : c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's')) + (c.sole ? ' ' + FLAG + '<span class="sr-only"> Sole US source</span>' : '') + '</span></button></li>').join('');
     matches.hidden = list.length === 0;
   }
 
@@ -143,7 +143,7 @@
 
   async function open(id, push) {
     const c = IDX.find(x => x.id === id);
-    if (!c) return;
+    if (!c) { try { await loadPest(); if (PEST.cas[id]) openPestOnly(id); } catch (_) {} return; }
     matches.hidden = true;
     status.textContent = 'Loading sites for ' + c.name + '…';
     let d;
@@ -176,8 +176,10 @@
       (nImp ? '<p><label class="cl-toggle"><input type="checkbox" id="imp-toggle"' + (showImp ? ' checked' : '') + '> Also show ' + nImp + ' other site' + (nImp === 1 ? '' : 's') + ' (import only, or activity withheld or not reported)</label></p>' : '') +
       (rows ? '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ' + esc(yr) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         : '<p>No US manufacturing site is on record for this chemical in the public data' + (nImp ? '. Tick the box above to see the sites that reported it another way.' : '. EPA publishes only its national volume.') + '</p>') +
-      '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. <a href="#alerts">Get a free supply report on this chemical</a>.</p>';
+      '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. <a href="#alerts">Get a free supply report on this chemical</a>.</p>' +
+      '<div id="pest-slot"></div>';
     result.hidden = false;
+    if (!accession) addPest(id);
     const t = $('imp-toggle');
     if (t) t.addEventListener('change', () => { result.dataset.imports = t.checked ? '1' : ''; open(id, false); });
     if (push) { try { history.replaceState(null, '', location.pathname + '?q=' + encodeURIComponent(id)); } catch (_) {} }
@@ -210,7 +212,7 @@
       list.push(g);
     }
     for (const [name, name2, city, st, prods] of (d.epa ? d.epa.companies : [])) {
-      list.push({ kind: 'epa', name, name2, city, st, prods, n: prods.length, fields: [norm(name), norm(name2)] });
+      list.push({ kind: 'epa', ei: list.filter(x => x.kind === 'epa').length, name, name2, city, st, prods, n: prods.length, fields: [norm(name), norm(name2)] });
     }
     COS = { list, epaSource: d.epa && d.epa.source };
     status.textContent = '';
@@ -268,10 +270,15 @@
         '<p class="cl-note">These are the company\'s registered pesticide products. The address is the registrant\'s office, not a plant. EPA doesn\'t publish which plant makes each product.</p>' +
         '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">EPA Reg. No.</th><th scope="col">Product</th></tr></thead><tbody>' +
         c.prods.map(([r, n]) => '<tr><td>' + esc(r) + '</td><td>' + esc(n) + '</td></tr>').join('') + '</tbody></table></div>' +
+        '<div id="plant-slot"></div>' +
         '<p class="cl-small">Source: ' + esc(COS.epaSource || 'US EPA pesticide product data') + '.</p>';
     }
     result.innerHTML = '<h2>' + esc(c.name) + '</h2>' + body;
     result.hidden = false;
+    if (c.kind === 'epa') loadPest().then(() => {
+      const ps = plantsOf(c.ei), slot = $('plant-slot');
+      if (slot && ps.length) slot.innerHTML = '<h3>Registered pesticide plants</h3><p>Plants this company has registered with EPA to make pesticides. EPA doesn\'t say which products each one makes.</p>' + plantList(ps);
+    }).catch(() => {});
     setTallyChem('Company: ' + c.name);
     if (typeof gtag === 'function') gtag('event', 'company_lookup', { company: c.name });
   }
@@ -295,13 +302,113 @@
     q.placeholder = co ? 'e.g. Lanxess or dow*' : 'e.g. 108-88-3 or toluene';
   }
 
+
+  // ---- EPA pesticide registrations for a CAS number (lookup/data/pesticides.json) ----
+  let PEST = null;
+  async function loadPest() {
+    if (PEST) return PEST;
+    const r = await fetch(BASE + 'pesticides.json');
+    if (!r.ok) throw new Error('no pesticides');
+    PEST = await r.json();
+    return PEST;
+  }
+  const pctTxt = v => (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2)).replace(/\.?0+$/, '') + '%';
+  const plantsOf = ri => (PEST && PEST.plants && PEST.plants[ri]) || [];
+  const plantList = ps => '<ul class="cl-prods">' + ps.map(([est, name, city, st, ctry]) => '<li>' + esc(name || est) + ' <span class="cl-muted">' + esc([city, st, ctry && ctry !== 'USA' ? ctry : ''].filter(Boolean).join(', ')) + ' · EPA Est. No. ' + esc(est) + '</span></li>').join('') + '</ul>';
+  function pestHtml(cas) {
+    const rows = PEST && PEST.cas[cas];
+    if (!rows || !rows.length) return '';
+    const by = new Map();
+    for (const [pi, pct] of rows) {
+      const [reg, name, ri] = PEST.products[pi];
+      if (!by.has(ri)) by.set(ri, { ri, r: PEST.registrants[ri], prods: [], top: 0 });
+      const g = by.get(ri); g.prods.push([reg, name, pct]); g.top = Math.max(g.top, pct);
+    }
+    const gs = [...by.values()].sort((a, b) => (b.top >= 90) - (a.top >= 90) || b.prods.length - a.prods.length);
+    const tech = gs.filter(g => g.top >= 90).length;
+    return '<section class="cl-pest"><h3>EPA-registered pesticide products</h3>' +
+      '<p><b>' + rows.length + '</b> active product' + (rows.length === 1 ? '' : 's') + ' from <b>' + gs.length + '</b> registrant' + (gs.length === 1 ? '' : 's') + ' contain this ingredient' +
+      (tech ? '. <b>' + tech + '</b> hold' + (tech === 1 ? 's' : '') + ' a technical-grade registration (90% or more active ingredient), listed first' : '') + '.</p>' +
+      '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Registrant</th><th scope="col">Office</th><th scope="col">Products</th><th scope="col">Registered plants</th></tr></thead><tbody>' +
+      gs.map(g => '<tr><td>' + esc(g.r[0]) + (g.top >= 90 ? ' <span class="cl-tag">Technical grade</span>' : '') + '</td><td>' + esc([g.r[1], g.r[2]].filter(Boolean).join(', ')) + '</td><td><details><summary>' + g.prods.length + ' product' + (g.prods.length === 1 ? '' : 's') + '</summary><ul class="cl-prods">' +
+        g.prods.map(([reg, name, pct]) => '<li>' + esc(name) + ' <span class="cl-muted">EPA Reg. No. ' + esc(reg) + ' · ' + pctTxt(pct) + '</span></li>').join('') + '</ul></details></td><td>' +
+        (plantsOf(g.ri).length ? '<details><summary>' + plantsOf(g.ri).length + ' plant' + (plantsOf(g.ri).length === 1 ? '' : 's') + '</summary>' + plantList(plantsOf(g.ri)) + '</details>' : '<span class="cl-muted">None on file</span>') + '</td></tr>').join('') +
+      '</tbody></table></div><p class="cl-small">Source: ' + esc(PEST.source) + (PEST.epaDate ? ', downloaded ' + esc(fmtDate(PEST.epaDate)) : '') + (PEST.plantsSource ? '; ' + esc(PEST.plantsSource) : '') + '. The office is the registrant\'s address. Registered plants are every plant the company has registered with EPA to make pesticides, not just this product, since EPA doesn\'t publish which plant makes each product.</p></section>';
+  }
+  let PNAMES = null;
+  async function loadPestNames() {
+    if (PNAMES) return PNAMES;
+    const r = await fetch(BASE + 'pestnames.json');
+    if (!r.ok) throw new Error('no names');
+    const d = await r.json();
+    PNAMES = Object.entries(d.names).map(([cas, names]) => ({ cas, names, fields: names.map(norm) }));
+    return PNAMES;
+  }
+  const pestTitle = names => (names.find(n => n.length <= 60) || names.slice().sort((a, b) => a.length - b.length)[0] || '');
+  // EPA pesticide names (common, systematic and trade) matching a name search, as extra matches
+  function pestNameHits(raw) {
+    const s = raw.trim();
+    let test;
+    if (hasWild(s)) {
+      const parts = s.split(/([*?])/).map(p => (p === '*' || p === '?') ? p : norm(p)).join('');
+      if (parts.replace(/[*?\s]/g, '').length < 2) return [];
+      const re = new RegExp(wildRe(parts, '.*', '.'));
+      test = f => re.test(f) ? 2 : -1;
+    } else {
+      const t = norm(s);
+      if (t.length < 2) return [];
+      test = f => f === t ? 0 : f.startsWith(t) ? 1 : (' ' + f).includes(' ' + t) ? 2 : -1;
+    }
+    const out = [];
+    for (const p of PNAMES) {
+      let best = -1, at = -1;
+      p.fields.forEach((f, i) => { const r = test(f); if (r !== -1 && (best === -1 || r < best)) { best = r; at = i; } });
+      if (best !== -1) out.push([best, p, p.names[at]]);
+    }
+    out.sort((a, b) => a[0] - b[0]);
+    return out;
+  }
+  async function addPest(cas) {
+    try { await loadPest(); } catch (_) { return; }
+    const h = pestHtml(cas), slot = $('pest-slot');
+    if (h && slot) slot.innerHTML = h;
+  }
+  function openPestOnly(cas) {
+    matches.hidden = true;
+    const nm = PNAMES && (PNAMES.find(p => p.cas === cas) || {}).names;
+    result.innerHTML = (nm && nm.length ? '<h2>' + esc(pestTitle(nm)) + '</h2><p class="cl-id">CAS ' + esc(cas) + '</p>' : '<h2>CAS ' + esc(cas) + '</h2>') +
+      '<p class="cl-note">This chemical isn\'t in EPA\'s CDR data, which leaves out pesticide and biocide active ingredients made for that use. EPA\'s pesticide office lists these registered products for it.</p>' + pestHtml(cas);
+    result.hidden = false;
+    setTallyChem(cas);
+  }
+
   async function run(push) {
     if (isCoMode()) return runCo(push);
     try { await loadIndex(); } catch (_) { status.textContent = 'The chemical data isn\'t loaded yet. Please check back soon.'; return; }
-    const list = search(q.value);
+    let list = search(q.value);
     result.hidden = true;
     if (!q.value.trim()) { matches.hidden = true; status.textContent = ''; return; }
-    if (list.length === 0) { matches.hidden = true; status.textContent = ''; result.innerHTML = missHtml(q.value.trim()); result.hidden = false; setTallyChem(q.value.trim()); return; }
+    if (!lastMiss && !/^[\d\s*?-]+$/.test(q.value.trim()) && !(list.length === 1 && list[0].aliases.some(a => norm(a) === norm(q.value)))) {
+      try {
+        await loadPestNames();
+        const seen = new Set(list.map(c => c.id)), extra = [];
+        for (const [rank, p, label] of pestNameHits(q.value)) {
+          if (seen.has(p.cas)) continue;
+          seen.add(p.cas);
+          const inCdr = IDX.find(c => c.id === p.cas);
+          extra.push([rank, inCdr || { id: p.cas, name: pestTitle(p.names), aliases: [], mfg: 0, pestOnly: true, label }]);
+        }
+        if (extra.length) {
+          const exact = extra.filter(e => e[0] === 0);
+          list = (list.length === 0 && exact.length === 1) ? [exact[0][1]] : list.concat(extra.map(e => e[1])).slice(0, 40);
+        }
+      } catch (_) {}
+    }
+    if (list.length === 0) {
+      matches.hidden = true; status.textContent = '';
+      if (lastMiss && lastMiss.valid) { try { await loadPest(); if (PEST.cas[lastMiss.cas]) return openPestOnly(lastMiss.cas); } catch (_) {} }
+      result.innerHTML = missHtml(q.value.trim()); result.hidden = false; setTallyChem(q.value.trim()); return;
+    }
     if (list.length === 1) { status.textContent = ''; return open(list[0].id, push); }
     status.textContent = list.length + (list.length === 30 ? '+' : '') + ' matches. Pick one:';
     showMatches(list);
