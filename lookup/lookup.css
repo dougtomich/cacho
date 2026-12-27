@@ -78,3 +78,8 @@ body.cl-page main{padding:0 1.25rem}
 .cl .cl-note{background:#fff8e6;border-left:3px solid #e0a800;padding:.6rem .8rem;margin:.75rem 0;font-size:.95rem}
 .cl .cl-why{margin:.5rem 0 1rem 1.2rem;list-style:disc}
 .cl .cl-why li{margin:.35rem 0}
+.cl .cl-mode{border:0;padding:0;margin:0 0 .75rem;display:flex;gap:1.25rem}
+.cl .cl-mode label{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;margin:0;cursor:pointer}
+.cl .cl-cosite{border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:.5rem 0;background:#fff}
+.cl .cl-cosite summary{cursor:pointer}
+.cl .cl-link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;text-align:left}

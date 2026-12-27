@@ -39,13 +39,17 @@
       <section class="cl-hero">
         <p class="eyebrow">Made in America Chemicals · Free beta</p>
         <h1>Who makes your raw material in the US?</h1>
-        <p class="cl-lede">Enter a CAS number or chemical name. You'll see every US site that reported it to EPA, where the plant is, and how much it reported making.</p>
+        <p class="cl-lede">Enter a CAS number, chemical name or company. You'll see every US site that reported it to EPA, where the plant is, and how much it reported making.</p>
         <p class="cl-for">Built for coatings, adhesives and personal care formulators who need a second source without a $50K data subscription. <a href="#alerts">Get a free supply report</a> for the raw materials you buy.</p>
       </section>
 
       <section id="lookup" class="cl-search" aria-label="Chemical lookup">
         <form id="search-form" role="search" autocomplete="off">
-          <label for="q">CAS number or chemical name</label>
+          <fieldset class="cl-mode"><legend class="sr-only">Search by</legend>
+            <label><input type="radio" name="mode" id="mode-chem" value="chem" checked> Chemical</label>
+            <label><input type="radio" name="mode" id="mode-co" value="co"> Company</label>
+          </fieldset>
+          <label for="q" id="q-label">CAS number or chemical name</label>
           <div class="cl-searchrow">
             <input id="q" name="q" type="search" placeholder="e.g. 108-88-3 or toluene" spellcheck="false" aria-describedby="q-help">
             <button type="submit">Look up</button>
@@ -76,6 +80,7 @@
         <ul>
           <li><strong>Volumes are bands, not exact figures.</strong> We group each site's reported pounds into a range. Many companies claim their volume as confidential business information (CBI), and the page says so when they do.</li>
           <li><strong>The list can be incomplete.</strong> Sites below the reporting threshold, and identities a company claims as confidential, are not in the public data. Some chemicals appear only under an EPA accession number.</li>
+          <li><strong>Search by company</strong> covers parent companies and site names reported to CDR, plus EPA pesticide registrants with their active registered products (EPA pesticide product data, Dec 21, 2026). A registrant's address is its office, not a plant, and EPA doesn't publish which plant makes each pesticide product.</li>
           <li><strong>Biocides can be missing.</strong> Pesticide and biocide active ingredients made for that use are registered with EPA's pesticide office under a different law (FIFRA) and aren't reported to CDR. For biocides such as DBNPA or the isothiazolinones, this list may show only the plants that reported them for other uses.</li>
           <li><strong>It's a starting point.</strong> A site on this list reported the chemical for the years shown. Confirm current supply with the producer before you qualify a source.</li>
           <li><strong>Names follow EPA's chemical inventory</strong>, so toluene is listed as "Benzene, methyl-". We've added common names for about 120 everyday raw materials. Trade names are not in CDR.</li>

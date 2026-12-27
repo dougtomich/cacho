@@ -184,7 +184,119 @@
     if (typeof gtag === 'function') gtag('event', 'chem_lookup', { chem_id: id });
   }
 
+
+  // ---- Search by company: CDR parent companies and site names, plus EPA pesticide registrants ----
+  let COS = null;
+  const isCoMode = () => !!($('mode-co') && $('mode-co').checked);
+  async function loadCos() {
+    if (COS) return COS;
+    status.textContent = 'Loading the company list…';
+    const r = await fetch(BASE + 'companies.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('no companies');
+    const d = await r.json();
+    const groups = new Map();
+    d.cdr.sites.forEach((st, i) => {
+      const [co] = st;
+      if (!groups.has(co)) groups.set(co, { kind: 'cdr', name: co, sites: [], recs: {} });
+      groups.get(co).sites.push(i);
+    });
+    const siteRecs = {};
+    for (const [si, ci, ai] of d.cdr.recs) (siteRecs[si] = siteRecs[si] || []).push([ci, d.cdr.acts[ai]]);
+    const list = [];
+    for (const g of groups.values()) {
+      g.siteRows = g.sites.map(i => ({ site: d.cdr.sites[i][1], city: d.cdr.sites[i][2], st: d.cdr.sites[i][3], chems: siteRecs[i] || [] }));
+      g.n = g.siteRows.reduce((t, x) => t + x.chems.length, 0);
+      g.fields = [norm(g.name)].concat(g.siteRows.map(x => norm(x.site)));
+      list.push(g);
+    }
+    for (const [name, name2, city, st, prods] of (d.epa ? d.epa.companies : [])) {
+      list.push({ kind: 'epa', name, name2, city, st, prods, n: prods.length, fields: [norm(name), norm(name2)] });
+    }
+    COS = { list, epaSource: d.epa && d.epa.source };
+    status.textContent = '';
+    return COS;
+  }
+
+  function searchCos(raw) {
+    const s = raw.trim();
+    if (!s) return [];
+    let test;
+    if (hasWild(s)) {
+      const parts = s.split(/([*?])/).map(p => (p === '*' || p === '?') ? p : norm(p)).join('');
+      if (parts.replace(/[*?\s]/g, '').length < 2) return [];
+      const re = new RegExp('(^| )' + wildRe(parts, '.*', '.'));
+      test = f => re.test(f) ? 2 : -1;
+    } else {
+      const t = norm(s);
+      if (t.length < 2) return [];
+      test = f => f === t ? 0 : f.startsWith(t) ? 1 : (' ' + f).includes(' ' + t) ? 2 : -1;
+    }
+    const hits = [];
+    for (const c of COS.list) {
+      const rn = test(c.fields[0]);
+      const rs = rn === -1 ? (c.fields.slice(1).some(f => test(f) !== -1) ? 3 : -1) : rn;
+      if (rs !== -1) hits.push([rs, -c.n, c]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return hits.slice(0, 40).map(h => h[2]);
+  }
+
+  const coLabel = c => c.kind === 'cdr' ? 'Reported to CDR · ' + c.siteRows.length + ' site' + (c.siteRows.length === 1 ? '' : 's') + ', ' + c.n + ' chemical record' + (c.n === 1 ? '' : 's')
+    : 'EPA pesticide registrant' + (c.city ? ', ' + c.city + (c.st ? ', ' + c.st : '') : '') + ' · ' + c.n + ' active product' + (c.n === 1 ? '' : 's');
+  let coShown = [];
+  function showCoMatches(list) {
+    coShown = list;
+    matches.innerHTML = list.map((c, i) => '<li><button type="button" data-co="' + i + '"><span class="m-name">' + esc(c.name) + '</span> <span class="m-n">' + esc(coLabel(c)) + '</span></button></li>').join('');
+    matches.hidden = list.length === 0;
+  }
+
+  const chemName = ci => { const c = IDX[ci]; return c ? (c.aliases[0] || c.name) : ''; };
+  function openCo(c) {
+    matches.hidden = true;
+    let body;
+    if (c.kind === 'cdr') {
+      const many = c.siteRows.length > 3;
+      body = '<p class="cl-id">Parent company in EPA\'s Chemical Data Reporting · ' + c.siteRows.length + ' named site' + (c.siteRows.length === 1 ? '' : 's') + '</p>' +
+        c.siteRows.slice().sort((a, b) => (a.st + a.city).localeCompare(b.st + b.city)).map(x =>
+          '<details class="cl-cosite"' + (many ? '' : ' open') + '><summary><b>' + esc(x.site) + '</b> <span class="cl-muted">' + esc([x.city, x.st].filter(Boolean).join(', ')) + ' · ' + x.chems.length + ' chemical' + (x.chems.length === 1 ? '' : 's') + '</span></summary>' +
+          '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Chemical</th><th scope="col">CAS or EPA no.</th><th scope="col">Activity</th></tr></thead><tbody>' +
+          x.chems.map(([ci, act]) => '<tr><td><button type="button" class="cl-link" data-id="' + esc(IDX[ci].id) + '">' + esc(chemName(ci)) + '</button>' + (IDX[ci].sole ? ' ' + FLAG : '') + '</td><td>' + esc(IDX[ci].id) + '</td><td>' + esc(act) + '</td></tr>').join('') +
+          '</tbody></table></div></details>').join('') +
+        '<p class="cl-small">Source: EPA Chemical Data Reporting, ' + esc(META.cycle) + ' cycle. Sites whose company EPA keeps confidential can\'t be searched by company.</p>';
+    } else {
+      body = '<p class="cl-id">EPA pesticide registrant' + (c.name2 ? ' · ' + esc(c.name2) : '') + (c.city ? ' · ' + esc(c.city + (c.st ? ', ' + c.st : '')) : '') + '</p>' +
+        '<p class="cl-note">These are the company\'s registered pesticide products. The address is the registrant\'s office, not a plant. EPA doesn\'t publish which plant makes each product.</p>' +
+        '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">EPA Reg. No.</th><th scope="col">Product</th></tr></thead><tbody>' +
+        c.prods.map(([r, n]) => '<tr><td>' + esc(r) + '</td><td>' + esc(n) + '</td></tr>').join('') + '</tbody></table></div>' +
+        '<p class="cl-small">Source: ' + esc(COS.epaSource || 'US EPA pesticide product data') + '.</p>';
+    }
+    result.innerHTML = '<h2>' + esc(c.name) + '</h2>' + body;
+    result.hidden = false;
+    setTallyChem('Company: ' + c.name);
+    if (typeof gtag === 'function') gtag('event', 'company_lookup', { company: c.name });
+  }
+
+  async function runCo(push) {
+    try { await loadIndex(); await loadCos(); } catch (_) { status.textContent = 'The company list isn\'t loaded yet. Please check back soon.'; return; }
+    const list = searchCos(q.value);
+    result.hidden = true;
+    if (!q.value.trim()) { matches.hidden = true; status.textContent = ''; return; }
+    if (push) { try { history.replaceState(null, '', location.pathname + '?co=' + encodeURIComponent(q.value.trim())); } catch (_) {} }
+    if (list.length === 0) { matches.hidden = true; status.textContent = 'No company by that name in the CDR or EPA pesticide data. Try part of the name, or * like dow*.'; return; }
+    if (list.length === 1) { status.textContent = ''; return openCo(list[0]); }
+    status.textContent = list.length + (list.length === 40 ? '+' : '') + ' companies. Pick one:';
+    showCoMatches(list);
+  }
+
+  function setMode() {
+    const co = isCoMode();
+    const l = $('q-label');
+    if (l) l.textContent = co ? 'Company name' : 'CAS number or chemical name';
+    q.placeholder = co ? 'e.g. Lanxess or dow*' : 'e.g. 108-88-3 or toluene';
+  }
+
   async function run(push) {
+    if (isCoMode()) return runCo(push);
     try { await loadIndex(); } catch (_) { status.textContent = 'The chemical data isn\'t loaded yet. Please check back soon.'; return; }
     const list = search(q.value);
     result.hidden = true;
@@ -196,10 +308,17 @@
   }
 
   form.addEventListener('submit', e => { e.preventDefault(); run(true); });
-  matches.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) open(b.dataset.id, true); });
+  matches.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if (b) return open(b.dataset.id, true);
+    const c = e.target.closest('button[data-co]'); if (c) openCo(coShown[Number(c.dataset.co)]);
+  });
+  result.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) { open(b.dataset.id, true); window.scrollTo && window.scrollTo(0, result.offsetTop || 0); } });
+  ['mode-chem', 'mode-co'].forEach(id => { const r = $(id); if (r) r.addEventListener('change', () => { setMode(); if (q.value.trim()) run(true); }); });
   q.addEventListener('focus', () => { loadIndex().catch(() => {}); }, { once: true });
   const p = new URLSearchParams(location.search).get('q');
-  if (p) { q.value = p; run(false); }
+  const pc = new URLSearchParams(location.search).get('co');
+  if (pc) { const r = $('mode-co'); if (r) r.checked = true; setMode(); q.value = pc; run(false); }
+  else if (p) { q.value = p; run(false); }
 
   // Free report sign-up: a Tally form (BEByPK). The chemical a visitor opens is passed in as the "cas" hidden field,
   // which pre-fills the "Which raw materials" answer.
