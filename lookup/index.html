@@ -50,7 +50,7 @@
             <input id="q" name="q" type="search" placeholder="e.g. 108-88-3 or toluene" spellcheck="false" aria-describedby="q-help">
             <button type="submit">Look up</button>
           </div>
-          <p id="q-help" class="cl-help">Dashes in the CAS number are optional. Common names like toluene or TiO2 work for about 100 everyday raw materials. For anything else, use the CAS number or EPA's inventory name.</p>
+          <p id="q-help" class="cl-help"><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> = sole US source.</span> Dashes in the CAS number are optional. Common names like toluene or TiO2 work for about 100 everyday raw materials. For anything else, use the CAS number or EPA's inventory name.</p>
         </form>
         <p id="status" class="cl-status" role="status" aria-live="polite"></p>
         <ul id="matches" class="cl-matches" hidden></ul>
@@ -79,16 +79,14 @@
           <li><strong>It's a starting point.</strong> A site on this list reported the chemical for the years shown. Confirm current supply with the producer before you qualify a source.</li>
           <li><strong>Names follow EPA's chemical inventory</strong>, so toluene is listed as "Benzene, methyl-". We've added common names for about 100 everyday raw materials. Trade names are not in CDR.</li>
         </ul>
-        <h2 id="method">How the supply risk score works</h2>
-        <p>The score uses only EPA's public CDR filings. It adds up three parts, each from 1 to 3, the same way our coatings supply-risk model does:</p>
+        <h2 id="method">How we count</h2>
         <ul>
-          <li><strong>Suppliers:</strong> how many significant US manufacturing sites there are. 6 or more scores 1, 3 to 5 scores 2, 2 or fewer scores 3. A significant site reported 1 million lb or more, or kept its volume confidential. For chemicals made in small amounts, every site counts.</li>
-          <li><strong>Geography:</strong> how many of those sites sit in one state. Under 40% scores 1, 40 to 69% scores 2, 70% or more scores 3.</li>
-          <li><strong>Trend:</strong> how US volume moved from the first to the latest reporting year. Up or no clear change scores 1, not comparable scores 2, down scores 3.</li>
-          <li><strong>Single source:</strong> 2 extra points when there is only one significant site.</li>
+          <li><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> <strong>Sole US source:</strong></span> only one company reported making the chemical in the US. A site whose company EPA keeps confidential counts as its own producer, since it may be a different company.</li>
+          <li><strong>Producers and sites:</strong> companies and plants that reported manufacturing the chemical in the US. Importers are listed separately.</li>
+          <li><strong>Most in one state:</strong> counts the sites that reported 1 million lb or more, or kept their volume confidential. For chemicals made in small amounts, every site counts.</li>
+          <li><strong>US volume trend:</strong> compares EPA's national volume range for the first and latest reporting years. "No clear change" means the ranges overlap.</li>
         </ul>
-        <p>8 or more is High, 6 to 7 is Medium, 5 or less is Low. A chemical with no US manufacturing site on record is High. Data confidence goes down as more sites keep their volume or identity confidential.</p>
-        <p>The score is a starting point, not a forecast. It doesn't see outages, weather, plant news or prices. That's what our monitoring watches for. Where we've rated a raw material ourselves, the result also shows our analyst rating.</p>
+        <p>These are facts from public filings, not a forecast. They don't show outages, weather, plant news or prices. That's what our monitoring watches for.</p>
         <p class="cl-small">Tomich LLC is not affiliated with EPA. Nothing here is a recommendation of any supplier.</p>
       </section>
 

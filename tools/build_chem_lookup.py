@@ -44,7 +44,6 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "lookup" / "data"
 ALIASES = ROOT / "data" / "chem-aliases.json"
-RATINGS = ROOT / "data" / "model-ratings.json"
 SHARDS = 32
 
 csv.field_size_limit(sys.maxsize)
@@ -227,22 +226,23 @@ def nat_bounds(v):
     return (nums[0], nums[0])
 
 
-def scorecard(ch, sites, years):
-    """Supply scorecard from the public CDR data, built the same way as the Tomich coatings model
-    (sub-scores added up, +2 for a single source):
-      suppliers  - significant US manufacturing sites: 6+ = 1, 3-5 = 2, 0-2 = 3
-      geography  - share of those sites in one state: under 40% = 1, 40-69% = 2, 70%+ = 3
-      trend      - national volume, first vs latest year: up or flat = 1, unclear = 2, down = 3
-      single     - +2 when only one significant site
-    Total 3-11: High 8+, Medium 6-7, Low 5 or less. No US manufacturer on record = High.
-    A significant site reported 1 million lb or more in the latest year, or withheld its volume;
-    for chemicals whose national volume is under 1 million lb, every manufacturing site counts."""
+def supply_facts(ch, sites, years):
+    """Plain supply facts from the public CDR data (no risk score):
+      producers   - companies with a US manufacturing site on record; every site whose company
+                    is withheld counts as its own producer, since it may be a different company
+      sole        - True when exactly one producer is on record (shown as a red flag)
+      sig         - manufacturing sites that reported 1 million lb or more in the latest year or
+                    withheld their volume (every site counts for chemicals under 1 million lb)
+      topState    - the state with most of those sites, and its share; gulfShare = TX, LA, MS, AL
+      trend       - national volume, first vs latest year: up, flat (ranges overlap) or down
+      withheld    - manufacturing sites that withheld their volume or identity"""
     latest = years[-1]
     mfg = [s for s in sites if is_mfg(s["act"])]
+    named = {s["co"].upper() for s in mfg if not s["co"].startswith("Company withheld")}
+    producers = len(named) + sum(1 for s in mfg if s["co"].startswith("Company withheld"))
     nat_now = nat_bounds(ch["nat"].get(latest))
     small = nat_now is not None and nat_now[1] <= 1_000_000
     sig = mfg if small else [s for s in mfg if s["pv"].get(latest) in BIG_BANDS]
-    n = len(sig)
     known_act = [s for s in sites if s["act"] in ("Manufacture", "Import", "Manufacture + import")]
     imp_share = sum(1 for s in known_act if s["act"] == "Import") / len(known_act) if known_act else None
     states = [s["st"] for s in sig if s["st"]]
@@ -264,19 +264,11 @@ def scorecard(ch, sites, years):
             trend = "up"
         else:
             trend = "flat"
-    if n == 0:
-        sc = {"label": "High", "points": None, "parts": None}
-    else:
-        sup = 1 if n >= 6 else 2 if n >= 3 else 3
-        geo = 2 if top_share is None else 1 if top_share < 0.4 else 2 if top_share < 0.7 else 3
-        trd = 3 if trend == "down" else 1 if trend in ("up", "flat") else 2
-        single = 2 if n == 1 else 0
-        pts = sup + geo + trd + single
-        sc = {"label": "High" if pts >= 8 else "Medium" if pts >= 6 else "Low", "points": pts,
-              "parts": {"suppliers": sup, "geography": geo, "trend": trd, "single": single}}
-    sc.update({
+    return {
         "mfg": len(mfg),
-        "sig": n,
+        "producers": producers,
+        "sole": producers == 1,
+        "sig": len(sig),
         "topState": top_state,
         "topShare": round(top_share, 2) if top_share is not None else None,
         "gulfShare": round(gulf_share, 2) if gulf_share is not None else None,
@@ -284,9 +276,7 @@ def scorecard(ch, sites, years):
         "trend": trend,
         "trendYears": [years[0], latest],
         "withheld": withheld,
-        "confidence": "Low" if not mfg or withheld / len(mfg) > 0.6 else "Medium" if withheld / len(mfg) > 0.3 else "High",
-    })
-    return sc
+    }
 
 
 def main():
@@ -388,12 +378,6 @@ def main():
                     if nv:
                         ch["nat"][y] = nv
 
-    ratings = {}
-    if RATINGS.exists():
-        rd = json.loads(RATINGS.read_text(encoding="utf-8"))
-        for r in rd.get("ratings", []):
-            ratings[cas_key(r["cas"])] = {"rating": r["rating"], "material": r["material"], "source": rd.get("source", "")}
-
     aliases = {}
     if ALIASES.exists():
         for al in json.loads(ALIASES.read_text(encoding="utf-8")).get("aliases", []):
@@ -409,11 +393,9 @@ def main():
         sites = sorted(ch["sites"].values(), key=lambda s: (not is_mfg(s["act"]), s["site"].startswith("Site withheld"), s["st"], s["city"], s["co"].lower()))
         mfg = sum(1 for s in sites if is_mfg(s["act"]))
         sh = shard_of(key)
-        sc = scorecard(ch, sites, years)
-        if key in ratings:
-            sc["model"] = ratings[key]
-        shards[sh][key] = {"name": ch["name"], "idType": ch["idType"], "nat": ch["nat"], "sites": sites, "score": sc}
-        index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, []), sc["label"][0]])
+        facts = supply_facts(ch, sites, years)
+        shards[sh][key] = {"name": ch["name"], "idType": ch["idType"], "nat": ch["nat"], "sites": sites, "facts": facts}
+        index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, []), 1 if facts["sole"] else 0])
     for i, sh in enumerate(shards):
         (OUT / "s" / f"{i:02d}.json").write_text(json.dumps(sh, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     meta = {
