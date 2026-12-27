@@ -40,7 +40,7 @@
         <p class="eyebrow">Made in America Chemicals · Free beta</p>
         <h1>Who makes your raw material in the US?</h1>
         <p class="cl-lede">Enter a CAS number or chemical name. You'll see every US site that reported it to EPA, where the plant is, and how much it reported making.</p>
-        <p class="cl-for">Built for coatings, adhesives and personal care formulators who need a second source without a $50K data subscription.</p>
+        <p class="cl-for">Built for coatings, adhesives and personal care formulators who need a second source without a $50K data subscription. <a href="#alerts">Get a free supply report</a> for the raw materials you buy.</p>
       </section>
 
       <section id="lookup" class="cl-search" aria-label="Chemical lookup">
@@ -59,18 +59,14 @@
       <section id="result" class="cl-result" hidden aria-live="polite"></section>
 
       <section id="alerts" class="cl-cta" aria-labelledby="cta-h">
-        <h2 id="cta-h">Get monthly alerts when your chemicals' supply status changes — free beta.</h2>
-        <p>Tell us which raw materials you buy. We'll email you when a US source is added, drops off, or changes its reported volume.</p>
-        <!-- TODO(Doug): choose where sign-ups go (beehiiv, Tally or other) and set data-endpoint.
-             Until then this form sends nothing anywhere; it only shows a note. -->
-        <form id="alerts-form" class="cl-ctaform" data-endpoint="" novalidate>
-          <label for="alert-email" class="sr-only">Work email</label>
-          <input id="alert-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
-          <input id="alert-cas" name="cas" type="hidden" value="">
-          <button type="submit">Join the free beta</button>
-        </form>
-        <p id="alerts-msg" class="cl-help" role="status" aria-live="polite"></p>
-        <p class="cl-small">Free. One email a month. Unsubscribe anytime.</p>
+        <p class="eyebrow">Free report</p>
+        <h2 id="cta-h">Get a free US supply report for your raw materials</h2>
+        <p>Tell us what you buy. We'll email you who makes it in the US, where the plants are and how much they report to EPA.</p>
+        <p class="cl-cta-sub"><strong>Plus:</strong> get monthly alerts when your chemicals' supply status changes — free beta.</p>
+        <div class="cl-tally">
+          <iframe id="tally-form" data-tally-src="https://tally.so/embed/BEByPK?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1&amp;utm_source=lookup" loading="lazy" width="100%" height="620" frameborder="0" marginheight="0" marginwidth="0" title="Free US Chemical Supply Report sign-up"></iframe>
+        </div>
+        <p class="cl-small">Form not showing? <a href="https://tally.so/r/BEByPK?utm_source=lookup" target="_blank" rel="noopener noreferrer">Open the sign-up form</a>.</p>
       </section>
 
       <section class="cl-about" aria-labelledby="about-h">
@@ -93,6 +89,7 @@
     <p>&copy; 2026 Tomich LLC · <a href="mailto:doug@tomich.co">Contact</a></p>
   </footer>
 
+  <script src="https://tally.so/widgets/embed.js" async></script>
   <script src="/app.js" defer></script>
 </body>
 </html>

@@ -48,13 +48,7 @@
 .cl .cl-muted,.cl .cl-yr{color:var(--muted);font-weight:400}
 .cl .cl-toggle{font-size:.92rem}
 .cl .cl-small{font-size:.85rem;color:var(--muted)}
-.cl .cl-cta{margin-top:2rem;padding:1.8rem 1.5rem;border-radius:14px;background:#1a1a2e;color:#fff}
-.cl .cl-cta h2{color:#fff}
-.cl .cl-cta p{color:#d7dbe3}
-.cl .cl-cta a{color:#9ec1ff}
-.cl .cl-ctaform{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
-.cl .cl-ctaform input[type=email]{flex:1 1 260px;padding:.8rem 1rem;border:0;border-radius:10px;background:#fff;color:var(--ink)}
-.cl .cl-cta .cl-help{color:#d7dbe3}
+.cl .cl-cta{margin-top:2rem;padding:1.8rem 1.5rem;border-radius:14px;background:var(--mint);border:1px solid #bfdbfe}
 .cl .cl-about{padding:2rem 0 3rem}
 .cl .cl-about ul{padding-left:1.3rem}
 .cl .cl-about li{margin:.4rem 0}
@@ -69,3 +63,6 @@ body.cl-page main{padding:0 1.25rem}
 .cl-beta{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#2563eb;border:1px solid #bfdbfe;border-radius:999px;padding:.2rem .6rem}
 .cl-foot{max-width:980px;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid #e5e7eb;font-size:.85rem;color:#566070}
 .cl-foot a{color:#566070}
+.cl .cl-cta-sub{margin:.4rem 0 1rem}
+.cl .cl-tally{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
+.cl .cl-tally iframe{display:block;border:0}
