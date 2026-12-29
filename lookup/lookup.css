@@ -180,3 +180,10 @@ body.cl-page main{padding:0 1.25rem}
   .cl-top,.cl-src,.cl .cl-cta,.cl .cl-search{display:none}
   body.cl-page{background:#fff}
 }
+
+/* Demo link (header) + demo button (hero) */
+.cl-top-demo{margin-left:auto;color:#9cc3ef;text-decoration:none;font-weight:600;font-size:.95rem}
+.cl-top-demo:hover{color:#fff}
+.cl .cl-hero-cta{margin:1rem 0 0}
+.cl .cl-demo-btn{display:inline-block;padding:.7rem 1.4rem;border-radius:3px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+.cl .cl-demo-btn:hover{background:var(--blue2)}

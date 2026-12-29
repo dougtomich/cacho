@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coatings Supply Chain Analytics â Demo</title>
+<title>Coatings Supply Chain Analytics — Demo</title>
 <meta name="description" content="Interactive demo: AI-assisted raw-material supply-risk monitoring for specialty coatings formulators.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
@@ -83,21 +83,21 @@
 </head>
 <body>
 <div class="demobar">
-  <div><b>Live demo</b> â sample data. This is what we'd build on <i>your</i> raw materials and customers, free, before you commit a dollar.</div>
+  <div><b>Live demo</b> — sample data. This is what we'd build on <i>your</i> raw materials and customers, free, before you commit a dollar.</div>
   <div><a href="https://tally.so/r/laRPMv" target="_blank" rel="noopener">Interested? Get in touch &rarr;</a></div>
 </div>
 <div class="topbar">
-  <div class="logo">Ä±Ä±</div>
-  <div class="crumbs">Specialty Coatings Operations &nbsp;âº&nbsp; <b>Supply Chain Analytics</b></div>
+  <div class="logo">ıı</div>
+  <div class="crumbs">Specialty Coatings Operations &nbsp;›&nbsp; <b>Supply Chain Analytics</b></div>
   <div class="spacer"></div>
-  <div class="refresh" id="refreshLabel">Last refreshed: â</div>
+  <div class="refresh" id="refreshLabel">Last refreshed: —</div>
 </div>
 
 <div class="wrap">
   <div class="titlebar">
     <div>
       <h1 id="pageTitle">Inventory Health, Days-on-Hand &amp; Stockout Risk</h1>
-      <div class="sub" id="pageSub">Specialty coatings manufacturing Â· Working capital &amp; stockout-risk monitor Â· Sample data</div>
+      <div class="sub" id="pageSub">Specialty coatings manufacturing · Working capital &amp; stockout-risk monitor · Sample data</div>
     </div>
   </div>
 
@@ -115,7 +115,7 @@
         <option value="All">All statuses</option>
         <option>Critical</option><option>Watch</option><option>Optimal</option><option>Excess</option>
       </select></div>
-    <div class="assumptions" id="assumptionsBox"><b>Assumptions:</b> DOH basis forward usage Â· Min safe = lead time + 7-day QC/service buffer Â· Single-source flags no qualified backup</div>
+    <div class="assumptions" id="assumptionsBox"><b>Assumptions:</b> DOH basis forward usage · Min safe = lead time + 7-day QC/service buffer · Single-source flags no qualified backup</div>
   </div>
 
   <div class="page active" id="page-inventory">
@@ -185,7 +185,7 @@
         </div>
       </div>
       <div class="panel">
-        <h3>Customer Â· SKU Â· Raw Material Map</h3>
+        <h3>Customer · SKU · Raw Material Map</h3>
         <div class="psub">Which customers lose revenue if a specific raw goes down</div>
         <div style="max-height:340px;overflow:auto;">
           <table id="demTable">
@@ -215,7 +215,7 @@
           <table id="disTable">
             <thead><tr>
               <th>Material</th><th>Root Cause</th><th>Horizon</th>
-              <th class="num">$/mo at Risk</th><th>Action Â· Owner</th><th>ETA</th>
+              <th class="num">$/mo at Risk</th><th>Action · Owner</th><th>ETA</th>
             </tr></thead>
             <tbody></tbody>
           </table>
@@ -226,10 +226,10 @@
 </div>
 
 <div class="tabs">
-  <div class="tab active" data-page="inventory" data-title="Inventory Health, Days-on-Hand &amp; Stockout Risk" data-sub="Specialty coatings manufacturing Â· Working capital &amp; stockout-risk monitor Â· Sample data">Inventory &amp; Stockout Risk</div>
-  <div class="tab" data-page="supplier" data-title="Supplier Lead-Time Performance &amp; Dual-Source" data-sub="Supplier lead-time drift and single-source chokepoints Â· Sample data">Supplier Lead-Time</div>
-  <div class="tab" data-page="demand" data-title="Raw Material Demand &amp; Customer Exposure" data-sub="Customer revenue exposure linked to raw-material supply risk Â· Sample data">Demand &amp; Exposure</div>
-  <div class="tab" data-page="disruption" data-title="Supply Disruption &amp; De-Risking Action Log" data-sub="Active disruptions, revenue at risk, and de-risking actions Â· Sample data">Disruption Log</div>
+  <div class="tab active" data-page="inventory" data-title="Inventory Health, Days-on-Hand &amp; Stockout Risk" data-sub="Specialty coatings manufacturing · Working capital &amp; stockout-risk monitor · Sample data">Inventory &amp; Stockout Risk</div>
+  <div class="tab" data-page="supplier" data-title="Supplier Lead-Time Performance &amp; Dual-Source" data-sub="Supplier lead-time drift and single-source chokepoints · Sample data">Supplier Lead-Time</div>
+  <div class="tab" data-page="demand" data-title="Raw Material Demand &amp; Customer Exposure" data-sub="Customer revenue exposure linked to raw-material supply risk · Sample data">Demand &amp; Exposure</div>
+  <div class="tab" data-page="disruption" data-title="Supply Disruption &amp; De-Risking Action Log" data-sub="Active disruptions, revenue at risk, and de-risking actions · Sample data">Disruption Log</div>
 </div>
 
 <script>
