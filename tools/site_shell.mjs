@@ -1,7 +1,9 @@
 // Shared page shell (fonts, header, source strip, footer) for every page on cacho55.com.
 // build_pages.mjs uses it for the static pages and also writes it into the lookup home page and the
 // report page after they are copied into dist, so the whole site keeps one look.
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+const FONTS = '<link rel="icon" type="image/svg+xml" href="/favicon.svg">' +
+  '<meta property="og:image" content="https://cacho55.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cacho55.com/og.png">' +
+  '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
   '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
 const MARK = '<svg class="cl-mark" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="21" rx="2" fill="none" stroke="#6fa8e6"/>' +

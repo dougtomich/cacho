@@ -217,7 +217,12 @@ HTML = f"""<!DOCTYPE html>
 <meta property="og:title" content="US chemical &amp; pesticide plant map, by state">
 <meta property="og:description" content="Where US chemical and pesticide production sites are, by state and company. Free, from public EPA data.">
 <meta property="og:url" content="https://cacho55.com/map/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cacho55.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cacho55.com/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lookup.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLYPCP9PD"></script>
