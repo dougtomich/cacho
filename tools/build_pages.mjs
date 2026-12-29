@@ -312,7 +312,7 @@ azIndex('companies', [...coPages].map(([s, co]) => [coName(co.name), `/company/$
 
 // ---------- sitemap, robots, llms.txt ----------
 const today = new Date().toISOString().slice(0, 10);
-const top = [[`${SITE}/`, '1.0'], [`${SITE}/report/`, '0.9']];
+const top = [[`${SITE}/`, '1.0'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9']];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${top.concat(urls).map(([u, p]) => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}
@@ -348,7 +348,7 @@ Sitemap: ${SITE}/sitemap.xml
 const soleCount = chems.filter(c => c.sole).length;
 fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Made in America Chemicals
 
-> Free lookup of who makes a chemical in the United States: every US site that reported it to EPA's Chemical Data Reporting (CDR), the plant's city and state, its reported production volume band, and EPA-registered pesticide and biocide products and registrants. Run by Tomich LLC. Plain facts from public EPA data; no risk ratings.
+> Free lookup of who makes a chemical in the United States: every US site that reported it to EPA's Chemical Data Reporting (CDR), the plant's city and state, its reported production volume band, and EPA-registered pesticide and biocide products and registrants. Run by Tomich LLC. Plain facts from public EPA data; no risk ratings. A US plant map (/map/) shows chemical manufacturing sites and pesticide-producing plants by state.
 
 Data: US EPA Chemical Data Reporting, ${META.cycle} cycle (published ${META.published}; production years ${META.years[0]} to ${META.latestYear}), ${chems.length.toLocaleString('en-US')} chemicals, ${chems.filter(c => c.mfg > 0).length.toLocaleString('en-US')} with at least one US manufacturing site and ${soleCount.toLocaleString('en-US')} with a single US producer on record ("sole US source"). EPA pesticide product registrations (PPIS)${pest && pest.epaDate ? `, downloaded ${pest.epaDate}` : ''}, refreshed monthly: ${pest ? Object.keys(pest.cas).length.toLocaleString('en-US') : 0} active ingredients and ${pest ? pest.registrants.length.toLocaleString('en-US') : 0} registrants.
 
@@ -357,6 +357,8 @@ How to read it: "Sole US source" means only one company reported making the chem
 ## Pages
 
 - [Lookup](${SITE}/): search by CAS number, chemical name, trade name or company
+- [US plant map](${SITE}/map/): chemical manufacturing sites (EPA CDR) and pesticide-producing plants by US state, with the top companies in each state
+- [Interactive supply-risk demo](${SITE}/demo/): sample dashboard of inventory, lead-time, customer exposure and disruptions
 - [Free US Chemical Supply Report](${SITE}/report/): sole-source and thin-supply raw materials for coatings, adhesives, personal care, and biocides
 - [All chemicals A to Z](${SITE}/chemicals/): one page per chemical at ${SITE}/chemical/<CAS number>/
 - [All companies A to Z](${SITE}/companies/): one page per company at ${SITE}/company/<name>/
