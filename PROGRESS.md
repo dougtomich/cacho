@@ -475,6 +475,13 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   for "linear alkylbenzene" and "n-tridecane" (80 checks).
 - Excel export: 589 rows.
 
+### Run 29 (2026-12-31, 21:25 UTC): Shell and Formosa batch 2
+- Shell (+1, 29 rows): polyethylene (HDPE and LLDPE) at Shell Polymers Monaca PA, from its page
+  (needs a browser to render).
+- Formosa (+2, 14 rows): hydrochloric acid and bleach at Point Comfort. Its chlor-alkali page lists
+  them without a plant; its operations page names chlor-alkali only at Point Comfort (plantNote).
+- Excel export: 592 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

@@ -623,6 +623,30 @@
    "hs": "",
    "year": "2026",
    "url": "https://www.shell.us/about-us/who-we-are/shell-usa-at-a-glance/projects-and-locations/shell-norco/shell-norco-manufacturing-complex.html"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "HDPE",
+    "LLDPE",
+    "High-density polyethylene",
+    "Linear low-density polyethylene"
+   ],
+   "co": "Shell",
+   "site": "Shell Polymers Monaca",
+   "city": "Monaca",
+   "region": "PA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Shell Polymers Monaca, Monaca, PA",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic resin used in film, packaging, bottles, pipe and molded goods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shell.us/business/sectors/shell-polymers.html"
   }
  ]
 }

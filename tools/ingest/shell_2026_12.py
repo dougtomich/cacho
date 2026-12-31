@@ -68,6 +68,13 @@ for plant, cass in MADE.items():
         if g:
             r["plantNote"] = GROUP[g]
         R.append(r)
+# Batch 2 (Dec 31): Shell Polymers Monaca PA. Its page (rendered in a browser) says the plant
+# supplies HDPE and LLDPE resin.
+R.append({"cas": "9002-88-4", "name": "Polyethylene", "synonyms": ["HDPE", "LLDPE", "High-density polyethylene", "Linear low-density polyethylene"],
+          "co": "Shell", "site": "Shell Polymers Monaca", "city": "Monaca", "region": "PA", "cc": "US", "act": "Manufacture",
+          "plant": "Shell Polymers Monaca, Monaca, PA", "trade": "", "cat": "Plastics and polymers",
+          "desc": "Plastic resin used in film, packaging, bottles, pipe and molded goods.", "soldIn": "", "hs": "", "year": "2026",
+          "url": "https://www.shell.us/business/sectors/shell-polymers.html"})
 src = {"source": {"id": "company-shell", "name": "Shell USA plant pages (shell.us)",
        "url": US.rstrip("/") + ".html", "license": "company-facts",
        "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",

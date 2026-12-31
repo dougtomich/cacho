@@ -268,6 +268,52 @@
    "hs": "",
    "year": "2026",
    "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "7647-01-0",
+   "name": "Hydrochloric acid",
+   "synonyms": [
+    "Muriatic acid",
+    "HCl"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Mining and metals; Oil and gas; Water treatment",
+   "desc": "Acid used in steel pickling, oil well acidizing, water treatment and food processing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/products/chlor-alkali/",
+   "plantNote": "Formosa's chlor-alkali page lists this product; its operations page names chlor-alkali only at Point Comfort."
+  },
+  {
+   "cas": "7681-52-9",
+   "name": "Sodium hypochlorite",
+   "synonyms": [
+    "Bleach",
+    "Industrial bleach"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Water treatment; Cleaning and home care",
+   "desc": "Disinfectant used to treat drinking water, pools and wastewater, and in cleaners.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/products/chlor-alkali/",
+   "plantNote": "Formosa's chlor-alkali page lists this product; its operations page names chlor-alkali only at Point Comfort."
   }
  ]
 }
