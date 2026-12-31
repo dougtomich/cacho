@@ -1,0 +1,77 @@
+{
+ "source": {
+  "id": "company-westlake",
+  "name": "Westlake chlorine and chlor-alkali page (westlake.com)",
+  "url": "https://westlake.com/chlorovinyls/chlorinechlor-alkali",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Chlorine at Geismar and Calvert City; muriatic acid at Lake Charles."
+ },
+ "records": [
+  {
+   "cas": "7782-50-5",
+   "name": "Chlorine",
+   "synonyms": [
+    "Cl2"
+   ],
+   "co": "Westlake",
+   "site": "Westlake Geismar Plant",
+   "city": "Geismar",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Westlake Geismar Plant, Geismar, LA",
+   "trade": "",
+   "cat": "Chemical intermediates; Water treatment",
+   "desc": "Basic chemical used to make PVC, solvents and water disinfectants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://westlake.com/chlorovinyls/chlorinechlor-alkali"
+  },
+  {
+   "cas": "7782-50-5",
+   "name": "Chlorine",
+   "synonyms": [
+    "Cl2"
+   ],
+   "co": "Westlake",
+   "site": "Westlake Calvert City Plant",
+   "city": "Calvert City",
+   "region": "KY",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Westlake Calvert City Plant, Calvert City, KY",
+   "trade": "",
+   "cat": "Chemical intermediates; Water treatment",
+   "desc": "Basic chemical used to make PVC, solvents and water disinfectants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://westlake.com/chlorovinyls/chlorinechlor-alkali"
+  },
+  {
+   "cas": "7647-01-0",
+   "name": "Hydrochloric acid",
+   "synonyms": [
+    "Muriatic acid",
+    "HCl"
+   ],
+   "co": "Westlake",
+   "site": "Westlake Lake Charles Complex",
+   "city": "Lake Charles",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Westlake Lake Charles Complex, Lake Charles, LA",
+   "trade": "",
+   "cat": "Mining and metals; Oil and gas; Water treatment",
+   "desc": "Acid used in steel pickling, oil well acidizing, water treatment and food processing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://westlake.com/chlorovinyls/chlorinechlor-alkali"
+  }
+ ]
+}

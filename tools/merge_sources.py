@@ -110,6 +110,9 @@ CDR_PARENTS = {
     "Arkema": ["ARKEMA"],
     "Gulf Coast Growth Ventures": ["GULF COAST GROWTH"],
     "INVISTA": ["KOCH", "INVISTA"],
+    "Formosa Plastics": ["FORMOSA"],
+    "Westlake": ["WESTLAKE CORP", "WESTLAKE CHEMICAL"],
+    "OQ Chemicals": ["OQ CHEM"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 

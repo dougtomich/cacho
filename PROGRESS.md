@@ -377,6 +377,22 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - All rows have a plant; EPA CDR confirms all but GCGV polyethylene. Search checks 60 -> 64.
   Excel export: 416 rows, 20 companies.
 
+### Run 20 (2026-12-31, 19:30 UTC): Formosa, Westlake, OQ Chemicals (ranks 31-60)
+- `data/gulf-top-producers.*` re-run with `--top 60`.
+- Formosa Plastics (`company-formosa.json`, 12 rows), from fpcusa.com Our Operations: Point Comfort
+  TX (VCM, PVC, ethylene, propylene, polyethylene, polypropylene, chlorine, caustic soda, EDC,
+  ethylene glycol), Baton Rouge LA (PVC, VCM).
+- Westlake (`company-westlake.json`, 3 rows): chlorine at Geismar LA and Calvert City KY,
+  muriatic acid at Lake Charles LA (westlake.com chlor-alkali page). Its Dec 2025 release says the
+  Lake Charles VCM plant, one chlor-alkali unit and the styrene plant stopped, so none are listed.
+- OQ Chemicals (`company-oq.json`, 13 rows): Bay City TX aldehydes, alcohols, carboxylic acids and
+  acetate esters (June 2024 release), mapped to OQ's own CDR CAS numbers there.
+- Skipped for now: Olin and Shin-Etsu (Freeport rows already in), RPM and Solvchem (blenders),
+  Goodyear (chemical business sold to Gemspring Capital in 2025, no product list), Covestro
+  (US sites page names no products), ANGUS (no page of its own found), Calumet (refiner).
+- Held: Halliburton (rank 59), same reason as Ecolab and Baker Hughes.
+- Search checks 64 -> 68. Excel export: 444 rows, 23 companies.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -411,8 +427,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 ## Next (in order)
 
 000. **TX/LA list next (Doug, Dec 31; his five companies done in runs 9-13)**: work down
-    `data/gulf-top-producers.md`; ranks 6-30 done, skipped or held (runs 14-19); next re-run
-    `tools/rank_gulf_producers.py` for ranks 31-60 and keep going, chemical makers first., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
+    `data/gulf-top-producers.md`; ranks 6-38 done, skipped or held (runs 14-20); next ranks 39-60
+    (Topsoe, Verdant, Lamberti, W R Grace, Pergan, ENEOS, Pilot, Galata, OQ done, Covestro...)., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
     remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport

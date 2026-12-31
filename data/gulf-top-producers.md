@@ -38,6 +38,36 @@ volumes (counted as zero here), which is why refiners lead the volume list.
 | 28 | GULF COAST GROWTH VENTURES LLC | 31 | 1 | 0 | 31 | TX |
 | 29 | BAKER HUGHES HOLDINGS LLC | 29 | 3 | 21 | 0 | LA, TX |
 | 30 | CALUMET SPECIALTY PRODUCTS PARTNERS LP | 28 | 2 | 14,002 | 0 | LA, TX |
+| 31 | OLIN CORP | 27 | 3 | 0 | 37 | LA, TX |
+| 32 | RPM INTERNATIONAL INC | 27 | 2 | 23 | 0 | TX |
+| 33 | SOLVCHEM INC | 25 | 1 | 651 | 0 | TX |
+| 34 | THE GOODYEAR TIRE & RUBBER CO | 25 | 2 | 1,607 | 0 | TX |
+| 35 | WESTLAKE CORP | 25 | 7 | 0 | 38 | LA, TX |
+| 36 | CALUMET INC | 23 | 2 | 6,022 | 0 | LA |
+| 37 | SHIN-ETSU CHEMICAL CO LTD | 23 | 1 | 6,716 | 0 | LA |
+| 38 | FORMOSA PLASTICS CORP | 22 | 2 | 13,316 | 0 | LA, TX |
+| 39 | ANGUS CHEMICAL CO | 21 | 1 | 771 | 0 | LA |
+| 40 | TOPSOE HTAS | 20 | 1 | 63 | 0 | TX |
+| 41 | VERDANT SPECIALTY SOLUTIONS US LLC | 20 | 2 | 0 | 22 | TX |
+| 42 | LAMBERTI SPA | 19 | 2 | 0 | 18 | TX |
+| 43 | W R GRACE & CO | 19 | 3 | 0 | 19 | LA |
+| 44 | WILBUR-ELLIS CO LLC | 19 | 4 | 67 | 0 | LA, TX |
+| 45 | PERGAN MARSHALL LLC | 18 | 1 | 0 | 18 | TX |
+| 46 | BERKSHIRE HATHAWAY INC | 17 | 1 | 0 | 17 | LA |
+| 47 | DIXIE HOLDINGS INC | 17 | 1 | 166 | 0 | TX |
+| 48 | ENEOS HOLDINGS | 17 | 1 | 176 | 0 | TX |
+| 49 | PILOT CHEMICAL CORP | 17 | 2 | 0 | 17 | TX |
+| 50 | GALATA CHEMICALS LLC | 16 | 1 | 0 | 15 | LA |
+| 51 | LONE STAR SPECIALTY PRODUCTS LLC | 16 | 1 | 152 | 0 | TX |
+| 52 | MACDERMID INC | 16 | 1 | 9 | 0 | TX |
+| 53 | OQ CHEMICALS CORP | 16 | 2 | 0 | 16 | TX |
+| 54 | COVESTRO AG | 15 | 1 | 0 | 15 | TX |
+| 55 | HEMPEL (USA) INC | 15 | 2 | 19 | 0 | TX |
+| 56 | COMPLEX CHEMICAL CO INC | 14 | 2 | 105 | 0 | LA |
+| 57 | MINERALS TECHNOLOGIES INC | 14 | 1 | 8 | 0 | LA |
+| 58 | SAUDI ARABIAN OIL CO | 14 | 1 | 40 | 0 | TX |
+| 59 | HALLIBURTON ENERGY SERVICES INC | 13 | 2 | 3 | 0 | TX |
+| 60 | VEOLIA ENVIRONNEMENT SA | 13 | 2 | 0 | 13 | TX |
 
 ## By reported volume (band midpoints)
 
@@ -73,3 +103,33 @@ volumes (counted as zero here), which is why refiners lead the volume list.
 | 28 | MESSER NORTH AMERICA INC | 4 | 3 | 2,806 | 0 | TX |
 | 29 | ALAMO CEMENT CO | 4 | 1 | 2,650 | 0 | TX |
 | 30 | BUZZI SPA | 4 | 1 | 2,650 | 0 | TX |
+| 31 | CEMEX SAB DE CV | 4 | 1 | 2,650 | 0 | TX |
+| 32 | HARTREE PARTNERS LP | 4 | 1 | 2,650 | 0 | TX |
+| 33 | HOLCIM LTD | 4 | 1 | 2,650 | 0 | TX |
+| 34 | SMURFIT WESTROCK PUBLIC LTD CO | 9 | 2 | 2,287 | 0 | LA, TX |
+| 35 | PETROMAX REFINING CO LLC | 5 | 1 | 2,275 | 0 | TX |
+| 36 | THE WILLIAMS COS | 5 | 2 | 2,206 | 0 | LA, TX |
+| 37 | EAGLE MATERIALS INC | 5 | 1 | 2,201 | 0 | TX |
+| 38 | PASADENA COMMODITIES INTERNATIONAL LLC | 6 | 1 | 2,181 | 0 | TX |
+| 39 | VISTRA CORP | 1 | 3 | 2,100 | 0 | TX |
+| 40 | INCITEC PIVOT LTD | 2 | 1 | 2,000 | 0 | LA |
+| 41 | HEP JAVELINA CO LLC | 7 | 1 | 1,950 | 0 | TX |
+| 42 | NUCOR CORP | 5 | 3 | 1,796 | 0 | LA, TX |
+| 43 | GERDAU SA | 4 | 1 | 1,725 | 0 | TX |
+| 44 | ZACHRY CONSTRUCTION & MATERIALS INC | 4 | 1 | 1,725 | 0 | TX |
+| 45 | CCC PARENT LLC | 6 | 1 | 1,690 | 0 | LA |
+| 46 | OPTIMUS STEEL LLC | 4 | 1 | 1,610 | 0 | TX |
+| 47 | THE GOODYEAR TIRE & RUBBER CO | 25 | 2 | 1,607 | 0 | TX |
+| 48 | CPS ENERGY | 2 | 1 | 1,550 | 0 | TX |
+| 49 | PLAINS ALL AMERICAN PIPELINE L P | 2 | 1 | 1,550 | 0 | TX |
+| 50 | PACKAGING CORP OF AMERICA | 6 | 1 | 1,260 | 0 | LA |
+| 51 | GRAFTECH INTERNATIONAL LTD | 6 | 1 | 1,191 | 0 | TX |
+| 52 | GRAPHIC PACKAGING HOLDING CO | 5 | 1 | 1,186 | 0 | LA |
+| 53 | WHITE ENERGY HOLDING CO LLC | 2 | 2 | 1,160 | 0 | TX |
+| 54 | XCEL ENERGY | 2 | 4 | 1,116 | 0 | TX |
+| 55 | AUSTIN WHITE LIME | 2 | 1 | 1,100 | 0 | TX |
+| 56 | KOCH INC | 35 | 8 | 1,043 | 43 | LA, TX |
+| 57 | BASF SE | 109 | 9 | 1,001 | 116 | LA, TX |
+| 58 | METHANEX CORP | 1 | 1 | 1,000 | 0 | LA |
+| 59 | USALCO LLC | 7 | 7 | 993 | 0 | LA, TX |
+| 60 | ANGUS CHEMICAL CO | 21 | 1 | 771 | 0 | LA |

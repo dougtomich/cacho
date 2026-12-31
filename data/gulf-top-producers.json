@@ -541,6 +541,455 @@
     "CALUMET PENRECO, Dickinson, TX",
     "CALUMET SHREVEPORT REFINING, LLC, Shreveport, LA"
    ]
+  },
+  {
+   "rank": 31,
+   "company": "OLIN CORP",
+   "estLb": 0,
+   "chemicals": 27,
+   "sites": 3,
+   "withheldVolumes": 37,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "BLUE CUBE OPERATIONS LLC - PLAQUEMINE SITE, Plaquemine, LA",
+    "OLIN BLUE CUBE, FREEPORT, TX, Freeport, TX",
+    "PIONEER AMERICAS LLC (DBA OLIN CHLOR ALKALI PRODUCTS), ST. Gabriel, LA"
+   ]
+  },
+  {
+   "rank": 32,
+   "company": "RPM INTERNATIONAL INC",
+   "estLb": 23262500,
+   "chemicals": 27,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "THE EUCLID CHEMICAL COMPANY, Denton, TX",
+    "TREMCO CPG MANUFACTURING, Corsicana, TX"
+   ]
+  },
+  {
+   "rank": 33,
+   "company": "SOLVCHEM INC",
+   "estLb": 650825000,
+   "chemicals": 25,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "SOLVENTS & CHEMICALS, Pearland, TX"
+   ]
+  },
+  {
+   "rank": 34,
+   "company": "THE GOODYEAR TIRE & RUBBER CO",
+   "estLb": 1606712500,
+   "chemicals": 25,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "GOODYEAR BEAUMONT CHEMICAL PLANT, Beaumont, TX",
+    "THE GOODYEAR TIRE & RUBBER CO BAYPORT CHEMICAL PLANT, Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 35,
+   "company": "WESTLAKE CORP",
+   "estLb": 0,
+   "chemicals": 25,
+   "sites": 7,
+   "withheldVolumes": 38,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "WESTLAKE CHEMICALS & VINYLS LLC, Plaquemine, LA",
+    "WESTLAKE CHEMICALS & VINYLS LLC, Westlake, LA",
+    "WESTLAKE EPOXY - DEER PARK, Deer Park, TX",
+    "WESTLAKE PETROCHEMICALS LLC, Sulphur, LA",
+    "WESTLAKE STYRENE LLC, Sulphur, LA",
+    "WESTLAKE US 2 LLC, Westlake, LA",
+    "WESTLAKE VINYLS COMPANY, LP, Geismar, LA"
+   ]
+  },
+  {
+   "rank": 36,
+   "company": "CALUMET INC",
+   "estLb": 6022150000,
+   "chemicals": 23,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "CALUMET LUBRICANTS CO LP CALUMET COTTON VALLEY, Cotton Valley, LA",
+    "CALUMET LUBRICANTS CO LP, Princeton, LA"
+   ]
+  },
+  {
+   "rank": 37,
+   "company": "SHIN-ETSU CHEMICAL CO LTD",
+   "estLb": 6716200000,
+   "chemicals": 23,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "SHINTECH PLAQUEMINE PLANT, Plaquemine, LA"
+   ]
+  },
+  {
+   "rank": 38,
+   "company": "FORMOSA PLASTICS CORP",
+   "estLb": 13316062500,
+   "chemicals": 22,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "FORMOSA PLASTICS CORP LOUISIANA, Baton Rouge, LA",
+    "FORMOSA PLASTICS CORP TEXAS, Point Comfort, TX"
+   ]
+  },
+  {
+   "rank": 39,
+   "company": "ANGUS CHEMICAL CO",
+   "estLb": 771325000,
+   "chemicals": 21,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "ANGUS CHEMICAL, Sterlington, LA"
+   ]
+  },
+  {
+   "rank": 40,
+   "company": "TOPSOE HTAS",
+   "estLb": 63150000,
+   "chemicals": 20,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "HALDOR TOPSOE INC, Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 41,
+   "company": "VERDANT SPECIALTY SOLUTIONS US LLC",
+   "estLb": 0,
+   "chemicals": 20,
+   "sites": 2,
+   "withheldVolumes": 22,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "VERDANT SPECIALTY SOLUTIONS, Liberty, TX",
+    "VERDANT SPECIALTY SOLUTIONS, Palestine, TX"
+   ]
+  },
+  {
+   "rank": 42,
+   "company": "LAMBERTI SPA",
+   "estLb": 62500,
+   "chemicals": 19,
+   "sites": 2,
+   "withheldVolumes": 18,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "LAMBERTI USA CONROE PLANT 8910, Conroe, TX",
+    "LAMBERTI USA INC - WHARTON CHEMICAL COMPLEX, Hungerford, TX"
+   ]
+  },
+  {
+   "rank": 43,
+   "company": "W R GRACE & CO",
+   "estLb": 0,
+   "chemicals": 19,
+   "sites": 3,
+   "withheldVolumes": 19,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "GRACE DAVISON CATALYSTS PLANT, Sulphur, LA",
+    "SUPER HIGH ACTIVITY CATALYST (SHAC) PLANT, Norco, LA",
+    "W R GRACE & CO - BATON ROUGE FACILITY, Baton Rouge, LA"
+   ]
+  },
+  {
+   "rank": 44,
+   "company": "WILBUR-ELLIS CO LLC",
+   "estLb": 67300000,
+   "chemicals": 19,
+   "sites": 4,
+   "withheldVolumes": 0,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "NACHURS ALPINE SOLUTIONS, Saint Gabriel, LA",
+    "WILBUR ELLIS COMPANY, Rio Hondo, TX",
+    "WILBUR ELLIS DEVINE, Devine, TX",
+    "WILBUR-ELLIS COMPANY LLC, Dalhart, TX"
+   ]
+  },
+  {
+   "rank": 45,
+   "company": "PERGAN MARSHALL LLC",
+   "estLb": 0,
+   "chemicals": 18,
+   "sites": 1,
+   "withheldVolumes": 18,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "PERGAN MARSHALL LLC, Marshall, TX"
+   ]
+  },
+  {
+   "rank": 46,
+   "company": "BERKSHIRE HATHAWAY INC",
+   "estLb": 0,
+   "chemicals": 17,
+   "sites": 1,
+   "withheldVolumes": 17,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "PROCTER & GAMBLE MANUFACTURING CO ALEXANDRIA PLANT, Pineville, LA"
+   ]
+  },
+  {
+   "rank": 47,
+   "company": "DIXIE HOLDINGS INC",
+   "estLb": 165937500,
+   "chemicals": 17,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "DIXIE CHEMICAL BAYPORT FACILITY, Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 48,
+   "company": "ENEOS HOLDINGS",
+   "estLb": 175675000,
+   "chemicals": 17,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "NIPPON CHEMICAL TEXAS INC., Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 49,
+   "company": "PILOT CHEMICAL CORP",
+   "estLb": 0,
+   "chemicals": 17,
+   "sites": 2,
+   "withheldVolumes": 17,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "NEW WAVERLY PLANT, Huntsville, TX",
+    "PILOT CHEMICAL CO, Houston, TX"
+   ]
+  },
+  {
+   "rank": 50,
+   "company": "GALATA CHEMICALS LLC",
+   "estLb": 12500,
+   "chemicals": 16,
+   "sites": 1,
+   "withheldVolumes": 15,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "GALATA CHEMICALS LLC - GALATA TAFT FACIL, Hahnville, LA"
+   ]
+  },
+  {
+   "rank": 51,
+   "company": "LONE STAR SPECIALTY PRODUCTS LLC",
+   "estLb": 151562500,
+   "chemicals": 16,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "LONE STAR SPECIALTY PRODUCTS, Lone Star, TX"
+   ]
+  },
+  {
+   "rank": 52,
+   "company": "MACDERMID INC",
+   "estLb": 8875000,
+   "chemicals": 16,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "MACDERMID, Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 53,
+   "company": "OQ CHEMICALS CORP",
+   "estLb": 0,
+   "chemicals": 16,
+   "sites": 2,
+   "withheldVolumes": 16,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "OQ CHEMICALS BISHOP, Bishop, TX",
+    "OQ CHEMICALS CORP BAY CITY PLANT, Bay City, TX"
+   ]
+  },
+  {
+   "rank": 54,
+   "company": "COVESTRO AG",
+   "estLb": 0,
+   "chemicals": 15,
+   "sites": 1,
+   "withheldVolumes": 15,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "COVESTRO LLC, Baytown, TX"
+   ]
+  },
+  {
+   "rank": 55,
+   "company": "HEMPEL (USA) INC",
+   "estLb": 19487500,
+   "chemicals": 15,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "HEMPEL (USA) INC, Conroe, TX",
+    "HEMPEL (USA) INC., Dallas, TX"
+   ]
+  },
+  {
+   "rank": 56,
+   "company": "COMPLEX CHEMICAL CO INC",
+   "estLb": 104975000,
+   "chemicals": 14,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "COMPLEX CHEMICAL COMPANY, Tallulah, LA",
+    "COMPLEX CHEMICALS CO INC, Tallulah, LA"
+   ]
+  },
+  {
+   "rank": 57,
+   "company": "MINERALS TECHNOLOGIES INC",
+   "estLb": 8012500,
+   "chemicals": 14,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "MINTEQ INTERNATIONAL INC - BATON ROUGE FACILITY, Baton Rouge, LA"
+   ]
+  },
+  {
+   "rank": 58,
+   "company": "SAUDI ARABIAN OIL CO",
+   "estLb": 39562500,
+   "chemicals": 14,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "ARLANXEO, Orange, TX"
+   ]
+  },
+  {
+   "rank": 59,
+   "company": "HALLIBURTON ENERGY SERVICES INC",
+   "estLb": 3312500,
+   "chemicals": 13,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "MULTI-CHEM GROUP, LLC -BAYPORT, Pasadena, TX",
+    "MULTI-CHEM GROUP, LLC. - SONORA, Sonora, TX"
+   ]
+  },
+  {
+   "rank": 60,
+   "company": "VEOLIA ENVIRONNEMENT SA",
+   "estLb": 0,
+   "chemicals": 13,
+   "sites": 2,
+   "withheldVolumes": 13,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "VEOLIA WTS BEAUMONT PLANT, Beaumont, TX",
+    "VEOLIA WTS ORANGE, Orange, TX"
+   ]
   }
  ],
  "byVolume": [
@@ -1029,6 +1478,464 @@
    ],
    "siteList": [
     "LONE STAR INDUSTRIES INC., DBA BUZZI UNICEM USA, Maryneal, TX"
+   ]
+  },
+  {
+   "rank": 31,
+   "company": "CEMEX SAB DE CV",
+   "estLb": 2650000000,
+   "chemicals": 4,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "CEMEX CONSTRUCTION MATERIALS SOUTH LLC - BALCONES PLANT, New Braunfels, TX"
+   ]
+  },
+  {
+   "rank": 32,
+   "company": "HARTREE PARTNERS LP",
+   "estLb": 2650000000,
+   "chemicals": 4,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "HARTREE CHANNELVIEW, Channelview, TX"
+   ]
+  },
+  {
+   "rank": 33,
+   "company": "HOLCIM LTD",
+   "estLb": 2650000000,
+   "chemicals": 4,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "HOLCIM (TEXAS) LP, Midlothian, TX"
+   ]
+  },
+  {
+   "rank": 34,
+   "company": "SMURFIT WESTROCK PUBLIC LTD CO",
+   "estLb": 2287050000,
+   "chemicals": 9,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "MEADWESTVACO TEXAS, Evadale, TX",
+    "WESTROCK CP LLC - HODGE MILL, Hodge, LA"
+   ]
+  },
+  {
+   "rank": 35,
+   "company": "PETROMAX REFINING CO LLC",
+   "estLb": 2275000000,
+   "chemicals": 5,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "PETROMAX SHELDON ROAD, Houston, TX"
+   ]
+  },
+  {
+   "rank": 36,
+   "company": "THE WILLIAMS COS",
+   "estLb": 2205500000,
+   "chemicals": 5,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "DISCOVERY PRODUCER SERVICES LLC - DISCOVERY PARADIS FRACTIONATION PLANT, Paradis, LA",
+    "WORSHAM STEED GAS STORAGE, Perrin, TX"
+   ]
+  },
+  {
+   "rank": 37,
+   "company": "EAGLE MATERIALS INC",
+   "estLb": 2200550000,
+   "chemicals": 5,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "TEXAS LEHIGH CEMENT COMPANY, Buda, TX"
+   ]
+  },
+  {
+   "rank": 38,
+   "company": "PASADENA COMMODITIES INTERNATIONAL LLC",
+   "estLb": 2181050000,
+   "chemicals": 6,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "PCI NITROGEN, LLC, Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 39,
+   "company": "VISTRA CORP",
+   "estLb": 2100000000,
+   "chemicals": 1,
+   "sites": 3,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "COLETO CREEK POWER STATION, Fannin, TX",
+    "MARTIN LAKE STEAM ELECTRIC STATION, Tatum, TX",
+    "OAK GROVE STEAM ELECTRIC STATION, Franklin, TX"
+   ]
+  },
+  {
+   "rank": 40,
+   "company": "INCITEC PIVOT LTD",
+   "estLb": 2000000000,
+   "chemicals": 2,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "DYNO NOBEL LOUISIANA AMMONIA, LLC, Waggaman, LA"
+   ]
+  },
+  {
+   "rank": 41,
+   "company": "HEP JAVELINA CO LLC",
+   "estLb": 1950000000,
+   "chemicals": 7,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "JAVELINA GAS PROCESSING FACILITY, Corpus Christi, TX"
+   ]
+  },
+  {
+   "rank": 42,
+   "company": "NUCOR CORP",
+   "estLb": 1796050000,
+   "chemicals": 5,
+   "sites": 3,
+   "withheldVolumes": 0,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "NUCOR STEEL - TEXAS, Jewett, TX",
+    "NUCOR STEEL LONGVIEW, LLC, Longview, TX",
+    "NUCOR STEEL LOUISIANA LLC, Convent, LA"
+   ]
+  },
+  {
+   "rank": 43,
+   "company": "GERDAU SA",
+   "estLb": 1725000000,
+   "chemicals": 4,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "CHAPARRAL STEEL MIDLOTHIAN, LP, Midlothian, TX"
+   ]
+  },
+  {
+   "rank": 44,
+   "company": "ZACHRY CONSTRUCTION & MATERIALS INC",
+   "estLb": 1725000000,
+   "chemicals": 4,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "CAPITOL AGGREGATES INC, San Antonio, TX"
+   ]
+  },
+  {
+   "rank": 45,
+   "company": "CCC PARENT LLC",
+   "estLb": 1690500000,
+   "chemicals": 6,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "CORNERSTONE CHEMICAL CO., Waggaman, LA"
+   ]
+  },
+  {
+   "rank": 46,
+   "company": "OPTIMUS STEEL LLC",
+   "estLb": 1610000000,
+   "chemicals": 4,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "OPTIMUS STEEL, LLC, Vidor, TX"
+   ]
+  },
+  {
+   "rank": 47,
+   "company": "THE GOODYEAR TIRE & RUBBER CO",
+   "estLb": 1606712500,
+   "chemicals": 25,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "GOODYEAR BEAUMONT CHEMICAL PLANT, Beaumont, TX",
+    "THE GOODYEAR TIRE & RUBBER CO BAYPORT CHEMICAL PLANT, Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 48,
+   "company": "CPS ENERGY",
+   "estLb": 1550000000,
+   "chemicals": 2,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "CALAVERAS POWER STATION, San Antonio, TX"
+   ]
+  },
+  {
+   "rank": 49,
+   "company": "PLAINS ALL AMERICAN PIPELINE L P",
+   "estLb": 1550000000,
+   "chemicals": 2,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "GARDENDALE SOUTH PGS GARDENDALE TERMINAL, Cotulla, TX"
+   ]
+  },
+  {
+   "rank": 50,
+   "company": "PACKAGING CORP OF AMERICA",
+   "estLb": 1260500000,
+   "chemicals": 6,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "PACKAGING CORP. OF AMERICA - DERIDDER PAPER MILL, Deridder, LA"
+   ]
+  },
+  {
+   "rank": 51,
+   "company": "GRAFTECH INTERNATIONAL LTD",
+   "estLb": 1190550000,
+   "chemicals": 6,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "SEADRIFT COKE L.P., Port Lavaca, TX"
+   ]
+  },
+  {
+   "rank": 52,
+   "company": "GRAPHIC PACKAGING HOLDING CO",
+   "estLb": 1185500000,
+   "chemicals": 5,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "GRAPHIC PACKAGING INTERNATIONAL WEST MONROE, West Monroe, LA"
+   ]
+  },
+  {
+   "rank": 53,
+   "company": "WHITE ENERGY HOLDING CO LLC",
+   "estLb": 1160000000,
+   "chemicals": 2,
+   "sites": 2,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "PLAINVIEW BIOENERGY LLC, Plainview, TX",
+    "WE HEREFORD ETHANOL FACILITY, Hereford, TX"
+   ]
+  },
+  {
+   "rank": 54,
+   "company": "XCEL ENERGY",
+   "estLb": 1116500000,
+   "chemicals": 2,
+   "sites": 4,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "HARRINGTON STATION, Amarillo, TX",
+    "NICHOLS-HARRINGTON STATION, Amarillo, TX",
+    "SPS JONES STATION, Lubbock, TX",
+    "TOLK STATION POWER PLANT, Earth, TX"
+   ]
+  },
+  {
+   "rank": 55,
+   "company": "AUSTIN WHITE LIME",
+   "estLb": 1100000000,
+   "chemicals": 2,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "TX"
+   ],
+   "siteList": [
+    "AUSTIN WHITE LIME CO, Austin, TX"
+   ]
+  },
+  {
+   "rank": 56,
+   "company": "KOCH INC",
+   "estLb": 1043200000,
+   "chemicals": 35,
+   "sites": 8,
+   "withheldVolumes": 43,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "CAMDEN PLYWOOD & LUMBER, Camden, TX",
+    "GEORGIA-PACIFIC DIBOLL LUMBER OPERATION, Diboll, TX",
+    "GEORGIA-PACIFIC PANEL PRODUCTS LLC, Diboll, TX",
+    "GEORGIA-PACIFIC WOOD PRODUCTS LLC, CORRIGAN COMPLEX, Corrigan, TX",
+    "INV NYLON CHEMICALS AMERICAS LLC, Victoria, TX",
+    "INVISTA HOUSTON SITE, Houston, TX",
+    "INVISTA ORANGE SITE, Orange, TX",
+    "KOCH METHANOL ST JAMES, LLC, St James, LA"
+   ]
+  },
+  {
+   "rank": 57,
+   "company": "BASF SE",
+   "estLb": 1001100000,
+   "chemicals": 109,
+   "sites": 9,
+   "withheldVolumes": 116,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "BASF CALDWELL, Caldwell, TX",
+    "BASF CORP - BEAUMONT, Beaumont, TX",
+    "BASF CORP, Freeport, TX",
+    "BASF CORP, Geismar, LA",
+    "BASF CORP, Vidalia, LA",
+    "BASF CORPORATION, Bishop, TX",
+    "BASF FINA PETROCHEMICALS, Port Arthur, TX",
+    "BASF NORTH GEISMAR SITE, Geismar, LA",
+    "BASF PASADENA PLANT, Pasadena, TX"
+   ]
+  },
+  {
+   "rank": 58,
+   "company": "METHANEX CORP",
+   "estLb": 1000000000,
+   "chemicals": 1,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "METHANEX USA LLC, Geismar, LA"
+   ]
+  },
+  {
+   "rank": 59,
+   "company": "USALCO LLC",
+   "estLb": 992550000,
+   "chemicals": 7,
+   "sites": 7,
+   "withheldVolumes": 0,
+   "states": [
+    "LA",
+    "TX"
+   ],
+   "siteList": [
+    "GEO SPECIALTY CHEMICALS DEER PARK FACILITY, La Porte, TX",
+    "GEO SPECIALTY CHEMICALS INC - DERIDDER A, Deridder, LA",
+    "GEO SPECIALTY CHEMICALS INC WESTLAKE FACILITY, Westlake, LA",
+    "GEO SPECIALTY CHEMICALS INC, Bastrop, LA",
+    "GEO SPECIALTY CHEMICALS, INC., Deer Park, TX",
+    "USALCO HOUSTON PLANT, Houston, TX",
+    "USALCO PORT ALLEN PLANT, LLC, Port Allen, LA"
+   ]
+  },
+  {
+   "rank": 60,
+   "company": "ANGUS CHEMICAL CO",
+   "estLb": 771325000,
+   "chemicals": 21,
+   "sites": 1,
+   "withheldVolumes": 0,
+   "states": [
+    "LA"
+   ],
+   "siteList": [
+    "ANGUS CHEMICAL, Sterlington, LA"
    ]
   }
  ]
