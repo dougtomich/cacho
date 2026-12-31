@@ -100,11 +100,43 @@ R += [
      "Cleaning and home care; Personal care; Oil and gas", P + "dissolvine-gl-47-s--glutamic-acid-nn--diacetic-acid-tetrasodium-salt-cas-51981-21-6",
      "Dissolvine GL", ["GLDA", "Glutamic acid, N,N-diacetic acid, tetrasodium salt", "Dissolvine GL-47-S"], "Global"),
 ]
+# Batch 3 (Dec 31, Doug asked for more polymer chemistry): initiators for thermoplastics and
+# polymer modification (two Nouryon brochures)
+TP_BROCHURE = "https://www.nouryon.com/globalassets/inriver/resources/brochure-initiators-for-thermoplastics-en_us.pdf"
+PM_BROCHURE = "https://www.nouryon.com/globalassets/inriver/resources/brochure-polymer-modification-glo-en_us.pdf"
+INIT = "Organic peroxide initiator for making thermoplastics such as LDPE, polystyrene and acrylics."
+AZO = "Azo initiator that starts polymerization without forming oxygen-containing fragments."
+HYD = "Hydroperoxide used to start polymerization and as an oxidizer in chemical synthesis."
+for cas, name, trade, desc, url in [
+        ("13472-08-7", "2,2'-Azobis(2-methylbutanenitrile)", "Perkadox AMBN", AZO, TP_BROCHURE),
+        ("2094-98-6", "1,1'-Azobis(cyclohexanecarbonitrile)", "Perkadox ACCN", AZO, TP_BROCHURE),
+        ("13052-09-0", "2,5-Dimethyl-2,5-di(2-ethylhexanoylperoxy)hexane", "Trigonox 141", INIT, TP_BROCHURE),
+        ("22288-43-3", "1,1,3,3-Tetramethylbutyl peroxy-2-ethylhexanoate", "Trigonox 421", "Organic peroxide initiator for acrylics and polymer polyols used in foams.", TP_BROCHURE),
+        ("686-31-7", "tert-Amyl peroxy-2-ethylhexanoate", "Trigonox 121", INIT, TP_BROCHURE),
+        ("3006-82-4", "tert-Butyl peroxy-2-ethylhexanoate", "Trigonox 21", INIT, TP_BROCHURE),
+        ("109-13-7", "tert-Butyl peroxyisobutyrate", "Trigonox 41", INIT, TP_BROCHURE),
+        ("15667-10-4", "1,1-Di(tert-amylperoxy)cyclohexane", "Trigonox 122", INIT, TP_BROCHURE),
+        ("3006-86-8", "1,1-Di(tert-butylperoxy)cyclohexane", "Trigonox 22", INIT, TP_BROCHURE),
+        ("70833-40-8", "tert-Amylperoxy 2-ethylhexyl carbonate", "Trigonox 131", INIT, TP_BROCHURE),
+        ("13122-18-4", "tert-Butyl peroxy-3,5,5-trimethylhexanoate", "Trigonox 42", INIT, TP_BROCHURE),
+        ("2167-23-9", "2,2-Di(tert-butylperoxy)butane", "Trigonox D", INIT, TP_BROCHURE),
+        ("2372-21-6", "tert-Butylperoxy isopropyl carbonate", "Trigonox BPIC", INIT, TP_BROCHURE),
+        ("4511-39-1", "tert-Amyl peroxybenzoate", "Trigonox 127", INIT, TP_BROCHURE),
+        ("107-71-1", "tert-Butyl peroxyacetate", "Trigonox F", INIT, TP_BROCHURE),
+        ("24748-23-0", "3,6,9-Triethyl-3,6,9-trimethyl-1,4,7-triperoxonane", "Trigonox 301",
+         "Cyclic organic peroxide used to lower polypropylene viscosity (controlled-rheology PP) and to branch LDPE and PLA.", PM_BROCHURE),
+        ("1613243-54-1", "3,6,9-Trimethyl-3,6,9-tris(ethyl and propyl)-1,2,4,5,7,8-hexoxonane", "Trigonox 501",
+         "Organic peroxide used for controlled-rheology polypropylene and for upgrading recycled polyolefins.", PM_BROCHURE),
+        ("5809-08-5", "1,1,3,3-Tetramethylbutyl hydroperoxide", "Trigonox TMBH", HYD, TP_BROCHURE),
+        ("80-15-9", "Cumene hydroperoxide", "Trigonox K", HYD, TP_BROCHURE),
+        ("75-91-2", "tert-Butyl hydroperoxide", "Trigonox A", HYD, TP_BROCHURE),
+        ("3425-61-4", "tert-Amyl hydroperoxide", "Trigonox TAHP", HYD, TP_BROCHURE)]:
+    R.append(rec(cas, name, desc, AL, url, trade, [trade], "", PEROX_NOTE))
 for r in R:
     r["region"] = r["city"] = ""
 src = {"source": {"id": "company-nouryon", "name": "Nouryon website (product catalog)", "url": "https://www.nouryon.com/product-search/",
        "license": "company-facts", "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",
-       "note": "Batches 1-2: metal alkyls, PVC initiators, crosslinking and curing peroxides, chelates and a few others. Nouryon lists about 1,500 products.",
+       "note": "Batches 1-3: metal alkyls, initiators for PVC and other thermoplastics, polymer modification, crosslinking and curing peroxides, chelates and a few others. Nouryon lists about 1,500 products.",
        "companyPlants": ["Augusta, GA", "Axis, AL (Le Moyne)", "Chattanooga, TN", "Columbus, MS", "Fort Worth, TX", "Green Bay, WI",
                          "Houston, TX (Almeda Rd)", "La Porte, TX", "Lima, OH", "Morris, IL", "Moses Lake, WA", "Pasadena, TX", "Salisbury, NC"]},
        "records": R}

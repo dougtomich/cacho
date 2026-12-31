@@ -181,6 +181,28 @@ Doug said yes to starting with Nouryon (he sent nouryon.com; his "Norion" was No
   pages. One new chemical not in CDR. Same gaps: plant not stated, HS and volume blank.
 - 32 search checks pass (new: dicumyl peroxide, MEKP, GLDA).
 
+### Run 7 (2026-12-31, 15:10 UTC): Nouryon polymer batch, EPA CDR cross-reference
+Doug's order (Dec 31): more Nouryon polymer chemistry, then Dow, then down the TX/LA list
+(BASF, LyondellBasell, Shell, Marathon), at our discretion, in daily runs; report per company.
+- 21 more Nouryon chemicals (75 in all) from its thermoplastics-initiator and polymer-modification
+  brochures: Trigonox 21/41/42/121/122/127/131/141/421/22/D/F/BPIC initiators, Perkadox AMBN and
+  ACCN azo initiators, Trigonox 301 and 501 (controlled-rheology PP, recycled polyolefins), and
+  Trigonox A/K/TAHP/TMBH hydroperoxides. 11 of all Nouryon rows are chemicals not in CDR.
+- `merge_sources.py` now cross-references every record with EPA CDR (`CDR_PARENTS` maps company
+  names to CDR parent names): if CDR ties the same CAS to a named manufacturing site of the same
+  company, the record gets `cdrSites`, and a "Plant not stated" record gets its plant from CDR
+  (`plantSource`). Result: 10 of 89 rows confirmed (all the Freeport rows for Dow, BASF, Olin and
+  Shintech except a few), 0 Nouryon rows filled. Nouryon doesn't appear under its own name in
+  CDR 2024: the same chemicals show Albemarle, Lanxess, other named makers, or "Company withheld",
+  so Nouryon's US reports are probably confidential. (The "AkzoNobel" CDR rows are AkzoNobel
+  coatings, a separate company now, so they are not matched.)
+- Pages say "Plant from EPA CDR..." or "Also reported to EPA CDR at this plant"; the Excel export
+  now reads the merged data and adds "Plant source" and "EPA CDR sites" columns.
+- 34 search checks pass (new: trigonox 301, cumene hydroperoxide).
+- How the EPA pesticide data gets in although EPA is blocked here: the monthly GitHub Actions
+  workflow downloads it on GitHub's own servers. The same route could fetch BACI, TRI and Census
+  data, but a new workflow needs Doug's OK first.
+
 ## Blockers
 
 **Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -214,10 +236,10 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-000. **Nouryon, next batches**: surfactants and amines (Berol, Ethomeen, Arquad), more chelates
-    (Dissolvine), cellulose ethers (Bermocoll), colloidal silica (Levasil), polymer modification.
-    Doug hasn't picked the next company yet (Dow was suggested); ask before switching. Read each product page for "Sold in". Then the
-    next companies from `data/gulf-top-producers.md` (by chemicals made).
+000. **Dow next (Doug, Dec 31)**, from Dow's own product and site pages, in the catalog layout,
+    then BASF, LyondellBasell, Shell, Marathon (TX/LA list). Add each company to `CDR_PARENTS` if
+    its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
+    remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport
     products (ethylene, chlor-alkali derivatives, glycols, amines) from Dow's own product or
     news pages; BASF's chemicals at Freeport if a BASF page names them; other Brazoria County
@@ -264,3 +286,5 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
   Excel export, Gulf producer ranking; 29 search checks pass.
 - 2026-12-31 14:45 UTC, run 6 (daily): Nouryon batch 2, 16 more chemicals (54 Nouryon in all);
   32 search checks pass.
+- 2026-12-31 15:10 UTC, run 7 (on demand): Nouryon polymer batch (75 Nouryon in all), EPA CDR
+  cross-reference (10 of 89 rows confirmed); 34 search checks pass. Next: Dow.

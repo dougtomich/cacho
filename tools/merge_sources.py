@@ -87,6 +87,40 @@ CATEGORIES = ["Agriculture", "Cleaning and home care", "Coatings, inks and adhes
               "Chemical intermediates", "Textiles", "Water treatment", "Other"]
 # "ZZ" = plant country not stated by the source (the record still names the company).
 
+# Cross-reference with EPA CDR: how each company appears as a CDR parent company. When CDR ties the
+# same CAS to a named site of the same company, the record gets "cdrSites"; if the source didn't
+# state the plant, "plant" is filled from CDR and "plantSource" says so. Add companies as they come.
+CDR_PARENTS = {
+    "Nouryon": ["NOURYON"],  # not AkzoNobel: those CDR rows are AkzoNobel coatings, a separate company now
+    "Dow": ["DOW INC", "DOW CHEMICAL"],
+    "Olin": ["OLIN CORP"],
+    "BASF": ["BASF"],
+    "Shintech": ["SHIN-ETSU CHEMICAL", "SHINTECH"],
+    "LyondellBasell": ["LYONDELLBASELL"],
+    "Shell": ["SHELL"],
+    "Marathon": ["MARATHON PETROLEUM"],
+    "ExxonMobil": ["EXXON MOBIL"],
+}
+CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
+
+
+def cross_ref(rec, sites):
+    """Fill rec from CDR sites of the same company. Returns 'filled', 'confirmed' or None."""
+    keys = CDR_PARENTS.get(rec["co"], [rec["co"].upper()])
+    hits = sorted({f"{s['site']}, {s['city']}, {s['st']}" for s in sites
+                   if any(k in s["co"].upper() for k in keys) and not s["site"].startswith("Site withheld")
+                   and s["act"] in ("Manufacture", "Manufacture + import")})
+    if not hits:
+        return None
+    rec["cdrSites"] = hits
+    if rec.get("plant") == "Plant not stated":
+        rec["plant"] = "; ".join(hits)
+        rec["plantSource"] = CDR_LABEL
+        if rec.get("cc") == "ZZ":
+            rec["cc"] = "US"
+        return "filled"
+    return "confirmed"
+
 
 def clean(v):
     return re.sub(r"\s+", " ", str(v or "").strip())
@@ -141,6 +175,8 @@ def load_source(path):
         if bad_cats:
             problems.append(f"record for {cas} has categories not on the fixed list: {bad_cats}")
         rec.update(cc=cc, act=act, src=src["id"])
+        if clean(r.get("name")):
+            rec["name"] = clean(r["name"])
         recs.setdefault(cas, []).append(rec)
         if clean(r.get("name")):
             names.setdefault(cas, clean(r["name"]))
@@ -237,6 +273,7 @@ def main():
     # 2. apply the source files
     pos = {r[0]: i for i, r in enumerate(rows)}
     added = 0
+    xstats = {}
     for cas in sorted(merged, key=lambda c: (names.get(c, c).lower(), c)):
         recs = dedupe(merged[cas])
         sh = shard_of(cas)
@@ -246,6 +283,10 @@ def main():
             rows.append([cas, entry["name"], 0, 0, sh, [], 0])
             pos[cas] = len(rows) - 1
             added += 1
+        for r in recs:
+            k = cross_ref(r, entry["sites"])
+            if k:
+                xstats[k] = xstats.get(k, 0) + 1
         entry["global"] = recs
         row = rows[pos[cas]]
         row.append(sorted({r["cc"] for r in recs if r["cc"] != "ZZ"} | ({"US"} if entry["sites"] else set())))
@@ -279,6 +320,9 @@ def main():
     else:
         idx["meta"].pop("globalSources", None)
     idx_path.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"EPA CDR cross-reference: plant filled from CDR on {xstats.get('filled', 0)} records, "
+          f"source plant confirmed by CDR on {xstats.get('confirmed', 0)}, "
+          f"{sum(len(v) for v in merged.values()) - sum(xstats.values())} with no CDR match", file=sys.stderr)
     print(f"merged into {len(merged)} chemicals ({added} new, not in CDR); extra names on {named} chemicals"
           f" ({skipped} name-only CAS numbers not in the lookup, skipped); index now {len(rows)} chemicals", file=sys.stderr)
 

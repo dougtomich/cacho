@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Export the producer records in data/sources/*.json as an Excel workbook with a native Excel Table.
+"""Export the merged producer records (lookup/data shards, after tools/merge_sources.py) as an Excel
+workbook with a native Excel Table, including the EPA CDR cross-reference.
 
 Columns follow Doug's layout (Dec 31 2026): chemical name first, then CAS, HS code, manufacturer,
 plant location, trade name, volume, category, description, sold in, source link. Blank means the
@@ -16,19 +17,28 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COLS = [("Chemical name", 38), ("CAS", 13), ("HS code", 10), ("Manufacturer", 16), ("Plant location", 26),
         ("Plant note", 40), ("Trade name", 22), ("Volume", 12), ("Category", 28), ("Description", 60),
-        ("Sold in", 30), ("Source", 28), ("Source link", 50), ("Retrieved", 11)]
+        ("Sold in", 30), ("Source", 28), ("Source link", 50), ("Retrieved", 11),
+        ("Plant source", 26), ("EPA CDR sites, same company", 40)]
 
 def main(out):
     wb = Workbook(); ws = wb.active; ws.title = "Producers"
     ws.append([c for c, _ in COLS])
     n = 0
-    for p in sorted((ROOT / "data" / "sources").glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf-8")); src = d["source"]
-        for r in d.get("records", []):
-            plant = r.get("plant") or ", ".join(x for x in (r.get("site"), r.get("city"), r.get("region"), r.get("cc") if r.get("cc") != "ZZ" else "") if x)
-            ws.append([r.get("name", ""), r["cas"], r.get("hs", ""), r.get("co", ""), plant, r.get("plantNote", ""), r.get("trade", ""),
-                       r.get("vol", ""), r.get("cat", ""), r.get("desc", ""), r.get("soldIn", ""), src["name"], r.get("url", ""), src.get("retrieved", "")])
-            n += 1
+    meta = json.loads((ROOT / "lookup" / "data" / "index.json").read_text(encoding="utf-8"))["meta"]
+    srcs = {x["id"]: x for x in meta.get("globalSources", [])}
+    rows = []
+    for i in range(meta["shards"]):
+        for cas, ch in json.loads((ROOT / "lookup" / "data" / "s" / f"{i:02d}.json").read_text(encoding="utf-8")).items():
+            for r in ch.get("global", []):
+                src = srcs.get(r["src"], {"name": r["src"]})
+                plant = r.get("plant") or ", ".join(x for x in (r.get("site"), r.get("city"), r.get("region"), r.get("cc") if r.get("cc") != "ZZ" else "") if x)
+                rows.append([r.get("name") or ch["name"], cas, r.get("hs", ""), r.get("co", ""), plant,
+                             r.get("plantNote", "") if not r.get("plantSource") else "", r.get("trade", ""), r.get("vol", ""), r.get("cat", ""),
+                             r.get("desc", ""), r.get("soldIn", ""), src["name"], r.get("url", ""), src.get("retrieved", ""),
+                             r.get("plantSource", "Company source" if r.get("plant") != "Plant not stated" else ""), "; ".join(r.get("cdrSites", []))])
+    for row in sorted(rows, key=lambda x: (x[3].lower(), x[0].lower())):
+        ws.append(row)
+        n += 1
     for i, (_, w) in enumerate(COLS, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     for row in ws.iter_rows(min_row=2):

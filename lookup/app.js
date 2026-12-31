@@ -256,8 +256,9 @@
     const g = d.global || [];
     if (!g.length) return '';
     const srcName = id => ((META.globalSources || []).find(x => x.id === id) || {}).name || id;
-    const where = r => r.plant ? esc(r.plant) + (r.plantNote ? '<span class="cl-site">' + esc(r.plantNote) + '</span>' : '')
-      : esc([r.city, r.region, CC_NAME[r.cc] != null ? CC_NAME[r.cc] : r.cc].filter(Boolean).join(', '));
+    const xref = r => r.plantSource ? '<span class="cl-site">Plant from ' + esc(r.plantSource) + '</span>' : r.cdrSites ? '<span class="cl-site">Also reported to EPA CDR at this plant</span>' : '';
+    const where = r => r.plant ? esc(r.plant) + xref(r) + (r.plantNote && !r.plantSource ? '<span class="cl-site">' + esc(r.plantNote) + '</span>' : '')
+      : esc([r.city, r.region, CC_NAME[r.cc] != null ? CC_NAME[r.cc] : r.cc].filter(Boolean).join(', ')) + xref(r);
     return '<h3 class="cl-gh">Other sources: who says they make or sell it</h3>' +
       '<p class="cl-small">What each company\'s own website or another open source says, in our words. These aren\'t EPA reports, and they give no volume.</p>' +
       '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Plant or location</th><th scope="col">Trade name</th><th scope="col">Use</th><th scope="col">Source</th></tr></thead><tbody>' +
