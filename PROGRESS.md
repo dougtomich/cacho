@@ -535,6 +535,12 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   single CAS and is left out.
 - Excel export: 676 rows.
 
+### Run 36 (2026-12-31, 23:20 UTC): Chevron Phillips batch 3
+- Chevron Phillips (+3, 39 rows): HDPE at the Pasadena Plastics Complex and the STCC Polyethylene
+  plant in Orange TX, and benzene at Pascagoula MS, from its location pages. Americas Styrenics
+  plants (a joint venture) and Performance Pipe (finished pipe) left out.
+- Excel export: 679 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

@@ -17,6 +17,10 @@ PAGES = {
     "Sweeny": ("CPChem Sweeny Complex", "Sweeny", "TX", LOC + "brazoria-county-texas"),
     "Old Ocean": ("CPChem Old Ocean Plant", "Old Ocean", "TX", LOC + "brazoria-county-texas"),
     "Borger": ("CPChem Borger Plant", "Borger", "TX", LOC + "borger-texas"),
+    # Batch 3 (Dec 31): Pasadena Plastics Complex and STCC Polyethylene (Orange) make HDPE; Pascagoula makes benzene.
+    "Pasadena": ("CPChem Pasadena Plastics Complex", "Pasadena", "TX", LOC + "pasadena-texas"),
+    "Orange": ("CPChem STCC Polyethylene Plant", "Orange", "TX", LOC + "southeast-texas-chemical-complex"),
+    "Pascagoula": ("CPChem Pascagoula Plant", "Pascagoula", "MS", LOC + "pascagoula-mississippi"),
 }
 INT, PLAS, OG, MIN = "Chemical intermediates", "Plastics and polymers", "Oil and gas", "Mining and metals"
 LAO = "Normal alpha olefin used as a polyethylene comonomer and to make lubricants and surfactants."
@@ -25,6 +29,7 @@ MER = "Organosulfur chemical used as an intermediate, odorant or polymer chain-t
 C = {
     "74-85-1": ("Ethene", ["Ethylene"], "Basic building block for polyethylene, ethylene oxide and many plastics.", INT + "; " + PLAS, ""),
     "115-07-1": ("Propene", ["Propylene"], "Basic building block for polypropylene, propylene oxide and acrylics.", INT + "; " + PLAS, ""),
+    "71-43-2": ("Benzene", ["Benzol"], "Aromatic used to make styrene, cumene, cyclohexane and nylon raw materials.", INT, ""),
     "9002-88-4": ("Polyethylene", ["PE", "HDPE", "LDPE", "LLDPE", "Marlex"], "Plastic used for pipe, film, bottles, packaging and coolers.", PLAS, ""),
     "592-41-6": ("Hex-1-ene", ["1-Hexene"], "Comonomer used to make linear low and high density polyethylene.", PLAS + "; " + INT, ""),
     "110-82-7": ("Cyclohexane", ["Hexahydrobenzene"], "Intermediate used to make nylon raw materials, and a solvent.", INT + "; Textiles", ""),
@@ -64,6 +69,9 @@ MADE = {
     "Old Ocean": ["9002-88-4", "592-41-6"],
     "Borger": ["74-93-1", "75-18-3", "624-92-0", "75-66-1", "75-33-2", "107-03-9", "109-79-5", "513-53-1", "112-55-0",
                "25103-58-6", "25360-10-5", "5188-07-8", "126-33-0", "540-84-1"],
+    "Pasadena": ["9002-88-4"],
+    "Orange": ["9002-88-4"],
+    "Pascagoula": ["71-43-2"],
 }
 TRADES = {"9002-88-4": "Marlex", "25103-58-6": "Sulfole 120", "126-33-0": "Sulfolane-W"}
 for k, t in TRADES.items():

@@ -764,6 +764,77 @@
    "plantNote": "CPChem's page says performance and reference fuels; this CAS is one CPChem reported to EPA CDR 2024 at this plant."
   },
   {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE",
+    "HDPE",
+    "LDPE",
+    "LLDPE",
+    "Marlex"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "CPChem Pasadena Plastics Complex",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "CPChem Pasadena Plastics Complex, Pasadena, TX",
+   "trade": "Marlex",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for pipe, film, bottles, packaging and coolers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/locations/north-america/pasadena-texas"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE",
+    "HDPE",
+    "LDPE",
+    "LLDPE",
+    "Marlex"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "CPChem STCC Polyethylene Plant",
+   "city": "Orange",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "CPChem STCC Polyethylene Plant, Orange, TX",
+   "trade": "Marlex",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for pipe, film, bottles, packaging and coolers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/locations/north-america/southeast-texas-chemical-complex"
+  },
+  {
+   "cas": "71-43-2",
+   "name": "Benzene",
+   "synonyms": [
+    "Benzol"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "CPChem Pascagoula Plant",
+   "city": "Pascagoula",
+   "region": "MS",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "CPChem Pascagoula Plant, Pascagoula, MS",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Aromatic used to make styrene, cumene, cyclohexane and nylon raw materials.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/locations/north-america/pascagoula-mississippi"
+  },
+  {
    "cas": "2935-90-2",
    "name": "Methyl 3-sulfanylpropanoate",
    "synonyms": [
