@@ -495,6 +495,272 @@ T = """
 84852-53-9 PL EL                      # decabromodiphenyl ethane: flame retardant
 16291-96-6 FD WT                      # charcoal
 10124-37-5 AG CN WT                   # calcium nitrate
+68476-55-1 EN CI                      # C5-rich hydrocarbons
+39312-80-6 AG                         # paraquat dichloride
+26046-85-5 CL AG                      # phenothrin
+51186-88-0 CL AG                      # phenothrin (isomer)
+1313-59-3 CN MM                       # sodium oxide (glass, cement)
+131929-63-0 AG                        # spinetoram
+168316-95-8 AG                        # spinosad
+108168-76-9 AG                        # azadirachtin
+23031-36-9 CL AG                      # prallethrin
+84603-69-0 PC                         # juniper extract
+992-20-1 AG                           # azadirachtin
+68909-20-6 CO PL RU PC                # hydrophobic fumed silica
+27668-52-6 TX CL                      # silane quat antimicrobial
+68606-26-8 EN                         # C3 hydrocarbons
+77-06-5 AG                            # triiodobenzoic acid: plant growth regulator
+88-82-4 AG                            # triiodobenzoic acid
+68990-48-7 OG                         # tall oil imidazoline (TEPA)
+68308-27-0 EN                         # refinery fuel gas
+68603-42-9 PC CL                      # cocamide DEA
+134758-95-5 EN AU                     # PIB succinimide dispersant
+68476-52-8 CI EN                      # C4 cracker stream
+54464-57-2 PC CL                      # Iso E Super fragrance
+7440-03-1 MM                          # niobium: steel alloys
+1312-81-8 EL CI                       # lanthanum oxide: catalysts, optics
+104-55-2 FD PC                        # cinnamaldehyde
+27519-02-4 AG                         # methomyl
+314-40-9 AG                           # bromacil
+68911-77-3 OG MM                      # ethoxylated tallow diamine salt
+67762-26-9 EN CI                      # fatty acid methyl esters
+461-58-5 CI PL EL                     # dicyandiamide: epoxy hardener
+42978-66-5 CO EL                      # TPGDA: UV-cure monomer
+1184-64-1 AG CO                       # copper carbonate
+7620-77-1 AU EN                       # lithium 12-hydroxystearate: grease
+7784-30-7 CI CO                       # aluminum phosphate
+108-10-1 CO CI MM                     # MIBK solvent
+10377-60-3 AG                         # magnesium nitrate
+95-33-0 RU                            # CBS rubber accelerator
+409-21-2 MM EL AU                     # silicon carbide
+141-53-7 OG CI                        # sodium formate: drilling fluid, de-icing
+98-83-9 PL CI                         # alpha-methylstyrene
+68081-81-2 CL                         # sodium alkylbenzene sulfonate
+112-07-2 CO                           # butyl glycol acetate
+106-24-1 PC CL                        # geraniol
+8017-16-1 AG FD CI                    # polyphosphoric acid
+143-33-9 MM CI                        # sodium cyanide: gold mining
+119446-68-3 AG                        # difenoconazole
+147150-35-4 AG                        # cloransulam-methyl
+1689-99-2 AG                          # bromoxynil octanoate
+173584-44-6 AG                        # indoxacarb
+19666-30-9 AG                         # oxadiazon
+51707-55-2 AG                         # thidiazuron
+56634-95-8 AG                         # bromoxynil octanoate
+66230-04-4 AG                         # esfenvalerate
+66323-04-4 AG                         # esfenvalerate
+70630-17-0 AG                         # mefenoxam
+79622-59-6 AG                         # fluazinam
+102-76-1 FD PC PL                     # triacetin
+13048-33-4 CO EL                      # HDDA: UV-cure monomer
+6915-15-7 FD PC                       # malic acid
+98-54-4 PL CO CI                      # 4-tert-butylphenol
+117-81-7 PL                           # DEHP plasticizer
+557-04-0 PH PC PL                     # magnesium stearate
+7440-67-7 MM EL                       # zirconium metal
+7778-53-2 FD CL AG                    # tripotassium phosphate
+77-90-7 PL PC                         # acetyl tributyl citrate
+7789-75-5 MM EL                       # fluorspar
+50-70-4 FD PC PH                      # sorbitol
+1314-35-8 EL CI                       # tungsten oxide
+55406-53-6 CO PC                      # IPBC preservative
+60-12-8 PC                            # phenethyl alcohol: fragrance
+14025-21-9 AG                         # zinc EDTA
+64665-57-2 WT MM                      # sodium tolyltriazole
+8030-30-6 CI EN                       # naphtha
+84-74-2 PL CO                         # dibutyl phthalate
+13598-36-2 WT CI                      # phosphorous acid
+3319-31-1 PL                          # TOTM plasticizer
+68611-44-9 CO RU PL                   # hydrophobic silica
+7553-56-2 PH WT CI                    # iodine
+57472-68-1 CO EL                      # DPGDA: UV-cure monomer
+26038-87-9 MM AG                      # MEA borate: metalworking fluid
+7720-78-7 WT AG                       # ferrous sulfate
+5567-15-7 CO PL                       # pigment yellow 83
+4259-15-8 EN AU                       # zinc dialkyldithiophosphate: antiwear
+73398-61-5 FD PC                      # caprylic/capric triglyceride
+67701-08-0 CI RU CL                   # fatty acids C16-18 unsaturated
+14701-21-4 WT EL                      # silver ion
+16079-88-2 WT                         # BCDMH: pool and spa sanitizer
+50723-80-3 AG                         # sodium bentazon
+66423-09-4 AG                         # mecoprop-P DMA salt
+709-98-8 AG                           # propanil
+95266-40-3 AG                         # trinexapac-ethyl
+68953-36-6 OG                         # tall oil polyamine (TEPA)
+61791-39-7 OG                         # hydroxyethyl tall oil imidazoline
+7779-90-0 CO                          # zinc phosphate: anticorrosion pigment
+125-12-2 PC CL                        # isobornyl acetate
+30525-89-4 PL AG CI                   # paraformaldehyde
+57675-44-2 EN AU                      # TMP trioleate: biodegradable lubricant
+301-02-0 PL                           # oleamide: slip agent
+811-97-2 AU CN PH                     # HFC-134a refrigerant
+85536-14-7 CL                         # linear alkylbenzene sulfonic acid
+69-72-7 PH PC CI                      # salicylic acid
+12138-09-9 AU EN                      # tungsten disulfide: lubricant
+1333-22-8 AG                          # basic copper sulfate
+110615-47-9 CL PC                     # alkyl polyglucoside
+2530-83-8 CO PL CN                    # glycidoxy silane: adhesion promoter
+10028-22-5 WT                         # ferric sulfate: coagulant
+68139-30-0 PC CL OG                   # cocamidopropyl hydroxysultaine
+95-31-8 RU                            # TBBS rubber accelerator
+127-09-3 FD TX CI                     # sodium acetate
+14464-46-1 CN MM                      # cristobalite
+540-72-7 TX AG CI                     # sodium thiocyanate
+27813-02-1 CO PL                      # hydroxypropyl methacrylate
+100784-20-1 AG                        # halosulfuron-methyl
+101917-66-2 AG                        # imazapyr ammonium salt
+128639-02-1 AG                        # carfentrazone-ethyl
+149877-41-8 AG                        # bifenazate
+57754-85-5 AG                         # clopyralid MEA salt
+68359-37-5 AG CL                      # cyfluthrin
+81510-83-0 AG                         # imazapyr isopropylamine salt
+82027-59-6 WT AG                      # copper triethanolamine: algaecide
+83-73-8 PH                            # iodoquinol
+1314-98-3 EL CO                       # zinc sulfide
+8023-77-6 FD PH                       # capsicum oleoresin
+7447-39-4 CI AG                       # copper chloride
+124-17-4 CO                           # butyl diglycol acetate
+8050-31-5 CO RU FD                    # glycerol rosin ester
+101-83-7 RU OG                        # dicyclohexylamine
+115-95-7 PC CL                        # linalyl acetate
+136-53-8 CO PL                        # zinc octoate: drier, catalyst
+12765-51-4 PL EL                      # lead sulfate (basic): PVC stabilizer
+5888-33-5 CO EL                       # isobornyl acrylate
+65996-93-2 MM CN                      # coal tar pitch: anodes, roofing
+53306-54-0 PL                         # DPHP plasticizer
+94108-97-1 CO EL                      # di-TMPTA: UV-cure monomer
+1306-38-3 EL AU                       # cerium oxide: polishing, catalysts
+7758-94-3 WT                          # ferrous chloride
+822-16-2 PC CL                        # sodium stearate
+2943-75-1 CN CO                       # octyltriethoxysilane: water repellent
+8001-78-3 CO PC                       # hydrogenated castor oil
+67701-06-8 RU CL CI                   # fatty acids C14-18
+8001-26-1 CO FD                       # linseed oil
+18479-58-8 PC CL                      # dihydromyrcenol
+15214-89-8 OG WT PC                   # AMPS monomer
+474919-59-0 PL                        # DINCH plasticizer
+6419-19-8 WT CL                       # ATMP scale inhibitor
+1332-14-5 AG                          # basic copper sulfate
+1344-73-6 AG                          # basic copper sulfate
+135410-20-7 AG                        # acetamiprid
+8011-63-0 AG                          # basic copper sulfate (Bordeaux)
+90982-32-4 AG                         # chlorimuron-ethyl
+1222-05-5 PC CL                       # galaxolide musk
+120-78-5 RU                           # MBTS rubber accelerator
+6153-56-6 MM CL                       # oxalic acid dihydrate
+84-66-2 PC PL                         # diethyl phthalate
+52829-07-9 PL                         # HALS 770 light stabilizer
+1302-42-7 WT CN PP                    # sodium aluminate
+7558-79-4 FD WT                       # disodium phosphate
+1312-76-1 CN CO                       # potassium silicate
+88-41-5 PC CL                         # 2-tert-butylcyclohexyl acetate
+7775-14-6 TX PP                       # sodium hydrosulfite: vat dye, bleaching
+354-33-6 CN                           # HFC-125 refrigerant
+12179-04-3 CL CN AG                   # borax pentahydrate
+61788-89-4 CO OG                      # dimer acid: polyamides, corrosion inhibitors
+108-87-2 CO CI                        # methylcyclohexane
+32210-23-4 PC CL                      # 4-tert-butylcyclohexyl acetate
+101-86-0 PC CL                        # hexyl cinnamal
+8002-43-5 FD PH PC                    # lecithin
+12136-45-7 AG CN                      # potassium oxide
+26836-07-7 CL                         # MEA dodecylbenzenesulfonate
+544-63-8 PC CL                        # myristic acid
+5281-04-9 CO PL                       # pigment red 57:1
+114959-46-5 EN AU                     # calcium alkylsalicylate detergent
+113706-15-3 EN AU                     # zinc dialkyldithiophosphate
+107-46-0 PC EL                        # hexamethyldisiloxane
+627-93-0 CO CI                        # dimethyl adipate
+68476-50-6 EN CI                      # C5-6 hydrocarbons
+21351-39-3 AG                         # urea sulfate
+1982-69-0 AG                          # dicamba sodium salt
+7758-16-9 FD                          # sodium acid pyrophosphate: leavening
+999-97-3 PH EL                        # HMDS: silylating agent
+1332-65-6 AG                          # copper oxychloride
+67701-01-3 CL PC                      # fatty acids C12-18
+10196-04-0 PP                         # ammonium sulfite
+140-11-4 PC CL                        # benzyl acetate
+980-26-7 CO PL                        # quinacridone red
+2634-33-5 CO CL                       # BIT preservative
+16470-24-9 PP TX CL                   # optical brightener
+101200-48-0 AG                        # tribenuron-methyl
+165252-70-0 AG                        # dinotefuran
+62476-59-9 AG                         # acifluorfen sodium
+76738-62-0 AG                         # paclobutrazol
+79227-27-3 AG                         # thifensulfuron-methyl
+79277-27-3 AG                         # thifensulfuron-methyl
+88671-89-0 AG                         # myclobutanil
+98967-40-9 AG                         # flumetsulam
+7784-18-1 MM                          # aluminum fluoride: smelting
+106-65-0 CO CI                        # dimethyl succinate
+30399-84-9 PC EN                      # isostearic acid
+10294-56-1 CI WT                      # phosphorous acid
+7775-27-1 EL PL                       # sodium persulfate: initiator, etchant
+2451-62-9 CO                          # TGIC: powder coating hardener
+68526-55-6 CI                         # C8-10 olefins
+104-67-6 FD PC                        # gamma-undecalactone
+5468-75-7 CO PL                       # pigment yellow 14
+122-62-3 PL EN                        # DOS plasticizer
+112926-00-8 FD PC CO                  # precipitated silica gel
+15375-84-5 AG                         # manganese EDTA
+75-10-5 CN                            # HFC-32 refrigerant
+115-86-6 PL EL                        # triphenyl phosphate: flame retardant
+6358-31-2 CO PL                       # pigment yellow 74
+68953-58-2 OG CO                      # organoclay quat
+919-30-2 CO PL RU                     # aminopropyltriethoxysilane
+68608-26-4 EN MM                      # sodium petroleum sulfonate
+1344-43-0 AG MM                       # manganese oxide
+105-95-3 PC                           # ethylene brassylate musk
+1300-72-7 CL                          # sodium xylene sulfonate: hydrotrope
+91-64-5 PC                            # coumarin
+68308-53-2 CO CI                      # soya fatty acids
+29806-73-3 PC                         # ethylhexyl palmitate
+100-97-0 RU PL PH                     # hexamine
+108-11-2 MM                           # MIBC: flotation frother
+7023-61-2 CO PL                       # pigment red 48
+61788-44-1 RU PL                      # styrenated phenol: antioxidant
+5392-40-5 PC FD                       # citral
+102-06-7 RU                           # DPG rubber accelerator
+287-92-3 PL CN                        # cyclopentane: foam blowing agent
+552-30-7 PL CO                        # trimellitic anhydride
+7440-23-5 CI                          # sodium metal
+118-58-1 PC                           # benzyl salicylate
+1315501-18-8 AG                       # zeta-cypermethrin
+148-79-8 AG FD                        # thiabendazole
+153233-91-1 AG                        # etoxazole
+161050-58-4 AG                        # methoxyfenozide
+2039-46-5 AG                          # MCPA DMA salt
+36734-19-7 AG                         # iprodione
+70901-12-1 AG                         # glyphosate potassium salt
+50-81-7 FD PH PC                      # vitamin C
+68937-96-2 EN OG                      # TBPS: sulfiding agent
+68955-19-1 PC CL                      # sodium coco sulfate
+67762-77-0 EN AU                      # PIBSA dispersant intermediate
+68515-49-1 PL AU                      # DIDP plasticizer
+89347-09-1 EN AU                      # thiadiazole lubricant additive
+134-20-3 FD PC                        # methyl anthranilate
+112945-52-5 CO PC FD                  # fumed silica
+112-18-5 CI CL                        # dimethyl dodecylamine
+1330-43-4 CN CL                       # anhydrous borax
+2163-42-0 CO PL                       # 2-methyl-1,3-propanediol
+3147-75-9 PL CO                       # UV-329 absorber
+96-49-1 EL CI                         # ethylene carbonate: battery electrolyte
+63500-71-0 PC CL                      # florol fragrance
+89-83-8 PC PH FD                      # thymol
+10192-30-0 PP CI                      # ammonium bisulfite
+1843-05-6 PL CO                       # UV-531 absorber
+7758-23-8 FD AG                       # monocalcium phosphate
+27138-31-4 CO PL                      # DPG dibenzoate plasticizer
+7446-19-7 AG FD                       # zinc sulfate monohydrate
+104-61-0 FD PC                        # gamma-nonalactone
+26530-20-1 CO PL                      # OIT preservative
+26264-06-2 AG CL                      # calcium dodecylbenzenesulfonate
+7761-88-8 EL PH                       # silver nitrate
+6259-76-3 PC                          # hexyl salicylate
+112-84-5 PL                           # erucamide: slip agent
+80-54-6 PC                            # lilial fragrance
+929-06-6 EL OG CI                     # diglycolamine: gas treating, electronics
+56-40-6 FD PH                         # glycine
+68527-19-5 EN                         # C1-4 hydrocarbons
 """
 cas = {}
 for line in T.strip().splitlines():

@@ -643,6 +643,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - `CDR_PARENTS` gets Ecolab, Halliburton (incl. Multi-Chem), Baker Hughes (incl. Baker Petrolite),
   MacDermid, Complex Chemical, which merges their name variants in the master table. Verdant,
   Lamberti, Veolia, SLB/ChampionX and Clariant unchanged (not named by Doug).
+
+### Run 45 (2026-12-31, 20:45 UTC): end-use tags batch 3 (Doug: "Keep tagging")
+- `tools/enduse_seed.py`: 266 more chemicals tagged (749 in all), next by row count: crop protection
+  actives and salts, UV-cure monomers, rubber accelerators, plasticizers, lubricant additives,
+  fragrance materials, pigments, refrigerants, water treatment salts. Waste, slag, dross, coke and
+  refinery by-product streams left untagged.
+- 1,384 chemicals now carry industries; 61% of the main table's rows (33,223 of 54,905) filter by
+  industry on the Explore page (was 52%).
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
