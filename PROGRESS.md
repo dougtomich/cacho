@@ -216,9 +216,21 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   site, a TRI facility of the same company that reported the CAS fills the plant (labelled as
   TRI, which tracks releases, not production) or confirms it (`triSites`).
 
+- First run (15:06 UTC): both worked. TRI 2025 (newest year): 53,775 facility-chemical rows with
+  a CAS number, in `data/tri/tri-2025.json` (6 MB). BACI: the fetcher picked a legacy link, so it
+  got version 202401, whose newest year is 2022: 1.36 million chemical-chapter flows reduced to
+  927 HS6 codes in `data/baci/flows-2022.json` (2 MB). Fixed the fetcher to prefer the newest
+  non-legacy version; the second run (15:09 UTC) got HTTP 403 from cepii.fr on every try, so the
+  2022 files stay. Don't re-run BACI in a loop: try once in a later run; if cepii.fr keeps refusing
+  GitHub's servers, note it and use the 2022 data.
+- TRI in the cross-check: plant filled for 3 Nouryon rows (cumene hydroperoxide at Pasadena, TX;
+  monochloroacetic acid at Axis, AL; dibenzoyl peroxide at Salisbury, NC), confirmed 1 Olin row.
+  TRI lists 10 Nouryon facilities (Pasadena, La Porte, Houston, Fort Worth TX; Axis AL; Columbus
+  MS; Chattanooga TN; Morris IL; Salisbury NC; Green Bay WI).
+
 ## Blockers
 
-**Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
+**Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
 proxy, 2026-12-31), so no source can be downloaded until Doug allows them:
 - `pubchem.ncbi.nlm.nih.gov` (PubChem)
 - `comtradeapi.un.org` (UN Comtrade)
