@@ -1,0 +1,35 @@
+{
+ "source": {
+  "id": "company-grace",
+  "name": "Grace Lake Charles location page (grace.com)",
+  "url": "https://www.grace.com/about-grace/locations/lake-charles",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Lake Charles, Louisiana."
+ },
+ "records": [
+  {
+   "cas": "1344-09-8",
+   "name": "Sodium silicate",
+   "synonyms": [
+    "Water glass"
+   ],
+   "co": "W. R. Grace",
+   "site": "Grace Lake Charles Plant",
+   "city": "Lake Charles",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Grace Lake Charles Plant, Lake Charles, LA",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material Grace uses to make silica and refinery catalysts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.grace.com/about-grace/locations/lake-charles",
+   "plantNote": "The page also lists FCC catalysts, hydroprocessing catalysts and chemical precursors, which have no single CAS and are left out."
+  }
+ ]
+}

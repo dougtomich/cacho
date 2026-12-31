@@ -113,6 +113,7 @@ CDR_PARENTS = {
     "Formosa Plastics": ["FORMOSA"],
     "Westlake": ["WESTLAKE CORP", "WESTLAKE CHEMICAL"],
     "OQ Chemicals": ["OQ CHEM"],
+    "W. R. Grace": ["GRACE"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 

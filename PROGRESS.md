@@ -393,6 +393,15 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Held: Halliburton (rank 59), same reason as Ecolab and Baker Hughes.
 - Search checks 64 -> 68. Excel export: 444 rows, 23 companies.
 
+### Run 21 (2026-12-31, 19:45 UTC): W. R. Grace; the list's tail thins out
+- W. R. Grace (`company-grace.json`, 1 row): sodium silicate at Lake Charles LA (its location
+  page; the catalysts it also lists have no single CAS).
+- Checked and not added: Arkema Crosby (page calls it a peroxide storage depot), Pilot Chemical,
+  Pergan, Galata (no page of their own that ties products to a plant). From rank ~40 down, the
+  TX/LA list is mostly small specialty makers, blenders and service companies whose sites don't
+  list products by plant, so each company now takes a lot of looking for one or two rows. Asked
+  Doug whether to keep going down it or switch to a higher-yield step.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
