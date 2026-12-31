@@ -22,9 +22,8 @@ export function shellHeader({ current = '', source = '' } = {}) {
 
 export function shellFooter() {
   return `<footer class="cl-foot"><div class="cl-foot-in">
-    <p>Made in America Chemicals is published by Tomich LLC. It is not affiliated with the US EPA, and nothing here recommends a supplier.</p>
-    <p><a href="/">Lookup</a> · <a href="/map/">Map</a> · <a href="/report/">Supply report</a> · <a href="/chemicals/">Chemicals A to Z</a> · <a href="/companies/">Companies A to Z</a> · <a href="/#method">Methodology</a> · <a href="/demo/">Live demo</a> · <a href="mailto:doug@tomich.co">Contact</a></p>
-    <p>&copy; 2026 Tomich LLC</p>
+    <nav class="cl-foot-nav" aria-label="Footer"><a href="/">Lookup</a> <a href="/map/">Map</a> <a href="/report/">Supply report</a> <a href="/chemicals/">Chemicals A to Z</a> <a href="/companies/">Companies A to Z</a> <a href="/#method">Methodology</a> <a href="/demo/">Live demo</a> <a href="mailto:doug@tomich.co">Contact</a></nav>
+    <p class="cl-fineprint">&copy; 2026 Tomich LLC. Made in America Chemicals is published by Tomich LLC, is not affiliated with the US EPA, and does not recommend any supplier.</p>
   </div></footer>`;
 }
 
