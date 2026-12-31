@@ -458,6 +458,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   EPA CDR confirms 18 of the 23.
 - Excel export: 581 rows.
 
+### Run 27 (2026-12-31, 20:55 UTC): Arkema batch 2
+- Arkema (`company-arkema-b2.json`, 5 rows) from Arkema USA plant pages: Kynar PVDF and
+  hydrochloric acid at Calvert City KY, 2-ethylhexyl acrylate at Bayport TX, hydrogen peroxide at
+  Memphis TN, benzoyl peroxide (Luperox) at Geneseo NY. Skipped: Forane refrigerants, acrylic
+  impact modifiers, fertilizer coatings (no single CAS) and Crosby (a depot per its page).
+- Search checks: 79 (added kynar, pvdf, sodium chlorate, caustic potash).
+- Excel export: 586 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
