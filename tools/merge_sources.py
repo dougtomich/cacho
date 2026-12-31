@@ -104,14 +104,46 @@ CDR_PARENTS = {
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 
 
-def cross_ref(rec, sites):
-    """Fill rec from CDR sites of the same company. Returns 'filled', 'confirmed' or None."""
+TRI = {"year": None, "by_cas": {}}
+
+
+def load_tri():
+    """Newest data/tri/tri-<year>.json, written by tools/fetch/tri.py in GitHub Actions."""
+    files = sorted((ROOT / "data" / "tri").glob("tri-*.json"))
+    if not files:
+        return
+    d = json.loads(files[-1].read_text(encoding="utf-8"))
+    TRI["year"] = d["meta"]["year"]
+    for cas, chem, fac, city, st, parent, trifid in d["rows"]:
+        TRI["by_cas"].setdefault(cas, []).append((fac, city, st, parent))
+
+
+def tri_ref(rec, cas):
+    """TRI facilities of the same company that reported this CAS. TRI covers releases and waste,
+    not production, so this is weaker than CDR and is labelled that way."""
+    keys = CDR_PARENTS.get(rec["co"], [rec["co"].upper()])
+    hits = sorted({f"{fac}, {city}, {st}" for fac, city, st, parent in TRI["by_cas"].get(cas, [])
+                   if any(k in (parent + " " + fac).upper() for k in keys)})
+    if not hits:
+        return None
+    rec["triSites"] = hits
+    if rec.get("plant") == "Plant not stated":
+        rec["plant"] = "; ".join(hits)
+        rec["plantSource"] = f"EPA TRI {TRI['year']} (same company reported handling this chemical there; TRI tracks releases, not production)"
+        if rec.get("cc") == "ZZ":
+            rec["cc"] = "US"
+        return "tri-filled"
+    return "tri-confirmed"
+
+
+def cross_ref(rec, sites, cas=None):
+    """Fill rec from CDR sites of the same company, then from TRI. Returns what happened or None."""
     keys = CDR_PARENTS.get(rec["co"], [rec["co"].upper()])
     hits = sorted({f"{s['site']}, {s['city']}, {s['st']}" for s in sites
                    if any(k in s["co"].upper() for k in keys) and not s["site"].startswith("Site withheld")
                    and s["act"] in ("Manufacture", "Manufacture + import")})
     if not hits:
-        return None
+        return tri_ref(rec, cas) if cas else None
     rec["cdrSites"] = hits
     if rec.get("plant") == "Plant not stated":
         rec["plant"] = "; ".join(hits)
@@ -270,6 +302,7 @@ def main():
     if len(rows) != len(idx["chems"]) - len(removed):
         sys.exit("index.json and the shards disagree about which chemicals were added by this tool")
 
+    load_tri()
     # 2. apply the source files
     pos = {r[0]: i for i, r in enumerate(rows)}
     added = 0
@@ -284,7 +317,7 @@ def main():
             pos[cas] = len(rows) - 1
             added += 1
         for r in recs:
-            k = cross_ref(r, entry["sites"])
+            k = cross_ref(r, entry["sites"], cas)
             if k:
                 xstats[k] = xstats.get(k, 0) + 1
         entry["global"] = recs
@@ -321,7 +354,8 @@ def main():
         idx["meta"].pop("globalSources", None)
     idx_path.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     print(f"EPA CDR cross-reference: plant filled from CDR on {xstats.get('filled', 0)} records, "
-          f"source plant confirmed by CDR on {xstats.get('confirmed', 0)}, "
+          f"source plant confirmed by CDR on {xstats.get('confirmed', 0)}; "
+          f"TRI {TRI['year'] or '(no file yet)'}: plant filled on {xstats.get('tri-filled', 0)}, confirmed on {xstats.get('tri-confirmed', 0)}; "
           f"{sum(len(v) for v in merged.values()) - sum(xstats.values())} with no CDR match", file=sys.stderr)
     print(f"merged into {len(merged)} chemicals ({added} new, not in CDR); extra names on {named} chemicals"
           f" ({skipped} name-only CAS numbers not in the lookup, skipped); index now {len(rows)} chemicals", file=sys.stderr)

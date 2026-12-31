@@ -1,0 +1,70 @@
+# Fetches open data that the cloud workspace can't reach (EPA is blocked there) and commits it to
+# the data-expansion branch only. Never touches master. Runs when this file, the fetchers or
+# data/fetch-request.txt change on data-expansion (edit the request file to re-run), or by hand.
+# Sources: EPA TRI basic data (US government, public domain) and CEPII BACI (Etalab Open
+# Licence 2.0). Not UN Comtrade: its terms bar republishing.
+name: Fetch open data (data-expansion)
+
+on:
+  push:
+    branches: [data-expansion]
+    paths:
+      - .github/workflows/fetch-open-data.yml
+      - tools/fetch/**
+      - data/fetch-request.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-open-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/data-expansion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data-expansion
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch EPA TRI (latest year, whole US)
+        id: tri
+        continue-on-error: true
+        run: python3 -I tools/fetch/tri.py 2>&1 | tee "$RUNNER_TEMP/tri.log"; exit ${PIPESTATUS[0]}
+
+      - name: Fetch CEPII BACI chemical trade flows
+        id: baci
+        continue-on-error: true
+        run: python3 -I tools/fetch/baci.py 2>&1 | tee "$RUNNER_TEMP/baci.log"; exit ${PIPESTATUS[0]}
+
+      - name: Write the fetch log
+        run: |
+          {
+            echo "# Open-data fetch log"
+            echo
+            echo "Run ${GITHUB_RUN_ID} at $(date -u +%Y-%m-%dT%H:%MZ) on ${GITHUB_SHA::7}"
+            echo
+            echo "- EPA TRI: ${{ steps.tri.outcome }}"
+            echo "- CEPII BACI: ${{ steps.baci.outcome }}"
+            echo
+            echo "## TRI output (last 40 lines)"; echo '```'; tail -n 40 "$RUNNER_TEMP/tri.log" || true; echo '```'
+            echo "## BACI output (last 40 lines)"; echo '```'; tail -n 40 "$RUNNER_TEMP/baci.log" || true; echo '```'
+          } > data/fetch-log.md
+
+      - name: Commit to data-expansion
+        run: |
+          git config user.name "cacho55-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tri data/baci data/fetch-log.md 2>/dev/null || git add data/fetch-log.md
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Fetch open data: TRI ${{ steps.tri.outcome }}, BACI ${{ steps.baci.outcome }}"
+          git pull --rebase origin data-expansion
+          git push origin HEAD:data-expansion

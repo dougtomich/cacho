@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 COLS = [("Chemical name", 38), ("CAS", 13), ("HS code", 10), ("Manufacturer", 16), ("Plant location", 26),
         ("Plant note", 40), ("Trade name", 22), ("Volume", 12), ("Category", 28), ("Description", 60),
         ("Sold in", 30), ("Source", 28), ("Source link", 50), ("Retrieved", 11),
-        ("Plant source", 26), ("EPA CDR sites, same company", 40)]
+        ("Plant source", 26), ("EPA CDR sites, same company", 40), ("EPA TRI sites, same company", 40)]
 
 def main(out):
     wb = Workbook(); ws = wb.active; ws.title = "Producers"
@@ -35,7 +35,7 @@ def main(out):
                 rows.append([r.get("name") or ch["name"], cas, r.get("hs", ""), r.get("co", ""), plant,
                              r.get("plantNote", "") if not r.get("plantSource") else "", r.get("trade", ""), r.get("vol", ""), r.get("cat", ""),
                              r.get("desc", ""), r.get("soldIn", ""), src["name"], r.get("url", ""), src.get("retrieved", ""),
-                             r.get("plantSource", "Company source" if r.get("plant") != "Plant not stated" else ""), "; ".join(r.get("cdrSites", []))])
+                             r.get("plantSource", "Company source" if r.get("plant") != "Plant not stated" else ""), "; ".join(r.get("cdrSites", [])), "; ".join(r.get("triSites", []))])
     for row in sorted(rows, key=lambda x: (x[3].lower(), x[0].lower())):
         ws.append(row)
         n += 1

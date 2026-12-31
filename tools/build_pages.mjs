@@ -174,7 +174,7 @@ function globalSection(d) {
   const g = d.global || [];
   if (!g.length) return '';
   const srcName = id => ((META.globalSources || []).find(x => x.id === id) || {}).name || id;
-  const xref = r => r.plantSource ? `<br><span class="cl-muted">Plant from ${esc(r.plantSource)}</span>` : r.cdrSites ? '<br><span class="cl-muted">Also reported to EPA CDR at this plant</span>' : '';
+  const xref = r => r.plantSource ? `<br><span class="cl-muted">Plant from ${esc(r.plantSource)}</span>` : r.cdrSites ? '<br><span class="cl-muted">Also reported to EPA CDR at this plant</span>' : r.triSites ? '<br><span class="cl-muted">Same company reports this chemical here to EPA TRI</span>' : '';
   const where = r => r.plant ? `${esc(r.plant)}${xref(r)}${r.plantNote && !r.plantSource ? `<br><span class="cl-muted">${esc(r.plantNote)}</span>` : ''}`
     : esc([r.city, r.region, CC_NAME[r.cc] ?? r.cc].filter(Boolean).join(', ')) + xref(r);
   const sub = t => t ? `<br><span class="cl-muted">${esc(t)}</span>` : '';

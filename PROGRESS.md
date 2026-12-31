@@ -203,6 +203,19 @@ Doug's order (Dec 31): more Nouryon polymer chemistry, then Dow, then down the T
   workflow downloads it on GitHub's own servers. The same route could fetch BACI, TRI and Census
   data, but a new workflow needs Doug's OK first.
 
+### Run 8 (2026-12-31, 15:20 UTC): open-data fetch job in GitHub Actions
+Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the workspace can't reach.
+- `.github/workflows/fetch-open-data.yml` runs on pushes to data-expansion that touch it,
+  `tools/fetch/**` or `data/fetch-request.txt` (edit that file to re-run), or by hand. It runs
+  `tools/fetch/tri.py` (EPA TRI basic data, newest year, whole US -> `data/tri/tri-<year>.json`)
+  and `tools/fetch/baci.py` (CEPII BACI HS22, chapters 28, 29, 32-34, 38, 39, top 60 flows and
+  top 30 exporters per HS6 code for the newest year -> `data/baci/`), writes `data/fetch-log.md`,
+  and commits to data-expansion only (`git push origin HEAD:data-expansion`; it never touches
+  master). Both fetchers were tested here on fake files; the real downloads only run there.
+- `merge_sources.py` uses the newest TRI file in the cross-check: when CDR has no same-company
+  site, a TRI facility of the same company that reported the CAS fills the plant (labelled as
+  TRI, which tracks releases, not production) or confirms it (`triSites`).
+
 ## Blockers
 
 **Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -288,3 +301,5 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
   32 search checks pass.
 - 2026-12-31 15:10 UTC, run 7 (on demand): Nouryon polymer batch (75 Nouryon in all), EPA CDR
   cross-reference (10 of 89 rows confirmed); 34 search checks pass. Next: Dow.
+- 2026-12-31 15:20 UTC, run 8 (on demand): GitHub Actions open-data fetch job (TRI, BACI); TRI in
+  the cross-check.

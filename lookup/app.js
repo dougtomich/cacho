@@ -256,7 +256,7 @@
     const g = d.global || [];
     if (!g.length) return '';
     const srcName = id => ((META.globalSources || []).find(x => x.id === id) || {}).name || id;
-    const xref = r => r.plantSource ? '<span class="cl-site">Plant from ' + esc(r.plantSource) + '</span>' : r.cdrSites ? '<span class="cl-site">Also reported to EPA CDR at this plant</span>' : '';
+    const xref = r => r.plantSource ? '<span class="cl-site">Plant from ' + esc(r.plantSource) + '</span>' : r.cdrSites ? '<span class="cl-site">Also reported to EPA CDR at this plant</span>' : r.triSites ? '<span class="cl-site">Same company reports this chemical here to EPA TRI</span>' : '';
     const where = r => r.plant ? esc(r.plant) + xref(r) + (r.plantNote && !r.plantSource ? '<span class="cl-site">' + esc(r.plantNote) + '</span>' : '')
       : esc([r.city, r.region, CC_NAME[r.cc] != null ? CC_NAME[r.cc] : r.cc].filter(Boolean).join(', ')) + xref(r);
     return '<h3 class="cl-gh">Other sources: who says they make or sell it</h3>' +
