@@ -466,6 +466,15 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Search checks: 79 (added kynar, pvdf, sodium chlorate, caustic potash).
 - Excel export: 586 rows.
 
+### Run 28 (2026-12-31, 21:10 UTC): Sasol batch 2
+- Sasol (now 28 rows): its June 2026 business overview names LAB, n-paraffin and hexene/octene
+  comonomers at Lake Charles (Westlake LA). Added 3 LAB CAS, 7 n-paraffin CAS and 1-hexene and
+  1-octene, using the CAS Sasol reported to EPA CDR 2024 there (plantNote says so).
+- Removed Sasol's Houston and Winnie phenolics rows (9): the same document says Sasol exited
+  phenolics and production at both sites stopped in Q4 2025. Search check "meta-cresol" swapped
+  for "linear alkylbenzene" and "n-tridecane" (80 checks).
+- Excel export: 589 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
