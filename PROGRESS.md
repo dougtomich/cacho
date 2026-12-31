@@ -243,6 +243,23 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   solvents, which CDR shows withheld or under another company).
 - Search checks 34 -> 38 (butyl cellosolve, MEA, acrylic acid, dowanol pm). Excel export: 146 rows.
 
+### Run 10 (2026-12-31, 16:00 UTC): BASF, 42 chemicals from BASF's own pages
+- `tools/ingest/basf_2026_12.py` -> `data/sources/company-basf.json`, 42 rows: 24 acrylic and
+  methacrylic monomers from BASF's monomer brochure (03/2026, single-CAS grades only; blends of
+  several chain lengths left out), 13 intermediates from BASF's Intermediates factbook page (NPG,
+  1,6-hexanediol, formic and propionic acid, 2-ethylhexanoic acid, BDO, NMP, THF, PolyTHF,
+  glyoxal, 2-mercaptoethanol, triphenylphosphine, DMAPA), and 5 where a BASF page names the
+  plant: MDI and aniline at Geismar LA (Nov 2026 release), dinitrotoluene at North Geismar LA
+  (site fact sheet), ammonium sulfate and polyamide 6 at Freeport TX (site fact sheet).
+- EPA cross-check: plant filled on 14 (CDR 12, TRI 2): Freeport TX 7, Geismar LA 5, plus BASF
+  plants outside the Gulf (Monaca PA, Wyandotte MI, McIntosh AL). 4 of the 5 page-stated plants
+  confirmed by EPA. 23 stay "Plant not stated", mostly specialty long-chain methacrylates that
+  BASF likely makes outside the US.
+- Left out for now: TDI, polyetheramines (Baxxodur) and amine catalysts (Lupragen) at Geismar,
+  because the BASF pages read so far name the product line but not a CAS; superabsorbent polymers
+  and dispersions at Freeport for the same reason. EPA CDR already lists TDI at BASF Geismar.
+- Search checks 38 -> 42. Excel export: 188 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -276,8 +293,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-000. **BASF next (Doug, Dec 31; Dow done in run 9)**, from BASF's own product and site pages, in
-    the catalog layout, then LyondellBasell, Shell, Marathon (TX/LA list). Add each company to `CDR_PARENTS` if
+000. **LyondellBasell next (Doug, Dec 31; Dow done in run 9, BASF in run 10)**, from its own
+    product and site pages, in the catalog layout, then Shell, Marathon (TX/LA list). Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
     remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport

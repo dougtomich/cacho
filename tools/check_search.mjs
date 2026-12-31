@@ -31,7 +31,8 @@ const CHECKS = [
   ['dicumyl peroxide', '80-43-3'], ['MEKP', '1338-23-4'], ['GLDA', '51981-21-6'],
   ['trigonox 301', '24748-23-0'], ['cumene hydroperoxide', '80-15-9'],
   ['sodium hydrox*', '1310-73-2'],
-  ['butyl cellosolve', '111-76-2'], ['MEA', '141-43-5'], ['acrylic acid', '79-10-7'], ['dowanol pm', '107-98-2'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
+  ['butyl cellosolve', '111-76-2'], ['MEA', '141-43-5'], ['acrylic acid', '79-10-7'], ['dowanol pm', '107-98-2'],
+  ['neopentyl glycol', '126-30-7'], ['NMP', '872-50-4'], ['polythf', '25190-06-1'], ['stearyl methacrylate', '32360-05-7'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
 ];
 // Misspelled names: the "did you mean" list must offer this CAS first.
 const TYPOS = [['tolune', '108-88-3'], ['ethylene glycl', '107-21-1'], ['sodium hydroxde', '1310-73-2'], ['glyserin', '56-81-5']];
