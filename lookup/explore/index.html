@@ -14,6 +14,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLYPCP9PD"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FSLYPCP9PD');</script>
   <style>
+    .ex-main{max-width:var(--wrap);margin:0 auto}
     .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin:1rem 0}
     .ex-f label{display:block;font-size:.78rem;color:var(--muted);font-weight:500;margin-bottom:.2rem}
     .ex-f input,.ex-f select{width:100%;box-sizing:border-box;font:inherit;font-size:.92rem;padding:.45rem .5rem;border:1px solid var(--line2);background:#fff}
@@ -46,7 +47,7 @@
 </head>
 <body class="cl-page">
   <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a></div></header>
-  <main><div class="cl">
+  <main><div class="cl ex-main">
     <section class="cl-hero">
       <p class="eyebrow">Master table</p>
       <h1>Explore who makes what, and where</h1>
@@ -62,7 +63,7 @@
         <div class="ex-f"><label for="f-st">State or region</label><select id="f-st"><option value="">Any</option></select></div>
       </div>
       <div class="ex-roles" id="f-roles" aria-label="Role"></div>
-      <p class="ex-note">Makes and Imports are what each site reported to EPA (CDR 2024). Company page means the company's own site says it makes it there. Handles or releases comes from EPA's Toxics Release Inventory, which is not proof of production; tick it to load those sites too.</p>
+      <p class="ex-note">Makes and Imports are what each site reported to EPA (CDR 2024). Company page means the company's own site says it makes it there. Activity withheld means the company kept from EPA whether it makes or imports there. Handles or releases comes from EPA's Toxics Release Inventory, which is not proof of production; tick it to load those sites too.</p>
       <p><button class="ex-btn" id="f-clear" type="button">Clear filters</button> <span id="ex-status">Loading the master table…</span></p>
     </section>
 

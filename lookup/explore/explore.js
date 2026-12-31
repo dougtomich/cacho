@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nf = (n) => n.toLocaleString('en-US');
 const CC = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', TT: 'Trinidad and Tobago', NZ: 'New Zealand', EG: 'Egypt', ZZ: 'Not stated', '': 'Not stated' };
-const DEFAULT_ROLES = [0, 1, 2, 3]; // Makes, Makes and imports, Makes (company page), Sells (catalog)
+const DEFAULT_ROLES = [0, 1, 2, 3, 7]; // Makes, Makes and imports, Makes (company page), Sells (catalog), Reported, activity withheld
 
 let D = null, TRI = null, triLoading = null, syn = null;
 const st = { cas: '', co: '', ind: '', cc: '', st: '', roles: new Set(DEFAULT_ROLES), by: 'co' };

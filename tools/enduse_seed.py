@@ -152,6 +152,93 @@ T = """
 68476-34-6 EN                         # diesel
 8008-20-6 EN                          # kerosine
 64741-79-3 EN MM                      # petroleum coke
+67-68-5 PH EL CI                      # DMSO
+872-50-4 EL CO PH                     # NMP
+68-12-2 PL TX PH                      # DMF
+109-99-9 PL PH CI                     # THF
+75-09-2 PH CO CI                      # methylene chloride
+127-18-4 CL CI                        # perchloroethylene
+79-01-6 CI MM                         # trichloroethylene
+67-66-3 CI                            # chloroform
+56-23-5 CI                            # carbon tetrachloride
+141-78-6 CO PH FD                     # ethyl acetate
+123-86-4 CO                           # butyl acetate
+108-65-6 CO EL                        # PGMEA
+107-98-2 CO CL EL                     # PGME
+112-34-5 CO CL                        # butyl diglycol
+102-71-6 CN PC CI                     # triethanolamine
+111-42-2 OG AG CI                     # diethanolamine
+64-02-8 CL WT TX PC                   # tetrasodium EDTA
+60-00-4 CL WT FD PH                   # EDTA
+7758-29-4 CL FD                       # STPP
+9004-32-4 FD PC OG PP                 # CMC
+9005-25-8 FD PP TX                    # starch
+77-92-9 FD CL PH                      # citric acid
+50-21-5 FD PC PL                      # lactic acid
+144-55-8 FD PH CL                     # sodium bicarbonate
+7646-85-7 MM CI                       # zinc chloride
+7757-79-1 AG FD                       # potassium nitrate
+7778-80-5 AG                          # potassium sulfate
+7447-40-7 AG OG FD                    # potassium chloride
+13397-24-5 CN AG                      # gypsum
+10101-41-4 CN                         # calcium sulfate dihydrate
+1332-58-7 PP CO PL RU                 # kaolin
+14807-96-6 PL CO PC PP                # talc
+1302-78-9 OG FD MM                    # bentonite
+7727-43-7 CO OG PL                    # barium sulfate
+1309-64-4 PL TX                       # antimony trioxide
+21645-51-2 PL CO RU                   # aluminium trihydrate
+7726-95-6 WT OG CI                    # bromine
+7664-39-3 CI EL MM                    # hydrofluoric acid
+7681-49-4 WT PC                       # sodium fluoride
+16961-83-4 WT                         # fluorosilicic acid
+7446-09-5 FD PP CI                    # sulfur dioxide
+75-15-0 RU MM AG CI                   # carbon disulfide
+74-90-8 CI MM                         # hydrogen cyanide
+107-02-8 CI AG WT                     # acrolein
+110-91-8 OG CI RU                     # morpholine
+100-41-4 CI                           # ethylbenzene
+95-47-6 CI PL                         # o-xylene
+100-21-0 TX PL                        # PTA
+25038-59-9 PL TX                      # PET
+9003-53-6 PL                          # polystyrene
+9011-14-7 PL AU                       # PMMA
+9003-55-8 RU AU                       # SBR
+9003-18-3 RU OG                       # NBR
+9010-85-9 RU AU PH                    # butyl rubber
+63148-62-9 PC CO EL CN                # silicone fluid (PDMS)
+556-67-2 PC CI                        # D4
+541-02-6 PC                           # D5
+7631-99-4 AG FD                       # sodium nitrate
+7632-00-0 FD CI                       # sodium nitrite
+10124-56-8 WT FD                      # sodium hexametaphosphate
+7601-54-9 CL FD                       # trisodium phosphate
+7722-88-5 FD CL                       # TSPP
+112-80-1 PC CL CI                     # oleic acid
+57-11-4 RU PC PL                      # stearic acid
+143-07-7 PC CL                        # lauric acid
+61790-12-3 CO OG CI                   # tall oil fatty acids
+8050-09-7 CO RU PP                    # rosin
+9000-01-5 FD PC                       # gum arabic
+11138-66-2 FD OG PC                   # xanthan gum
+9000-30-0 FD OG PC                    # guar gum
+9005-65-6 PC FD PH                    # polysorbate 80
+151-21-3 PC CL                        # sodium lauryl sulfate
+9004-82-4 PC CL                       # sodium laureth sulfate
+2682-20-4 CL PC CO                    # methylisothiazolinone
+26172-55-4 CL PC CO                   # chloromethylisothiazolinone
+7440-22-4 EL                          # silver
+7440-57-5 EL                          # gold
+7440-06-4 AU CI                       # platinum
+7440-05-3 AU CI                       # palladium
+7439-93-2 EL                          # lithium
+554-13-2 EL                           # lithium carbonate
+1310-65-2 EL                          # lithium hydroxide
+7782-42-5 EL MM                       # graphite
+7440-48-4 EL MM                       # cobalt
+10026-24-1 EL                         # cobalt sulfate
+7786-81-4 EL MM                       # nickel sulfate
+12125-02-9 AG MM                      # ammonium chloride
 """
 cas = {}
 for line in T.strip().splitlines():

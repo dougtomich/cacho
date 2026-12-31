@@ -698,6 +698,385 @@
   "64741-79-3": [
    "Energy and fuels",
    "Mining and metals"
+  ],
+  "67-68-5": [
+   "Pharmaceuticals",
+   "Electronics",
+   "Chemical intermediates"
+  ],
+  "872-50-4": [
+   "Electronics",
+   "Coatings, inks and adhesives",
+   "Pharmaceuticals"
+  ],
+  "68-12-2": [
+   "Plastics and polymers",
+   "Textiles",
+   "Pharmaceuticals"
+  ],
+  "109-99-9": [
+   "Plastics and polymers",
+   "Pharmaceuticals",
+   "Chemical intermediates"
+  ],
+  "75-09-2": [
+   "Pharmaceuticals",
+   "Coatings, inks and adhesives",
+   "Chemical intermediates"
+  ],
+  "127-18-4": [
+   "Cleaning and home care",
+   "Chemical intermediates"
+  ],
+  "79-01-6": [
+   "Chemical intermediates",
+   "Mining and metals"
+  ],
+  "67-66-3": [
+   "Chemical intermediates"
+  ],
+  "56-23-5": [
+   "Chemical intermediates"
+  ],
+  "141-78-6": [
+   "Coatings, inks and adhesives",
+   "Pharmaceuticals",
+   "Food and feed"
+  ],
+  "123-86-4": [
+   "Coatings, inks and adhesives"
+  ],
+  "108-65-6": [
+   "Coatings, inks and adhesives",
+   "Electronics"
+  ],
+  "107-98-2": [
+   "Coatings, inks and adhesives",
+   "Cleaning and home care",
+   "Electronics"
+  ],
+  "112-34-5": [
+   "Coatings, inks and adhesives",
+   "Cleaning and home care"
+  ],
+  "102-71-6": [
+   "Construction",
+   "Personal care",
+   "Chemical intermediates"
+  ],
+  "111-42-2": [
+   "Oil and gas",
+   "Agriculture",
+   "Chemical intermediates"
+  ],
+  "64-02-8": [
+   "Cleaning and home care",
+   "Water treatment",
+   "Textiles",
+   "Personal care"
+  ],
+  "60-00-4": [
+   "Cleaning and home care",
+   "Water treatment",
+   "Food and feed",
+   "Pharmaceuticals"
+  ],
+  "7758-29-4": [
+   "Cleaning and home care",
+   "Food and feed"
+  ],
+  "9004-32-4": [
+   "Food and feed",
+   "Personal care",
+   "Oil and gas",
+   "Pulp and paper"
+  ],
+  "9005-25-8": [
+   "Food and feed",
+   "Pulp and paper",
+   "Textiles"
+  ],
+  "77-92-9": [
+   "Food and feed",
+   "Cleaning and home care",
+   "Pharmaceuticals"
+  ],
+  "50-21-5": [
+   "Food and feed",
+   "Personal care",
+   "Plastics and polymers"
+  ],
+  "144-55-8": [
+   "Food and feed",
+   "Pharmaceuticals",
+   "Cleaning and home care"
+  ],
+  "7646-85-7": [
+   "Mining and metals",
+   "Chemical intermediates"
+  ],
+  "7757-79-1": [
+   "Agriculture",
+   "Food and feed"
+  ],
+  "7778-80-5": [
+   "Agriculture"
+  ],
+  "7447-40-7": [
+   "Agriculture",
+   "Oil and gas",
+   "Food and feed"
+  ],
+  "13397-24-5": [
+   "Construction",
+   "Agriculture"
+  ],
+  "10101-41-4": [
+   "Construction"
+  ],
+  "1332-58-7": [
+   "Pulp and paper",
+   "Coatings, inks and adhesives",
+   "Plastics and polymers",
+   "Rubber"
+  ],
+  "14807-96-6": [
+   "Plastics and polymers",
+   "Coatings, inks and adhesives",
+   "Personal care",
+   "Pulp and paper"
+  ],
+  "1302-78-9": [
+   "Oil and gas",
+   "Food and feed",
+   "Mining and metals"
+  ],
+  "7727-43-7": [
+   "Coatings, inks and adhesives",
+   "Oil and gas",
+   "Plastics and polymers"
+  ],
+  "1309-64-4": [
+   "Plastics and polymers",
+   "Textiles"
+  ],
+  "21645-51-2": [
+   "Plastics and polymers",
+   "Coatings, inks and adhesives",
+   "Rubber"
+  ],
+  "7726-95-6": [
+   "Water treatment",
+   "Oil and gas",
+   "Chemical intermediates"
+  ],
+  "7664-39-3": [
+   "Chemical intermediates",
+   "Electronics",
+   "Mining and metals"
+  ],
+  "7681-49-4": [
+   "Water treatment",
+   "Personal care"
+  ],
+  "16961-83-4": [
+   "Water treatment"
+  ],
+  "7446-09-5": [
+   "Food and feed",
+   "Pulp and paper",
+   "Chemical intermediates"
+  ],
+  "75-15-0": [
+   "Rubber",
+   "Mining and metals",
+   "Agriculture",
+   "Chemical intermediates"
+  ],
+  "74-90-8": [
+   "Chemical intermediates",
+   "Mining and metals"
+  ],
+  "107-02-8": [
+   "Chemical intermediates",
+   "Agriculture",
+   "Water treatment"
+  ],
+  "110-91-8": [
+   "Oil and gas",
+   "Chemical intermediates",
+   "Rubber"
+  ],
+  "100-41-4": [
+   "Chemical intermediates"
+  ],
+  "95-47-6": [
+   "Chemical intermediates",
+   "Plastics and polymers"
+  ],
+  "100-21-0": [
+   "Textiles",
+   "Plastics and polymers"
+  ],
+  "25038-59-9": [
+   "Plastics and polymers",
+   "Textiles"
+  ],
+  "9003-53-6": [
+   "Plastics and polymers"
+  ],
+  "9011-14-7": [
+   "Plastics and polymers",
+   "Automotive"
+  ],
+  "9003-55-8": [
+   "Rubber",
+   "Automotive"
+  ],
+  "9003-18-3": [
+   "Rubber",
+   "Oil and gas"
+  ],
+  "9010-85-9": [
+   "Rubber",
+   "Automotive",
+   "Pharmaceuticals"
+  ],
+  "63148-62-9": [
+   "Personal care",
+   "Coatings, inks and adhesives",
+   "Electronics",
+   "Construction"
+  ],
+  "556-67-2": [
+   "Personal care",
+   "Chemical intermediates"
+  ],
+  "541-02-6": [
+   "Personal care"
+  ],
+  "7631-99-4": [
+   "Agriculture",
+   "Food and feed"
+  ],
+  "7632-00-0": [
+   "Food and feed",
+   "Chemical intermediates"
+  ],
+  "10124-56-8": [
+   "Water treatment",
+   "Food and feed"
+  ],
+  "7601-54-9": [
+   "Cleaning and home care",
+   "Food and feed"
+  ],
+  "7722-88-5": [
+   "Food and feed",
+   "Cleaning and home care"
+  ],
+  "112-80-1": [
+   "Personal care",
+   "Cleaning and home care",
+   "Chemical intermediates"
+  ],
+  "57-11-4": [
+   "Rubber",
+   "Personal care",
+   "Plastics and polymers"
+  ],
+  "143-07-7": [
+   "Personal care",
+   "Cleaning and home care"
+  ],
+  "61790-12-3": [
+   "Coatings, inks and adhesives",
+   "Oil and gas",
+   "Chemical intermediates"
+  ],
+  "8050-09-7": [
+   "Coatings, inks and adhesives",
+   "Rubber",
+   "Pulp and paper"
+  ],
+  "9000-01-5": [
+   "Food and feed",
+   "Personal care"
+  ],
+  "11138-66-2": [
+   "Food and feed",
+   "Oil and gas",
+   "Personal care"
+  ],
+  "9000-30-0": [
+   "Food and feed",
+   "Oil and gas",
+   "Personal care"
+  ],
+  "9005-65-6": [
+   "Personal care",
+   "Food and feed",
+   "Pharmaceuticals"
+  ],
+  "151-21-3": [
+   "Personal care",
+   "Cleaning and home care"
+  ],
+  "9004-82-4": [
+   "Personal care",
+   "Cleaning and home care"
+  ],
+  "2682-20-4": [
+   "Cleaning and home care",
+   "Personal care",
+   "Coatings, inks and adhesives"
+  ],
+  "26172-55-4": [
+   "Cleaning and home care",
+   "Personal care",
+   "Coatings, inks and adhesives"
+  ],
+  "7440-22-4": [
+   "Electronics"
+  ],
+  "7440-57-5": [
+   "Electronics"
+  ],
+  "7440-06-4": [
+   "Automotive",
+   "Chemical intermediates"
+  ],
+  "7440-05-3": [
+   "Automotive",
+   "Chemical intermediates"
+  ],
+  "7439-93-2": [
+   "Electronics"
+  ],
+  "554-13-2": [
+   "Electronics"
+  ],
+  "1310-65-2": [
+   "Electronics"
+  ],
+  "7782-42-5": [
+   "Electronics",
+   "Mining and metals"
+  ],
+  "7440-48-4": [
+   "Electronics",
+   "Mining and metals"
+  ],
+  "10026-24-1": [
+   "Electronics"
+  ],
+  "7786-81-4": [
+   "Electronics",
+   "Mining and metals"
+  ],
+  "12125-02-9": [
+   "Agriculture",
+   "Mining and metals"
   ]
  }
 }

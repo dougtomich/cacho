@@ -576,8 +576,8 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   734 company rows merged onto their EPA CDR plant.
 - Roles: Makes, Makes and imports, Makes (company page), Sells (company catalog), Imports,
   Pesticide registrant, Reported (activity not stated or withheld), Handles or releases (TRI).
-- End-use industries: `data/enduse.json` (written by `tools/enduse_seed.py`), our own tags for 140
-  of the most widely made chemicals including TiO2, plus each company row's category and a rule for
+- End-use industries: `data/enduse.json` (written by `tools/enduse_seed.py`), our own tags for 227
+  of the most widely made and most-used chemicals including TiO2 (solvents, monomers, minerals, surfactants, battery metals), plus each company row's category and a rule for
   petroleum streams. 18 industries (the 16 categories plus Energy and fuels, Automotive).
 - Outputs: `lookup/data/master/core.json` (3.4 MB, 0.9 MB gzipped) and `tri.json` (1.3 MB, loaded
   only when the TRI box is ticked); Excel `cacho55-producers.xlsx` now has the full master table as
