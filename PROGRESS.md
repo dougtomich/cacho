@@ -567,6 +567,28 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   TPC making them there, plantNote). `CDR_PARENTS` gets TPC Group.
 - Excel export: 695 rows.
 
+### Run 40 (2026-12-31, 20:00 UTC): master table and Explore page (Doug's steps 1 and 2)
+- `tools/build_master.py` merges every source into one master table, one row per chemical, company
+  and plant, duplicates merged, each row keeping its sources: EPA CDR 2024 sites (with the latest
+  site volume band), company-page rows, EPA TRI 2025 facilities and EPA pesticide registrants.
+  Company names are normalized through `CDR_PARENTS` (Berkshire and Koch decided by facility name).
+  Result: 105,607 rows (54,905 core, 50,702 TRI-only), 9,540 chemicals, 20,534 plants; 457 of the
+  734 company rows merged onto their EPA CDR plant.
+- Roles: Makes, Makes and imports, Makes (company page), Sells (company catalog), Imports,
+  Pesticide registrant, Reported (activity not stated or withheld), Handles or releases (TRI).
+- End-use industries: `data/enduse.json` (written by `tools/enduse_seed.py`), our own tags for 140
+  of the most widely made chemicals including TiO2, plus each company row's category and a rule for
+  petroleum streams. 18 industries (the 16 categories plus Energy and fuels, Automotive).
+- Outputs: `lookup/data/master/core.json` (3.4 MB, 0.9 MB gzipped) and `tri.json` (1.3 MB, loaded
+  only when the TRI box is ticked); Excel `cacho55-producers.xlsx` now has the full master table as
+  the native Table "Master" (105,607 rows) plus an About sheet.
+- New page `/explore/` (`lookup/explore/`): chemical search (name, CAS, synonyms, * wildcards),
+  filters for company, end-use industry, country, state and role; counts of rows, named plants,
+  companies and chemicals; a pivot by company, chemical, state, country, industry or role (click to
+  filter); a row table with source links; CSV download; filters kept in the URL. Added to the nav.
+- Run order after any data change: `merge_sources.py`, then `build_master.py --xlsx ...`, then build.
+- HS codes: still blank except where a company page gives one (no open CAS-to-HS map yet).
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
