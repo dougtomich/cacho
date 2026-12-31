@@ -339,6 +339,26 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   INEOS, Huntsman, TotalEnergies (chemical makers before the remaining refiners).
 - Search checks 54 -> 56. Excel export: 341 rows.
 
+### Run 18 (2026-12-31, 18:30 UTC): Indorama, INEOS, Huntsman, TotalEnergies
+- Ecolab (rank 12) held: it overlaps Doug's employer's market (SLB/ChampionX); asked Doug
+  whether to include it. Don't add Ecolab or Nalco rows until he answers.
+- Indorama (`company-indorama.json`, 13 rows): Port Neches TX (ethylene, EO, MEG, DEG, MEA,
+  DEA, TEA, MTBE, propylene, PG, PO), Chocolate Bayou in Alvin TX (linear alkylbenzene),
+  Westlake LA (ethylene). EPA CDR confirms all 13 (CDR still lists Port Neches as Huntsman's site
+  name under the Indorama parent). Dayton TX surfactant and alkoxylate lines left out (no CAS).
+- INEOS (`company-ineos.json`, 27 rows): Green Lake in Port Lavaca TX (acrylonitrile,
+  acetonitrile, acetone cyanohydrin, HCN), Chocolate Bayou TX (olefins, polypropylene, linear
+  alpha olefins, PAO), Plaquemine LA (MEA, DEA, TEA), Bayport Underwood in Pasadena TX (EO,
+  glycols, glycol ethers; bought from LyondellBasell in 2024, so CDR 2024 lists it as Equistar).
+  INEOS Acetyls Texas City and INEOS Phenol Pasadena not read yet.
+- Huntsman (`company-huntsman.json`, 2 rows): MDI and maleic anhydride at Geismar LA, from its
+  2025 10-K on huntsman.com. Amines at Freeport and Port Neches named without products.
+- TotalEnergies (`company-totalenergies.json`, 5 rows): ethylene at Port Arthur TX, polypropylene
+  at La Porte TX, polyethylene at Bayport TX (Baystar JV with Borealis), styrene and polystyrene
+  at Carville LA.
+- `CDR_PARENTS` now also maps Chevron Phillips, Sasol, Indorama, INEOS, Huntsman, TotalEnergies.
+- Search checks 56 -> 60. Excel export: 388 rows, 15 companies.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -373,8 +393,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 ## Next (in order)
 
 000. **TX/LA list next (Doug, Dec 31; his five companies done in runs 9-13)**: work down
-    `data/gulf-top-producers.md`; ranks 6-11 done or skipped (runs 14-17), next Ecolab (12),
-    then Indorama, INEOS, Huntsman, TotalEnergies..., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
+    `data/gulf-top-producers.md`; ranks 6-20 done, skipped or held (runs 14-18); next go past
+    rank 20 in `data/gulf-top-producers.md`, chemical makers before refiners., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
     remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport

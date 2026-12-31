@@ -100,6 +100,12 @@ CDR_PARENTS = {
     "Shell": ["SHELL"],
     "Marathon": ["MARATHON PETROLEUM"],
     "ExxonMobil": ["EXXON MOBIL"],
+    "Chevron Phillips Chemical": ["CHEVRON PHILLIPS"],
+    "Sasol": ["SASOL"],
+    "Indorama Ventures": ["INDORAMA"],
+    "INEOS": ["INEOS"],
+    "Huntsman": ["HUNTSMAN"],
+    "TotalEnergies": ["TOTALENERGIES", "TOTAL PETROCHEMICALS"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 

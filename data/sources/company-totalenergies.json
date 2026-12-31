@@ -1,0 +1,121 @@
+{
+ "source": {
+  "id": "company-totalenergies",
+  "name": "TotalEnergies Port Arthur platform page (totalenergies.com)",
+  "url": "https://totalenergies.com/en/energy-expertise/projects/refining-petrochemical-platform/port-arthur-sustainable-platform",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Ethylene at Port Arthur, polypropylene at La Porte, polyethylene at Bayport, styrene and polystyrene at Carville."
+ },
+ "records": [
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "TotalEnergies",
+   "site": "TotalEnergies Port Arthur Platform",
+   "city": "Port Arthur",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TotalEnergies Port Arthur Platform, Port Arthur, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Basic building block for polyethylene and many plastics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://totalenergies.com/en/energy-expertise/projects/refining-petrochemical-platform/port-arthur-sustainable-platform"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "TotalEnergies",
+   "site": "TotalEnergies La Porte Polypropylene Plant",
+   "city": "La Porte",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TotalEnergies La Porte Polypropylene Plant, La Porte, TX",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for packaging, car parts, fibres and household goods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://totalenergies.com/en/energy-expertise/projects/refining-petrochemical-platform/port-arthur-sustainable-platform"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE"
+   ],
+   "co": "TotalEnergies",
+   "site": "Baystar Bayport Polyethylene Plant (TotalEnergies-Borealis JV)",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Baystar Bayport Polyethylene Plant (TotalEnergies-Borealis JV), Pasadena, TX",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for film, packaging and moulded parts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://totalenergies.com/en/energy-expertise/projects/refining-petrochemical-platform/port-arthur-sustainable-platform"
+  },
+  {
+   "cas": "100-42-5",
+   "name": "Ethenylbenzene",
+   "synonyms": [
+    "Styrene",
+    "Styrene monomer"
+   ],
+   "co": "TotalEnergies",
+   "site": "TotalEnergies Carville Plant",
+   "city": "Carville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TotalEnergies Carville Plant, Carville, LA",
+   "trade": "",
+   "cat": "Plastics and polymers; Rubber",
+   "desc": "Monomer used to make polystyrene, ABS and synthetic rubber.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://totalenergies.com/en/energy-expertise/projects/refining-petrochemical-platform/port-arthur-sustainable-platform"
+  },
+  {
+   "cas": "9003-53-6",
+   "name": "Polystyrene",
+   "synonyms": [
+    "PS",
+    "GPPS",
+    "HIPS"
+   ],
+   "co": "TotalEnergies",
+   "site": "TotalEnergies Carville Plant",
+   "city": "Carville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TotalEnergies Carville Plant, Carville, LA",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for food packaging, appliance parts and insulation.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://totalenergies.com/en/energy-expertise/projects/refining-petrochemical-platform/port-arthur-sustainable-platform"
+  }
+ ]
+}
