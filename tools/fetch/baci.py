@@ -27,10 +27,13 @@ TOP_FLOWS, TOP_EXPORTERS = 60, 30
 
 def find_zip():
     html = get(DOC, tries=3).decode("utf-8", errors="replace")
-    links = re.findall(r'href="([^"]*BACI_HS22_V\d+\.zip)"', html)
-    if links:
-        u = links[-1]
-        return u if u.startswith("http") else DATA + u.split("/")[-1]
+    links = re.findall(r'href="([^"]*BACI_HS22_V(\d+)\.zip)"', html)
+    current = [(v, u) for u, v in links if "legacy" not in u.lower()]
+    if current:  # the newest version that isn't in the legacy folder
+        v, u = max(current)
+        if u.startswith("http"):
+            return u
+        return DATA + u.split("/")[-1] if not u.startswith("/") else "https://www.cepii.fr" + u
     m = re.search(r"\b(20\d{4})\s+version", html) or re.search(r"V(20\d{4})", html)
     if not m:
         sys.exit("BACI: couldn't find the current version on the BACI page")
