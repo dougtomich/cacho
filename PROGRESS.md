@@ -228,6 +228,21 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   TRI lists 10 Nouryon facilities (Pasadena, La Porte, Houston, Fort Worth TX; Axis AL; Columbus
   MS; Chattanooga TN; Morris IL; Salisbury NC; Green Bay WI).
 
+### Run 9 (2026-12-31, 15:40 UTC): Dow, 57 chemicals from Dow's own pages
+- `tools/ingest/dow_2026_12.py` -> `data/sources/company-dow.json`, 57 rows in the catalog layout:
+  21 glycol ethers, 13 esters and acetates, 9 alcohols and acids from Dow's oxygenated solvents
+  selection guide (PDF on dow.com), and 14 from Dow product pages: acrylic and methacrylic acid,
+  MMA, butyl and 2-ethylhexyl acrylate, the ethanolamines (MEA, DEA, TEA, MIPA), the
+  ethyleneamines (EDA, DETA, AEP, piperazine) and triethylene glycol. Trade names (DOWANOL,
+  CELLOSOLVE, CARBITOL and so on) go in as synonyms, so "butyl cellosolve" or "dowanol pm" finds
+  the chemical. MDI, PO and PG stay in the Freeport source and are not repeated.
+- EPA cross-check: Dow's plant pages don't say which plant makes which chemical, so every row
+  starts as "Plant not stated". CDR filled the plant on 40 of 57 (Dow and its Union Carbide
+  subsidiary: St. Charles/Hahnville LA 14, Seadrift TX 13, Texas City TX 11, Deer Park TX 4,
+  Freeport TX 3, Plaquemine LA 2; a row can list more than one plant). 17 stay "Plant not stated" (mostly propylene glycol ethers and the ester
+  solvents, which CDR shows withheld or under another company).
+- Search checks 34 -> 38 (butyl cellosolve, MEA, acrylic acid, dowanol pm). Excel export: 146 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -261,8 +276,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-000. **Dow next (Doug, Dec 31)**, from Dow's own product and site pages, in the catalog layout,
-    then BASF, LyondellBasell, Shell, Marathon (TX/LA list). Add each company to `CDR_PARENTS` if
+000. **BASF next (Doug, Dec 31; Dow done in run 9)**, from BASF's own product and site pages, in
+    the catalog layout, then LyondellBasell, Shell, Marathon (TX/LA list). Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
     remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport
