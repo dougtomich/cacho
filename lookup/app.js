@@ -251,16 +251,19 @@
 
   // Producer records from other sources (tools/merge_sources.py): company websites, and later other
   // countries' open data. Each row links to the page it came from.
-  const CC_NAME = { US: 'United States' };
+  const CC_NAME = { US: 'United States', ZZ: '' };
   function globalHtml(d) {
     const g = d.global || [];
     if (!g.length) return '';
     const srcName = id => ((META.globalSources || []).find(x => x.id === id) || {}).name || id;
-    return '<h3 class="cl-gh">Other sources: who says they make it</h3>' +
+    const where = r => r.plant ? esc(r.plant) + (r.plantNote ? '<span class="cl-site">' + esc(r.plantNote) + '</span>' : '')
+      : esc([r.city, r.region, CC_NAME[r.cc] != null ? CC_NAME[r.cc] : r.cc].filter(Boolean).join(', '));
+    return '<h3 class="cl-gh">Other sources: who says they make or sell it</h3>' +
       '<p class="cl-small">What each company\'s own website or another open source says, in our words. These aren\'t EPA reports, and they give no volume.</p>' +
-      '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Source</th></tr></thead><tbody>' +
-      g.map(r => '<tr><td>' + esc(r.co) + (r.site && r.site.toLowerCase() !== r.co.toLowerCase() ? '<span class="cl-site">' + esc(r.site) + '</span>' : '') + '</td><td>' +
-        esc([r.city, r.region, CC_NAME[r.cc] || r.cc].filter(Boolean).join(', ')) + '</td><td>' + esc(r.act || '') + '</td><td>' +
+      '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Plant or location</th><th scope="col">Trade name</th><th scope="col">Use</th><th scope="col">Source</th></tr></thead><tbody>' +
+      g.map(r => '<tr><td>' + esc(r.co) + (r.site && r.site.toLowerCase() !== r.co.toLowerCase() ? '<span class="cl-site">' + esc(r.site) + '</span>' : '') +
+        (r.act && r.act !== 'Manufacture' ? '<span class="cl-site">' + esc(r.act) + '</span>' : '') + '</td><td>' + where(r) + '</td><td>' + esc(r.trade || '') + '</td><td>' +
+        esc(r.cat || '') + (r.desc ? '<span class="cl-site">' + esc(r.desc) + '</span>' : '') + (r.soldIn ? '<span class="cl-site">Sold in: ' + esc(r.soldIn) + '</span>' : '') + '</td><td>' +
         (r.url ? '<a href="' + esc(r.url) + '" rel="nofollow noopener" target="_blank">' + esc(srcName(r.src)) + '</a>' : esc(srcName(r.src))) + (r.year ? ' <span class="cl-yr">(' + esc(r.year) + ')</span>' : '') + '</td></tr>').join('') +
       '</tbody></table></div>';
   }
@@ -299,6 +302,7 @@
       '</dl>' +
       (nImp ? '<p><label class="cl-toggle"><input type="checkbox" id="imp-toggle"' + (showImp ? ' checked' : '') + '> Also show ' + nImp + ' other site' + (nImp === 1 ? '' : 's') + ' (import only, or activity withheld or not reported)</label></p>' : '') +
       (rows ? '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ' + esc(yr) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        : d.globalOnly ? '<p>This chemical isn\'t in EPA\'s CDR data. The sources below say who makes or sells it.</p>'
         : '<p>No US manufacturing site is on record for this chemical in the public data' + (nImp ? '. Tick the box above to see the sites that reported it another way.' : '. EPA publishes only its national volume.') + '</p>') +
       globalHtml(d) +
       '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. ' + (accession ? '' : '<a href="/chemical/' + encodeURIComponent(id) + '/">Full profile page</a> · ') + '<a href="#alerts">Free supply report on this chemical</a>.</p>' +

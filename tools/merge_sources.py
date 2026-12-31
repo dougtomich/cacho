@@ -73,8 +73,19 @@ OPEN_LICENSES = {
 FACT_LICENSES = {"company-facts"}
 # Never copied in bulk, whatever a file says about its licence.
 BLOCKED_HOSTS = re.compile(r"(echa\.europa\.eu|volza\.|importgenius\.|panjiva\.|comtrade\.un\.org|comtradeapi\.un\.org)", re.I)
-ACTS = {"Manufacture", "Import", "Manufacture + import", "Not reported", "Withheld"}
-RECORD_KEYS = ("co", "site", "city", "region", "cc", "act", "vol", "year", "url")
+# "Sells (catalog)": the company lists it in its own product catalog but doesn't say where it is made.
+ACTS = {"Manufacture", "Import", "Manufacture + import", "Sells (catalog)", "Not reported", "Withheld"}
+RECORD_KEYS = ("co", "site", "city", "region", "cc", "act", "vol", "year", "url",
+               # catalog layout (Doug, Dec 31): HS code, trade name, category (from CATEGORIES),
+               # one-line description in our own words, regions it's sold in, and the plant
+               "hs", "trade", "cat", "desc", "soldIn", "plant", "plantNote")
+# One fixed list, so categories match across companies; each company's own market labels are
+# mapped onto it by the ingester. "cat" may hold several, separated by "; ".
+CATEGORIES = ["Agriculture", "Cleaning and home care", "Coatings, inks and adhesives", "Construction",
+              "Electronics", "Food and feed", "Mining and metals", "Oil and gas", "Personal care",
+              "Pharmaceuticals", "Plastics and polymers", "Pulp and paper", "Rubber",
+              "Chemical intermediates", "Textiles", "Water treatment", "Other"]
+# "ZZ" = plant country not stated by the source (the record still names the company).
 
 
 def clean(v):
@@ -126,6 +137,9 @@ def load_source(path):
         if act not in ACTS:
             act = "Not reported"
         rec = {k: clean(r.get(k)) for k in RECORD_KEYS if clean(r.get(k))}
+        bad_cats = [c for c in rec.get("cat", "").split("; ") if c and c not in CATEGORIES]
+        if bad_cats:
+            problems.append(f"record for {cas} has categories not on the fixed list: {bad_cats}")
         rec.update(cc=cc, act=act, src=src["id"])
         recs.setdefault(cas, []).append(rec)
         if clean(r.get("name")):
@@ -180,7 +194,7 @@ def main():
     sources, merged, names, syns = [], {}, {}, {}
     for p in sorted(SRC_DIR.glob("*.json")) if SRC_DIR.exists() else []:
         src, recs, nm, sy = load_source(p)
-        src = {k: src[k] for k in ("id", "name", "url", "license", "licenseUrl", "retrieved") if k in src}
+        src = {k: src[k] for k in ("id", "name", "url", "license", "licenseUrl", "retrieved", "note", "companyPlants") if k in src}
         src["records"] = sum(len(v) for v in recs.values())
         src["chemicals"] = len(recs)
         sources.append(src)
@@ -234,7 +248,7 @@ def main():
             added += 1
         entry["global"] = recs
         row = rows[pos[cas]]
-        row.append(sorted({r["cc"] for r in recs} | ({"US"} if entry["sites"] else set())))
+        row.append(sorted({r["cc"] for r in recs if r["cc"] != "ZZ"} | ({"US"} if entry["sites"] else set())))
 
     # 3. extra names and synonyms, for name and * wildcard search (9th index field)
     skipped = named = 0

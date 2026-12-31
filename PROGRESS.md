@@ -27,6 +27,19 @@ description." He finds CAS somewhat open to interpretation and HS codes very muc
   source we can merge carries one; a record without a CAS can't be merged yet (see Next).
 - Every source must feed every name it has into search.
 
+**Catalog layout (Doug, 2026-12-31), for records from now on (no backfill):** one row per active
+chemical; grades, solutions and brand names go in as trade names and synonyms, not extra rows.
+Fields in `data/sources/*.json` records: `name` (chemical name, IUPAC or standard), `cas`, `hs`,
+`co` (manufacturer), `plant` (the actual plant; "Plant not stated" when the source doesn't tie the
+product to a plant, never a guess; the company's plants go in the source's `companyPlants`),
+`plantNote`, `trade` (blank if none), `vol`, `cat` (one or more from the fixed `CATEGORIES` list in
+`merge_sources.py`, separated by "; "; map each company's market labels onto it), `desc` (one line
+in our own words), `soldIn` (regions the company says it's available in, never the plant), `url`.
+`cc` is "ZZ" when the plant's country isn't stated. `python3 -I tools/export_xlsx.py OUT.xlsx`
+exports every source record in this column order as an Excel Table.
+Which companies next: `data/gulf-top-producers.md` (from `tools/rank_gulf_producers.py`) ranks TX
+and LA producers in EPA CDR by number of chemicals and by reported volume.
+
 Planning notes for that vision:
 - Open trade data is by HS code, not CAS. One HS code (usually 6-digit) covers a group of
   chemicals, so flows need a CAS-to-HS mapping and must be labelled as HS-level trade
@@ -139,6 +152,28 @@ Pages: chemical pages and the lookup now show an "Other sources: who says they m
 with company, site, location, activity and a link to the source page. Search checks: 24, all
 pass (5 new: caustic soda, bleach, PVC, propylene oxide, vinyl chloride monomer).
 
+### Run 5 (2026-12-31, 14:30 UTC): Nouryon catalog, first batch, in the new layout
+Doug said yes to starting with Nouryon (he sent nouryon.com; his "Norion" was Nouryon).
+- `data/sources/company-nouryon.json`, built by `tools/ingest/nouryon_2026_12.py` (hand-collected
+  facts from Nouryon product pages and two Nouryon brochures, each record linked): 38 chemicals.
+  16 metal alkyls (TEAL, TMAL, TIBAL, EASC, DEZ, DIBAL-H, MAGALA BEM, TEB and others), 16 PVC
+  initiators (Trigonox, Perkadox, Laurox organic peroxides), plus AIBN, the PVAc suspending agent,
+  monochloroacetic acid, potassium chlorate, Levasil colloidal silica and Dissolvine disodium EDTA.
+  5 of them weren't in CDR and are new chemicals in the lookup.
+- Gaps: no plant on any Nouryon product page, so every row says "Plant not stated" with a note
+  (Nouryon says Battleground, TX makes metal alkyls, but not which ones; its Pasadena, TX plant is
+  listed under polymerization chemicals). HS code blank (no open CAS-to-HS mapping yet). Volume
+  blank (Nouryon doesn't publish it). "Sold in" filled only where the product page was read
+  (7 of 38). Nouryon lists about 1,500 products; this is a first batch.
+- Merge layer: new record fields (hs, trade, cat, desc, soldIn, plant, plantNote), fixed category
+  list, "Sells (catalog)" activity, "ZZ" for unstated plant country. Pages show trade name, use,
+  description, sold-in and the plant note; chemicals not in CDR say so.
+- `tools/export_xlsx.py` (Excel Table export) and `tools/rank_gulf_producers.py` with its output
+  `data/gulf-top-producers.json` / `.md`. By chemicals made: Shell, Dow, BASF, LyondellBasell,
+  Marathon, PDVSA (Citgo), Chevron Phillips, Phillips 66, ExxonMobil, Delek lead. By volume,
+  refiners lead because most chemical makers withhold volumes.
+- 29 search checks pass (5 new: triethylaluminum, TEAL, trigonox 23, monochloroacetic acid, laurox).
+
 ## Blockers
 
 **Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -172,6 +207,10 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
+000. **Nouryon, next batches**: surfactants and amines (Berol, Ethomeen, Arquad), chelates
+    (Dissolvine), cellulose ethers (Bermocoll), colloidal silica (Levasil), thermoset curing
+    (Butanox, Trigonox), polymer modification. Read each product page for "Sold in". Then the
+    next companies from `data/gulf-top-producers.md` (by chemicals made).
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport
     products (ethylene, chlor-alkali derivatives, glycols, amines) from Dow's own product or
     news pages; BASF's chemicals at Freeport if a BASF page names them; other Brazoria County
@@ -214,3 +253,5 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 - 2026-12-31 05:50 UTC, run 4 (on demand): Freeport company-website plants, 4 plants and
   14 chemicals, with an "Other sources" table on pages; 24 search checks pass. Doug says once a
   day is enough for these runs unless he asks for more.
+- 2026-12-31 14:30 UTC, run 5 (on demand): Nouryon first batch, 38 chemicals in the new layout,
+  Excel export, Gulf producer ranking; 29 search checks pass.

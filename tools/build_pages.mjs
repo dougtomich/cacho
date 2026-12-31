@@ -157,6 +157,7 @@ ${gs.map(g => { const r = pest.registrants[g.ri]; const pl = (pest.plants && pes
 function factsList(f, d, biocide) {
   const yrs = f.trendYears || [], rows = [];
   if (biocide) rows.push(`${f.mfg ? `<b>${f.producers}</b> US producer${f.producers === 1 ? '' : 's'} reported it to CDR for non-pesticide uses.` : 'No US plant reported it to CDR for non-pesticide uses.'} Production for biocide use is registered with EPA's pesticide office instead, so it gets no sole-source flag here.`);
+  else if (d.globalOnly) rows.push('This chemical isn\'t in EPA\'s CDR data. The other sources below say who makes or sells it.');
   else if (!f.mfg) rows.push('No US manufacturing site is on record in CDR. That can mean imports only, a site EPA keeps confidential, or a pesticide use.');
   else {
     rows.push(`<b>${f.producers}</b> US producer${f.producers === 1 ? '' : 's'} on record, at ${f.mfg} manufacturing site${f.mfg === 1 ? '' : 's'}.`);
@@ -168,13 +169,16 @@ function factsList(f, d, biocide) {
 }
 
 // Producer records from other sources (tools/merge_sources.py), each linked to its page.
-const CC_NAME = { US: 'United States' };
+const CC_NAME = { US: 'United States', ZZ: '' };
 function globalSection(d) {
   const g = d.global || [];
   if (!g.length) return '';
   const srcName = id => ((META.globalSources || []).find(x => x.id === id) || {}).name || id;
-  return `<section class="cl-rsec"><h2>Other sources: who says they make it</h2><p>What each company's own website or another open source says, in our words. These aren't EPA reports, and they give no volume.</p><div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Source</th></tr></thead><tbody>
-${g.map(r => `<tr><td>${esc(r.co)}${r.site && r.site.toLowerCase() !== r.co.toLowerCase() ? `<br><span class="cl-muted">${esc(r.site)}</span>` : ''}</td><td>${esc([r.city, r.region, CC_NAME[r.cc] || r.cc].filter(Boolean).join(', '))}</td><td>${esc(r.act || '')}</td><td>${r.url ? `<a href="${esc(r.url)}" rel="nofollow noopener">${esc(srcName(r.src))}</a>` : esc(srcName(r.src))}${r.year ? ` <span class="cl-muted">(${esc(r.year)})</span>` : ''}</td></tr>`).join('\n')}
+  const where = r => r.plant ? `${esc(r.plant)}${r.plantNote ? `<br><span class="cl-muted">${esc(r.plantNote)}</span>` : ''}`
+    : esc([r.city, r.region, CC_NAME[r.cc] ?? r.cc].filter(Boolean).join(', '));
+  const sub = t => t ? `<br><span class="cl-muted">${esc(t)}</span>` : '';
+  return `<section class="cl-rsec"><h2>Other sources: who says they make or sell it</h2><p>What each company's own website or another open source says, in our words. These aren't EPA reports, and they give no volume.</p><div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Plant or location</th><th scope="col">Trade name</th><th scope="col">Use</th><th scope="col">Source</th></tr></thead><tbody>
+${g.map(r => `<tr><td>${esc(r.co)}${r.site && r.site.toLowerCase() !== r.co.toLowerCase() ? sub(r.site) : ''}${r.act && r.act !== 'Manufacture' ? sub(r.act) : ''}</td><td>${where(r)}</td><td>${esc(r.trade || '')}</td><td>${esc(r.cat || '')}${sub(r.desc)}${r.soldIn ? sub('Sold in: ' + r.soldIn) : ''}</td><td>${r.url ? `<a href="${esc(r.url)}" rel="nofollow noopener">${esc(srcName(r.src))}</a>` : esc(srcName(r.src))}${r.year ? ` <span class="cl-muted">(${esc(r.year)})</span>` : ''}</td></tr>`).join('\n')}
 </tbody></table></div></section>`;
 }
 
