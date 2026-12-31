@@ -169,7 +169,7 @@ function factsList(f, d, biocide) {
 }
 
 // Producer records from other sources (tools/merge_sources.py), each linked to its page.
-const CC_NAME = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', BR: 'Brazil', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', FR: 'France', GB: 'United Kingdom', SE: 'Sweden', CN: 'China', JP: 'Japan', KR: 'South Korea', IN: 'India', SA: 'Saudi Arabia', SG: 'Singapore', ZZ: '' };
+const CC_NAME = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', BR: 'Brazil', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', FR: 'France', GB: 'United Kingdom', SE: 'Sweden', CN: 'China', JP: 'Japan', KR: 'South Korea', IN: 'India', SA: 'Saudi Arabia', SG: 'Singapore', ZZ: '' };
 function globalSection(d) {
   const g = d.global || [];
   if (!g.length) return '';

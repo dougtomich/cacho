@@ -251,7 +251,7 @@
 
   // Producer records from other sources (tools/merge_sources.py): company websites, and later other
   // countries' open data. Each row links to the page it came from.
-  const CC_NAME = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', BR: 'Brazil', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', FR: 'France', GB: 'United Kingdom', SE: 'Sweden', CN: 'China', JP: 'Japan', KR: 'South Korea', IN: 'India', SA: 'Saudi Arabia', SG: 'Singapore', ZZ: '' };
+  const CC_NAME = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', BR: 'Brazil', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', FR: 'France', GB: 'United Kingdom', SE: 'Sweden', CN: 'China', JP: 'Japan', KR: 'South Korea', IN: 'India', SA: 'Saudi Arabia', SG: 'Singapore', ZZ: '' };
   function globalHtml(d) {
     const g = d.global || [];
     if (!g.length) return '';

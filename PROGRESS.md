@@ -482,6 +482,17 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   them without a plant; its operations page names chlor-alkali only at Point Comfort (plantNote).
 - Excel export: 592 rows.
 
+### Run 30 (2026-12-31, 21:45 UTC): OxyChem batch 2
+- OxyChem (`company-oxychem-b2.json`, 42 rows) from its manufacturing sites page, checked against
+  its ISO 9001 multi-site certificate: chlor-alkali at Wichita, Convent, Geismar, Taft, New
+  Johnsonville and Ingleside; sodium chlorite and six chlorinated solvents at Wichita (CAS from EPA
+  CDR, plantNote); cyanuric acid at Luling; ACL 90 (TCCA) at Sauget; calcium chloride at Ludington;
+  PVC at Pedricktown, Pasadena and Niagara Falls, Ontario; caustic potash at Deer Park and Taft;
+  sodium silicate at five plants; potassium carbonate and bicarbonate at Armand Products, Muscle
+  Shoals; and six products at Talcahuano, Chile. EPA CDR confirms 34 of the 42.
+- Front end: Chile added to country names. Search checks: 83.
+- Excel export: 634 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
