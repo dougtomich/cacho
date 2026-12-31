@@ -21,6 +21,10 @@ SHEETS = {
     "Matagorda": ("LyondellBasell Matagorda Complex", "Bay City", "TX", FS + "matagorda.pdf"),
     "Victoria": ("LyondellBasell Victoria Plant", "Victoria", "TX", FS + "victoria.pdf"),
     "Lake Charles": ("LyondellBasell Lake Charles Plant", "Lake Charles", "LA", FS + "lake-charles.pdf"),
+    # Batch 2 (Dec 31): La Porte site page (names the acetyls), Morris site page, Clinton fact sheet.
+    "La Porte acetyls": ("LyondellBasell La Porte Complex", "La Porte", "TX", "https://www.lyondellbasell.com/en/locations/north-america/united-states/la-porte/"),
+    "Morris": ("LyondellBasell Morris Complex", "Morris", "IL", "https://www.lyondellbasell.com/en/locations/north-america/united-states/morris-site/"),
+    "Clinton": ("LyondellBasell Clinton Complex", "Clinton", "IA", "https://www.lyondellbasell.com/globalassets/lyb/locations/_factsheet/factsheet-clinton.pdf"),
 }
 INT, PLAS, OG, COAT = "Chemical intermediates", "Plastics and polymers", "Oil and gas", "Coatings, inks and adhesives"
 CHEM = {  # cas: (name, synonyms, description, categories, trade)
@@ -43,6 +47,8 @@ CHEM = {  # cas: (name, synonyms, description, categories, trade)
     "75-65-0": ("2-Methylpropan-2-ol", ["tert-Butyl alcohol", "TBA", "Tertiary butyl alcohol"], "Alcohol used to make MTBE, ETBE and isobutylene.", OG + "; " + INT, ""),
     "75-91-2": ("2-Methylpropane-2-peroxol", ["tert-Butyl hydroperoxide", "TBHP"], "Oxidizer used as a polymerization initiator and in chemical synthesis.", INT + "; " + PLAS, ""),
     "74-86-2": ("Ethyne", ["Acetylene"], "Fuel gas for welding and cutting and a chemical building block.", INT, ""),
+    "64-19-7": ("Acetic acid", ["Glacial acetic acid", "Ethanoic acid"], "Acid used to make vinyl acetate, PTA, acetate solvents and esters.", INT, ""),
+    "108-05-4": ("Ethenyl acetate", ["Vinyl acetate monomer", "VAM", "Vinyl acetate"], "Monomer used to make polyvinyl acetate and EVA for adhesives, paints and films.", INT + "; " + COAT + "; " + PLAS, ""),
     "9002-88-4": ("Polyethylene", ["PE", "LDPE", "HDPE", "LLDPE", "High density polyethylene", "Low density polyethylene"], "Plastic used for film, bags, bottles, pipe and wire coating.", PLAS, ""),
     "9003-07-0": ("Polypropylene", ["PP"], "Plastic used for packaging, caps, car parts and appliances.", PLAS, "Catalloy"),
 }
@@ -55,11 +61,16 @@ MADE = {
     "Matagorda": ["9002-88-4"],
     "Victoria": ["9002-88-4"],
     "Lake Charles": ["9003-07-0"],
+    "La Porte acetyls": ["64-19-7", "108-05-4"],
+    "Morris": ["74-85-1", "115-07-1", "9002-88-4"],
+    "Clinton": ["74-85-1", "115-07-1", "9002-88-4"],
 }
 NOTES = {("Bayport", "107-98-2"): "The fact sheet says propylene glycol ethers; EPA CDR names PGME at this plant.",
          ("Matagorda", "9002-88-4"): "High density polyethylene.", ("Victoria", "9002-88-4"): "High density polyethylene.",
          ("La Porte", "9002-88-4"): "Low, high and linear low density polyethylene.",
-         ("Lake Charles", "9003-07-0"): "Catalloy polypropylene resins."}
+         ("Lake Charles", "9003-07-0"): "Catalloy polypropylene resins.",
+         ("Morris", "9002-88-4"): "Low, high and linear low density polyethylene.",
+         ("Clinton", "9002-88-4"): "Low and high density polyethylene."}
 R = []
 for plant, cass in MADE.items():
     site, city, st, url = SHEETS[plant]

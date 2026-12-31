@@ -501,6 +501,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - INVISTA (+2, 4 rows): adipic acid and HMD at Victoria, from its ISCC PLUS recertification release.
 - Excel export: 639 rows.
 
+### Run 32 (2026-12-31, 22:20 UTC): LyondellBasell batch 2
+- LyondellBasell (+8, 39 rows): acetic acid and vinyl acetate at La Porte (its site page names the
+  acetyls), ethylene, propylene and polyethylene at Morris IL (site page) and Clinton IA (fact sheet).
+- Plant gaps checked: Nouryon (78 rows without a plant) files every EPA CDR site as confidential and
+  its pages don't map products to plants; Dow's 18 and BASF's 27 unplaced rows are glycol ethers and
+  specialty acrylates that EPA CDR doesn't tie to a Dow or BASF plant. No public source found yet.
+- Excel export: 647 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
