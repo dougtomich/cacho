@@ -116,6 +116,9 @@ CDR_PARENTS = {
     "W. R. Grace": ["GRACE"],
     "Methanex": ["METHANEX"],
     "TPC Group": ["TPC GROUP"],
+    "Dixie Chemical": ["DIXIE"],
+    "Topsoe": ["TOPSOE"],
+    "Nippon Chemical Texas": ["NIPPON CHEMICAL TEXAS", "ENEOS"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 

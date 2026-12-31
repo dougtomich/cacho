@@ -1,0 +1,125 @@
+{
+ "source": {
+  "id": "company-ncti",
+  "name": "Nippon Chemical Texas website (nctius.com)",
+  "url": "https://nctius.com/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "JX NCTI, owned by ENEOS; Pasadena TX."
+ },
+ "records": [
+  {
+   "cas": "16219-75-3",
+   "name": "5-Ethylidenebicyclo[2.2.1]hept-2-ene",
+   "synonyms": [
+    "Ethylidene norbornene",
+    "ENB"
+   ],
+   "co": "Nippon Chemical Texas",
+   "site": "Nippon Chemical Texas Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nippon Chemical Texas Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Rubber",
+   "desc": "Comonomer used to make EPDM rubber for car seals, roofing and hoses.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://nctius.com/"
+  },
+  {
+   "cas": "3048-64-4",
+   "name": "5-Vinylbicyclo[2.2.1]hept-2-ene",
+   "synonyms": [
+    "Vinyl norbornene",
+    "VNB"
+   ],
+   "co": "Nippon Chemical Texas",
+   "site": "Nippon Chemical Texas Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nippon Chemical Texas Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Rubber; Chemical intermediates",
+   "desc": "Intermediate used to make ENB and specialty EPDM.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://nctius.com/"
+  },
+  {
+   "cas": "69009-90-1",
+   "name": "Bis(propan-2-yl)biphenyl",
+   "synonyms": [
+    "Diisopropylbiphenyl",
+    "DIPB"
+   ],
+   "co": "Nippon Chemical Texas",
+   "site": "Nippon Chemical Texas Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nippon Chemical Texas Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Electronics; Pulp and paper",
+   "desc": "Aromatic fluid used in high-voltage capacitors, heat transfer and carbonless copy paper.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://nctius.com/",
+   "plantNote": "Nippon Chemical Texas names specialty aromatic solvents (capacitor fluid, heat transfer fluid) at Pasadena; this CAS is one it reported to EPA CDR 2024 there."
+  },
+  {
+   "cas": "612-00-0",
+   "name": "1,1-Diphenylethane",
+   "synonyms": [
+    "1,1-Diphenylethane",
+    "Phenylethylbenzene"
+   ],
+   "co": "Nippon Chemical Texas",
+   "site": "Nippon Chemical Texas Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nippon Chemical Texas Pasadena Plant, Pasadena, TX",
+   "trade": "SAS-60E",
+   "cat": "Electronics",
+   "desc": "Aromatic fluid used to impregnate high-voltage capacitors and as a heat transfer fluid.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://nctius.com/",
+   "plantNote": "Nippon Chemical Texas names specialty aromatic solvents (capacitor fluid, heat transfer fluid) at Pasadena; this CAS is one it reported to EPA CDR 2024 there."
+  },
+  {
+   "cas": "27776-01-8",
+   "name": "Benzyltoluene",
+   "synonyms": [
+    "Methyl(phenylmethyl)benzene"
+   ],
+   "co": "Nippon Chemical Texas",
+   "site": "Nippon Chemical Texas Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nippon Chemical Texas Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Electronics; Chemical intermediates",
+   "desc": "Aromatic heat transfer and capacitor fluid.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://nctius.com/",
+   "plantNote": "Nippon Chemical Texas names specialty aromatic solvents (capacitor fluid, heat transfer fluid) at Pasadena; this CAS is one it reported to EPA CDR 2024 there."
+  }
+ ]
+}

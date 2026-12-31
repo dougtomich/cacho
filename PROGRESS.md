@@ -560,9 +560,9 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   segment), same reason as Baker Hughes. Angus, Pergan, Pilot, Galata, Covestro skipped earlier.
 - Excel export: 689 rows.
 
-### Run 39 (2026-12-31, 23:55 UTC): TPC Group (listed under ENEOS)
-- TPC Group (`company-tpc.json`, 6 rows): ENEOS shows on the Texas list because it agreed in 2026 to
-  buy TPC Group (pending per TPC's release). From TPC's product pages: di-isobutylene, polyisobutylene
+### Run 39 (2026-12-31, 23:55 UTC): TPC Group
+- TPC Group (`company-tpc.json`, 6 rows). Correction (Run 41): the ENEOS entry on the Texas list
+  (rank 48) is Nippon Chemical Texas in Pasadena, not TPC; TPC was added on its own. From TPC's product pages: di-isobutylene, polyisobutylene
   and MTBE at Houston; butadiene, butene-1 and isobutylene from its Houston C4 plant (EPA CDR lists
   TPC making them there, plantNote). `CDR_PARENTS` gets TPC Group.
 - Excel export: 695 rows.
@@ -589,6 +589,21 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Run order after any data change: `merge_sources.py`, then `build_master.py --xlsx ...`, then build.
 - HS codes: still blank except where a company page gives one (no open CAS-to-HS map yet).
 
+
+### Run 41 (2026-12-31, 20:40 UTC): back to the Texas list (Doug: "Back to the list")
+- Dixie Chemical (`company-dixie.json`, 8 rows): its one plant in the Bayport complex, Pasadena TX.
+  Epoxy-curing anhydrides (NMA, THPA, HHPA, MTHPA, MHHPA, DDSA) and paper-sizing ASA/ODSA, CAS as
+  the product pages list them. All 8 confirmed by EPA CDR at the Bayport plant.
+- Nippon Chemical Texas (`company-ncti.json`, 5 rows; rank 48, owned by ENEOS): ENB and VNB named on
+  its site; three specialty aromatic solvents (diisopropylbiphenyl, 1,1-diphenylethane as SAS-60E,
+  benzyltoluene) by the CAS it reported to EPA CDR at Pasadena (plantNote).
+- Topsoe (`company-topsoe.json`, 5 rows): Bayport TK hydroprocessing catalyst plant (15,000 t/yr
+  design, July 2021 release); catalyst ingredients by CDR CAS (plantNote).
+- Skipped: Angus (now Advancion) lists Sterlington, Davis and Ibbenbüren but ties no product to a
+  plant; Arlanxeo Orange brochure URL is too long to fetch, retry next run. Held for Doug: Complex
+  Chemical (Tallulah LA, oilfield amides and imidazolines) and MacDermid Pasadena, both close to
+  SLB's production chemicals business.
+- `CDR_PARENTS` gets Dixie Chemical, Nippon Chemical Texas, Topsoe. Master table 105,604 rows.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

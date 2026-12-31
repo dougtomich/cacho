@@ -1,0 +1,189 @@
+{
+ "source": {
+  "id": "company-dixie",
+  "name": "Dixie Chemical product pages (dixiechemical.com)",
+  "url": "https://dixiechemical.com/products/thermoset-materials/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "One plant, Bayport Industrial Complex, Pasadena TX."
+ },
+ "records": [
+  {
+   "cas": "25134-21-8",
+   "name": "Methyl-5-norbornene-2,3-dicarboxylic anhydride",
+   "synonyms": [
+    "Nadic methyl anhydride",
+    "NMA",
+    "Methyl nadic anhydride"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "NMA",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Anhydride used to cure epoxy resins for composites, electrical potting and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/thermoset-materials/"
+  },
+  {
+   "cas": "85-43-8",
+   "name": "Tetrahydrophthalic anhydride",
+   "synonyms": [
+    "THPA",
+    "cis-1,2,3,6-Tetrahydrophthalic anhydride"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "THPA",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Anhydride used to cure epoxy resins for composites, electrical potting and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/thermoset-materials/"
+  },
+  {
+   "cas": "85-42-7",
+   "name": "Hexahydrophthalic anhydride",
+   "synonyms": [
+    "HHPA",
+    "Cyclohexane-1,2-dicarboxylic anhydride"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "HHPA",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers; Electronics",
+   "desc": "Anhydride used to cure epoxy resins for composites, electrical potting and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/thermoset-materials/"
+  },
+  {
+   "cas": "34090-76-1",
+   "name": "Methyltetrahydrophthalic anhydride",
+   "synonyms": [
+    "MTHPA",
+    "4-Methyltetrahydrophthalic anhydride"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "MTHPA",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers; Electronics",
+   "desc": "Anhydride used to cure epoxy resins for composites, electrical potting and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/thermoset-materials/"
+  },
+  {
+   "cas": "25550-51-0",
+   "name": "Methylhexahydrophthalic anhydride",
+   "synonyms": [
+    "MHHPA"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "MHHPA",
+   "cat": "Coatings, inks and adhesives; Electronics",
+   "desc": "Anhydride used to cure clear epoxy for LED encapsulation, electrical parts and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/thermoset-materials/"
+  },
+  {
+   "cas": "26544-38-7",
+   "name": "Dodecenylsuccinic anhydride",
+   "synonyms": [
+    "DDSA",
+    "Tetrapropenyl succinic anhydride"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "DDSA",
+   "cat": "Coatings, inks and adhesives; Oil and gas",
+   "desc": "Flexible epoxy curing agent also used in lubricant and fuel additives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/thermoset-materials/"
+  },
+  {
+   "cas": "32072-96-1",
+   "name": "Hexadecenylsuccinic anhydride",
+   "synonyms": [
+    "ASA 100",
+    "Alkenyl succinic anhydride"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "ASA 100",
+   "cat": "Pulp and paper",
+   "desc": "Sizing agent that makes paper and board resist water.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/paper-sizing/"
+  },
+  {
+   "cas": "28777-98-2",
+   "name": "Octadecenylsuccinic anhydride",
+   "synonyms": [
+    "ODSA",
+    "Alkenyl succinic anhydride"
+   ],
+   "co": "Dixie Chemical",
+   "site": "Dixie Chemical Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Dixie Chemical Bayport Plant, Pasadena, TX",
+   "trade": "ODSA",
+   "cat": "Pulp and paper; Food and feed",
+   "desc": "Sizing agent for paper and board, also used in starch modification.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://dixiechemical.com/products/paper-sizing/"
+  }
+ ]
+}
