@@ -509,6 +509,15 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   specialty acrylates that EPA CDR doesn't tie to a Dow or BASF plant. No public source found yet.
 - Excel export: 647 rows.
 
+### Run 33 (2026-12-31, 22:40 UTC): Dow location pages, ExxonMobil Baton Rouge
+- Dow batch 3 (+12, 84 rows) from Dow's own location pages: vinyl acetate, four aldehydes and three
+  organic acids at Texas City (group names mapped to the CAS Dow/Union Carbide reported to EPA CDR
+  there); polyethylene and ethylene glycol at Seadrift; ethyl acrylate and butyl methacrylate at
+  Deer Park ("various acrylates", CDR CAS). St. Charles and Louisiana fact sheets name no products.
+- ExxonMobil (+1, 26 rows): polypropylene at the Baton Rouge polyolefins plant (facilities page).
+  Baytown chemical plant names mostly product groups and brands; EPA CDR sites are confidential.
+- Excel export: 660 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

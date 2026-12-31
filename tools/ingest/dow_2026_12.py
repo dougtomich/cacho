@@ -138,6 +138,38 @@ for cas, name, page, trade, syn, desc, cat in [
         ("105-59-9", "2,2'-(Methylimino)diethanol", "methyldiethanolamine-mdea-high-purity-gt-grade.85613z.html", "", ["Methyldiethanolamine", "MDEA"],
          "Amine used to remove H2S and CO2 from natural gas and refinery streams.", "Oil and gas")]:
     R.append(rec(cas, name, desc, cat, D + page, trade, ([trade] if trade else []) + syn))
+# Batch 3 (Dec 31): Dow location pages. Texas City names aldehydes, organic acids and vinyl acetate;
+# Seadrift names polyethylene, glycols and oxide derivatives. Group names map to the CAS Dow
+# (Union Carbide) reported to EPA CDR 2024 at Texas City (plantNote says so). Seadrift oxide
+# derivatives are left out (no CAS tied to the site).
+TXC = ("Dow Texas City Operations", "Texas City", "TX", "https://corporate.dow.com/en-us/locations/texas-city.html")
+SEA = ("Dow Seadrift Operations", "Seadrift", "TX", "https://corporate.dow.com/en-us/locations/seadrift.html")
+def site_rec(cas, name, syn, desc, cat, p, note=""):
+    site, city, st, url = p
+    r = rec(cas, name, desc, cat, url, "", syn)
+    r.update({"cc": "US", "act": "Manufacture", "site": site, "city": city, "region": st, "plant": f"{site}, {city}, {st}"})
+    if note:
+        r["plantNote"] = note
+    return r
+ALD = "Dow's Texas City page names aldehydes; this CAS is one Dow (Union Carbide) reported to EPA CDR 2024 there."
+ACI = "Dow's Texas City page names organic acids; this CAS is one Dow (Union Carbide) reported to EPA CDR 2024 there."
+for cas, name, syn, desc, note in [
+    ("108-05-4", "Ethenyl acetate", ["Vinyl acetate monomer", "VAM", "Vinyl acetate"], "Monomer used to make polyvinyl acetate and EVA for adhesives, paints and films.", ""),
+    ("123-38-6", "Propanal", ["Propionaldehyde"], "Aldehyde used to make propanol, propionic acid and plasticizers.", ALD),
+    ("123-72-8", "Butanal", ["n-Butyraldehyde", "Butyraldehyde"], "Aldehyde used to make butanol, 2-ethylhexanol and PVB resin.", ALD),
+    ("78-84-2", "2-Methylpropanal", ["Isobutyraldehyde"], "Aldehyde used to make isobutanol, neopentyl glycol and coatings solvents.", ALD),
+    ("110-62-3", "Pentanal", ["Valeraldehyde"], "Aldehyde used to make pentanoic acid and flavours.", ALD),
+    ("79-09-4", "Propanoic acid", ["Propionic acid"], "Acid used as a grain and feed preservative and to make herbicides and esters.", ACI),
+    ("109-52-4", "Pentanoic acid", ["Valeric acid"], "Acid used to make synthetic lubricant esters and flavours.", ACI),
+    ("149-57-5", "2-Ethylhexanoic acid", ["2-EHA acid", "Octoic acid"], "Acid used to make metal driers for paints, PVC stabilizers and lubricant esters.", ACI)]:
+    R.append(site_rec(cas, name, syn, desc, INT + "; " + COAT, TXC, note))
+R.append(site_rec("9002-88-4", "Polyethylene", ["PE", "LDPE", "HDPE", "LLDPE"], "Plastic used in wire and cable, film, containers and molded goods.", "Plastics and polymers", SEA))
+R.append(site_rec("107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Glycol used in antifreeze and to make polyester fibre and PET bottles.", INT + "; Textiles; Plastics and polymers", SEA,
+                  "Dow's Seadrift page names glycols for antifreeze, polyester and bottles, which is ethylene glycol."))
+DPK = ("Dow Deer Park Operations", "Deer Park", "TX", "https://corporate.dow.com/en-us/locations/deer-park.html")
+ACR = "Dow's Deer Park page names various acrylates; this CAS is one Dow reported to EPA CDR 2024 there."
+R.append(site_rec("140-88-5", "Ethyl prop-2-enoate", ["Ethyl acrylate", "EA"], "Acrylic monomer used in paints, adhesives, textiles and acrylic fibres.", COAT + "; Textiles; Plastics and polymers", DPK, ACR))
+R.append(site_rec("97-88-1", "Butyl 2-methylprop-2-enoate", ["Butyl methacrylate", "BMA"], "Methacrylic monomer used in coatings, adhesives and acrylic resins.", COAT + "; Plastics and polymers", DPK, ACR))
 src = {"source": {"id": "company-dow", "name": "Dow website (products and solvent guide)", "url": "https://www.dow.com/en-us/product-and-brand-index-catalog.html",
        "license": "company-facts", "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",
        "note": "Oxygenated solvents, acrylic and specialty monomers, ethanolamines, isopropanolamines, ethyleneamines, glycols, VERSENE chelants, PRIMENE amines."}, "records": R}

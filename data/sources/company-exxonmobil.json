@@ -567,6 +567,27 @@
    "year": "2026",
    "url": "https://corporate.exxonmobil.com/-/media/global/files/locations/united-states-operations/beaumont/2023-beaumont-polyethylene-plant-fact-sheet.pdf",
    "plantNote": "The plant's sheet names its end uses (shrink wrap, film); the product is polyethylene."
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "ExxonMobil",
+   "site": "ExxonMobil Baton Rouge Polyolefins Plant",
+   "city": "Baton Rouge",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "ExxonMobil Baton Rouge Polyolefins Plant, Baton Rouge, LA",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for packaging, fibres, car parts and household goods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://corporate.exxonmobil.com/locations/united-states/baton-rouge-operations/our-facilities"
   }
  ]
 }

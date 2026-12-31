@@ -65,6 +65,13 @@ for plant, cass in MADE.items():
         if n:
             r["plantNote"] = n
         R.append(r)
+# Batch 2 (Dec 31): ExxonMobil's Baton Rouge facilities page says the polyolefins plant makes HDPE and
+# polypropylene (HDPE there is already covered by the plastics plant row's CAS).
+R.append({"cas": "9003-07-0", "name": "Polypropylene", "synonyms": ["PP"], "co": "ExxonMobil",
+          "site": "ExxonMobil Baton Rouge Polyolefins Plant", "city": "Baton Rouge", "region": "LA", "cc": "US", "act": "Manufacture",
+          "plant": "ExxonMobil Baton Rouge Polyolefins Plant, Baton Rouge, LA", "trade": "", "cat": "Plastics and polymers",
+          "desc": "Plastic used for packaging, fibres, car parts and household goods.", "soldIn": "", "hs": "", "year": "2026",
+          "url": "https://corporate.exxonmobil.com/locations/united-states/baton-rouge-operations/our-facilities"})
 src = {"source": {"id": "company-exxonmobil", "name": "ExxonMobil plant fact sheets (corporate.exxonmobil.com)",
        "url": "https://corporate.exxonmobil.com/locations/united-states", "license": "company-facts",
        "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",
