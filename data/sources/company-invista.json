@@ -53,6 +53,50 @@
    "hs": "",
    "year": "2026",
    "url": "https://www.invista.com/news/invista-to-continue-hmd-production-in-orange-texas"
+  },
+  {
+   "cas": "124-04-9",
+   "name": "Hexanedioic acid",
+   "synonyms": [
+    "Adipic acid"
+   ],
+   "co": "INVISTA",
+   "site": "INVISTA Victoria Site",
+   "city": "Victoria",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INVISTA Victoria Site, Victoria, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles; Chemical intermediates",
+   "desc": "Monomer used to make nylon 6,6, polyurethanes and plasticizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.invista.com/news/invista-victoria-site-achieves-iscc-plus-recertification"
+  },
+  {
+   "cas": "124-09-4",
+   "name": "Hexane-1,6-diamine",
+   "synonyms": [
+    "Hexamethylene diamine",
+    "HMD",
+    "HMDA"
+   ],
+   "co": "INVISTA",
+   "site": "INVISTA Victoria Site",
+   "city": "Victoria",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INVISTA Victoria Site, Victoria, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles; Coatings, inks and adhesives",
+   "desc": "Monomer used to make nylon 6,6 and polyurethane coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.invista.com/news/invista-victoria-site-achieves-iscc-plus-recertification"
   }
  ]
 }

@@ -493,6 +493,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Front end: Chile added to country names. Search checks: 83.
 - Excel export: 634 rows.
 
+### Run 31 (2026-12-31, 22:00 UTC): Huntsman and INVISTA batch 2
+- Huntsman (+3, 5 rows): aniline, diphenylamine (made for LANXESS) and 2,4'-MDI at Geismar, from
+  its polyurethanes management-system certificate scopes; 2,4'-MDI CAS from EPA CDR (plantNote).
+  Port Neches propylene glycol skipped (2012 release; that business went to Indorama in 2020).
+  Houston "terols" skipped (no single CAS).
+- INVISTA (+2, 4 rows): adipic acid and HMD at Victoria, from its ISCC PLUS recertification release.
+- Excel export: 639 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

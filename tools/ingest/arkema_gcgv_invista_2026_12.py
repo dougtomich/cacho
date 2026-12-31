@@ -58,6 +58,10 @@ write("company-gcgv", "SABIC location page for GCGV (sabic.com)", GC[3], "ExxonM
     rec(G, "107-21-1", "Ethane-1,2-diol", ["Monoethylene glycol", "MEG", "Ethylene glycol"], "Glycol used to make polyester fibre and PET, and in antifreeze.", INT + "; Textiles; " + PLAS, GC),
     rec(G, "9002-88-4", "Polyethylene", ["PE"], "Plastic used for film, packaging and moulded parts.", PLAS, GC)])
 I = "INVISTA"
+VI2 = (VI[0], VI[1], VI[2], "https://www.invista.com/news/invista-victoria-site-achieves-iscc-plus-recertification")
 write("company-invista", "INVISTA news releases (invista.com)", "https://www.invista.com/news", "Adiponitrile at Victoria and HMD at Orange, Texas; INVISTA is a Koch company.", [
     rec(I, "111-69-3", "Hexanedinitrile", ["Adiponitrile", "ADN"], "Intermediate used to make hexamethylene diamine for nylon 6,6.", INT + "; " + PLAS + "; Textiles", VI),
-    rec(I, "124-09-4", "Hexane-1,6-diamine", ["Hexamethylene diamine", "HMD", "HMDA"], "Monomer used to make nylon 6,6 and polyurethane coatings.", PLAS + "; Textiles; " + COAT, OR)])
+    rec(I, "124-09-4", "Hexane-1,6-diamine", ["Hexamethylene diamine", "HMD", "HMDA"], "Monomer used to make nylon 6,6 and polyurethane coatings.", PLAS + "; Textiles; " + COAT, OR),
+    # Batch 2 (Dec 31): INVISTA's Victoria ISCC PLUS release names adipic acid, ADN and HMD made there.
+    rec(I, "124-04-9", "Hexanedioic acid", ["Adipic acid"], "Monomer used to make nylon 6,6, polyurethanes and plasticizers.", PLAS + "; Textiles; " + INT, VI2),
+    rec(I, "124-09-4", "Hexane-1,6-diamine", ["Hexamethylene diamine", "HMD", "HMDA"], "Monomer used to make nylon 6,6 and polyurethane coatings.", PLAS + "; Textiles; " + COAT, VI2)])

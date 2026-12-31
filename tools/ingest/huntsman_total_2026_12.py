@@ -14,6 +14,8 @@ LIC = "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md"
 HUN = "https://www.huntsman.com/investors/financials/sec-filings/content/0001437749-26-004524/0001437749-26-004524.pdf"
 TOT = "https://totalenergies.com/en/energy-expertise/projects/refining-petrochemical-platform/port-arthur-sustainable-platform"
 
+CERT = "https://www.huntsman.com/about/polyurethanes/management-system-certificates"
+
 def rec(co, cas, name, syn, desc, cat, site, city, st, url):
     return {"cas": cas, "name": name, "synonyms": syn, "co": co, "site": site, "city": city, "region": st, "cc": "US",
             "act": "Manufacture", "plant": f"{site}, {city}, {st}", "trade": "", "cat": cat, "desc": desc, "soldIn": "", "hs": "",
@@ -25,13 +27,25 @@ def write(sid, name, url, note, recs):
     (ROOT / f"data/sources/{sid}.json").write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(sid, len(recs), "records")
 
-write("company-huntsman", "Huntsman annual report 2025 (huntsman.com)", HUN, "Geismar MDI and maleic anhydride.", [
+write("company-huntsman", "Huntsman annual report 2025 (huntsman.com)", HUN, "Geismar MDI, maleic anhydride, aniline and DPA.", [
     rec("Huntsman", "101-68-8", "4,4'-Methylenediphenyl diisocyanate", ["MDI", "Methylene diphenyl diisocyanate"],
         "Isocyanate used to make polyurethane foam insulation, adhesives and coatings.", "Plastics and polymers; Construction",
         "Huntsman Geismar Site", "Geismar", "LA", HUN),
     rec("Huntsman", "108-31-6", "Furan-2,5-dione", ["Maleic anhydride", "MAN"],
         "Intermediate used to make unsaturated polyester resins, lubricant additives and coatings.", "Plastics and polymers; Oil and gas; Chemical intermediates",
-        "Huntsman Geismar Site", "Geismar", "LA", HUN)])
+        "Huntsman Geismar Site", "Geismar", "LA", HUN),
+    # Batch 2 (Dec 31): Huntsman's Geismar ISO 9001 and ISO 45001 certificate scopes name aniline, DPA
+    # (made for LANXESS) and MDI products. 2,4'-MDI is the other MDI CAS Huntsman reported to EPA CDR 2024 there.
+    rec("Huntsman", "62-53-3", "Aniline", ["Benzenamine", "Aminobenzene"],
+        "Intermediate used to make MDI, rubber chemicals and dyes.", "Chemical intermediates; Rubber",
+        "Huntsman Geismar Site", "Geismar", "LA", CERT),
+    rec("Huntsman", "122-39-4", "N-Phenylaniline", ["Diphenylamine", "DPA"],
+        "Intermediate used to make rubber antioxidants and lubricant additives.", "Rubber; Oil and gas; Chemical intermediates",
+        "Huntsman Geismar Site", "Geismar", "LA", CERT),
+    dict(rec("Huntsman", "5873-54-1", "2,4'-Methylenediphenyl diisocyanate", ["2,4'-MDI", "MDI"],
+        "Isocyanate used in polyurethane foams, elastomers and adhesives.", "Plastics and polymers; Coatings, inks and adhesives",
+        "Huntsman Geismar Site", "Geismar", "LA", CERT),
+        plantNote="Huntsman's certificate names MDI products at Geismar; this CAS is one Huntsman reported to EPA CDR 2024 there.")])
 P = "Plastics and polymers"
 write("company-totalenergies", "TotalEnergies Port Arthur platform page (totalenergies.com)", TOT,
       "Ethylene at Port Arthur, polypropylene at La Porte, polyethylene at Bayport, styrene and polystyrene at Carville.", [
