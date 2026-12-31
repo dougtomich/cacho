@@ -274,6 +274,20 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   Acetyls, La Porte). Houston Refining (refinery, being closed) not added.
 - Search checks 42 -> 45. Excel export: 219 rows.
 
+### Run 12 (2026-12-31, 16:45 UTC): Shell, 25 chemicals at Geismar, Deer Park and Norco
+- `tools/ingest/shell_2026_12.py` -> `data/sources/company-shell.json`: 28 rows (25 chemicals),
+  each linked to Shell's own US plant page (shell.us, last updated Mar 2026), which names the
+  plant. Geismar LA 17 (linear alpha olefins, ethylene glycol, ethylene oxide, ethoxylates,
+  detergent alcohols), Deer Park TX 8 (ethylene, propylene, butylenes, isoprene, butadiene,
+  piperylene, phenol, acetone), Norco LA 3 (ethylene, propylene, butadiene).
+- Where Shell names a group (alpha olefins, ethoxylates, detergent alcohol), the CAS numbers are
+  the ones Shell itself reported to EPA CDR 2024 at that plant; each such row says so in
+  `plantNote`. EPA CDR confirms 27 of 28 (piperylene is in CDR only as a piperylene-rich cut).
+- shell.us pages only render in a browser, so they were read with the cloud browser.
+- Watch: press reports (Aug 2026) say Shell wants to sell its US chemical plants; no sale agreed
+  as of Dec 31. If one closes, update the company on these rows.
+- Refinery products (fuels, LPG, coke) left out. Search checks 45 -> 48. Excel export: 247 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -307,8 +321,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-000. **Shell next (Doug, Dec 31; Dow run 9, BASF run 10, LyondellBasell run 11)**, from its own
-    product and site pages, in the catalog layout, then Marathon, then the TX/LA list. Add each company to `CDR_PARENTS` if
+000. **Marathon next (Doug, Dec 31; Dow run 9, BASF 10, LyondellBasell 11, Shell 12)**, from its
+    own pages, in the catalog layout, then the TX/LA list (`data/gulf-top-producers.md`). Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
     remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport
