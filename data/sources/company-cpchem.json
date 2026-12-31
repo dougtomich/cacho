@@ -655,7 +655,8 @@
    "name": "tert-Dodecanethiol",
    "synonyms": [
     "tert-Dodecyl mercaptan",
-    "TDM"
+    "TDM",
+    "Sulfole 120"
    ],
    "co": "Chevron Phillips Chemical",
    "site": "CPChem Borger Plant",
@@ -664,7 +665,7 @@
    "cc": "US",
    "act": "Manufacture",
    "plant": "CPChem Borger Plant, Borger, TX",
-   "trade": "",
+   "trade": "Sulfole 120",
    "cat": "Rubber; Plastics and polymers",
    "desc": "Chain-transfer agent used in making SBR rubber, ABS and acrylic polymers.",
    "soldIn": "",
@@ -721,7 +722,8 @@
    "cas": "126-33-0",
    "name": "Thiolane 1,1-dioxide",
    "synonyms": [
-    "Sulfolane"
+    "Sulfolane",
+    "Sulfolane-W"
    ],
    "co": "Chevron Phillips Chemical",
    "site": "CPChem Borger Plant",
@@ -730,7 +732,7 @@
    "cc": "US",
    "act": "Manufacture",
    "plant": "CPChem Borger Plant, Borger, TX",
-   "trade": "",
+   "trade": "Sulfolane-W",
    "cat": "Oil and gas; Chemical intermediates",
    "desc": "Solvent used to extract aromatics and to clean sour gas.",
    "soldIn": "",
@@ -760,6 +762,47 @@
    "year": "2026",
    "url": "https://www.cpchem.com/locations/north-america/borger-texas",
    "plantNote": "CPChem's page says performance and reference fuels; this CAS is one CPChem reported to EPA CDR 2024 at this plant."
+  },
+  {
+   "cas": "2935-90-2",
+   "name": "Methyl 3-sulfanylpropanoate",
+   "synonyms": [
+    "Methyl 3-mercaptopropionate",
+    "MMP"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Organosulfur intermediate used to make PVC heat stabilizers, agrochemicals and polymer chain-transfer agents.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/what-we-do/solutions/specialty-chemicals/products/methyl-3-mercaptopropionate",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "143-10-2",
+   "name": "Decane-1-thiol",
+   "synonyms": [
+    "n-Decyl mercaptan"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Organosulfur chemical used as a polymer chain-transfer agent and intermediate.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/what-we-do/solutions/specialty-chemicals/products/n-decyl-mercaptan",
+   "city": "",
+   "region": ""
   }
  ]
 }

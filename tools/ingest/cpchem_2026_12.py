@@ -65,17 +65,28 @@ MADE = {
     "Borger": ["74-93-1", "75-18-3", "624-92-0", "75-66-1", "75-33-2", "107-03-9", "109-79-5", "513-53-1", "112-55-0",
                "25103-58-6", "25360-10-5", "5188-07-8", "126-33-0", "540-84-1"],
 }
+TRADES = {"9002-88-4": "Marlex", "25103-58-6": "Sulfole 120", "126-33-0": "Sulfolane-W"}
+for k, t in TRADES.items():
+    if k in C and t not in C[k][1]:
+        C[k][1].append(t)
 R = []
 for plant, cass in MADE.items():
     site, city, st, url = PAGES[plant]
     for cas in cass:
         name, syn, desc, cat, g = C[cas]
         r = {"cas": cas, "name": name, "synonyms": syn, "co": "Chevron Phillips Chemical", "site": site, "city": city,
-             "region": st, "cc": "US", "act": "Manufacture", "plant": f"{site}, {city}, {st}", "trade": "Marlex" if cas == "9002-88-4" else "",
+             "region": st, "cc": "US", "act": "Manufacture", "plant": f"{site}, {city}, {st}", "trade": TRADES.get(cas, ""),
              "cat": cat, "desc": desc, "soldIn": "", "hs": "", "year": "2026", "url": url}
         if g:
             r["plantNote"] = NOTE[g]
         R.append(r)
+SP = "https://www.cpchem.com/what-we-do/solutions/specialty-chemicals/products/"
+for cas, name, syn, desc, cat, page in [
+        ("2935-90-2", "Methyl 3-sulfanylpropanoate", ["Methyl 3-mercaptopropionate", "MMP"], "Organosulfur intermediate used to make PVC heat stabilizers, agrochemicals and polymer chain-transfer agents.", INT + "; " + PLAS, "methyl-3-mercaptopropionate"),
+        ("143-10-2", "Decane-1-thiol", ["n-Decyl mercaptan"], "Organosulfur chemical used as a polymer chain-transfer agent and intermediate.", PLAS + "; " + INT, "n-decyl-mercaptan")]:
+    R.append({"cas": cas, "name": name, "synonyms": syn, "co": "Chevron Phillips Chemical", "cc": "ZZ", "act": "Sells (catalog)",
+              "plant": "Plant not stated", "trade": "", "cat": cat, "desc": desc, "soldIn": "", "hs": "", "year": "2026",
+              "url": SP + page, "city": "", "region": ""})
 src = {"source": {"id": "company-cpchem", "name": "Chevron Phillips Chemical plant pages (cpchem.com)",
        "url": "https://www.cpchem.com/locations", "license": "company-facts",
        "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",

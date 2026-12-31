@@ -425,6 +425,15 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   product pages (render only in a browser), ExxonMobil (no CAS for its remaining lines).
 - Search checks 73 -> 75. Excel export: 500 rows.
 
+### Run 24 (2026-12-31, 20:00 UTC): Chevron Phillips and Olin batch 2
+- Chevron Phillips (+2, now 36 rows): methyl 3-mercaptopropionate and n-decyl mercaptan from its
+  product pages (plant not stated, CDR has none); trade names Sulfole 120 (tert-dodecyl
+  mercaptan) and Sulfolane-W added to the Borger rows so they're searchable.
+- Olin (`company-olin.json`, 35 rows), from Olin Chlor Alkali's locations page: Plaquemine and
+  St. Gabriel LA, McIntosh AL, Niagara Falls NY, Charleston TN, bleach plants in CA, GA, IL and
+  NV, and Becancour, Quebec (first Canadian rows). Freeport stays in the Freeport source.
+- Excel export: 537 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
