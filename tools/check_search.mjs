@@ -34,7 +34,7 @@ const CHECKS = [
   ['butyl cellosolve', '111-76-2'], ['MEA', '141-43-5'], ['acrylic acid', '79-10-7'], ['dowanol pm', '107-98-2'],
   ['neopentyl glycol', '126-30-7'], ['NMP', '872-50-4'], ['polythf', '25190-06-1'], ['stearyl methacrylate', '32360-05-7'],
   ['MTBE', '1634-04-4'], ['tertiary butyl alcohol', '75-65-0'], ['styrene monomer', '100-42-5'],
-  ['piperylene', '504-60-9'], ['isoprene', '78-79-5'], ['1-decene', '872-05-9'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
+  ['piperylene', '504-60-9'], ['isoprene', '78-79-5'], ['1-decene', '872-05-9'], ['cumene', '98-82-8'], ['petcoke', '64741-79-3'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
 ];
 // Misspelled names: the "did you mean" list must offer this CAS first.
 const TYPOS = [['tolune', '108-88-3'], ['ethylene glycl', '107-21-1'], ['sodium hydroxde', '1310-73-2'], ['glyserin', '56-81-5']];
