@@ -29,6 +29,7 @@ def rec(cas, name, desc, cat, url, trade="", syn=(), plant=None):
     return r
 
 COAT, INT, PLAS = "Coatings, inks and adhesives", "Chemical intermediates", "Plastics and polymers"
+CLEAN = "Cleaning and home care"
 R = []
 MON = "Monomer used in acrylic resins, paints, adhesives and coatings."
 for cas, name, abbr, syn, desc in [
@@ -83,6 +84,54 @@ R.append(rec("7783-20-2", "Ammonium sulfate", "Nitrogen and sulfur fertilizer, m
              "Agriculture", FREE, "", ["Diammonium sulfate"], ("BASF Freeport site", "Freeport", "TX")))
 R.append(rec("25038-54-4", "Polyamide 6", "Nylon used for carpet and apparel fibre, food packaging film and light car parts.",
              PLAS + "; Textiles", FREE, "", ["Nylon 6", "PA6", "Polycaprolactam"], ("BASF Freeport site", "Freeport", "TX")))
+# Batch 2 (Dec 31, Doug: "more from current ones"): Geismar products from the March 2026 site fact
+# sheet and Freeport products from BASF's Freeport Verbund sheet, both naming the plant; oxo
+# alcohols and aldehydes from BASF's alcohols page (no site named, so EPA CDR fills the plant).
+GS = "https://www.basf.com/dam/jcr:aa094e94-a3d8-3b4f-8c0f-95d50469d0a2/Geismar-LA-SiteFactSheet-March2026.pdf"
+FV = "https://www.basf.com/dam/jcr:cf703176-cac4-31ad-9341-9445ddd06fd0/basf/www/global/documents/en/about-us/strategy-and-organization/verbund/BASF_Freeport.pdf"
+ALC = "https://chemicals.basf.com/global/en/Petrochemicals/alcohols-glycol_ethers-and-solvents/products/alcohols-and-aldehydes"
+R = [r for r in R if not (r["cas"] == "25190-06-1" and r["url"] == FACT)]  # PolyTHF: the Geismar sheet names the plant
+GEI, FRE = ("BASF Geismar site", "Geismar", "LA"), ("BASF Freeport site", "Freeport", "TX")
+GN = {"mea": "BASF's sheet says methylamines; this CAS is one BASF reported to EPA CDR 2024 at Geismar.",
+      "aea": "BASF's sheet says alkylethanolamines; this CAS is one BASF reported to EPA CDR 2024 at Geismar.",
+      "spa": "BASF's sheet says specialty amines; this CAS is one BASF reported to EPA CDR 2024 at Geismar.",
+      "but": "BASF's sheet says butanols.", "hyd": "BASF's sheet says hydroxylamine, a caprolactam raw material; this is the salt BASF reported to EPA CDR 2024 at Freeport."}
+for cas, name, syn, desc, cat, url, plant, note in [
+        ("75-21-8", "Oxirane", ["Ethylene oxide", "EO"], "Intermediate used to make glycols, surfactants and polyols.", INT, GS, GEI, ""),
+        ("107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Glycol used in antifreeze, polyester fibre and polyurethane foam.", INT + "; Textiles", GS, GEI, ""),
+        ("584-84-9", "2,4-Diisocyanato-1-methylbenzene", ["Toluene diisocyanate", "TDI", "Toluene 2,4-diisocyanate"], "Isocyanate used to make flexible foam for furniture, bedding and car seats.", PLAS, GS, GEI, ""),
+        ("7647-01-0", "Hydrochloric acid", ["Muriatic acid", "HCl"], "Acid used in chemical making, steel pickling and oil well acidizing.", "Mining and metals; Oil and gas; " + INT, GS, GEI, ""),
+        ("96-48-0", "Oxolan-2-one", ["gamma-Butyrolactone", "GBL"], "Solvent and intermediate for pyrrolidones, crop chemicals and electronics.", INT + "; Electronics; Agriculture", GS, GEI, ""),
+        ("616-45-5", "Pyrrolidin-2-one", ["2-Pyrrolidone"], "Intermediate used in pharmaceuticals and crop protection chemicals.", "Pharmaceuticals; Agriculture; " + INT, GS, GEI, ""),
+        ("88-12-0", "1-Ethenylpyrrolidin-2-one", ["N-Vinylpyrrolidone", "NVP"], "Monomer used to make PVP and in adhesives, inks and UV coatings.", PLAS + "; " + COAT, GS, GEI, ""),
+        ("9003-39-8", "Polyvinylpyrrolidone", ["PVP", "Povidone"], "Polymer used in pharmaceuticals, hair care and adhesives; its iodine complex is a disinfectant.", "Pharmaceuticals; Personal care; " + COAT, GS, GEI, ""),
+        ("74-86-2", "Ethyne", ["Acetylene"], "Feedstock for butanediol and a fuel gas for cutting and welding.", INT, GS, GEI, ""),
+        ("74-89-5", "Methanamine", ["Monomethylamine", "MMA"], "Amine used to make agrochemicals, pharmaceuticals and solvents.", INT + "; Agriculture", GS, GEI, "mea"),
+        ("124-40-3", "N-Methylmethanamine", ["Dimethylamine", "DMA"], "Amine used to make DMF, surfactants, agrochemicals and water treatment chemicals.", INT + "; Agriculture; Water treatment", GS, GEI, "mea"),
+        ("75-50-3", "N,N-Dimethylmethanamine", ["Trimethylamine", "TMA"], "Amine used to make choline for animal feed and quaternary ammonium compounds.", "Food and feed; " + INT, GS, GEI, "mea"),
+        ("108-01-0", "2-(Dimethylamino)ethanol", ["Dimethylethanolamine", "DMEA", "DMAE"], "Amine used in water treatment, coatings and polyurethane catalysts.", "Water treatment; " + COAT, GS, GEI, "aea"),
+        ("105-59-9", "2,2'-(Methylimino)diethanol", ["Methyldiethanolamine", "MDEA"], "Amine used to remove H2S and CO2 from natural gas.", "Oil and gas", GS, GEI, "aea"),
+        ("109-02-4", "4-Methylmorpholine", ["N-Methylmorpholine", "NMM"], "Amine used as a polyurethane catalyst and in pharmaceutical synthesis.", PLAS + "; Pharmaceuticals", GS, GEI, "spa"),
+        ("3033-62-3", "Bis(2-dimethylaminoethyl) ether", ["BDMAEE"], "Amine catalyst used to make polyurethane foam.", PLAS, GS, GEI, "spa"),
+        ("75-64-9", "2-Methylpropan-2-amine", ["tert-Butylamine"], "Amine used to make rubber accelerators and herbicides.", "Rubber; Agriculture", GS, GEI, "spa"),
+        ("25190-06-1", "Polytetrahydrofuran", ["PolyTHF", "PTMEG"], "Polyether used to make spandex fibres and engineering plastics.", "Textiles; " + PLAS, GS, GEI, ""),
+        ("105-60-2", "Azepan-2-one", ["Caprolactam"], "Monomer used to make nylon 6 for fibre, carpet and plastics.", PLAS + "; Textiles", FV, FRE, ""),
+        ("108-94-1", "Cyclohexanone", [], "Intermediate used to make caprolactam and adipic acid, and a solvent.", INT, FV, FRE, ""),
+        ("10039-54-0", "Bis(hydroxylammonium) sulfate", ["Hydroxylamine sulfate"], "Caprolactam raw material, also used in photography and as a reducing agent.", INT, FV, FRE, "hyd"),
+        ("71-36-3", "Butan-1-ol", ["n-Butanol", "1-Butanol"], "Solvent and raw material for acrylates, acetates and glycol ethers.", INT + "; " + COAT, FV, FRE, "but"),
+        ("78-83-1", "2-Methylpropan-1-ol", ["Isobutanol", "i-Butanol"], "Solvent and raw material for coatings resins and acetates.", INT + "; " + COAT, FV, FRE, "but"),
+        ("104-76-7", "2-Ethylhexan-1-ol", ["2-Ethylhexanol", "2-EH"], "Alcohol used to make plasticizers and 2-ethylhexyl acrylate.", INT + "; " + PLAS, FV, FRE, ""),
+        ("502-44-3", "Oxepan-2-one", ["epsilon-Caprolactone", "Caprolactone"], "Monomer used in polyurethanes, coatings and biodegradable plastics.", PLAS + "; " + COAT, FV, FRE, ""),
+        ("123-72-8", "Butanal", ["n-Butyraldehyde"], "Aldehyde used to make butanol, 2-ethylhexanol and PVB.", INT, ALC, None, ""),
+        ("78-84-2", "2-Methylpropanal", ["i-Butyraldehyde", "Isobutyraldehyde"], "Aldehyde used to make isobutanol and neopentyl glycol.", INT, ALC, None, ""),
+        ("10042-59-8", "2-Propylheptan-1-ol", ["Propylheptanol", "2-PH"], "Alcohol used to make plasticizers and surfactants.", INT + "; " + PLAS, ALC, None, ""),
+        ("27458-92-0", "Isotridecanol", ["Isotridecyl alcohol"], "Alcohol used to make surfactants, plasticizers and lubricant esters.", INT + "; " + CLEAN, ALC, None, ""),
+        ("71-41-0", "Pentan-1-ol", ["n-Pentanol", "Amyl alcohol"], "Solvent and intermediate for esters and flavours.", INT, ALC, None, ""),
+        ("123-51-3", "3-Methylbutan-1-ol", ["Isoamyl alcohol", "3-Methyl-1-butanol"], "Solvent and intermediate for esters and flavours.", INT, ALC, None, ""),
+        ("71-23-8", "Propan-1-ol", ["n-Propanol"], "Solvent used in printing inks, coatings and disinfectants.", COAT, ALC, None, "")]:
+    R.append(rec(cas, name, desc, cat, url, "", syn, plant))
+    if note:
+        R[-1]["plantNote"] = GN[note]
 src = {"source": {"id": "company-basf", "name": "BASF website (monomer brochure, Intermediates factbook, site fact sheets)",
        "url": "https://www.basf.com/us/en/who-we-are/organization/locations", "license": "company-facts",
        "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",

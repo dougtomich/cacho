@@ -103,8 +103,43 @@ for cas, name, page, syn, desc, cat in [
         ("112-27-6", "2,2'-[Ethane-1,2-diylbis(oxy)]diethanol", "triethylene-glycol-teg.86329z.html", ["Triethylene glycol", "TEG"],
          "Glycol used to dry natural gas and to make plasticizers and resins.", "Oil and gas; " + INT)]:
     R.append(rec(cas, name, desc, cat, PDP + page, "", syn))
+# Batch 2 (Dec 31, Doug: "more from current ones"): chelants, PRIMENE amines, specialty
+# monomers and isopropanolamines, each from its Dow product page. Plants filled from EPA CDR.
+D = "https://www.dow.com/en-us/pdp."
+for cas, name, page, trade, syn, desc, cat in [
+        ("60-00-4", "Ethylenediaminetetraacetic acid", "versene-acid-chelating-agent.90758z.html", "VERSENE Acid", ["EDTA", "Edetic acid"],
+         "Chelating agent that binds metal ions in cleaners, water treatment and pulp bleaching.", CLEAN + "; Water treatment; Pulp and paper"),
+        ("64-02-8", "Tetrasodium ethylenediaminetetraacetate", "versene-100.90684z.html", "VERSENE 100", ["Tetrasodium EDTA", "Na4EDTA", "EDTA tetrasodium salt"],
+         "Liquid chelating agent used in detergents, water treatment, textiles and personal care.", CLEAN + "; Water treatment; Textiles; Personal care"),
+        ("139-33-3", "Disodium ethylenediaminetetraacetate", "versene-na2-crystals-chelating-agent.9918z.html", "VERSENE NA2 Crystals", ["Disodium EDTA", "Na2EDTA"],
+         "Dry chelating agent used in personal care, food, pharmaceuticals and dry cleaners.", "Personal care; Food and feed; Pharmaceuticals"),
+        ("5964-35-2", "Tetrapotassium ethylenediaminetetraacetate", "versene-k4edta-chelating-agent.80346z.html", "VERSENE K4EDTA", ["Tetrapotassium EDTA", "K4EDTA"],
+         "Chelating agent used where potassium is preferred, such as in liquid cleaners and agriculture.", CLEAN + "; Agriculture"),
+        ("62-33-9", "Calcium disodium ethylenediaminetetraacetate", "versene-ca-chelating-agent.90789z.html", "VERSENE CA", ["Calcium disodium EDTA", "Edetate calcium disodium"],
+         "Food-grade chelating agent that protects colour and flavour in foods and drinks.", "Food and feed"),
+        ("68955-53-3", "Amines, C12-14-tert-alkyl", "primene-81-r-amine.175629z.html", "PRIMENE 81-R", ["tert-Alkyl primary amines C12-14"],
+         "Branched primary amine used in fuel and lubricant additives, metalworking fluids and oilfield chemicals.", "Oil and gas; " + INT),
+        ("68955-54-4", "Amines, C16-22-tert-alkyl", "primene-jm-t-amine.175632z.html", "PRIMENE JM-T", ["tert-Alkyl primary amines C16-22"],
+         "Branched primary amine used in lubricant additives and as a chemical intermediate.", "Oil and gas; " + INT),
+        ("107-45-9", "2,4,4-Trimethylpentan-2-amine", "primene-toa-amine.175637z.html", "PRIMENE TOA", ["tert-Octylamine", "TOA"],
+         "Primary amine used to make rubber chemicals, light stabilizers and agrochemicals.", INT + "; Rubber; Agriculture"),
+        ("80-52-4", "1,8-Diamino-p-menthane", "primene-md-amine.175633z.html", "PRIMENE MD", ["Menthane diamine"],
+         "Diamine used as an epoxy curing agent and polyurethane intermediate.", COAT + "; " + INT),
+        ("818-61-1", "2-Hydroxyethyl prop-2-enoate", "rocryl-420-hydroxyethyl-acrylate-hea.202524z.html", "ROCRYL 420", ["Hydroxyethyl acrylate", "HEA"],
+         "Hydroxy monomer used in coatings, adhesives and UV-curing resins.", COAT + "; Plastics and polymers"),
+        ("868-77-9", "2-Hydroxyethyl 2-methylprop-2-enoate", "rocryl-400-hydroxyethyl-methacrylate-hema.154347z.html", "ROCRYL 400", ["Hydroxyethyl methacrylate", "HEMA"],
+         "Hydroxy monomer used in automotive coatings, dental materials and contact lenses.", COAT + "; Plastics and polymers"),
+        ("106-91-2", "Oxiran-2-ylmethyl 2-methylprop-2-enoate", "glycidyl-methacrylate-gma.21187z.html", "", ["Glycidyl methacrylate", "GMA"],
+         "Monomer used in powder coatings and to modify plastics and adhesives.", COAT + "; Plastics and polymers"),
+        ("122-20-3", "1,1',1''-Nitrilotripropan-2-ol", "triisopropanolamine-tipa.87869z.html", "", ["Triisopropanolamine", "TIPA"],
+         "Amine used as a cement grinding aid and in metalworking fluids and coatings.", "Construction; " + COAT),
+        ("110-97-4", "1,1'-Iminodipropan-2-ol", "diisopropanolamine-dipa.21326z.html", "", ["Diisopropanolamine", "DIPA"],
+         "Amine used in gas treating, metalworking fluids and personal care.", "Oil and gas; Personal care"),
+        ("105-59-9", "2,2'-(Methylimino)diethanol", "methyldiethanolamine-mdea-high-purity-gt-grade.85613z.html", "", ["Methyldiethanolamine", "MDEA"],
+         "Amine used to remove H2S and CO2 from natural gas and refinery streams.", "Oil and gas")]:
+    R.append(rec(cas, name, desc, cat, D + page, trade, ([trade] if trade else []) + syn))
 src = {"source": {"id": "company-dow", "name": "Dow website (products and solvent guide)", "url": "https://www.dow.com/en-us/product-and-brand-index-catalog.html",
        "license": "company-facts", "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",
-       "note": "First batch: oxygenated solvents, acrylic monomers, ethanolamines, ethyleneamines, glycols."}, "records": R}
+       "note": "Oxygenated solvents, acrylic and specialty monomers, ethanolamines, isopropanolamines, ethyleneamines, glycols, VERSENE chelants, PRIMENE amines."}, "records": R}
 (ROOT / "data/sources/company-dow.json").write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 print(len(R), "records")

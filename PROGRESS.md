@@ -402,6 +402,19 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   list products by plant, so each company now takes a lot of looking for one or two rows. Asked
   Doug whether to keep going down it or switch to a higher-yield step.
 
+### Run 22 (2026-12-31, 19:10 UTC): Doug picked "More from current ones"; Dow and BASF batch 2
+- Doug's pick (Dec 31): more product lines for the companies already in, biggest gaps first.
+  Ecolab, Baker Hughes and Halliburton stay out.
+- Dow batch 2 (+15, now 72 rows): VERSENE chelants (EDTA acid, Na4, Na2, K4, CaNa2), PRIMENE
+  amines (81-R, JM-T, TOA, MD), ROCRYL HEA and HEMA, GMA, TIPA, DIPA, MDEA, each from its Dow
+  product page. EPA CDR filled the plant on 14 of 15 (Freeport, Deer Park, Plaquemine, Bayport).
+- BASF batch 2 (+31, now 73 rows): Geismar products from the March 2026 site fact sheet (EO, MEG,
+  TDI, HCl, GBL, 2-pyrrolidone, NVP, PVP, acetylene, PolyTHF, methylamines, alkylethanolamines,
+  specialty amines), Freeport products from BASF's Freeport Verbund sheet (caprolactam,
+  cyclohexanone, hydroxylamine sulfate, butanols, 2-ethylhexanol, caprolactone), and oxo alcohols
+  and aldehydes from BASF's alcohols page. Group names mapped to BASF's own CDR CAS at the plant.
+- Search checks 68 -> 73. Excel export: 491 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

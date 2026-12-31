@@ -6,7 +6,7 @@
   "license": "company-facts",
   "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
   "retrieved": "2026-12-31",
-  "note": "First batch: oxygenated solvents, acrylic monomers, ethanolamines, ethyleneamines, glycols."
+  "note": "Oxygenated solvents, acrylic and specialty monomers, ethanolamines, isopropanolamines, ethyleneamines, glycols, VERSENE chelants, PRIMENE amines."
  },
  "records": [
   {
@@ -1217,6 +1217,330 @@
    "hs": "",
    "year": "2026",
    "url": "https://www.dow.com/en-us/pdp.triethylene-glycol-teg.86329z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "60-00-4",
+   "name": "Ethylenediaminetetraacetic acid",
+   "synonyms": [
+    "VERSENE Acid",
+    "EDTA",
+    "Edetic acid"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VERSENE Acid",
+   "cat": "Cleaning and home care; Water treatment; Pulp and paper",
+   "desc": "Chelating agent that binds metal ions in cleaners, water treatment and pulp bleaching.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.versene-acid-chelating-agent.90758z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "64-02-8",
+   "name": "Tetrasodium ethylenediaminetetraacetate",
+   "synonyms": [
+    "VERSENE 100",
+    "Tetrasodium EDTA",
+    "Na4EDTA",
+    "EDTA tetrasodium salt"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VERSENE 100",
+   "cat": "Cleaning and home care; Water treatment; Textiles; Personal care",
+   "desc": "Liquid chelating agent used in detergents, water treatment, textiles and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.versene-100.90684z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "139-33-3",
+   "name": "Disodium ethylenediaminetetraacetate",
+   "synonyms": [
+    "VERSENE NA2 Crystals",
+    "Disodium EDTA",
+    "Na2EDTA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VERSENE NA2 Crystals",
+   "cat": "Personal care; Food and feed; Pharmaceuticals",
+   "desc": "Dry chelating agent used in personal care, food, pharmaceuticals and dry cleaners.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.versene-na2-crystals-chelating-agent.9918z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "5964-35-2",
+   "name": "Tetrapotassium ethylenediaminetetraacetate",
+   "synonyms": [
+    "VERSENE K4EDTA",
+    "Tetrapotassium EDTA",
+    "K4EDTA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VERSENE K4EDTA",
+   "cat": "Cleaning and home care; Agriculture",
+   "desc": "Chelating agent used where potassium is preferred, such as in liquid cleaners and agriculture.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.versene-k4edta-chelating-agent.80346z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "62-33-9",
+   "name": "Calcium disodium ethylenediaminetetraacetate",
+   "synonyms": [
+    "VERSENE CA",
+    "Calcium disodium EDTA",
+    "Edetate calcium disodium"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VERSENE CA",
+   "cat": "Food and feed",
+   "desc": "Food-grade chelating agent that protects colour and flavour in foods and drinks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.versene-ca-chelating-agent.90789z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "68955-53-3",
+   "name": "Amines, C12-14-tert-alkyl",
+   "synonyms": [
+    "PRIMENE 81-R",
+    "tert-Alkyl primary amines C12-14"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "PRIMENE 81-R",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Branched primary amine used in fuel and lubricant additives, metalworking fluids and oilfield chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.primene-81-r-amine.175629z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "68955-54-4",
+   "name": "Amines, C16-22-tert-alkyl",
+   "synonyms": [
+    "PRIMENE JM-T",
+    "tert-Alkyl primary amines C16-22"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "PRIMENE JM-T",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Branched primary amine used in lubricant additives and as a chemical intermediate.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.primene-jm-t-amine.175632z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "107-45-9",
+   "name": "2,4,4-Trimethylpentan-2-amine",
+   "synonyms": [
+    "PRIMENE TOA",
+    "tert-Octylamine",
+    "TOA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "PRIMENE TOA",
+   "cat": "Chemical intermediates; Rubber; Agriculture",
+   "desc": "Primary amine used to make rubber chemicals, light stabilizers and agrochemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.primene-toa-amine.175637z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "80-52-4",
+   "name": "1,8-Diamino-p-menthane",
+   "synonyms": [
+    "PRIMENE MD",
+    "Menthane diamine"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "PRIMENE MD",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Diamine used as an epoxy curing agent and polyurethane intermediate.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.primene-md-amine.175633z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "818-61-1",
+   "name": "2-Hydroxyethyl prop-2-enoate",
+   "synonyms": [
+    "ROCRYL 420",
+    "Hydroxyethyl acrylate",
+    "HEA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ROCRYL 420",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Hydroxy monomer used in coatings, adhesives and UV-curing resins.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.rocryl-420-hydroxyethyl-acrylate-hea.202524z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "868-77-9",
+   "name": "2-Hydroxyethyl 2-methylprop-2-enoate",
+   "synonyms": [
+    "ROCRYL 400",
+    "Hydroxyethyl methacrylate",
+    "HEMA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ROCRYL 400",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Hydroxy monomer used in automotive coatings, dental materials and contact lenses.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.rocryl-400-hydroxyethyl-methacrylate-hema.154347z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "106-91-2",
+   "name": "Oxiran-2-ylmethyl 2-methylprop-2-enoate",
+   "synonyms": [
+    "Glycidyl methacrylate",
+    "GMA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Monomer used in powder coatings and to modify plastics and adhesives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.glycidyl-methacrylate-gma.21187z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "122-20-3",
+   "name": "1,1',1''-Nitrilotripropan-2-ol",
+   "synonyms": [
+    "Triisopropanolamine",
+    "TIPA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Construction; Coatings, inks and adhesives",
+   "desc": "Amine used as a cement grinding aid and in metalworking fluids and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.triisopropanolamine-tipa.87869z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "110-97-4",
+   "name": "1,1'-Iminodipropan-2-ol",
+   "synonyms": [
+    "Diisopropanolamine",
+    "DIPA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Oil and gas; Personal care",
+   "desc": "Amine used in gas treating, metalworking fluids and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.diisopropanolamine-dipa.21326z.html",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "105-59-9",
+   "name": "2,2'-(Methylimino)diethanol",
+   "synonyms": [
+    "Methyldiethanolamine",
+    "MDEA"
+   ],
+   "co": "Dow",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Amine used to remove H2S and CO2 from natural gas and refinery streams.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/en-us/pdp.methyldiethanolamine-mdea-high-purity-gt-grade.85613z.html",
    "city": "",
    "region": ""
   }

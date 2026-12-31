@@ -38,7 +38,8 @@ const CHECKS = [
   ['tert-butyl mercaptan', '75-66-1'], ['DMDS', '624-92-0'], ['paraxylene', '106-42-3'], ['butyl rubber', '9010-85-9'], ['cetyl alcohol', '36653-82-4'], ['meta-cresol', '108-39-4'],
   ['acrylonitrile', '107-13-1'], ['acetone cyanohydrin', '75-86-5'], ['maleic anhydride', '108-31-6'], ['polystyrene', '9003-53-6'],
   ['vinyl chloride', '75-01-4'], ['ethyl mercaptan', '75-08-1'], ['adiponitrile', '111-69-3'], ['carbon disulfide', '75-15-0'],
-  ['ethylene dichloride', '107-06-2'], ['muriatic acid', '7647-01-0'], ['butyraldehyde', '123-72-8'], ['pelargonic acid', '112-05-0'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
+  ['ethylene dichloride', '107-06-2'], ['muriatic acid', '7647-01-0'], ['butyraldehyde', '123-72-8'], ['pelargonic acid', '112-05-0'],
+  ['versene 100', '64-02-8'], ['primene 81-r', '68955-53-3'], ['caprolactam', '105-60-2'], ['n-vinylpyrrolidone', '88-12-0'], ['propylheptanol', '10042-59-8'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
 ];
 // Misspelled names: the "did you mean" list must offer this CAS first.
 const TYPOS = [['tolune', '108-88-3'], ['ethylene glycl', '107-21-1'], ['sodium hydroxde', '1310-73-2'], ['glyserin', '56-81-5']];
