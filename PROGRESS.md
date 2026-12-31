@@ -174,6 +174,13 @@ Doug said yes to starting with Nouryon (he sent nouryon.com; his "Norion" was No
   refiners lead because most chemical makers withhold volumes.
 - 29 search checks pass (5 new: triethylaluminum, TEAL, trigonox 23, monochloroacetic acid, laurox).
 
+### Run 6 (2026-12-31, 14:45 UTC, daily run): Nouryon batch 2
+- 16 more Nouryon chemicals in `company-nouryon.json` (54 in all): 13 crosslinking and curing
+  peroxides from Nouryon's North America crosslinking brochure (Trigonox 311/145/B/101/T/17/117/29,
+  Perkadox 14/BC/PM/L/PD), plus Trigonox C, Butanox MEKP and Dissolvine GL (GLDA) from product
+  pages. One new chemical not in CDR. Same gaps: plant not stated, HS and volume blank.
+- 32 search checks pass (new: dicumyl peroxide, MEKP, GLDA).
+
 ## Blockers
 
 **Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -207,9 +214,9 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-000. **Nouryon, next batches**: surfactants and amines (Berol, Ethomeen, Arquad), chelates
-    (Dissolvine), cellulose ethers (Bermocoll), colloidal silica (Levasil), thermoset curing
-    (Butanox, Trigonox), polymer modification. Read each product page for "Sold in". Then the
+000. **Nouryon, next batches**: surfactants and amines (Berol, Ethomeen, Arquad), more chelates
+    (Dissolvine), cellulose ethers (Bermocoll), colloidal silica (Levasil), polymer modification.
+    Doug hasn't picked the next company yet (Dow was suggested); ask before switching. Read each product page for "Sold in". Then the
     next companies from `data/gulf-top-producers.md` (by chemicals made).
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport
     products (ethylene, chlor-alkali derivatives, glycols, amines) from Dow's own product or
@@ -255,3 +262,5 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
   day is enough for these runs unless he asks for more.
 - 2026-12-31 14:30 UTC, run 5 (on demand): Nouryon first batch, 38 chemicals in the new layout,
   Excel export, Gulf producer ranking; 29 search checks pass.
+- 2026-12-31 14:45 UTC, run 6 (daily): Nouryon batch 2, 16 more chemicals (54 Nouryon in all);
+  32 search checks pass.

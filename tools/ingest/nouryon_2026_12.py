@@ -72,11 +72,39 @@ R += [
  rec("6381-92-6", "Disodium ethylenediaminetetraacetate dihydrate", "Chelating agent that ties up metal ions in detergents, cosmetics, pulp bleaching and textiles.",
      "Personal care; Cleaning and home care; Pulp and paper; Textiles", P + "dissolvine-na2", "Dissolvine NA2", ["Disodium EDTA", "EDTA disodium salt dihydrate"], ""),
 ]
+# Batch 2 (Dec 31, daily run): crosslinking peroxides (North America crosslinking brochure),
+# Butanox MEKP and Dissolvine GL (product pages)
+XL_BROCHURE = "https://www.nouryon.com/globalassets/inriver/resources/brochure-crosslinking-nar-en_us.pdf"
+XL = "Organic peroxide that crosslinks rubber and plastics such as EPDM, silicone and polyethylene."
+for cas, name, trade, desc in [
+        ("215877-64-8", "3,3,5,7,7-Pentamethyl-1,2,4-trioxepane", "Trigonox 311", XL),
+        ("1068-27-5", "2,5-Dimethyl-2,5-di(tert-butylperoxy)hex-3-yne", "Trigonox 145", XL),
+        ("110-05-4", "Di-tert-butyl peroxide", "Trigonox B", "Organic peroxide used to crosslink polymers and to start polymerization at high temperature."),
+        ("78-63-7", "2,5-Dimethyl-2,5-di(tert-butylperoxy)hexane", "Trigonox 101", "Organic peroxide used to crosslink rubber and to modify polypropylene."),
+        ("3457-61-2", "tert-Butyl cumyl peroxide", "Trigonox T", XL),
+        ("25155-25-3", "Di(tert-butylperoxyisopropyl)benzene", "Perkadox 14", XL),
+        ("80-43-3", "Dicumyl peroxide", "Perkadox BC", XL),
+        ("995-33-5", "Butyl 4,4-di(tert-butylperoxy)valerate", "Trigonox 17", XL),
+        ("34443-12-4", "tert-Butylperoxy 2-ethylhexyl carbonate", "Trigonox 117", XL),
+        ("6731-36-8", "1,1-Di(tert-butylperoxy)-3,3,5-trimethylcyclohexane", "Trigonox 29", XL),
+        ("895-85-2", "Di(4-methylbenzoyl) peroxide", "Perkadox PM", "Organic peroxide used to cure silicone rubber."),
+        ("94-36-0", "Dibenzoyl peroxide", "Perkadox L", "Organic peroxide used to cure silicone rubber and to start polymerization."),
+        ("133-14-2", "Di(2,4-dichlorobenzoyl) peroxide", "Perkadox PD", "Organic peroxide used to cure silicone rubber.")]:
+    R.append(rec(cas, name, desc, "Rubber; Plastics and polymers", XL_BROCHURE, trade, [trade], "", PEROX_NOTE))
+R += [
+ rec("614-45-9", "tert-Butyl peroxybenzoate", "Organic peroxide used to crosslink silicone rubber, cure composites and make LDPE, polystyrene and acrylics.",
+     "Rubber; Plastics and polymers", P + "trigonox-c-tert-butyl-peroxybenzoate-cas-614-45-9/", "Trigonox C", ["Trigonox C", "TBPB"], "Global", PEROX_NOTE),
+ rec("1338-23-4", "Methyl ethyl ketone peroxide", "Organic peroxide that cures polyester and vinylester resins in composites, gelcoats and engineered stone.",
+     "Plastics and polymers; Construction", P + "butanox-m-50a-methyl-ethyl-ketone-peroxide-cas-1338-23-4/", "Butanox", ["MEKP", "Butanox M-50A"], "China (Butanox M-50A grade)", PEROX_NOTE),
+ rec("51981-21-6", "Tetrasodium N,N-bis(carboxymethyl)-L-glutamate", "Biodegradable chelating agent that ties up metal ions in cleaners, personal care products and oilfield treatments.",
+     "Cleaning and home care; Personal care; Oil and gas", P + "dissolvine-gl-47-s--glutamic-acid-nn--diacetic-acid-tetrasodium-salt-cas-51981-21-6",
+     "Dissolvine GL", ["GLDA", "Glutamic acid, N,N-diacetic acid, tetrasodium salt", "Dissolvine GL-47-S"], "Global"),
+]
 for r in R:
     r["region"] = r["city"] = ""
 src = {"source": {"id": "company-nouryon", "name": "Nouryon website (product catalog)", "url": "https://www.nouryon.com/product-search/",
        "license": "company-facts", "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",
-       "note": "First batch: metal alkyls, PVC initiators and a few others. Nouryon lists about 1,500 products.",
+       "note": "Batches 1-2: metal alkyls, PVC initiators, crosslinking and curing peroxides, chelates and a few others. Nouryon lists about 1,500 products.",
        "companyPlants": ["Augusta, GA", "Axis, AL (Le Moyne)", "Chattanooga, TN", "Columbus, MS", "Fort Worth, TX", "Green Bay, WI",
                          "Houston, TX (Almeda Rd)", "La Porte, TX", "Lima, OH", "Morris, IL", "Moses Lake, WA", "Pasadena, TX", "Salisbury, NC"]},
        "records": R}

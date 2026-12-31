@@ -28,6 +28,7 @@ const CHECKS = [
   ['isothiaz*', '2682-20-4'], ['2682-*', '2682-20-4'], ['108-88-3', '108-88-3'],
   ['caustic soda', '1310-73-2'], ['bleach', '7681-52-9'], ['PVC', '9002-86-2'], ['propylene oxide', '75-56-9'], ['vinyl chloride monomer', '75-01-4'],
   ['triethylaluminum', '97-93-8'], ['TEAL', '97-93-8'], ['trigonox 23', '26748-41-4'], ['monochloroacetic acid', '79-11-8'], ['laurox', '105-74-8'],
+  ['dicumyl peroxide', '80-43-3'], ['MEKP', '1338-23-4'], ['GLDA', '51981-21-6'],
   ['sodium hydrox*', '1310-73-2'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
 ];
 // Misspelled names: the "did you mean" list must offer this CAS first.
