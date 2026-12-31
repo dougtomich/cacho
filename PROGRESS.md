@@ -548,6 +548,18 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   confidential), Dow glycol ethers (18) and BASF specialty acrylates (27) with no public plant.
 - Excel export: 680 rows.
 
+### Run 38 (2026-12-31, 23:45 UTC): Methanex; EPA cross-check limited to US rows
+- Methanex (`company-methanex.json`, 9 rows), rank 58 on the list by site but the largest methanol
+  maker, from its 2025 Annual Information Form: methanol at Geismar (4,000 kt/yr), Beaumont,
+  Natgasoline (50%), Medicine Hat, Trinidad, New Zealand, Chile and Egypt (50%), and ammonia at
+  Beaumont, each with the stated operating capacity in the volume column. `CDR_PARENTS` gets
+  Methanex. Country names added for Trinidad and Tobago, New Zealand and Egypt.
+- Fix: `tools/merge_sources.py` no longer cross-checks non-US rows against EPA CDR and TRI (they
+  were picking up the same company's US plants as "confirmed"; 15 rows affected).
+- Held from the list: Verdant (oilfield flow assurance via ParaFlow) and Lamberti (oilfield
+  segment), same reason as Baker Hughes. Angus, Pergan, Pilot, Galata, Covestro skipped earlier.
+- Excel export: 689 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

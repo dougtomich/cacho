@@ -114,6 +114,7 @@ CDR_PARENTS = {
     "Westlake": ["WESTLAKE CORP", "WESTLAKE CHEMICAL"],
     "OQ Chemicals": ["OQ CHEM"],
     "W. R. Grace": ["GRACE"],
+    "Methanex": ["METHANEX"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 
@@ -331,6 +332,8 @@ def main():
             pos[cas] = len(rows) - 1
             added += 1
         for r in recs:
+            if r.get("cc") not in ("US", "ZZ"):  # EPA CDR and TRI cover US plants only
+                continue
             k = cross_ref(r, entry["sites"], cas)
             if k:
                 xstats[k] = xstats.get(k, 0) + 1
