@@ -292,6 +292,52 @@
    "hs": "",
    "year": "2026",
    "url": "https://indoramaventures.com/en/worldwide/1214/indorama-ventures-olefins"
+  },
+  {
+   "cas": "57-55-6",
+   "name": "Propane-1,2-diol",
+   "synonyms": [
+    "Propylene glycol",
+    "PG"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Dayton Plant",
+   "city": "Dayton",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Dayton Plant, Dayton, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Personal care; Food and feed",
+   "desc": "Glycol used in polyester resins, antifreeze, food and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indovinya.indoramaventures.com/wp-content/uploads/2026/05/ISO14001_Woodlands_Woodlands_PNO_Dayton_Pasadena_03.2028.pdf",
+   "plantNote": "Indorama's certificate names glycols at Dayton; this CAS is one Indorama reported to EPA CDR 2024 there."
+  },
+  {
+   "cas": "111-46-6",
+   "name": "2,2'-Oxydiethanol",
+   "synonyms": [
+    "Diethylene glycol",
+    "DEG"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Dayton Plant",
+   "city": "Dayton",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Dayton Plant, Dayton, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Oil and gas",
+   "desc": "Glycol used in polyester resins, gas drying and as a solvent.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indovinya.indoramaventures.com/wp-content/uploads/2026/05/ISO14001_Woodlands_Woodlands_PNO_Dayton_Pasadena_03.2028.pdf",
+   "plantNote": "Indorama's certificate names glycols at Dayton; this CAS is one Indorama reported to EPA CDR 2024 there."
   }
  ]
 }

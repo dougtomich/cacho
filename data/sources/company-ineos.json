@@ -674,6 +674,136 @@
    "year": "2026",
    "url": "https://ineos.com/businesses/ineos-oxide/sites",
    "plantNote": "INEOS's page says glycol ethers; this CAS was reported to EPA CDR 2024 at this plant (then Equistar). Plant bought from LyondellBasell in 2024; EPA CDR 2024 lists it under Equistar."
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE",
+    "HDPE",
+    "High density polyethylene"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Battleground Manufacturing Complex",
+   "city": "La Porte",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Battleground Manufacturing Complex, La Porte, TX",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for film, bottles, pipe and molded goods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-olefins-polymers-usa/sites/"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Battleground Manufacturing Complex",
+   "city": "La Porte",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Battleground Manufacturing Complex, La Porte, TX",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for packaging, car parts, fibres and household goods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-olefins-polymers-usa/sites/"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Carson Plant",
+   "city": "Carson",
+   "region": "CA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Carson Plant, Carson, CA",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for packaging, car parts, fibres and household goods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/sites/carson/"
+  },
+  {
+   "cas": "107-13-1",
+   "name": "Prop-2-enenitrile",
+   "synonyms": [
+    "Acrylonitrile",
+    "ACN"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Nitriles Lima Plant",
+   "city": "Lima",
+   "region": "OH",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Nitriles Lima Plant, Lima, OH",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles; Rubber",
+   "desc": "Monomer used to make ABS plastic, acrylic fibre and nitrile rubber.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/sites/lima/"
+  },
+  {
+   "cas": "75-05-8",
+   "name": "Acetonitrile",
+   "synonyms": [
+    "Methyl cyanide"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Nitriles Lima Plant",
+   "city": "Lima",
+   "region": "OH",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Nitriles Lima Plant, Lima, OH",
+   "trade": "",
+   "cat": "Pharmaceuticals; Electronics",
+   "desc": "Solvent used in drug manufacturing, lab analysis and battery electrolytes.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/sites/lima/"
+  },
+  {
+   "cas": "74-90-8",
+   "name": "Formonitrile",
+   "synonyms": [
+    "Hydrogen cyanide",
+    "HCN"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Nitriles Lima Plant",
+   "city": "Lima",
+   "region": "OH",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Nitriles Lima Plant, Lima, OH",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate used to make methyl methacrylate, nylon raw materials and chelates.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/sites/lima/"
   }
  ]
 }

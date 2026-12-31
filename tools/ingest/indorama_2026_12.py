@@ -31,6 +31,14 @@ ROWS = [
      "Indorama's page says linear alkylbenzene; this CAS is one Indorama reported to EPA CDR 2024 at this plant."),
     ("74-85-1", "Ethene", ["Ethylene"], "Basic building block for polyethylene, ethylene oxide and many plastics.", INT + "; " + PLAS, WL, ""),
 ]
+# Batch 2 (Dec 31): Indorama's US ISO 14001 multi-site certificate (Indovinya site) names oxides and
+# glycols at Dayton TX; the CAS are the glycols Indorama reported to EPA CDR 2024 there.
+DY = ("Indorama Ventures Dayton Plant", "Dayton", "TX", "https://indovinya.indoramaventures.com/wp-content/uploads/2026/05/ISO14001_Woodlands_Woodlands_PNO_Dayton_Pasadena_03.2028.pdf")
+GN = "Indorama's certificate names glycols at Dayton; this CAS is one Indorama reported to EPA CDR 2024 there."
+ROWS += [
+    ("57-55-6", "Propane-1,2-diol", ["Propylene glycol", "PG"], "Glycol used in polyester resins, antifreeze, food and personal care.", PLAS + "; Personal care; Food and feed", DY, GN),
+    ("111-46-6", "2,2'-Oxydiethanol", ["Diethylene glycol", "DEG"], "Glycol used in polyester resins, gas drying and as a solvent.", INT + "; " + OG, DY, GN),
+]
 R = []
 for cas, name, syn, desc, cat, (site, city, st, url), note in ROWS:
     r = {"cas": cas, "name": name, "synonyms": syn, "co": "Indorama Ventures", "site": site, "city": city, "region": st, "cc": "US",

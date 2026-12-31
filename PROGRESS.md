@@ -526,6 +526,15 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   Wyandotte names only product groups. Pesticide actives are outside EPA CDR, so no CDR check.
 - Search checks: 85 (dicamba, revysol). Excel export: 668 rows.
 
+### Run 35 (2026-12-31, 23:10 UTC): INEOS and Indorama batch 2
+- INEOS (+6, 36 rows): polyethylene and polypropylene at Battleground (La Porte), polypropylene at
+  Carson CA (O&P USA sites page), and acrylonitrile, acetonitrile and hydrogen cyanide at Lima OH
+  (Lima site page).
+- Indorama (+2, 15 rows): propylene glycol and diethylene glycol at Dayton TX. Its US ISO 14001
+  certificate names glycols there; CAS from EPA CDR (plantNote). Pasadena's surfactant scope has no
+  single CAS and is left out.
+- Excel export: 676 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

@@ -59,6 +59,18 @@ ROWS = [
     ("111-77-3", "2-(2-Methoxyethoxy)ethanol", ["Diethylene glycol methyl ether", "Methyl diglycol"], GE, COAT + "; Oil and gas", BU, "ge"),
     ("111-90-0", "2-(2-Ethoxyethoxy)ethanol", ["Diethylene glycol ethyl ether", "Ethyl diglycol"], GE, COAT + "; " + CLEAN, BU, "ge"),
 ]
+# Batch 3 (Dec 31): INEOS O&P USA sites page (Battleground, Carson) and the Lima site page.
+BG = ("INEOS Battleground Manufacturing Complex", "La Porte", "TX", "https://www.ineos.com/businesses/ineos-olefins-polymers-usa/sites/")
+CA_ = ("INEOS Carson Plant", "Carson", "CA", "https://www.ineos.com/sites/carson/")
+LI = ("INEOS Nitriles Lima Plant", "Lima", "OH", "https://www.ineos.com/sites/lima/")
+ROWS += [
+    ("9002-88-4", "Polyethylene", ["PE", "HDPE", "High density polyethylene"], "Plastic used for film, bottles, pipe and molded goods.", PLAS, BG, ""),
+    ("9003-07-0", "Polypropylene", ["PP"], "Plastic used for packaging, car parts, fibres and household goods.", PLAS, BG, ""),
+    ("9003-07-0", "Polypropylene", ["PP"], "Plastic used for packaging, car parts, fibres and household goods.", PLAS, CA_, ""),
+    ("107-13-1", "Prop-2-enenitrile", ["Acrylonitrile", "ACN"], "Monomer used to make ABS plastic, acrylic fibre and nitrile rubber.", PLAS + "; Textiles; Rubber", LI, ""),
+    ("75-05-8", "Acetonitrile", ["Methyl cyanide"], "Solvent used in drug manufacturing, lab analysis and battery electrolytes.", "Pharmaceuticals; Electronics", LI, ""),
+    ("74-90-8", "Formonitrile", ["Hydrogen cyanide", "HCN"], "Intermediate used to make methyl methacrylate, nylon raw materials and chelates.", INT, LI, ""),
+]
 R = []
 for cas, name, syn, desc, cat, (site, city, st, url), g in ROWS:
     r = {"cas": cas, "name": name, "synonyms": syn, "co": "INEOS", "site": site, "city": city, "region": st, "cc": "US",
