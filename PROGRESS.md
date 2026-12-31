@@ -1,0 +1,109 @@
+# cacho55 data expansion: progress log
+
+cacho55.com is a free chemical manufacturer lookup run by Tomich LLC. This file is the
+hand-off between runs: each run reads it, does ONE bounded chunk, and updates it.
+
+## Vision (from Doug, 2026-12-31)
+
+A site with every chemical, searchable by **CAS**, by **country** and by **supplier**, with
+**volume**, and with **trade flows**: trace where a chemical is shipped, for example China to
+the US to Mexico, shown on a flow ("spiderweb") map of how chemicals move through the world.
+
+Planning notes for that vision:
+- Open trade data is by HS code, not CAS. One HS code (usually 6-digit) covers a group of
+  chemicals, so flows need a CAS-to-HS mapping and must be labelled as HS-level trade
+  ("trade in HS 2902.20, benzene"), never as one chemical's shipments.
+- Producer data (who makes it, where) and trade data (what moves between countries) are
+  separate layers. Producers go in the shards' `global` records (see below); flows will need
+  their own files (planned: `lookup/data/flows/`).
+
+## Rules every run follows
+
+- Work only on branch `data-expansion`, one rolling PR. Never push or merge to `master`
+  (master auto-deploys cacho55.com through `.github/workflows/pages.yml`). Don't touch secrets,
+  GA or deploy config, or `refresh-epa-pesticides.yml`.
+- Only public-domain or explicitly open-licensed data. Never bulk-copy ECHA/REACH or paid or
+  terms-restricted trade sites (Volza, ImportGenius, Panjiva). Linking out is fine.
+- If a source's licence is unclear: don't ingest it, add it to "Licences for Doug to review"
+  below, and move on to the next source.
+- `tools/merge_sources.py` enforces the licence list (`OPEN_LICENSES`) and refuses blocked hosts.
+
+## How the data fits together
+
+1. `tools/build_chem_lookup.py` builds the US base data from EPA CDR into
+   `lookup/data/index.json` and `lookup/data/s/NN.json` (32 shards, by sha1(CAS) % 32).
+   CDR data is implicitly country `US`, source EPA CDR 2024. It rewrites the shards from scratch.
+2. Each new source gets an ingester `tools/ingest_<source>.py` that writes ONE normalised file,
+   `data/sources/<source-id>.json` (format in the docstring of `tools/merge_sources.py`):
+   source description with licence + licence URL, and records `{cas, name, co, site, city,
+   region, cc (ISO 3166-1 alpha-2), act, vol, year}`.
+3. `python3 -I tools/merge_sources.py` merges every `data/sources/*.json` into the shards by CAS:
+   - shard entry gets `"global": [{co, site, city, region, cc, act, vol, year, src}]`;
+     chemicals not in CDR are created with `"globalOnly": true` and empty `sites`
+   - index row gets an 8th field: the sorted country codes on record; new chemicals are
+     appended at the END of the index so company-index positions don't move
+   - `index.json` meta gets `globalSources` (attribution, licence, counts)
+   - it's idempotent: it strips what it added before and re-applies. Always run it AFTER
+     `build_chem_lookup.py`, and before `build_company_index.py`.
+   - `--check` validates the source files without writing.
+4. `npm run build` (vite + copy `lookup/` + `tools/build_pages.mjs`) makes `dist/`.
+
+US-only parts (supply facts, company index, US map, report) read only `sites`, so the
+`global` records don't change them.
+
+## Done
+
+### Run 1 (2026-12-31)
+- Added the country/source dimension: `tools/merge_sources.py` (schema above, licence guard,
+  idempotent merge). Tested on a copy of the data with a throwaway fixture: a run with no
+  source files leaves `lookup/data` byte-identical, two runs in a row give identical output,
+  removing the sources restores the original, and an ECHA address is refused.
+- No data ingested: this workspace's network blocks every candidate source host (see Blockers).
+- Checked licences (see the two lists below).
+- `npm run build` passes with the unchanged data.
+
+## Blockers
+
+**Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
+proxy, 2026-12-31), so no source can be downloaded until Doug allows them:
+- `pubchem.ncbi.nlm.nih.gov` (PubChem)
+- `comtradeapi.un.org` (UN Comtrade)
+- `data.epa.gov`, `www.epa.gov` (EPA TRI / Envirofacts / ChemView)
+- likely also `www.cepii.fr` (BACI) and `api.census.gov` (US Census trade); not tested, since
+  the proxy asks not to probe hosts
+
+If a host is still blocked, the run should note it here and move to the next task, not try
+workarounds.
+
+## Licences for Doug to review (not ingested)
+
+| Source | Terms page | What's unclear |
+|---|---|---|
+| PubChem (supplier / manufacturer / vendor sections) | https://catalog.data.gov/dataset/pubchem (lists ODbL 1.0) and NCBI's policy page | PubChem's own data is open (data.gov lists ODbL, which is share-alike), but vendor and manufacturer listings come from depositors who can set their own terms, so each section's licence would need checking. NCBI-computed identity data (names, formula, CID) looks fine. |
+| Nordic SPIN | https://kemi.se/en/databases (links to spin2000.net) | No licence or terms of reuse found on the page. |
+| UN Comtrade | https://comtrade.un.org/licenseagreement.html | Not unclear: Section 5 bars redistributing, publishing and automated downloading without the UN's prior written permission (comtrade@un.org). Ingest only with written permission; otherwise use BACI below. |
+
+## Next (in order)
+
+1. **BACI (CEPII) world trade flows**, the best open path to the flow map: bilateral
+   exporter-importer flows at HS 6-digit, values (USD thousands) and quantities (tonnes),
+   ~200 countries, 1995-2024. Licence: Etalab Open Licence 2.0, "any use is authorized, provided
+   the source is mentioned" (https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html,
+   read 2026-12-31). BACI is built from UN Comtrade data, but CEPII publishes it under Etalab.
+   Needs `www.cepii.fr` allowed. Ingest only the chemical chapters (HS 28, 29, 38, plus 32-34,
+   39 as useful) into `lookup/data/flows/` (new file layout, keyed by HS6), and attribute it.
+2. **CAS-to-HS mapping** (open source needed; check licence first) so a chemical page can link
+   to its HS-level flows.
+3. **US EPA TRI** producer records (public domain; TRI facilities that report "produce" or
+   "import" activity for a chemical) via `ingest_epa_tri.py` -> `data/sources/epa-tri-<year>.json`,
+   once `data.epa.gov` is allowed.
+4. **US Census international trade API** (US imports/exports by HS10 and partner country,
+   US government, public domain) for the US leg of flows, once `api.census.gov` is allowed.
+5. Front end: show `global` records on chemical pages (country column, source note), a country
+   filter in search, and later the flow map (`/flows/`).
+
+## Noticed, not yet checked
+
+- `dist/chemical/` has page folders named with encoded slashes (`1%2F2%2F3637`, from
+  ids like "1/2/3637"), present on master too. Check whether those pages resolve on
+  GitHub Pages before relying on them.

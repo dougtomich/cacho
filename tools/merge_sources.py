@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Merge open-licensed producer data from other sources and countries into the lookup data.
+
+The lookup's base data is EPA CDR (tools/build_chem_lookup.py), which covers US sites only.
+This tool adds the "country / source" dimension: every file in data/sources/*.json holds
+producer records from one source, already normalised by that source's ingester, and this tool
+merges them into lookup/data by CAS number.
+
+    python3 -I tools/merge_sources.py            # apply every data/sources/*.json
+    python3 -I tools/merge_sources.py --check    # validate the source files, write nothing
+
+Run it after build_chem_lookup.py, because that script rewrites the shards from CDR alone and
+drops what this tool added. It is safe to run again: it first removes everything it added
+before, then applies the source files fresh.
+
+Where the data goes (US CDR fields are left exactly as they are):
+    shard entry   "global": [ {co, site, city, region, cc, act, vol, year, src}, ... ]
+                  "globalOnly": true when the chemical is not in CDR at all
+    index row     an 8th field, the sorted country codes that have a record (only on chemicals
+                  that have "global" records); chemicals not in CDR are appended at the END of
+                  the index, so the positions build_company_index.py relies on don't move
+    index meta    "globalSources": the source descriptions, with record counts
+
+Source file format (data/sources/<source id>.json):
+    {"source": {"id": "epa-tri-2023", "name": "...", "url": "...",
+                "license": "public-domain", "licenseUrl": "...", "retrieved": "YYYY-MM-DD"},
+     "records": [{"cas": "67-64-1", "name": "Acetone", "co": "...", "site": "...", "city": "...",
+                  "region": "TX", "cc": "US", "act": "Manufacture", "vol": "band or null",
+                  "year": "2023"}]}
+
+Legal guardrail, enforced here as well as in the ingesters: a source file is refused unless its
+licence is one of OPEN_LICENSES, and refused if its address is a database whose owner reserves
+database rights or bars copying (ECHA/REACH, paid trade-data sites). Linking out to those is fine;
+copying their data is not.
+"""
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC_DIR = ROOT / "data" / "sources"
+OUT = ROOT / "lookup" / "data"
+SHARDS = 32
+
+# Licences that allow copying and republishing the data (attribution kept in meta.globalSources).
+OPEN_LICENSES = {
+    "public-domain",      # US federal government works, CC0-like dedications
+    "cc0-1.0",
+    "cc-by-4.0",
+    "odbl-1.0",           # share-alike: our derived database must stay open too
+    "ogl-uk-3.0",
+    "ogl-canada-2.0",
+    "dl-de-by-2.0",
+    "etalab-2.0",
+}
+# Never copied in bulk, whatever a file says about its licence.
+BLOCKED_HOSTS = re.compile(r"(echa\.europa\.eu|volza\.|importgenius\.|panjiva\.|comtrade\.un\.org|comtradeapi\.un\.org)", re.I)
+ACTS = {"Manufacture", "Import", "Manufacture + import", "Not reported", "Withheld"}
+RECORD_KEYS = ("co", "site", "city", "region", "cc", "act", "vol", "year")
+
+
+def clean(v):
+    return re.sub(r"\s+", " ", str(v or "").strip())
+
+
+def valid_cas(k):
+    m = re.fullmatch(r"(\d{2,7})-(\d{2})-(\d)", k)
+    if not m:
+        return False
+    body = m.group(1) + m.group(2)
+    return sum(int(d) * (i + 1) for i, d in enumerate(reversed(body))) % 10 == int(m.group(3))
+
+
+def shard_of(key):
+    return int(hashlib.sha1(key.encode()).hexdigest(), 16) % SHARDS
+
+
+def load_source(path):
+    """Read and check one source file. Returns (source meta, records by CAS, name by CAS) or exits."""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    src = d.get("source") or {}
+    problems = []
+    for k in ("id", "name", "url", "license", "licenseUrl", "retrieved"):
+        if not clean(src.get(k)):
+            problems.append(f"source.{k} is missing")
+    if src.get("id") and src["id"] != path.stem:
+        problems.append(f"source.id {src['id']!r} should match the file name {path.stem!r}")
+    if src.get("license") not in OPEN_LICENSES:
+        problems.append(f"licence {src.get('license')!r} is not on the open list {sorted(OPEN_LICENSES)}")
+    if BLOCKED_HOSTS.search(src.get("url", "") + " " + src.get("licenseUrl", "")):
+        problems.append("this source's database may not be copied (link out to it instead)")
+    recs, names, bad = {}, {}, 0
+    for r in d.get("records", []):
+        cas = clean(r.get("cas")).upper()
+        cc = clean(r.get("cc")).upper()
+        if not valid_cas(cas) or not re.fullmatch(r"[A-Z]{2}", cc) or not clean(r.get("co")):
+            bad += 1
+            continue
+        act = clean(r.get("act")) or "Not reported"
+        if act not in ACTS:
+            act = "Not reported"
+        rec = {k: clean(r.get(k)) for k in RECORD_KEYS if clean(r.get(k))}
+        rec.update(cc=cc, act=act, src=src["id"])
+        recs.setdefault(cas, []).append(rec)
+        if clean(r.get("name")):
+            names.setdefault(cas, clean(r["name"]))
+    if bad:
+        print(f"{path.name}: skipped {bad} records with a bad CAS number, country code or company", file=sys.stderr)
+    if problems:
+        sys.exit(f"{path.name} refused:\n  " + "\n  ".join(problems))
+    return src, recs, names
+
+
+def dedupe(recs):
+    seen, out = set(), []
+    for r in recs:
+        k = (r["src"], r["co"].upper(), r.get("site", "").upper(), r.get("city", "").upper(), r["cc"])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return sorted(out, key=lambda r: (r["cc"], r.get("region", ""), r["co"].upper()))
+
+
+def main():
+    global OUT, SRC_DIR
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="validate data/sources/*.json and stop")
+    ap.add_argument("--sources", help="read source files from here instead of data/sources")
+    ap.add_argument("--out", help="lookup data folder to update (default lookup/data)")
+    a = ap.parse_args()
+    if a.sources:
+        SRC_DIR = pathlib.Path(a.sources)
+    if a.out:
+        OUT = pathlib.Path(a.out)
+
+    sources, merged, names = [], {}, {}
+    for p in sorted(SRC_DIR.glob("*.json")) if SRC_DIR.exists() else []:
+        src, recs, nm = load_source(p)
+        src = {k: src[k] for k in ("id", "name", "url", "license", "licenseUrl", "retrieved") if k in src}
+        src["records"] = sum(len(v) for v in recs.values())
+        src["chemicals"] = len(recs)
+        sources.append(src)
+        for cas, rs in recs.items():
+            merged.setdefault(cas, []).extend(rs)
+        for cas, n in nm.items():
+            names.setdefault(cas, n)
+    print(f"{len(sources)} source file(s), {sum(len(v) for v in merged.values())} records for {len(merged)} chemicals", file=sys.stderr)
+    if a.check:
+        return
+
+    idx_path = OUT / "index.json"
+    idx = json.loads(idx_path.read_text(encoding="utf-8"))
+    shards = [json.loads((OUT / "s" / f"{i:02d}.json").read_text(encoding="utf-8")) for i in range(SHARDS)]
+
+    # 1. take out what an earlier run added
+    removed = {k for sh in shards for k, v in sh.items() if v.get("globalOnly")}
+    for sh in shards:
+        for k in [k for k, v in sh.items() if v.get("globalOnly")]:
+            del sh[k]
+        for v in sh.values():
+            v.pop("global", None)
+    rows = [r[:7] for r in idx["chems"] if r[0] not in removed]
+    if len(rows) != len(idx["chems"]) - len(removed):
+        sys.exit("index.json and the shards disagree about which chemicals were added by this tool")
+
+    # 2. apply the source files
+    pos = {r[0]: i for i, r in enumerate(rows)}
+    added = 0
+    for cas in sorted(merged, key=lambda c: (names.get(c, c).lower(), c)):
+        recs = dedupe(merged[cas])
+        sh = shard_of(cas)
+        entry = shards[sh].get(cas)
+        if entry is None:
+            entry = shards[sh][cas] = {"name": names.get(cas, cas), "idType": "CASRN", "nat": {}, "sites": [], "globalOnly": True}
+            rows.append([cas, entry["name"], 0, 0, sh, [], 0])
+            pos[cas] = len(rows) - 1
+            added += 1
+        entry["global"] = recs
+        row = rows[pos[cas]]
+        row.append(sorted({r["cc"] for r in recs} | ({"US"} if entry["sites"] else set())))
+
+    for i, sh in enumerate(shards):
+        (OUT / "s" / f"{i:02d}.json").write_text(json.dumps(sh, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    idx["chems"] = rows
+    idx["meta"]["chemicals"] = len(rows)
+    if sources:
+        idx["meta"]["globalSources"] = sources
+    else:
+        idx["meta"].pop("globalSources", None)
+    idx_path.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"merged into {len(merged)} chemicals ({added} new, not in CDR); index now {len(rows)} chemicals", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
