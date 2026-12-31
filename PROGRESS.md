@@ -447,6 +447,17 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   with the country.
 - Excel export: 553 rows.
 
+### Run 26 (2026-12-31, 20:40 UTC): Shintech and Westlake
+- Shintech (`company-shintech.json`, 5 rows) from its facility pages: PVC, VCM, chlorine and caustic
+  soda at Plaquemine LA; PVC at Addis LA (1.3 billion lb/yr design, from its page). Freeport stays
+  in the Freeport source.
+- Westlake (`company-westlake-10k.json`, 23 rows) from its Feb 2026 Form 10-K capacity table, which
+  names the principal sites per product: ethylene, chlor-alkali, VCM, PVC and polyethylene across
+  Calvert City KY, Lake Charles, Geismar and Plaquemine LA, Natrium WV, Longview WA and TX, and
+  Beauharnois, Quebec. Plants closed in Dec 2025 left out; company-wide capacities not copied.
+  EPA CDR confirms 18 of the 23.
+- Excel export: 581 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
