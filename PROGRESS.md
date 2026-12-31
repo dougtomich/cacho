@@ -604,6 +604,21 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   Chemical (Tallulah LA, oilfield amides and imidazolines) and MacDermid Pasadena, both close to
   SLB's production chemicals business.
 - `CDR_PARENTS` gets Dixie Chemical, Nippon Chemical Texas, Topsoe. Master table 105,604 rows.
+
+### Run 42 (2026-12-31, 21:15 UTC): Covestro Baytown, Wilbur-Ellis; end of the Texas list
+- Covestro (`company-covestro.json`, 12 rows): the 2024 Baytown fact sheet says the site makes raw
+  materials for polyurethanes, polycarbonates, coatings and adhesives; MDI, TDI, HDI, IPDI, H12MDI,
+  bisphenol A and their on-site intermediates by the CAS Covestro reported to EPA CDR at Baytown
+  (plantNote). All 12 confirmed by CDR. Read via the remote browser (PDF link too long to fetch).
+- Wilbur-Ellis (`company-wilburellis.json`, 7 rows): Nachurs Alpine Solutions liquid fertilizer plant
+  at St. Gabriel LA (2014 news report); ammonium and potassium phosphates, potassium salts and zinc
+  and manganese EDTA chelates by CDR CAS (plantNote). All 7 confirmed.
+- The list ends at rank 60. Not added: Hempel (paints are mixtures, no single products); Lone Star
+  Specialty Products, Minerals Technologies and Arlanxeo Orange (no company page ties products to
+  the plant; arlanxeo.com is not reachable from this session); Verdant, Lamberti, Halliburton, Veolia
+  held as SLB competitors; Complex Chemical and MacDermid held for Doug's call; Pergan, Pilot,
+  Galata, Angus as before.
+- Search checks 89/89 (NMA, ENB, HDI, IPDI added). `CDR_PARENTS` gets Covestro, Wilbur-Ellis.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

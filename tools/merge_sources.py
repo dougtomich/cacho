@@ -118,6 +118,8 @@ CDR_PARENTS = {
     "TPC Group": ["TPC GROUP"],
     "Dixie Chemical": ["DIXIE"],
     "Topsoe": ["TOPSOE"],
+    "Covestro": ["COVESTRO"],
+    "Wilbur-Ellis": ["WILBUR"],
     "Nippon Chemical Texas": ["NIPPON CHEMICAL TEXAS", "ENEOS"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
