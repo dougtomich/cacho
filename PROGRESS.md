@@ -75,6 +75,10 @@ proxy, 2026-12-31), so no source can be downloaded until Doug allows them:
 If a host is still blocked, the run should note it here and move to the next task, not try
 workarounds.
 
+Update 2026-12-31 02:49 UTC: Doug says he allowed these sites. Run 1's session still got 403
+(network settings seem to apply only to new sessions), so the next run, in a fresh session,
+should start on Next item 1 (BACI) and record here whether the hosts now work.
+
 ## Licences for Doug to review (not ingested)
 
 | Source | Terms page | What's unclear |
