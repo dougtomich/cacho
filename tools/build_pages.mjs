@@ -167,6 +167,17 @@ function factsList(f, d, biocide) {
   return '<ul class="cl-why">' + rows.map(r => `<li>${r}</li>`).join('') + '</ul>';
 }
 
+// Producer records from other sources (tools/merge_sources.py), each linked to its page.
+const CC_NAME = { US: 'United States' };
+function globalSection(d) {
+  const g = d.global || [];
+  if (!g.length) return '';
+  const srcName = id => ((META.globalSources || []).find(x => x.id === id) || {}).name || id;
+  return `<section class="cl-rsec"><h2>Other sources: who says they make it</h2><p>What each company's own website or another open source says, in our words. These aren't EPA reports, and they give no volume.</p><div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Source</th></tr></thead><tbody>
+${g.map(r => `<tr><td>${esc(r.co)}${r.site && r.site.toLowerCase() !== r.co.toLowerCase() ? `<br><span class="cl-muted">${esc(r.site)}</span>` : ''}</td><td>${esc([r.city, r.region, CC_NAME[r.cc] || r.cc].filter(Boolean).join(', '))}</td><td>${esc(r.act || '')}</td><td>${r.url ? `<a href="${esc(r.url)}" rel="nofollow noopener">${esc(srcName(r.src))}</a>` : esc(srcName(r.src))}${r.year ? ` <span class="cl-muted">(${esc(r.year)})</span>` : ''}</td></tr>`).join('\n')}
+</tbody></table></div></section>`;
+}
+
 function latest(obj) { const ys = Object.keys(obj || {}).sort(); return ys.length ? [ys.at(-1), obj[ys.at(-1)]] : [null, null]; }
 
 for (const c of chems) {
@@ -211,6 +222,7 @@ ${mfgSites.map(siteRow).join('\n')}
       ${other ? `<section class="cl-rsec"><h2>Other sites that reported it</h2><p>Import only, or activity withheld or not reported.</p><div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ${esc(yr)}</th></tr></thead><tbody>
 ${d.sites.filter(s => !isMfg(s.act)).map(siteRow).join('\n')}
 </tbody></table></div></section>` : ''}
+      ${globalSection(d)}
       ${accession ? '' : pestSection(c.id)}
       <section class="cl-rsec"><p><a href="/?q=${encodeURIComponent(c.id)}">Open ${esc(shown)} in the interactive lookup</a> · <a href="/chemicals/">All chemicals</a></p>
       <p class="cl-small">Source: US EPA Chemical Data Reporting. Volume is the site's domestic production in pounds, grouped into a band. Sites below EPA's 25,000 lb reporting threshold aren't listed. These are facts, not a forecast.</p></section>`;

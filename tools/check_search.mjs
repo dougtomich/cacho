@@ -26,6 +26,7 @@ const CHECKS = [
   ['methyl benzene', '108-88-3'], ['benzene methyl', '108-88-3'], ['benz* methyl*', '108-88-3'],
   ['ethylene glycol', '107-21-1'], ['glycol ethylene', '107-21-1'], ['*glycol*', '107-21-1'],
   ['isothiaz*', '2682-20-4'], ['2682-*', '2682-20-4'], ['108-88-3', '108-88-3'],
+  ['caustic soda', '1310-73-2'], ['bleach', '7681-52-9'], ['PVC', '9002-86-2'], ['propylene oxide', '75-56-9'], ['vinyl chloride monomer', '75-01-4'],
   ['sodium hydrox*', '1310-73-2'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
 ];
 // Misspelled names: the "did you mean" list must offer this CAS first.

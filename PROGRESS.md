@@ -17,6 +17,16 @@ ahead of CAS and HS.** In his words: "I trust chemical name more than I do HS an
 - Wildcard search already exists in `lookup/app.js` (`*` any run, `?` one character, PR 3);
   keep it working for names, synonyms and new chemicals, and check it after each merge.
 
+**Data model (Doug, 2026-12-31): the chemical NAME is the identity.** His words: the IUPAC or
+standard nomenclature comes "first, and then CAS is like a... description. HS code's a
+description. And then manufacturer is a description. Volume is a description. Country is a
+description." He finds CAS somewhat open to interpretation and HS codes very much so. So:
+- Pages and search lead with the name (IUPAC or the common name people use) and its synonyms.
+- CAS stays (it's what goes on the SDS) but is a descriptor, like HS code, manufacturer,
+  volume and country. Internally the shards are still keyed by CAS for now, because every
+  source we can merge carries one; a record without a CAS can't be merged yet (see Next).
+- Every source must feed every name it has into search.
+
 Planning notes for that vision:
 - Open trade data is by HS code, not CAS. One HS code (usually 6-digit) covers a group of
   chemicals, so flows need a CAS-to-HS mapping and must be labelled as HS-level trade
@@ -106,6 +116,29 @@ session), so this run did the no-download name-search step.
   (group names like "ISO"), in `--check` and in a normal run. Tested on a copy; a run with no
   sources still restores `lookup/data` byte for byte.
 
+### Run 4 (2026-12-31, 05:50 UTC): Freeport, Texas plants from company websites
+Doug asked for plants in Freeport from the companies' own websites (he named Dow, DuPont,
+Momentive, "Monument" and "Norion"). New source `data/sources/company-sites-freeport-tx.json`,
+licence key `company-facts` (new in `merge_sources.py`): facts a company states about its own
+plant, restated in our words, every record linked to the page (`url` required). No page text,
+tables or images are copied. 4 plants, 14 chemicals:
+- **Dow, Dow Texas Operations:** MDI (Dow release, Sep 19 2023); propylene oxide and propylene
+  glycol (Dow release, Jan 22 2024). Polyols and prepolymers are named too but have no single CAS,
+  so they're left out for now. Dow's own Freeport location page names no products.
+- **BASF, Freeport site (602 Copper Road):** ammonia. Its page lists end uses (diapers, paint,
+  carpets) rather than chemicals, so only ammonia is recorded.
+- **Olin, Freeport:** chlorine, caustic soda, bleach (sodium hypochlorite), ethylene dichloride,
+  hydrochloric acid, hydrogen, sulfuric acid, vinyl chloride monomer, salt.
+- **Shintech, Freeport (5618 E Hwy 332):** PVC resin (three PVC plants).
+Not confirmed, left out: **DuPont** (no Freeport plant found on its sites; older "DowDuPont"
+news is about Dow's plants), **Momentive** (its Texas site on its own pages is Texas City),
+**"Norion"** (maybe Nouryon, but Nouryon's Texas sites are Battleground, Deer Park and Houston,
+not Freeport), **"Monument"** (no match found), **INEOS Stratton Ridge** near Freeport (salt-dome
+storage, not production).
+Pages: chemical pages and the lookup now show an "Other sources: who says they make it" table
+with company, site, location, activity and a link to the source page. Search checks: 24, all
+pass (5 new: caustic soda, bleach, PVC, propylene oxide, vinyl chloride monomer).
+
 ## Blockers
 
 **Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -139,6 +172,11 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
+00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport
+    products (ethylene, chlor-alkali derivatives, glycols, amines) from Dow's own product or
+    news pages; BASF's chemicals at Freeport if a BASF page names them; other Brazoria County
+    plants (Chemours? Kuraray? Phillips 66 Sweeny is not Freeport). Then a Texas Gulf Coast pass.
+    Allow name-only records (no CAS) so polyols, prepolymers and resin grades can be listed.
 0. ~~Names into search~~ done in run 2; ~~shared-name note and "did you mean"~~ done in run 3.
    Next no-download step, if hosts are still blocked: show `global` records and synonyms on
    chemical pages (item 5), tested with a throwaway fixture, never committed data.
@@ -173,3 +211,6 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
   any-order word search and wildcard ranking, plus `tools/check_search.mjs`.
 - 2026-12-31 04:45 UTC, run 3 (scheduled): hosts still blocked; added "did you mean" for
   misspelled names and a shared-name note in `merge_sources.py`; 19 search checks pass.
+- 2026-12-31 05:50 UTC, run 4 (on demand): Freeport company-website plants, 4 plants and
+  14 chemicals, with an "Other sources" table on pages; 24 search checks pass. Doug says once a
+  day is enough for these runs unless he asks for more.

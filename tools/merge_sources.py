@@ -66,10 +66,15 @@ OPEN_LICENSES = {
     "dl-de-by-2.0",
     "etalab-2.0",
 }
+# Facts that a company states on its own website about its own plants (who makes what, where),
+# restated in our own words with a link to the page on every record. Facts aren't owned by
+# anyone, but the page text is, so ingesters must never copy wording, tables or images, and
+# every record must carry the page's https address in "url". Added at Doug's request (Dec 31).
+FACT_LICENSES = {"company-facts"}
 # Never copied in bulk, whatever a file says about its licence.
 BLOCKED_HOSTS = re.compile(r"(echa\.europa\.eu|volza\.|importgenius\.|panjiva\.|comtrade\.un\.org|comtradeapi\.un\.org)", re.I)
 ACTS = {"Manufacture", "Import", "Manufacture + import", "Not reported", "Withheld"}
-RECORD_KEYS = ("co", "site", "city", "region", "cc", "act", "vol", "year")
+RECORD_KEYS = ("co", "site", "city", "region", "cc", "act", "vol", "year", "url")
 
 
 def clean(v):
@@ -98,14 +103,22 @@ def load_source(path):
             problems.append(f"source.{k} is missing")
     if src.get("id") and src["id"] != path.stem:
         problems.append(f"source.id {src['id']!r} should match the file name {path.stem!r}")
-    if src.get("license") not in OPEN_LICENSES:
-        problems.append(f"licence {src.get('license')!r} is not on the open list {sorted(OPEN_LICENSES)}")
+    facts_only = src.get("license") in FACT_LICENSES
+    if src.get("license") not in OPEN_LICENSES and not facts_only:
+        problems.append(f"licence {src.get('license')!r} is not on the open list {sorted(OPEN_LICENSES | FACT_LICENSES)}")
     if BLOCKED_HOSTS.search(src.get("url", "") + " " + src.get("licenseUrl", "")):
         problems.append("this source's database may not be copied (link out to it instead)")
     recs, names, syns, bad = {}, {}, {}, 0
     for r in d.get("records", []):
         cas = clean(r.get("cas")).upper()
         cc = clean(r.get("cc")).upper()
+        url = clean(r.get("url"))
+        if url and (not url.startswith("https://") or BLOCKED_HOSTS.search(url)):
+            problems.append(f"record for {cas} has a source address that isn't https or may not be copied")
+            continue
+        if facts_only and not url:
+            problems.append(f"record for {cas} needs the company page address in \"url\" (company-facts source)")
+            continue
         if not valid_cas(cas) or not re.fullmatch(r"[A-Z]{2}", cc) or not clean(r.get("co")):
             bad += 1
             continue
