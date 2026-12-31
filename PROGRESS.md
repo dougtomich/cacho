@@ -9,6 +9,14 @@ A site with every chemical, searchable by **CAS**, by **country** and by **suppl
 **volume**, and with **trade flows**: trace where a chemical is shipped, for example China to
 the US to Mexico, shown on a flow ("spiderweb") map of how chemicals move through the world.
 
+**Top priority (Doug, 2026-12-31): chemical NAME search with `*` wildcards is the main way in,
+ahead of CAS and HS.** In his words: "I trust chemical name more than I do HS and CAS." So:
+- Every new source must feed its chemical names, synonyms and trade names into the search index
+  (`index.json` row field 5, aliases), not only its CAS numbers. `merge_sources.py` doesn't do
+  this yet; adding it (tracked so a re-run can remove what it added) comes before more sources.
+- Wildcard search already exists in `lookup/app.js` (`*` any run, `?` one character, PR 3);
+  keep it working for names, synonyms and new chemicals, and check it after each merge.
+
 Planning notes for that vision:
 - Open trade data is by HS code, not CAS. One HS code (usually 6-digit) covers a group of
   chemicals, so flows need a CAS-to-HS mapping and must be labelled as HS-level trade
@@ -89,6 +97,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
+0. **Names into search**: let source records carry `synonyms` and have `merge_sources.py`
+   add them to index aliases (tracked, idempotent); test `*` searches on them.
 1. **BACI (CEPII) world trade flows**, the best open path to the flow map: bilateral
    exporter-importer flows at HS 6-digit, values (USD thousands) and quantities (tonnes),
    ~200 countries, 1995-2024. Licence: Etalab Open Licence 2.0, "any use is authorized, provided
