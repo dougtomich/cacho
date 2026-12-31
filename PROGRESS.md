@@ -619,6 +619,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   held as SLB competitors; Complex Chemical and MacDermid held for Doug's call; Pergan, Pilot,
   Galata, Angus as before.
 - Search checks 89/89 (NMA, ENB, HDI, IPDI added). `CDR_PARENTS` gets Covestro, Wilbur-Ellis.
+
+### Run 43 (2026-12-31, 20:35 UTC): more end-use tags (Doug: "More end-use tags")
+- `tools/enduse_seed.py`: 256 more chemicals tagged (483 in all), picked by most rows in the master
+  table: disinfectant quats, cement clinker phases, crop protection actives, antioxidants,
+  plasticizers, biocides, fertilizer salts, pigments, surfactants. Waste and slag streams left
+  untagged. Our own words from general industry knowledge; the seed now refuses duplicate CAS.
+- With company-page categories, 1,095 chemicals carry industries and 52% of the main table's rows
+  (28,643 of 54,905) can be filtered by industry on the Explore page.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
