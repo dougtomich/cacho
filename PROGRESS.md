@@ -518,6 +518,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   Baytown chemical plant names mostly product groups and brands; EPA CDR sites are confidential.
 - Excel export: 660 rows.
 
+### Run 34 (2026-12-31, 22:55 UTC): BASF agricultural sites
+- BASF batch 3 (+8, 81 rows) from its US site fact sheets: dicamba and dimethenamid at Beaumont TX;
+  saflufenacil (Kixor), pendimethalin (Prowl H2O), imazamox (Raptor), imazapyr (Arsenal), imazapic
+  (Cadre) and mefentrifluconazole (Revysol) at Hannibal MO. Hannibal names brands, so rows carry the
+  brand's active ingredient with a plantNote; Liberty Ultra left out (active form not checked).
+  Wyandotte names only product groups. Pesticide actives are outside EPA CDR, so no CDR check.
+- Search checks: 85 (dicamba, revysol). Excel export: 668 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

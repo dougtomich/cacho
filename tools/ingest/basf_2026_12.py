@@ -132,6 +132,27 @@ for cas, name, syn, desc, cat, url, plant, note in [
     R.append(rec(cas, name, desc, cat, url, "", syn, plant))
     if note:
         R[-1]["plantNote"] = GN[note]
+# Batch 3 (Dec 31): BASF agricultural site fact sheets. Beaumont TX names dicamba and dimethenamid.
+# Hannibal MO names brands only; each row is the brand's active ingredient (plantNote says so).
+# Liberty Ultra is left out (its active ingredient form wasn't checked). Wyandotte names product
+# groups only (polyurethanes, engineering plastics), so nothing is added there.
+BMT = "https://www.basf.com/dam/jcr:b6f91d4e-fb3f-33fd-b654-7cf9f2291b47/basf/www/us/documents/en/fact-sheets/Beaumont-TX-SiteFactSheet.pdf"
+HAN = "https://www.basf.com/dam/jcr:16773aca-8d79-3822-a277-d17f21231c08/basf/www/us/documents/en/fact-sheets/Hannibal-MO-SiteFactSheet.pdf"
+AG = "Agriculture"
+BP = ("BASF Beaumont Agricultural Products", "Beaumont", "TX")
+HP = ("BASF Hannibal Site", "Hannibal", "MO")
+R.append(rec("1918-00-9", "3,6-Dichloro-2-methoxybenzoic acid", "Herbicide for broadleaf weeds in soybeans, corn and wheat.", AG, BMT, "Engenia", ["Dicamba", "Engenia", "Clarity"], BP))
+R.append(rec("87674-68-8", "Dimethenamid", "Pre-emergent herbicide for grass weeds in corn, soybeans and sorghum.", AG, BMT, "Outlook", ["Dimethenamid-P", "Outlook", "Frontier"], BP))
+for cas, name, syn, trade, desc in [
+    ("372137-35-4", "Saflufenacil", ["Kixor"], "Kixor", "Herbicide used for burndown of broadleaf weeds before planting."),
+    ("40487-42-1", "Pendimethalin", ["Prowl H2O", "Prowl"], "Prowl H2O", "Pre-emergent herbicide for grass and broadleaf weeds."),
+    ("114311-32-9", "Imazamox", ["Raptor"], "Raptor", "Herbicide for weeds in legumes and Clearfield crops."),
+    ("81334-34-1", "Imazapyr", ["Arsenal"], "Arsenal", "Non-selective herbicide for vegetation control on industrial sites and forestry."),
+    ("104098-48-8", "Imazapic", ["Cadre", "Plateau"], "Cadre", "Herbicide for weeds in peanuts and rangeland."),
+    ("1417782-03-6", "Mefentrifluconazole", ["Revysol"], "Revysol", "Fungicide used on cereals, corn, soybeans and specialty crops.")]:
+    r = rec(cas, name, desc, AG, HAN, trade, syn, HP)
+    r["plantNote"] = f"BASF's Hannibal fact sheet names the {trade} brand made there; this is its active ingredient."
+    R.append(r)
 src = {"source": {"id": "company-basf", "name": "BASF website (monomer brochure, Intermediates factbook, site fact sheets)",
        "url": "https://www.basf.com/us/en/who-we-are/organization/locations", "license": "company-facts",
        "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",

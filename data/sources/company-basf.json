@@ -1571,6 +1571,186 @@
    "url": "https://chemicals.basf.com/global/en/Petrochemicals/alcohols-glycol_ethers-and-solvents/products/alcohols-and-aldehydes",
    "city": "",
    "region": ""
+  },
+  {
+   "cas": "1918-00-9",
+   "name": "3,6-Dichloro-2-methoxybenzoic acid",
+   "synonyms": [
+    "Dicamba",
+    "Engenia",
+    "Clarity"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Beaumont Agricultural Products, Beaumont, TX",
+   "trade": "Engenia",
+   "cat": "Agriculture",
+   "desc": "Herbicide for broadleaf weeds in soybeans, corn and wheat.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:b6f91d4e-fb3f-33fd-b654-7cf9f2291b47/basf/www/us/documents/en/fact-sheets/Beaumont-TX-SiteFactSheet.pdf",
+   "city": "Beaumont",
+   "region": "TX",
+   "site": "BASF Beaumont Agricultural Products"
+  },
+  {
+   "cas": "87674-68-8",
+   "name": "Dimethenamid",
+   "synonyms": [
+    "Dimethenamid-P",
+    "Outlook",
+    "Frontier"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Beaumont Agricultural Products, Beaumont, TX",
+   "trade": "Outlook",
+   "cat": "Agriculture",
+   "desc": "Pre-emergent herbicide for grass weeds in corn, soybeans and sorghum.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:b6f91d4e-fb3f-33fd-b654-7cf9f2291b47/basf/www/us/documents/en/fact-sheets/Beaumont-TX-SiteFactSheet.pdf",
+   "city": "Beaumont",
+   "region": "TX",
+   "site": "BASF Beaumont Agricultural Products"
+  },
+  {
+   "cas": "372137-35-4",
+   "name": "Saflufenacil",
+   "synonyms": [
+    "Kixor"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Hannibal Site, Hannibal, MO",
+   "trade": "Kixor",
+   "cat": "Agriculture",
+   "desc": "Herbicide used for burndown of broadleaf weeds before planting.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:16773aca-8d79-3822-a277-d17f21231c08/basf/www/us/documents/en/fact-sheets/Hannibal-MO-SiteFactSheet.pdf",
+   "city": "Hannibal",
+   "region": "MO",
+   "site": "BASF Hannibal Site",
+   "plantNote": "BASF's Hannibal fact sheet names the Kixor brand made there; this is its active ingredient."
+  },
+  {
+   "cas": "40487-42-1",
+   "name": "Pendimethalin",
+   "synonyms": [
+    "Prowl H2O",
+    "Prowl"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Hannibal Site, Hannibal, MO",
+   "trade": "Prowl H2O",
+   "cat": "Agriculture",
+   "desc": "Pre-emergent herbicide for grass and broadleaf weeds.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:16773aca-8d79-3822-a277-d17f21231c08/basf/www/us/documents/en/fact-sheets/Hannibal-MO-SiteFactSheet.pdf",
+   "city": "Hannibal",
+   "region": "MO",
+   "site": "BASF Hannibal Site",
+   "plantNote": "BASF's Hannibal fact sheet names the Prowl H2O brand made there; this is its active ingredient."
+  },
+  {
+   "cas": "114311-32-9",
+   "name": "Imazamox",
+   "synonyms": [
+    "Raptor"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Hannibal Site, Hannibal, MO",
+   "trade": "Raptor",
+   "cat": "Agriculture",
+   "desc": "Herbicide for weeds in legumes and Clearfield crops.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:16773aca-8d79-3822-a277-d17f21231c08/basf/www/us/documents/en/fact-sheets/Hannibal-MO-SiteFactSheet.pdf",
+   "city": "Hannibal",
+   "region": "MO",
+   "site": "BASF Hannibal Site",
+   "plantNote": "BASF's Hannibal fact sheet names the Raptor brand made there; this is its active ingredient."
+  },
+  {
+   "cas": "81334-34-1",
+   "name": "Imazapyr",
+   "synonyms": [
+    "Arsenal"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Hannibal Site, Hannibal, MO",
+   "trade": "Arsenal",
+   "cat": "Agriculture",
+   "desc": "Non-selective herbicide for vegetation control on industrial sites and forestry.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:16773aca-8d79-3822-a277-d17f21231c08/basf/www/us/documents/en/fact-sheets/Hannibal-MO-SiteFactSheet.pdf",
+   "city": "Hannibal",
+   "region": "MO",
+   "site": "BASF Hannibal Site",
+   "plantNote": "BASF's Hannibal fact sheet names the Arsenal brand made there; this is its active ingredient."
+  },
+  {
+   "cas": "104098-48-8",
+   "name": "Imazapic",
+   "synonyms": [
+    "Cadre",
+    "Plateau"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Hannibal Site, Hannibal, MO",
+   "trade": "Cadre",
+   "cat": "Agriculture",
+   "desc": "Herbicide for weeds in peanuts and rangeland.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:16773aca-8d79-3822-a277-d17f21231c08/basf/www/us/documents/en/fact-sheets/Hannibal-MO-SiteFactSheet.pdf",
+   "city": "Hannibal",
+   "region": "MO",
+   "site": "BASF Hannibal Site",
+   "plantNote": "BASF's Hannibal fact sheet names the Cadre brand made there; this is its active ingredient."
+  },
+  {
+   "cas": "1417782-03-6",
+   "name": "Mefentrifluconazole",
+   "synonyms": [
+    "Revysol"
+   ],
+   "co": "BASF",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "BASF Hannibal Site, Hannibal, MO",
+   "trade": "Revysol",
+   "cat": "Agriculture",
+   "desc": "Fungicide used on cereals, corn, soybeans and specialty crops.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/dam/jcr:16773aca-8d79-3822-a277-d17f21231c08/basf/www/us/documents/en/fact-sheets/Hannibal-MO-SiteFactSheet.pdf",
+   "city": "Hannibal",
+   "region": "MO",
+   "site": "BASF Hannibal Site",
+   "plantNote": "BASF's Hannibal fact sheet names the Revysol brand made there; this is its active ingredient."
   }
  ]
 }
