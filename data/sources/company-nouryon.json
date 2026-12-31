@@ -1615,6 +1615,128 @@
    "url": "https://www.nouryon.com/globalassets/inriver/resources/brochure-initiators-for-thermoplastics-en_us.pdf",
    "region": "",
    "city": ""
+  },
+  {
+   "cas": "61788-46-3",
+   "name": "Amines, coco alkyl",
+   "synonyms": [
+    "Armeen CD",
+    "Coco amine",
+    "Cocoamine"
+   ],
+   "co": "Nouryon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "plantNote": "Nouryon's North America page calls its Morris, Illinois plant the world's largest fatty amines facility.",
+   "trade": "Armeen CD",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Distilled coco primary amine used in fuel and lubricant additives and to make surfactants.",
+   "soldIn": "Asia Pacific; Europe; Latin America; North America",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.nouryon.com/product/armeen-cd/"
+  },
+  {
+   "cas": "61790-33-8",
+   "name": "Amines, tallow alkyl",
+   "synonyms": [
+    "Armeen T",
+    "Tallow amine"
+   ],
+   "co": "Nouryon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "plantNote": "Nouryon's North America page calls its Morris, Illinois plant the world's largest fatty amines facility.",
+   "trade": "Armeen T",
+   "cat": "Mining and metals; Agriculture; Chemical intermediates",
+   "desc": "Primary tallow amine used in mining flotation, anti-caking agents and surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.nouryon.com/product/armeen-t-tallow-amine"
+  },
+  {
+   "cas": "112-90-3",
+   "name": "(Z)-Octadec-9-en-1-amine",
+   "synonyms": [
+    "Armeen OD",
+    "Oleylamine"
+   ],
+   "co": "Nouryon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "plantNote": "Nouryon's North America page calls its Morris, Illinois plant the world's largest fatty amines facility.",
+   "trade": "Armeen OD",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Oleyl amine used in corrosion inhibitors, fuel additives and surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.nouryon.com/globalassets/inriver/resources/pds-armeen-od-emeia-en.pdf"
+  },
+  {
+   "cas": "61791-55-7",
+   "name": "N-Tallow-1,3-propanediamine",
+   "synonyms": [
+    "Duomeen T",
+    "Tallow diamine",
+    "Tallow propylene diamine"
+   ],
+   "co": "Nouryon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "plantNote": "Nouryon's North America page calls its Morris, Illinois plant the world's largest fatty amines facility.",
+   "trade": "Duomeen T",
+   "cat": "Construction; Oil and gas; Mining and metals",
+   "desc": "Tallow diamine used in asphalt emulsifiers, corrosion inhibitors and mining.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.nouryon.com/product/duomeen-t-di-amine-tallow/"
+  },
+  {
+   "cas": "61789-80-8",
+   "name": "Dimethyldi(hydrogenated tallow)ammonium chloride",
+   "synonyms": [
+    "Arquad 2HT-75",
+    "DHTDMAC"
+   ],
+   "co": "Nouryon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "plantNote": "Nouryon's North America page calls its Morris, Illinois plant the world's largest fatty amines facility.",
+   "trade": "Arquad 2HT-75",
+   "cat": "Cleaning and home care; Oil and gas",
+   "desc": "Quaternary ammonium salt used in fabric softeners and to make organoclays.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.nouryon.com/product/arquad-2ht-75-di-n-alkyldimethylammonium-chloride/"
+  },
+  {
+   "cas": "61791-26-2",
+   "name": "Amines, tallow alkyl, ethoxylated",
+   "synonyms": [
+    "Ethomeen T/25",
+    "POE (15) tallow amine"
+   ],
+   "co": "Nouryon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "plantNote": "Nouryon's North America page calls its Morris, Illinois plant the world's largest fatty amines facility.",
+   "trade": "Ethomeen T/25",
+   "cat": "Agriculture; Chemical intermediates",
+   "desc": "Ethoxylated tallow amine used as an adjuvant in crop sprays and as an emulsifier.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.nouryon.com/product/ethomeen-t25-polyoxyethylene-15-tallowalkylamines"
   }
  ]
 }

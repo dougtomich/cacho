@@ -134,6 +134,24 @@ for cas, name, trade, desc, url in [
     R.append(rec(cas, name, desc, AL, url, trade, [trade], "", PEROX_NOTE))
 for r in R:
     r["region"] = r["city"] = ""
+# Batch 4 (Dec 31, Doug: "more from current ones"): fatty amines and cationic surfactants, from
+# Nouryon product pages. Nouryon's North America page calls its Morris, Illinois plant the world's
+# largest fatty amines facility, but the product pages name no plant, so plant stays not stated.
+FA = "Nouryon's North America page calls its Morris, Illinois plant the world's largest fatty amines facility."
+R += [
+    rec("61788-46-3", "Amines, coco alkyl", "Distilled coco primary amine used in fuel and lubricant additives and to make surfactants.",
+        "Oil and gas; Chemical intermediates", P + "armeen-cd/", "Armeen CD", ["Armeen CD", "Coco amine", "Cocoamine"], "Asia Pacific; Europe; Latin America; North America", FA),
+    rec("61790-33-8", "Amines, tallow alkyl", "Primary tallow amine used in mining flotation, anti-caking agents and surfactants.",
+        "Mining and metals; Agriculture; Chemical intermediates", P + "armeen-t-tallow-amine", "Armeen T", ["Armeen T", "Tallow amine"], "", FA),
+    rec("112-90-3", "(Z)-Octadec-9-en-1-amine", "Oleyl amine used in corrosion inhibitors, fuel additives and surfactants.",
+        "Oil and gas; Chemical intermediates", "https://www.nouryon.com/globalassets/inriver/resources/pds-armeen-od-emeia-en.pdf", "Armeen OD", ["Armeen OD", "Oleylamine"], "", FA),
+    rec("61791-55-7", "N-Tallow-1,3-propanediamine", "Tallow diamine used in asphalt emulsifiers, corrosion inhibitors and mining.",
+        "Construction; Oil and gas; Mining and metals", P + "duomeen-t-di-amine-tallow/", "Duomeen T", ["Duomeen T", "Tallow diamine", "Tallow propylene diamine"], "", FA),
+    rec("61789-80-8", "Dimethyldi(hydrogenated tallow)ammonium chloride", "Quaternary ammonium salt used in fabric softeners and to make organoclays.",
+        "Cleaning and home care; Oil and gas", P + "arquad-2ht-75-di-n-alkyldimethylammonium-chloride/", "Arquad 2HT-75", ["Arquad 2HT-75", "DHTDMAC"], "", FA),
+    rec("61791-26-2", "Amines, tallow alkyl, ethoxylated", "Ethoxylated tallow amine used as an adjuvant in crop sprays and as an emulsifier.",
+        "Agriculture; Chemical intermediates", P + "ethomeen-t25-polyoxyethylene-15-tallowalkylamines", "Ethomeen T/25", ["Ethomeen T/25", "POE (15) tallow amine"], "", FA),
+]
 src = {"source": {"id": "company-nouryon", "name": "Nouryon website (product catalog)", "url": "https://www.nouryon.com/product-search/",
        "license": "company-facts", "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",
        "note": "Batches 1-3: metal alkyls, initiators for PVC and other thermoplastics, polymer modification, crosslinking and curing peroxides, chelates and a few others. Nouryon lists about 1,500 products.",

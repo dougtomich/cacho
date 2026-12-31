@@ -415,6 +415,16 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   and aldehydes from BASF's alcohols page. Group names mapped to BASF's own CDR CAS at the plant.
 - Search checks 68 -> 73. Excel export: 491 rows.
 
+### Run 23 (2026-12-31, 19:40 UTC): INEOS batch 2, Nouryon fatty amines
+- INEOS (+3, now 30 rows): acetic acid at Texas City TX (Dec 2023 release on buying the Eastman
+  site), cumene at Pasadena TX and phenol at Mobile AL (INEOS Phenol sites page).
+- Nouryon batch 4 (+6, now 81 rows): Armeen CD, Armeen T, Armeen OD, Duomeen T, Arquad 2HT-75,
+  Ethomeen T/25 from Nouryon product pages. Plant left "not stated" (pages name none); plantNote
+  says Nouryon calls Morris IL the world's largest fatty amines plant.
+- Checked, nothing new: LyondellBasell product pages (no CAS or sites beyond what's in), Huntsman
+  product pages (render only in a browser), ExxonMobil (no CAS for its remaining lines).
+- Search checks 73 -> 75. Excel export: 500 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
