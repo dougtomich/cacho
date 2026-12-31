@@ -1,0 +1,57 @@
+{
+ "source": {
+  "id": "company-gcgv",
+  "name": "SABIC location page for GCGV (sabic.com)",
+  "url": "https://sabic.com/en/locations/36509-united-states-of-america-gcgv-san-patricio-county-texas",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "ExxonMobil-SABIC joint venture at Gregory, Texas."
+ },
+ "records": [
+  {
+   "cas": "107-21-1",
+   "name": "Ethane-1,2-diol",
+   "synonyms": [
+    "Monoethylene glycol",
+    "MEG",
+    "Ethylene glycol"
+   ],
+   "co": "Gulf Coast Growth Ventures",
+   "site": "Gulf Coast Growth Ventures",
+   "city": "Gregory",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Gulf Coast Growth Ventures, Gregory, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Textiles; Plastics and polymers",
+   "desc": "Glycol used to make polyester fibre and PET, and in antifreeze.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://sabic.com/en/locations/36509-united-states-of-america-gcgv-san-patricio-county-texas"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE"
+   ],
+   "co": "Gulf Coast Growth Ventures",
+   "site": "Gulf Coast Growth Ventures",
+   "city": "Gregory",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Gulf Coast Growth Ventures, Gregory, TX",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for film, packaging and moulded parts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://sabic.com/en/locations/36509-united-states-of-america-gcgv-san-patricio-county-texas"
+  }
+ ]
+}

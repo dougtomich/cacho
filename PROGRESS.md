@@ -359,6 +359,24 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - `CDR_PARENTS` now also maps Chevron Phillips, Sasol, Indorama, INEOS, Huntsman, TotalEnergies.
 - Search checks 56 -> 60. Excel export: 388 rows, 15 companies.
 
+### Run 19 (2026-12-31, 19:00 UTC): OxyChem, Arkema, GCGV, INVISTA (ranks 21-30)
+- OxyChem (`company-oxychem.json`, 11 rows), from its TX and LA fast-facts sheets (Aug 2025):
+  VCM and PVC at Deer Park TX, ethylene and PVC at Ingleside (Gregory TX), chlorine and caustic
+  soda at Battleground (La Porte TX), EDC at Convent LA, ACL tablets at Luling LA; KOH and sodium
+  silicates listed state-wide, plants filled from CDR. Berkshire Hathaway bought OxyChem from
+  Occidental on Jan 2, 2026; CDR files it under Occidental (`CDR_PARENTS` maps both).
+- Arkema (`company-arkema.json`, 13 rows), from its US site fact sheets: Beaumont TX (methyl and
+  ethyl mercaptan, DMS, MMP), Houston TX (linear and tertiary mercaptans, carbon disulfide),
+  Clear Lake in Pasadena TX (acrylic acid, butyl and methyl acrylate), Bayport TX (2-EHA).
+- Gulf Coast Growth Ventures (`company-gcgv.json`, 2 rows): MEG and polyethylene at Gregory TX
+  (ExxonMobil-SABIC JV, from SABIC's location page).
+- INVISTA (Koch, `company-invista.json`, 2 rows): adiponitrile at Victoria TX, HMD at Orange TX
+  (INVISTA releases; Oct 2024 release reverses the planned Orange HMD shutdown).
+- Held: Baker Hughes (rank 29), same reason as Ecolab (Doug's employer's market). Skipped:
+  Placid, Chevron, WRB, Calumet refiners (fuels), Tri-Chem (no page found yet), Koch Methanol.
+- All rows have a plant; EPA CDR confirms all but GCGV polyethylene. Search checks 60 -> 64.
+  Excel export: 416 rows, 20 companies.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -393,8 +411,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 ## Next (in order)
 
 000. **TX/LA list next (Doug, Dec 31; his five companies done in runs 9-13)**: work down
-    `data/gulf-top-producers.md`; ranks 6-20 done, skipped or held (runs 14-18); next go past
-    rank 20 in `data/gulf-top-producers.md`, chemical makers before refiners., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
+    `data/gulf-top-producers.md`; ranks 6-30 done, skipped or held (runs 14-19); next re-run
+    `tools/rank_gulf_producers.py` for ranks 31-60 and keep going, chemical makers first., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
     remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport

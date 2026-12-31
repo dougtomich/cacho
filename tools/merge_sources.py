@@ -106,6 +106,10 @@ CDR_PARENTS = {
     "INEOS": ["INEOS"],
     "Huntsman": ["HUNTSMAN"],
     "TotalEnergies": ["TOTALENERGIES", "TOTAL PETROCHEMICALS"],
+    "OxyChem": ["OCCIDENTAL", "OXYCHEM", "BERKSHIRE"],
+    "Arkema": ["ARKEMA"],
+    "Gulf Coast Growth Ventures": ["GULF COAST GROWTH"],
+    "INVISTA": ["KOCH", "INVISTA"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 

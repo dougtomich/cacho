@@ -36,7 +36,8 @@ const CHECKS = [
   ['MTBE', '1634-04-4'], ['tertiary butyl alcohol', '75-65-0'], ['styrene monomer', '100-42-5'],
   ['piperylene', '504-60-9'], ['isoprene', '78-79-5'], ['1-decene', '872-05-9'], ['cumene', '98-82-8'], ['petcoke', '64741-79-3'],
   ['tert-butyl mercaptan', '75-66-1'], ['DMDS', '624-92-0'], ['paraxylene', '106-42-3'], ['butyl rubber', '9010-85-9'], ['cetyl alcohol', '36653-82-4'], ['meta-cresol', '108-39-4'],
-  ['acrylonitrile', '107-13-1'], ['acetone cyanohydrin', '75-86-5'], ['maleic anhydride', '108-31-6'], ['polystyrene', '9003-53-6'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
+  ['acrylonitrile', '107-13-1'], ['acetone cyanohydrin', '75-86-5'], ['maleic anhydride', '108-31-6'], ['polystyrene', '9003-53-6'],
+  ['vinyl chloride', '75-01-4'], ['ethyl mercaptan', '75-08-1'], ['adiponitrile', '111-69-3'], ['carbon disulfide', '75-15-0'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
 ];
 // Misspelled names: the "did you mean" list must offer this CAS first.
 const TYPOS = [['tolune', '108-88-3'], ['ethylene glycl', '107-21-1'], ['sodium hydroxde', '1310-73-2'], ['glyserin', '56-81-5']];
