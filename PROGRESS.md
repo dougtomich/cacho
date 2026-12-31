@@ -300,6 +300,32 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   the TX/LA list in `data/gulf-top-producers.md`, in order: PDVSA (Citgo), Chevron Phillips,
   Phillips 66, ExxonMobil, Delek, Sasol, Ecolab, ... Refiners get short batches like Marathon.
 
+### Run 14 (2026-12-31, 17:20 UTC): TX/LA list, Citgo and Phillips 66 skipped for now
+- PDVSA (Citgo, rank 6): citgo.com wouldn't serve pages to the fetcher (robots.txt unreadable)
+  and search found no Citgo page that lists chemicals by refinery. Phillips 66 (rank 8): no
+  product-by-plant page found; its chemicals business is Chevron Phillips (done below). Both are
+  refiners whose CDR rows are mostly fuels; come back with the cloud browser if worth it.
+
+### Run 15 (2026-12-31, 17:30 UTC): Chevron Phillips, 28 chemicals at 5 Texas plants
+- `tools/ingest/cpchem_2026_12.py` -> `data/sources/company-cpchem.json`: 34 rows from cpchem.com
+  plant pages and the Cedar Bayou 2026 fact sheet: Cedar Bayou in Baytown 13 (ethylene,
+  propylene, polyethylene, 1-hexene, normal alpha olefins, polyalphaolefins), Port Arthur 3
+  (ethylene, propylene, cyclohexane), Sweeny 2, Old Ocean 2 (polyethylene, 1-hexene), Borger 14
+  (organosulfur chemicals: mercaptans, sulfides, sulfolane; isooctane as a reference fuel).
+  Group names mapped to the CAS numbers CPChem reported to EPA CDR at the same plant
+  (`plantNote` says so). EPA CDR confirms 32 of 34 (the 2 are polyethylene, which CDR doesn't cover).
+
+### Run 16 (2026-12-31, 17:45 UTC): ExxonMobil, 16 chemicals at 7 plants
+- `tools/ingest/exxonmobil_2026_12.py` -> `data/sources/company-exxonmobil.json`: 25 rows from
+  ExxonMobil plant fact sheets: Baytown Chemical 9 (propylene, paraxylene, benzene, orthoxylene,
+  butene-1, isobutylene, polypropylene, butyl rubber, Vistamaxx), Baytown Olefins 3, Mont Belvieu
+  Plastics (polyethylene), Baton Rouge Chemical (isopropyl alcohol), Baton Rouge Plastics (LDPE,
+  Vistamaxx), Beaumont Chemical 8 (olefins, aromatics, PAO base stocks), Beaumont Polyethylene.
+- EPA cross-check confirms 14 of 25 (CDR 12, TRI 2). Most of the rest are polymers or Baytown
+  Chemical rows that CDR lists without a site. Left out: Baytown linear alpha olefins and
+  metallocene PAO, Exact, EXXPRO, Escorez, adhesives, solvents (no clear CAS on the sheets).
+- Search checks 50 -> 54. Excel export: 316 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -334,8 +360,8 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 ## Next (in order)
 
 000. **TX/LA list next (Doug, Dec 31; his five companies done in runs 9-13)**: work down
-    `data/gulf-top-producers.md` from rank 6 (PDVSA/Citgo, Chevron Phillips, Phillips 66,
-    ExxonMobil...), from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
+    `data/gulf-top-producers.md`; ranks 6-9 done or skipped (runs 14-16), next Delek (10),
+    Sasol (11), Ecolab (12)..., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
     remaining lines (surfactants, amines, cellulose ethers, more chelates) can wait.
 00. **More Freeport plants from company sites** (no download needed): Dow's other Freeport
