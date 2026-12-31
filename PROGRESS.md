@@ -541,6 +541,13 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   plants (a joint venture) and Performance Pipe (finished pipe) left out.
 - Excel export: 679 rows.
 
+### Run 37 (2026-12-31, 23:30 UTC): Grace batch 2; current companies mostly exhausted
+- W. R. Grace (+1, 2 rows): silica at Curtis Bay (Baltimore) MD, from its location page (EPA CDR
+  confirms). Catalysts and adsorbents left out (groups).
+- Pass over all 26 current companies is done. Remaining gaps: Nouryon (78 rows, all EPA sites
+  confidential), Dow glycol ethers (18) and BASF specialty acrylates (27) with no public plant.
+- Excel export: 680 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -574,7 +581,7 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-000. **TX/LA list next (Doug, Dec 31; his five companies done in runs 9-13)**: work down
+000. **Current companies filled (runs 22-37); TX/LA list next (Doug, Dec 31; his five companies done in runs 9-13)**: work down
     `data/gulf-top-producers.md`; ranks 6-38 done, skipped or held (runs 14-20); next ranks 39-60
     (Topsoe, Verdant, Lamberti, W R Grace, Pergan, ENEOS, Pilot, Galata, OQ done, Covestro...)., from each company's own pages, in the catalog layout. Add each company to `CDR_PARENTS` if
     its CDR name differs. Report to Doug when each company is done, not every run. Nouryon's
