@@ -426,6 +426,71 @@
    "url": "https://www.ineos.com/sites/plaquemine/"
   },
   {
+   "cas": "64-19-7",
+   "name": "Acetic acid",
+   "synonyms": [
+    "Ethanoic acid",
+    "Glacial acetic acid"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Acetyls Texas City",
+   "city": "Texas City",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Acetyls Texas City, Texas City, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Textiles; Food and feed",
+   "desc": "Acid used to make vinyl acetate, PTA for polyester, acetate solvents and food vinegar.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/news/ineos-completes-the-acquisition-of-the-eastman-texas-city-site/"
+  },
+  {
+   "cas": "98-82-8",
+   "name": "Propan-2-ylbenzene",
+   "synonyms": [
+    "Cumene",
+    "Isopropylbenzene"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Phenol Pasadena",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Phenol Pasadena, Pasadena, TX",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate used to make phenol and acetone.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-phenol/sites/"
+  },
+  {
+   "cas": "108-95-2",
+   "name": "Phenol",
+   "synonyms": [
+    "Carbolic acid"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Phenol Mobile",
+   "city": "Mobile",
+   "region": "AL",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INEOS Phenol Mobile, Mobile, AL",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Intermediate used to make bisphenol A, phenolic resins and nylon.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-phenol/sites/"
+  },
+  {
    "cas": "75-21-8",
    "name": "Oxirane",
    "synonyms": [

@@ -6,7 +6,8 @@ it, one record per chemical per plant (licence key company-facts). Where INEOS n
 (linear alpha olefins, polyalphaolefins, ethylene glycols, glycol ethers), the CAS numbers are the
 ones reported to EPA CDR 2024 at the same plant, and plantNote says so. The Bayport Underwood
 plant was bought from LyondellBasell in 2024, so CDR 2024 still lists it under Equistar.
-Not yet read: INEOS Acetyls Texas City and INEOS Phenol Pasadena. Facts only, our own words.
+Batch 2: acetic acid at Texas City (Dec 2023 acquisition release), cumene at Pasadena and phenol
+at Mobile AL (INEOS Phenol sites page). Facts only, our own words.
 Writes data/sources/company-ineos.json.
 """
 import json, pathlib
@@ -14,6 +15,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 GL = ("INEOS Nitriles Green Lake", "Port Lavaca", "TX", "https://ineos.com/sites/green-lake")
 CB = ("INEOS Chocolate Bayou Works", "Alvin", "TX", "https://ineos.com/sites/chocolate-bayou")
 PQ = ("INEOS Oxide Plaquemine", "Plaquemine", "LA", "https://www.ineos.com/sites/plaquemine/")
+TC = ("INEOS Acetyls Texas City", "Texas City", "TX", "https://www.ineos.com/news/ineos-completes-the-acquisition-of-the-eastman-texas-city-site/")
+PA = ("INEOS Phenol Pasadena", "Pasadena", "TX", "https://www.ineos.com/businesses/ineos-phenol/sites/")
+MO = ("INEOS Phenol Mobile", "Mobile", "AL", "https://www.ineos.com/businesses/ineos-phenol/sites/")
 BU = ("INEOS Oxide Bayport Underwood Plant", "Pasadena", "TX", "https://ineos.com/businesses/ineos-oxide/sites")
 INT, PLAS, OG, COAT, CLEAN = "Chemical intermediates", "Plastics and polymers", "Oil and gas", "Coatings, inks and adhesives", "Cleaning and home care"
 LAO = "Linear alpha olefin used as a polyethylene comonomer and to make lubricants and surfactants."
@@ -43,6 +47,9 @@ ROWS = [
     ("141-43-5", "2-Aminoethanol", ["Monoethanolamine", "MEA"], "Amine used to scrub CO2 and H2S from gas and to make surfactants.", OG + "; " + INT, PQ, ""),
     ("111-42-2", "2,2'-Iminodiethanol", ["Diethanolamine", "DEA"], "Amine used in gas treating, surfactants and herbicides.", OG + "; Agriculture", PQ, ""),
     ("102-71-6", "2,2',2''-Nitrilotriethanol", ["Triethanolamine", "TEA"], "Amine used in cement grinding aids, personal care and metalworking fluids.", "Construction; Personal care", PQ, ""),
+    ("64-19-7", "Acetic acid", ["Ethanoic acid", "Glacial acetic acid"], "Acid used to make vinyl acetate, PTA for polyester, acetate solvents and food vinegar.", INT + "; Textiles; Food and feed", TC, ""),
+    ("98-82-8", "Propan-2-ylbenzene", ["Cumene", "Isopropylbenzene"], "Intermediate used to make phenol and acetone.", INT, PA, ""),
+    ("108-95-2", "Phenol", ["Carbolic acid"], "Intermediate used to make bisphenol A, phenolic resins and nylon.", INT + "; " + PLAS, MO, ""),
     ("75-21-8", "Oxirane", ["Ethylene oxide", "EO", "High-purity ethylene oxide"], "Intermediate used to make glycols, glycol ethers, ethanolamines and surfactants; also a sterilant.", INT, BU, "bu"),
     ("107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Glycol used in antifreeze and to make polyester fibre and PET.", INT + "; Textiles; " + PLAS, BU, "eg"),
     ("111-46-6", "2,2'-Oxydiethanol", ["Diethylene glycol", "DEG"], "Glycol used in polyester resins, gas drying and as a solvent.", INT + "; " + OG, BU, "eg"),
