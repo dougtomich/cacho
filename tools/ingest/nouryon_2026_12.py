@@ -152,6 +152,32 @@ R += [
     rec("61791-26-2", "Amines, tallow alkyl, ethoxylated", "Ethoxylated tallow amine used as an adjuvant in crop sprays and as an emulsifier.",
         "Agriculture; Chemical intermediates", P + "ethomeen-t25-polyoxyethylene-15-tallowalkylamines", "Ethomeen T/25", ["Ethomeen T/25", "POE (15) tallow amine"], "", FA),
 ]
+# Batch 5 (Dec 31): plants named on Nouryon's Americas ISO 9001 multi-site certificate (May 2026),
+# which states each site's products. One record per chemical per plant.
+CERT = "https://www.nouryon.com/globalassets/inriver/resources/certificate-iso-9001-multi-site-americas-surfactants-polymers-catalysts-bleaching-oxidizing-chemicals-cellulose-derivatives-english.pdf"
+CH = {"7775-09-9": ("Sodium chlorate", ["Eka SC"], "Oxidizer used to make chlorine dioxide for bleaching pulp.", "Pulp and paper; Chemical intermediates", "Eka SC"),
+      "7722-84-1": ("Hydrogen peroxide", ["Eka HP"], "Oxidizer used to bleach pulp and textiles and to treat water.", "Pulp and paper; Textiles; Water treatment", "Eka HP"),
+      "7631-86-9": ("Silicon dioxide", ["Colloidal silica", "Silica sol", "Levasil"], "Colloidal silica used as a binder and in papermaking, coatings and precision casting.", "Pulp and paper; Coatings, inks and adhesives", "Levasil"),
+      "75-15-0": ("Methanedithione", ["Carbon disulfide", "CS2", "Carbon bisulphide"], "Intermediate used to make rubber chemicals, mining flotation agents and pesticides.", "Chemical intermediates; Rubber; Mining and metals", ""),
+      "7664-93-9": ("Sulfuric acid", ["Oil of vitriol"], "Acid used in fertilizers, metal processing and chemical making.", "Agriculture; Mining and metals; Chemical intermediates", ""),
+      "10025-67-9": ("Disulfur dichloride", ["Sulfur monochloride"], "Chlorinating agent used to make rubber chemicals and lubricant additives.", "Rubber; Oil and gas; Chemical intermediates", ""),
+      "10545-99-0": ("Sulfur dichloride", ["Sulphur dichloride"], "Chlorinating agent used to make lubricant additives and rubber chemicals.", "Oil and gas; Rubber; Chemical intermediates", ""),
+      "16721-80-5": ("Sodium hydrosulfide", ["Sodium hydrogen sulfide", "NaHS", "Sodium sulphydrate"], "Chemical used in mining flotation, leather tanning and pulp making.", "Mining and metals; Pulp and paper", ""),
+      "79-11-8": ("Chloroacetic acid", ["Monochloroacetic acid", "MCA"], "Intermediate used to make CMC, herbicides and surfactants.", "Chemical intermediates; Agriculture", ""),
+      "1313-82-2": ("Sodium sulfide", ["Liquid sodium sulfide"], "Chemical used in leather tanning, mining flotation and pulp making.", "Mining and metals; Pulp and paper", "")}
+SITES = [("Nouryon Columbus Plant", "Columbus", "MS", "US", ["7775-09-9", "7722-84-1"]),
+         ("Nouryon Moses Lake Plant", "Moses Lake", "WA", "US", ["7775-09-9"]),
+         ("Nouryon Magog Plant", "Magog", "QC", "CA", ["7775-09-9"]),
+         ("Nouryon Green Bay Plant (Brookfield Ave)", "Green Bay", "WI", "US", ["7631-86-9"]),
+         ("Nouryon Augusta Plant", "Augusta", "GA", "US", ["7631-86-9"]),
+         ("Nouryon Axis Plant", "Axis", "AL", "US", ["75-15-0", "7664-93-9", "10025-67-9", "10545-99-0", "16721-80-5", "79-11-8"]),
+         ("Nouryon San Lorenzo Plant", "San Lorenzo", "Santa Fe", "AR", ["7664-93-9", "75-15-0", "1313-82-2", "16721-80-5"])]
+for site, city, st, cc, cass in SITES:
+    for cas in cass:
+        name, syn, desc, cat, trade = CH[cas]
+        r = rec(cas, name, desc, cat, CERT, trade, syn)
+        r.update({"act": "Manufacture", "cc": cc, "site": site, "city": city, "region": st, "plant": f"{site}, {city}, {st}" + {"CA": ", Canada", "AR": ", Argentina"}.get(cc, ""), "plantNote": ""})
+        R.append(r)
 src = {"source": {"id": "company-nouryon", "name": "Nouryon website (product catalog)", "url": "https://www.nouryon.com/product-search/",
        "license": "company-facts", "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md", "retrieved": "2026-12-31",
        "note": "Batches 1-3: metal alkyls, initiators for PVC and other thermoplastics, polymer modification, crosslinking and curing peroxides, chelates and a few others. Nouryon lists about 1,500 products.",

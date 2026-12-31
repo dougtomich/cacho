@@ -36,7 +36,7 @@ for (city, st, cc), cass in P.items():
     for cas in cass:
         name, syn, desc, cat = C[cas]
         R.append({"cas": cas, "name": name, "synonyms": syn, "co": "Olin", "site": site, "city": city, "region": st, "cc": cc,
-                  "act": "Manufacture", "plant": f"{site}, {city}, {st}", "trade": "", "cat": cat, "desc": desc, "soldIn": "", "hs": "",
+                  "act": "Manufacture", "plant": f"{site}, {city}, {st}" + (", Canada" if cc == "CA" else ""), "trade": "", "cat": cat, "desc": desc, "soldIn": "", "hs": "",
                   "year": "2026", "url": URL})
 src = {"source": {"id": "company-olin", "name": "Olin Chlor Alkali locations page (olinchloralkali.com)", "url": URL,
        "license": "company-facts", "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",

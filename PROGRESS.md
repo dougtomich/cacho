@@ -434,6 +434,19 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   NV, and Becancour, Quebec (first Canadian rows). Freeport stays in the Freeport source.
 - Excel export: 537 rows.
 
+### Run 25 (2026-12-31, 20:20 UTC): Nouryon plants from its Americas ISO certificate
+- Nouryon batch 5 (+16, now 97 rows): Nouryon's Americas ISO 9001 multi-site certificate (May
+  2026) states each plant's products. Added: sodium chlorate and hydrogen peroxide at Columbus MS,
+  sodium chlorate at Moses Lake WA and Magog, Quebec, colloidal silica at Green Bay WI and Augusta
+  GA, carbon disulfide, sulfuric acid, sulfur chlorides, sodium hydrosulfide and MCA at Axis AL,
+  and sulfuric acid, carbon disulfide, sodium sulfide and sodium hydrosulfide at San Lorenzo,
+  Argentina (first South American rows). Group scopes (surfactants, initiators, Mexico's
+  peroxides) left out for lack of a CAS.
+- Front end: country names for non-US rows (Canada, Mexico, Argentina, Brazil, Germany, China and
+  others) in `CC_NAME` in `lookup/app.js` and `tools/build_pages.mjs`; non-US plant strings end
+  with the country.
+- Excel export: 553 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
