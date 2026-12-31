@@ -627,6 +627,22 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   untagged. Our own words from general industry knowledge; the seed now refuses duplicate CAS.
 - With company-page categories, 1,095 chemicals carry industries and 52% of the main table's rows
   (28,643 of 54,905) can be filtered by industry on the Explore page.
+
+### Run 44 (2026-12-31, 20:45 UTC): cacho55 branding; held makers added (Doug's call)
+- Doug's words: take Tomich LLC off the site "and just have it be" cacho55, and put in MacDermid,
+  Complex Chemical, Halliburton, Baker Hughes and Ecolab "and have it be like a true database".
+- Branding: footers, fine print, structured data (publisher/creator), llms text, the Excel About sheet
+  and the alias and end-use notes now say cacho55. No "Tomich" left in the built site (`dist/`).
+  The report page's contact link is still doug@tomich.co; the report email draft keeps Doug's name.
+- Company-page rows, each plant tied by the company's or a news source plus EPA CDR CAS (plantNote),
+  all 28 confirmed by CDR: Ecolab Nalco Water Garyville LA (10, water treatment monomers, coagulants,
+  scale inhibitors); Halliburton Multi-Chem Bayport TX (7, imidazolines, quats, surfactants);
+  MacDermid Offshore Solutions Pasadena TX (5, control-fluid additives); Complex Chemical Tallulah LA
+  (6, lube oil additives). Baker Hughes: no page ties products to a plant; its EPA rows (Baker
+  Petrolite Bayport, Kilgore, Rayne, Bakersfield) are in the master table.
+- `CDR_PARENTS` gets Ecolab, Halliburton (incl. Multi-Chem), Baker Hughes (incl. Baker Petrolite),
+  MacDermid, Complex Chemical, which merges their name variants in the master table. Verdant,
+  Lamberti, Veolia, SLB/ChampionX and Clariant unchanged (not named by Doug).
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

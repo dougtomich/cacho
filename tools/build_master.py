@@ -251,7 +251,7 @@ def export_xlsx(out, full, chems, inds):
                  "Role: 'Makes' and 'Imports' are what the site reported to EPA CDR 2024. 'Makes (company page)' is from the company's own site.",
                  "'Handles or releases (TRI)' means the site reported the chemical to EPA's Toxics Release Inventory; that is not proof it makes it.",
                  "'Pesticide registrant' is the company holding an EPA registration for a product with that active ingredient; its plant is not stated per product.",
-                 "End-use industries are Tomich LLC's own tags, plus each company row's category. Blank means not tagged yet.",
+                 "End-use industries are cacho55's own tags, plus each company row's category. Blank means not tagged yet.",
                  "Company withheld (CBI) / Site withheld: EPA keeps that company or site confidential."]:
         ws2.append([line])
     ws2.column_dimensions["A"].width = 140

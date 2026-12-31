@@ -236,7 +236,7 @@ ${d.sites.filter(s => !isMfg(s.act)).map(siteRow).join('\n')}
     name: `US manufacturers of ${shown} (${idLabel})`,
     description: descr, url: `${SITE}${chemUrl(c.id)}`,
     isBasedOn: 'https://www.epa.gov/chemical-data-reporting',
-    creator: { '@type': 'Organization', name: 'Tomich LLC' },
+    creator: { '@type': 'Organization', name: 'cacho55' },
     dateModified: META.built, temporalCoverage: `${META.years[0]}/${META.latestYear}`, spatialCoverage: 'United States',
     about: { '@type': 'ChemicalSubstance', name: d.name, alternateName: [shown].concat(otherNames).filter(n => n !== d.name), ...(accession ? {} : { identifier: c.id }) },
   };
@@ -264,7 +264,7 @@ for (const cas of pestOnly) {
     canonical: `${SITE}${chemUrl(cas)}`, eyebrow: 'Pesticide ingredient profile',
     h1: esc(shown), sub: `CAS ${esc(cas)}`, crumbs: [['/chemicals/', 'Chemicals'], [null, shown]], current: 'chemicals', body,
     jsonld: { '@context': 'https://schema.org', '@type': 'Dataset', name: `EPA registrations for ${shown} (CAS ${cas})`, description: descr, url: `${SITE}${chemUrl(cas)}`,
-      isBasedOn: 'https://www.epa.gov/pesticides', creator: { '@type': 'Organization', name: 'Tomich LLC' }, spatialCoverage: 'United States',
+      isBasedOn: 'https://www.epa.gov/pesticides', creator: { '@type': 'Organization', name: 'cacho55' }, spatialCoverage: 'United States',
       about: { '@type': 'ChemicalSubstance', name: shown, identifier: cas, alternateName: names.filter(n => n !== shown).slice(0, 12) } },
   }), '0.5');
 }
@@ -366,7 +366,7 @@ Sitemap: ${SITE}/sitemap.xml
 const soleCount = chems.filter(c => c.sole).length;
 fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Made in America Chemicals
 
-> Free lookup of who makes a chemical in the United States: every US site that reported it to EPA's Chemical Data Reporting (CDR), the plant's city and state, its reported production volume band, and EPA-registered pesticide and biocide products and registrants. Run by Tomich LLC. Plain facts from public EPA data; no risk ratings. A US plant map (/map/) shows chemical manufacturing sites and pesticide-producing plants by state.
+> Free lookup of who makes a chemical in the United States: every US site that reported it to EPA's Chemical Data Reporting (CDR), the plant's city and state, its reported production volume band, and EPA-registered pesticide and biocide products and registrants. Run by cacho55. Plain facts from public EPA data; no risk ratings. A US plant map (/map/) shows chemical manufacturing sites and pesticide-producing plants by state.
 
 Data: US EPA Chemical Data Reporting, ${META.cycle} cycle (published ${META.published}; production years ${META.years[0]} to ${META.latestYear}), ${chems.length.toLocaleString('en-US')} chemicals, ${chems.filter(c => c.mfg > 0).length.toLocaleString('en-US')} with at least one US manufacturing site and ${soleCount.toLocaleString('en-US')} with a single US producer on record ("sole US source"). EPA pesticide product registrations (PPIS)${pest && pest.epaDate ? `, downloaded ${pest.epaDate}` : ''}, refreshed monthly: ${pest ? Object.keys(pest.cas).length.toLocaleString('en-US') : 0} active ingredients and ${pest ? pest.registrants.length.toLocaleString('en-US') : 0} registrants.
 
@@ -384,7 +384,7 @@ How to read it: "Sole US source" means only one company reported making the chem
 
 ## Cite as
 
-Made in America Chemicals (Tomich LLC), from US EPA Chemical Data Reporting ${META.cycle} and EPA pesticide registrations. ${SITE}/
+Made in America Chemicals (cacho55), from US EPA Chemical Data Reporting ${META.cycle} and EPA pesticide registrations. ${SITE}/
 `);
 // ---------- home page key figures and charts, and the shared shell on the copied pages ----------
 const nf = n => n.toLocaleString('en-US');

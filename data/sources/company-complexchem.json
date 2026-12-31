@@ -1,0 +1,146 @@
+{
+ "source": {
+  "id": "company-complexchem",
+  "name": "News report on Complex Chemical's Tallulah plant, 2010 (manufacturing.net)",
+  "url": "https://www.manufacturing.net/home/news/13129923/tornadodamaged-plant-to-restart-production",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "lube oil additives"
+ },
+ "records": [
+  {
+   "cas": "68910-93-0",
+   "name": "Tall oil fatty acids, reaction products with polyethylenepolyamines",
+   "synonyms": [
+    "TOFA polyamine amide"
+   ],
+   "co": "Complex Chemical",
+   "site": "Complex Chemical Tallulah Plant",
+   "city": "Tallulah",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Complex Chemical Tallulah Plant, Tallulah, LA",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Dispersant and corrosion inhibitor base for lubricants and fuels.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.manufacturing.net/home/news/13129923/tornadodamaged-plant-to-restart-production",
+   "plantNote": "A 2010 news report names this plant's lube oil additives; this CAS is one Complex Chemical reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68442-97-7",
+   "name": "2-(Nortall oil alkyl)-4,5-dihydro-1H-imidazole-1-ethanamine",
+   "synonyms": [
+    "Tall oil imidazoline"
+   ],
+   "co": "Complex Chemical",
+   "site": "Complex Chemical Tallulah Plant",
+   "city": "Tallulah",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Complex Chemical Tallulah Plant, Tallulah, LA",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Corrosion inhibitor and emulsifier.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.manufacturing.net/home/news/13129923/tornadodamaged-plant-to-restart-production",
+   "plantNote": "A 2010 news report names this plant's lube oil additives; this CAS is one Complex Chemical reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68155-20-4",
+   "name": "Tall oil fatty acid diethanolamide",
+   "synonyms": [
+    "TOFA DEA amide"
+   ],
+   "co": "Complex Chemical",
+   "site": "Complex Chemical Tallulah Plant",
+   "city": "Tallulah",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Complex Chemical Tallulah Plant, Tallulah, LA",
+   "trade": "",
+   "cat": "Oil and gas; Cleaning and home care",
+   "desc": "Lubricity additive and emulsifier.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.manufacturing.net/home/news/13129923/tornadodamaged-plant-to-restart-production",
+   "plantNote": "A 2010 news report names this plant's lube oil additives; this CAS is one Complex Chemical reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68650-79-3",
+   "name": "Tall oil fatty acid amide of N,N-dimethylpropane-1,3-diamine",
+   "synonyms": [
+    "TOFA DMAPA amide"
+   ],
+   "co": "Complex Chemical",
+   "site": "Complex Chemical Tallulah Plant",
+   "city": "Tallulah",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Complex Chemical Tallulah Plant, Tallulah, LA",
+   "trade": "",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Intermediate for amine oxides and betaines; corrosion inhibitor.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.manufacturing.net/home/news/13129923/tornadodamaged-plant-to-restart-production",
+   "plantNote": "A 2010 news report names this plant's lube oil additives; this CAS is one Complex Chemical reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "61791-44-4",
+   "name": "N-Tallow alkyl diethanolamine",
+   "synonyms": [
+    "Tallow diethanolamine",
+    "Ethoxylated tallow amine (2 EO)"
+   ],
+   "co": "Complex Chemical",
+   "site": "Complex Chemical Tallulah Plant",
+   "city": "Tallulah",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Complex Chemical Tallulah Plant, Tallulah, LA",
+   "trade": "",
+   "cat": "Oil and gas; Plastics and polymers",
+   "desc": "Antistatic agent and emulsifier.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.manufacturing.net/home/news/13129923/tornadodamaged-plant-to-restart-production",
+   "plantNote": "A 2010 news report names this plant's lube oil additives; this CAS is one Complex Chemical reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "61790-55-4",
+   "name": "Tall oil fatty acid salts of N-tallow propylenediamine",
+   "synonyms": [
+    "Tallow diamine tall oil salt"
+   ],
+   "co": "Complex Chemical",
+   "site": "Complex Chemical Tallulah Plant",
+   "city": "Tallulah",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Complex Chemical Tallulah Plant, Tallulah, LA",
+   "trade": "",
+   "cat": "Oil and gas; Construction",
+   "desc": "Corrosion inhibitor and asphalt emulsifier.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.manufacturing.net/home/news/13129923/tornadodamaged-plant-to-restart-production",
+   "plantNote": "A 2010 news report names this plant's lube oil additives; this CAS is one Complex Chemical reported to EPA CDR 2024 as made there."
+  }
+ ]
+}

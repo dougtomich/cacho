@@ -227,7 +227,7 @@ HTML = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="/lookup.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLYPCP9PD"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-FSLYPCP9PD');</script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Dataset","name":"US chemical and pesticide production sites by state","description":"Counts of US chemical manufacturing/import sites (EPA Chemical Data Reporting) and EPA-registered pesticide-producing establishments, by US state and company, from public EPA data.","creator":{{"@type":"Organization","name":"Tomich LLC"}},"isAccessibleForFree":true,"url":"https://cacho55.com/map/","keywords":["chemical plants","chemical manufacturers","pesticide producers","US chemical production","EPA CDR","EPA establishments"],"spatialCoverage":"United States"}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Dataset","name":"US chemical and pesticide production sites by state","description":"Counts of US chemical manufacturing/import sites (EPA Chemical Data Reporting) and EPA-registered pesticide-producing establishments, by US state and company, from public EPA data.","creator":{{"@type":"Organization","name":"cacho55"}},"isAccessibleForFree":true,"url":"https://cacho55.com/map/","keywords":["chemical plants","chemical manufacturers","pesticide producers","US chemical production","EPA CDR","EPA establishments"],"spatialCoverage":"United States"}}</script>
 <style>
   .map-wrap{{max-width:980px;margin:0 auto}}
   .mp-toggle{{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;margin:.2rem 0 1rem;flex-wrap:wrap}}
@@ -323,7 +323,7 @@ HTML = f"""<!DOCTYPE html>
     </ul>
   </section>
 </div></main>
-<footer class="cl-foot"><div class="cl-foot-in"><p>&copy; 2026 Tomich LLC &middot; Data: US EPA</p></div></footer>
+<footer class="cl-foot"><div class="cl-foot-in"><p>&copy; 2026 cacho55 &middot; Data: US EPA</p></div></footer>
 <div class="mp-tip" id="tip" role="status" aria-live="polite"></div>
 <script>
 const CNT={json.dumps(CNT, separators=(',', ':'))};

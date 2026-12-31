@@ -1,0 +1,236 @@
+{
+ "source": {
+  "id": "company-ecolab",
+  "name": "Ecolab story on its Nalco Water Garyville plant (ecolab.com)",
+  "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "water treatment blends and polymers"
+ },
+ "records": [
+  {
+   "cas": "79-06-1",
+   "name": "Prop-2-enamide",
+   "synonyms": [
+    "Acrylamide"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment; Chemical intermediates",
+   "desc": "Monomer for polyacrylamide flocculants used to clean water.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "7398-69-8",
+   "name": "Diallyldimethylammonium chloride",
+   "synonyms": [
+    "DADMAC"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment; Pulp and paper",
+   "desc": "Monomer for cationic polymers used as coagulants in water treatment.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "10604-69-0",
+   "name": "Ammonium prop-2-enoate",
+   "synonyms": [
+    "Ammonium acrylate"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment",
+   "desc": "Monomer for water-soluble polymers and dispersants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "5165-97-9",
+   "name": "Sodium 2-acrylamido-2-methylpropanesulfonate",
+   "synonyms": [
+    "AMPS sodium salt",
+    "Na-AMPS"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment; Oil and gas",
+   "desc": "Monomer for scale-inhibiting and dispersant polymers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "46830-22-2",
+   "name": "Acryloyloxyethyl dimethylbenzylammonium chloride",
+   "synonyms": [
+    "Benzyl quat acrylate"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment",
+   "desc": "Cationic monomer for flocculant polymers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "37971-36-1",
+   "name": "2-Phosphonobutane-1,2,4-tricarboxylic acid",
+   "synonyms": [
+    "PBTC",
+    "PBTCA"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment",
+   "desc": "Scale and corrosion inhibitor for cooling water.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "1327-41-9",
+   "name": "Aluminium chloride hydroxide",
+   "synonyms": [
+    "Polyaluminum chloride",
+    "PAC"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment",
+   "desc": "Coagulant that clears drinking water and wastewater.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "15217-42-2",
+   "name": "Sodium benzotriazolide",
+   "synonyms": [
+    "Benzotriazole sodium salt"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment",
+   "desc": "Copper corrosion inhibitor for cooling systems.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "20592-85-2",
+   "name": "Sodium aminotris(methylenephosphonate)",
+   "synonyms": [
+    "ATMP sodium salt"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment",
+   "desc": "Scale inhibitor for boilers and cooling water.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "29329-71-3",
+   "name": "Sodium etidronate",
+   "synonyms": [
+    "HEDP sodium salt"
+   ],
+   "co": "Ecolab",
+   "site": "Nalco Water Garyville Plant",
+   "city": "Garyville",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nalco Water Garyville Plant, Garyville, LA",
+   "trade": "",
+   "cat": "Water treatment; Cleaning and home care",
+   "desc": "Scale inhibitor and chelant for water systems.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://dotcom.ecolab.com/expertise-and-innovation/success-stories/nalco-water-plant-in-garyville-louisiana-certified",
+   "plantNote": "Ecolab's Garyville story names this plant's water treatment blends and polymers; this CAS is one Ecolab reported to EPA CDR 2024 as made there."
+  }
+ ]
+}

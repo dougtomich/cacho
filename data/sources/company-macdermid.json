@@ -1,0 +1,124 @@
+{
+ "source": {
+  "id": "company-macdermid",
+  "name": "MacDermid Offshore Solutions press release, 2013 (pr.com)",
+  "url": "https://www.pr.com/press-release/488402",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "water-based hydraulic control fluids (Oceanic, Erifon)"
+ },
+ "records": [
+  {
+   "cas": "26919-50-6",
+   "name": "6-[Methyl(phenylsulfonyl)amino]hexanoic acid, triethanolamine salt",
+   "synonyms": [
+    "Sulfonamido carboxylic acid TEA salt"
+   ],
+   "co": "MacDermid",
+   "site": "MacDermid Offshore Solutions Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "MacDermid Offshore Solutions Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Corrosion inhibitor for water-based hydraulic fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.pr.com/press-release/488402",
+   "plantNote": "MacDermid Offshore Solutions' release names this plant's water-based hydraulic control fluids (Oceanic, Erifon); this CAS is one MacDermid reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "26399-02-0",
+   "name": "2-Ethylhexyl (9Z)-octadec-9-enoate",
+   "synonyms": [
+    "2-Ethylhexyl oleate"
+   ],
+   "co": "MacDermid",
+   "site": "MacDermid Offshore Solutions Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "MacDermid Offshore Solutions Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Ester lubricant for biodegradable fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.pr.com/press-release/488402",
+   "plantNote": "MacDermid Offshore Solutions' release names this plant's water-based hydraulic control fluids (Oceanic, Erifon); this CAS is one MacDermid reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68155-20-4",
+   "name": "Tall oil fatty acid diethanolamide",
+   "synonyms": [
+    "TOFA DEA amide"
+   ],
+   "co": "MacDermid",
+   "site": "MacDermid Offshore Solutions Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "MacDermid Offshore Solutions Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas; Cleaning and home care",
+   "desc": "Lubricity and corrosion additive for water-based fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.pr.com/press-release/488402",
+   "plantNote": "MacDermid Offshore Solutions' release names this plant's water-based hydraulic control fluids (Oceanic, Erifon); this CAS is one MacDermid reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "4719-04-4",
+   "name": "2,2',2''-(1,3,5-Triazinane-1,3,5-triyl)triethanol",
+   "synonyms": [
+    "Hexahydrotriazine",
+    "Triazine biocide"
+   ],
+   "co": "MacDermid",
+   "site": "MacDermid Offshore Solutions Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "MacDermid Offshore Solutions Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Biocide that keeps water-based fluids from spoiling.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.pr.com/press-release/488402",
+   "plantNote": "MacDermid Offshore Solutions' release names this plant's water-based hydraulic control fluids (Oceanic, Erifon); this CAS is one MacDermid reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "676-47-1",
+   "name": "Dipotassium butanedioate",
+   "synonyms": [
+    "Potassium succinate"
+   ],
+   "co": "MacDermid",
+   "site": "MacDermid Offshore Solutions Pasadena Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "MacDermid Offshore Solutions Pasadena Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Salt used in water-based control fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://www.pr.com/press-release/488402",
+   "plantNote": "MacDermid Offshore Solutions' release names this plant's water-based hydraulic control fluids (Oceanic, Erifon); this CAS is one MacDermid reported to EPA CDR 2024 as made there."
+  }
+ ]
+}

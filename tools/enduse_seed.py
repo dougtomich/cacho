@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes data/enduse.json: the industries that use each chemical, in our own words (Tomich LLC,
+"""Writes data/enduse.json: the industries that use each chemical, in our own words (cacho55,
 general industry knowledge, Dec 31 2026). Starts with the most widely made chemicals in EPA CDR and
 those Doug named (TiO2). Industries come from the same fixed list as the company rows' category.
 Rows from company pages also add their own category at build time (tools/build_master.py).
@@ -502,7 +502,7 @@ for line in T.strip().splitlines():
     if code:
         assert code[0] not in cas, code[0]
         cas[code[0]] = [I[k] for k in code[1:]]
-out = {"_note": "Industries that use each chemical, in Tomich LLC's own words from general industry knowledge; not from a third-party database. Company-page rows add their own category at build time.",
+out = {"_note": "Industries that use each chemical, in cacho55's own words from general industry knowledge; not from a third-party database. Company-page rows add their own category at build time.",
        "industries": list(I.values()), "cas": cas}
 (ROOT / "data" / "enduse.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 print(len(cas), "chemicals tagged")

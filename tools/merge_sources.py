@@ -120,6 +120,11 @@ CDR_PARENTS = {
     "Topsoe": ["TOPSOE"],
     "Covestro": ["COVESTRO"],
     "Wilbur-Ellis": ["WILBUR"],
+    "Ecolab": ["ECOLAB"],
+    "Halliburton": ["HALLIBURTON", "MULTI-CHEM"],
+    "Baker Hughes": ["BAKER HUGHES", "BAKER PETROLITE"],
+    "MacDermid": ["MACDERMID"],
+    "Complex Chemical": ["COMPLEX CHEMICAL"],
     "Nippon Chemical Texas": ["NIPPON CHEMICAL TEXAS", "ENEOS"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
