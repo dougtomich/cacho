@@ -560,6 +560,13 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   segment), same reason as Baker Hughes. Angus, Pergan, Pilot, Galata, Covestro skipped earlier.
 - Excel export: 689 rows.
 
+### Run 39 (2026-12-31, 23:55 UTC): TPC Group (listed under ENEOS)
+- TPC Group (`company-tpc.json`, 6 rows): ENEOS shows on the Texas list because it agreed in 2026 to
+  buy TPC Group (pending per TPC's release). From TPC's product pages: di-isobutylene, polyisobutylene
+  and MTBE at Houston; butadiene, butene-1 and isobutylene from its Houston C4 plant (EPA CDR lists
+  TPC making them there, plantNote). `CDR_PARENTS` gets TPC Group.
+- Excel export: 695 rows.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

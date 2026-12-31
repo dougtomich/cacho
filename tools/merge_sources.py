@@ -115,6 +115,7 @@ CDR_PARENTS = {
     "OQ Chemicals": ["OQ CHEM"],
     "W. R. Grace": ["GRACE"],
     "Methanex": ["METHANEX"],
+    "TPC Group": ["TPC GROUP"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"
 

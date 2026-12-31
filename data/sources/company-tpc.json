@@ -1,0 +1,151 @@
+{
+ "source": {
+  "id": "company-tpc",
+  "name": "TPC Group product pages (tpcgrp.com)",
+  "url": "https://www.tpcgrp.com/products/cc4-processing",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Houston C4 plant; TPC is being acquired by ENEOS Holdings."
+ },
+ "records": [
+  {
+   "cas": "106-99-0",
+   "name": "Buta-1,3-diene",
+   "synonyms": [
+    "Butadiene",
+    "1,3-Butadiene",
+    "BD"
+   ],
+   "co": "TPC Group",
+   "site": "TPC Group Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TPC Group Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Rubber; Plastics and polymers; Chemical intermediates",
+   "desc": "Monomer used to make synthetic rubber, ABS plastic and nylon raw materials.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.tpcgrp.com/products/cc4-processing",
+   "plantNote": "TPC's page describes a world-scale C4 processing plant in Houston; EPA CDR 2024 lists TPC making this there."
+  },
+  {
+   "cas": "106-98-9",
+   "name": "But-1-ene",
+   "synonyms": [
+    "Butene-1",
+    "1-Butene"
+   ],
+   "co": "TPC Group",
+   "site": "TPC Group Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TPC Group Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Comonomer used to make polyethylene and polybutene.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.tpcgrp.com/products/cc4-processing",
+   "plantNote": "TPC's page describes a world-scale C4 processing plant in Houston; EPA CDR 2024 lists TPC making this there."
+  },
+  {
+   "cas": "115-11-7",
+   "name": "2-Methylprop-1-ene",
+   "synonyms": [
+    "Isobutylene",
+    "Isobutene"
+   ],
+   "co": "TPC Group",
+   "site": "TPC Group Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TPC Group Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Rubber; Chemical intermediates",
+   "desc": "Intermediate used to make butyl rubber, polyisobutylene and antioxidants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.tpcgrp.com/products/isobutylene-derivatives",
+   "plantNote": "TPC's page describes a world-scale C4 processing plant in Houston; EPA CDR 2024 lists TPC making this there."
+  },
+  {
+   "cas": "25167-70-8",
+   "name": "2,4,4-Trimethylpent-1-ene",
+   "synonyms": [
+    "Di-isobutylene",
+    "DIB",
+    "Isooctene"
+   ],
+   "co": "TPC Group",
+   "site": "TPC Group Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TPC Group Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Oil and gas",
+   "desc": "Intermediate used to make octylphenol, lubricant additives and fuel components.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.tpcgrp.com/products/isobutylene-derivatives"
+  },
+  {
+   "cas": "9003-27-4",
+   "name": "Polyisobutylene",
+   "synonyms": [
+    "PIB",
+    "HR PIB",
+    "Highly reactive polyisobutylene"
+   ],
+   "co": "TPC Group",
+   "site": "TPC Group Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TPC Group Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Oil and gas; Coatings, inks and adhesives",
+   "desc": "Polymer used in fuel and lubricant additives, adhesives and sealants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.tpcgrp.com/products/pib-1"
+  },
+  {
+   "cas": "1634-04-4",
+   "name": "2-Methoxy-2-methylpropane",
+   "synonyms": [
+    "Methyl tert-butyl ether",
+    "MTBE"
+   ],
+   "co": "TPC Group",
+   "site": "TPC Group Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "TPC Group Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Octane-boosting gasoline blending component.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.tpcgrp.com/products/fuel-products"
+  }
+ ]
+}
