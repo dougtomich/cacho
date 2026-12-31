@@ -28,6 +28,8 @@ const CHECKS = [
   ['isothiaz*', '2682-20-4'], ['2682-*', '2682-20-4'], ['108-88-3', '108-88-3'],
   ['sodium hydrox*', '1310-73-2'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
 ];
+// Misspelled names: the "did you mean" list must offer this CAS first.
+const TYPOS = [['tolune', '108-88-3'], ['ethylene glycl', '107-21-1'], ['sodium hydroxde', '1310-73-2'], ['glyserin', '56-81-5']];
 let fail = 0;
 const titleOf = cas => { const r = JSON.parse(fs.readFileSync(path.join(dir, 'data/index.json'), 'utf8')).chems.find(x => x[0] === cas); return r ? (r[5] && r[5][0]) || r[1] : cas; };
 for (const [qv, cas] of CHECKS) {
@@ -36,5 +38,13 @@ for (const [qv, cas] of CHECKS) {
   if (!ok) fail++;
   console.log((ok ? 'ok   ' : 'FAIL ') + JSON.stringify(qv) + ' -> ' + (ids.length ? ids.slice(0, 3).join(', ') : 'opened ' + opened));
 }
-console.log(fail ? fail + ' search check(s) failed' : 'all ' + CHECKS.length + ' search checks passed');
+for (const [qv, cas] of TYPOS) {
+  const { ids, opened } = await look(qv);
+  const sug = [...el('result').innerHTML.matchAll(/data-id="([^"]+)"/g)].map(m => m[1]);
+  const ok = !ids.length && /Did you mean/.test(el('result').innerHTML) && sug[0] === cas;
+  if (!ok) fail++;
+  console.log((ok ? 'ok   ' : 'FAIL ') + JSON.stringify(qv) + ' -> did you mean ' + sug.slice(0, 3).join(', ') + (ids.length ? ' (matched ' + ids[0] + ')' : opened && !sug.length ? ' (opened ' + opened + ')' : ''));
+}
+const total = CHECKS.length + TYPOS.length;
+console.log(fail ? fail + ' search check(s) failed' : 'all ' + total + ' search checks passed');
 process.exit(fail ? 1 : 0);

@@ -178,6 +178,17 @@ def main():
         for cas, n in sy.items():
             syns.setdefault(cas, []).extend(n)
     print(f"{len(sources)} source file(s), {sum(len(v) for v in merged.values())} records for {len(merged)} chemicals, names for {len(syns)}", file=sys.stderr)
+    # A synonym shared by several CAS numbers is usually a group or trade-family name (like "ISO");
+    # it still goes in, but searching it lists every chemical that carries it, so say so here.
+    share = {}
+    for cas, xs in syns.items():
+        for x in xs:
+            share.setdefault(norm_name(x), set()).add(cas)
+    shared = sorted((k, v) for k, v in share.items() if k and len(v) >= 4)
+    for k, v in shared[:20]:
+        print(f"note: the name {k!r} is given for {len(v)} CAS numbers", file=sys.stderr)
+    if len(shared) > 20:
+        print(f"note: {len(shared) - 20} more names are shared by 4 or more CAS numbers", file=sys.stderr)
     if a.check:
         return
 

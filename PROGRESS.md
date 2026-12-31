@@ -92,6 +92,20 @@ Hosts still blocked (see Blockers), so this run did the no-download chunk: Next 
   previous app.js fails 3 of them). Run it after every `npm run build`.
 - `npm run build` passes; no data files changed in this run.
 
+### Run 3 (2026-12-31, 04:45 UTC): "did you mean" for misspelled names
+Hosts still blocked (pubchem.ncbi.nlm.nih.gov, api.census.gov, www.cepii.fr all 403 from this
+session), so this run did the no-download name-search step.
+- `lookup/app.js`: when a name search finds nothing, each misspelled word is swapped for the
+  closest word in any chemical name or synonym (1 letter off for words up to 5 letters, 2 up to
+  9, 3 beyond; ties go to the more common word) and the search runs again; up to 5 hits show
+  under "Did you mean ...?" above the usual "why it may be missing" text. CAS and wildcard
+  searches are left alone.
+- `tools/check_search.mjs`: 4 typo checks added (tolune, ethylene glycl, sodium hydroxde,
+  glyserin); all 19 checks pass after `npm run build`.
+- `tools/merge_sources.py`: prints a note when one name is given for 4 or more CAS numbers
+  (group names like "ISO"), in `--check` and in a normal run. Tested on a copy; a run with no
+  sources still restores `lookup/data` byte for byte.
+
 ## Blockers
 
 **Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -125,9 +139,9 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-0. ~~Names into search~~ done in run 2. Next name-search step that needs no download: a
-   check in `merge_sources.py --check` that warns when a synonym is shared by many CAS numbers
-   (group names like "ISO"), and fuzzy "did you mean" for typos.
+0. ~~Names into search~~ done in run 2; ~~shared-name note and "did you mean"~~ done in run 3.
+   Next no-download step, if hosts are still blocked: show `global` records and synonyms on
+   chemical pages (item 5), tested with a throwaway fixture, never committed data.
 1. **BACI (CEPII) world trade flows**, the best open path to the flow map: bilateral
    exporter-importer flows at HS 6-digit, values (USD thousands) and quantities (tonnes),
    ~200 countries, 1995-2024. Licence: Etalab Open Licence 2.0, "any use is authorized, provided
@@ -157,3 +171,5 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 - 2026-12-31 02:57 UTC, scheduled run: skipped (run 1's commit was under 30 minutes old).
 - 2026-12-31 03:00 UTC, run 2 (on demand): hosts still blocked; built synonym search,
   any-order word search and wildcard ranking, plus `tools/check_search.mjs`.
+- 2026-12-31 04:45 UTC, run 3 (scheduled): hosts still blocked; added "did you mean" for
+  misspelled names and a shared-name note in `merge_sources.py`; 19 search checks pass.

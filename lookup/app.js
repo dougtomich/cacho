@@ -157,13 +157,59 @@
     return hit && !shown.includes(norm(hit)) ? hit : '';
   }
 
+  // "Did you mean": when a name finds nothing, swap each misspelled word for the closest word in any
+  // chemical name or synonym (1 letter off for short words, up to 3 for long ones) and search again.
+  let VOCAB = null;
+  function editDist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let low = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < low) low = cur[j];
+      }
+      if (low > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function didYouMean(raw) {
+    if (!IDX || hasWild(raw) || /^[\d\s-]+$/.test(raw)) return null;
+    const words = norm(raw).split(' ').filter(Boolean);
+    if (!words.length || !words.some(w => w.length >= 4)) return null;
+    if (!VOCAB) {
+      const cnt = new Map();
+      for (const c of IDX) for (const f of c.fields) for (const w of f.split(' ')) if (w.length >= 3 && !/^\d+$/.test(w)) cnt.set(w, (cnt.get(w) || 0) + 1);
+      VOCAB = cnt;
+    }
+    let changed = false;
+    const fixed = words.map(w => {
+      if (w.length < 4 || VOCAB.has(w)) return w;
+      const max = w.length <= 5 ? 1 : w.length <= 9 ? 2 : 3;
+      let best = null, bd = max + 1, bn = 0;
+      for (const [v, n] of VOCAB) {
+        const d = editDist(w, v, max);
+        if (d < bd || (d === bd && n > bn)) { best = v; bd = d; bn = n; }
+      }
+      if (best && bd <= max) { changed = true; return best; }
+      return w;
+    });
+    if (!changed) return null;
+    const text = fixed.join(' '), hits = search(text);
+    return hits.length ? { text, hits: hits.slice(0, 5) } : null;
+  }
+
   // Shown when nothing matches, so a visitor knows why a chemical can be missing from CDR.
   function missHtml(query) {
     const m = lastMiss;
+    const dym = m && m.cas ? null : didYouMean(query);
+    const sugg = dym ? '<p class="cl-dym">Did you mean <b>' + esc(dym.text) + '</b>?</p><ul class="cl-dym-list">' +
+      dym.hits.map(c => '<li><button type="button" class="cl-link" data-id="' + esc(c.id) + '">' + esc(c.aliases[0] || c.name) + '</button> <span class="cl-muted">' + esc(c.id) + '</span></li>').join('') + '</ul>' : '';
     const head = m && m.cas
       ? (m.valid ? '<h2>CAS ' + esc(m.cas) + ' isn\'t in EPA\'s CDR data</h2>' : '<h2>No CAS number in the CDR data matches ' + esc(m.cas) + '</h2><p>Its check digit doesn\'t add up, so there may be a typo. You can put * in place of digits you\'re not sure of, like 2682-*.</p>')
       : '<h2>No match for “' + esc(query) + '”</h2><p>CDR lists chemicals by EPA\'s inventory name, which often puts words in a different order (\u201cBenzene, methyl-\u201d). Try the CAS number, part of the name with *, like isothiaz*, or a few words, like methyl benzene.</p>';
-    return head +
+    return head + sugg +
       '<p>A real chemical can be missing from CDR for a few reasons:</p><ul class="cl-why">' +
       '<li><b>It\'s a pesticide or biocide active ingredient.</b> When it\'s made for that use, EPA\'s pesticide office registers it under a different law (FIFRA), and it isn\'t reported to CDR.</li>' +
       '<li><b>Each US site makes or imports under 25,000 lb a year</b> (2,500 lb for some chemicals EPA regulates more closely). CDR doesn\'t collect smaller amounts.</li>' +
