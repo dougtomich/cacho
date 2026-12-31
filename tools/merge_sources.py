@@ -16,9 +16,11 @@ before, then applies the source files fresh.
 Where the data goes (US CDR fields are left exactly as they are):
     shard entry   "global": [ {co, site, city, region, cc, act, vol, year, src}, ... ]
                   "globalOnly": true when the chemical is not in CDR at all
-    index row     an 8th field, the sorted country codes that have a record (only on chemicals
-                  that have "global" records); chemicals not in CDR are appended at the END of
-                  the index, so the positions build_company_index.py relies on don't move
+    index row     an 8th field, the sorted country codes that have a record ([] when none);
+                  a 9th field, the extra names and synonyms the sources give (only when there
+                  are any), which the site's name and * wildcard search reads; chemicals not in
+                  CDR are appended at the END of the index, so the positions
+                  build_company_index.py relies on don't move
     index meta    "globalSources": the source descriptions, with record counts
 
 Source file format (data/sources/<source id>.json):
@@ -26,7 +28,15 @@ Source file format (data/sources/<source id>.json):
                 "license": "public-domain", "licenseUrl": "...", "retrieved": "YYYY-MM-DD"},
      "records": [{"cas": "67-64-1", "name": "Acetone", "co": "...", "site": "...", "city": "...",
                   "region": "TX", "cc": "US", "act": "Manufacture", "vol": "band or null",
-                  "year": "2023"}]}
+                  "year": "2023", "synonyms": ["optional", "other names"]}],
+     "names": [{"cas": "67-64-1", "synonyms": ["Propanone", "Dimethyl ketone"]}]}
+
+Chemical names come first on cacho55 (people search by name, with * wildcards, more than by CAS
+or HS code), so a source should carry every name it has: a record's "name" and "synonyms", and
+the optional top-level "names" list for names with no producer record. Names are only added to
+chemicals already in the lookup or created by a producer record; a name-only CAS is counted and
+skipped. The 9th index field never replaces CDR's curated aliases (field 6), which set the
+display title.
 
 Legal guardrail, enforced here as well as in the ingesters: a source file is refused unless its
 licence is one of OPEN_LICENSES, and refused if its address is a database whose owner reserves
@@ -92,7 +102,7 @@ def load_source(path):
         problems.append(f"licence {src.get('license')!r} is not on the open list {sorted(OPEN_LICENSES)}")
     if BLOCKED_HOSTS.search(src.get("url", "") + " " + src.get("licenseUrl", "")):
         problems.append("this source's database may not be copied (link out to it instead)")
-    recs, names, bad = {}, {}, 0
+    recs, names, syns, bad = {}, {}, {}, 0
     for r in d.get("records", []):
         cas = clean(r.get("cas")).upper()
         cc = clean(r.get("cc")).upper()
@@ -107,11 +117,29 @@ def load_source(path):
         recs.setdefault(cas, []).append(rec)
         if clean(r.get("name")):
             names.setdefault(cas, clean(r["name"]))
+        add_syns(syns, cas, [r.get("name")] + list(r.get("synonyms") or []))
+    for n in d.get("names", []):
+        cas = clean(n.get("cas")).upper()
+        if not valid_cas(cas):
+            bad += 1
+            continue
+        add_syns(syns, cas, list(n.get("synonyms") or []) + [n.get("name")])
     if bad:
         print(f"{path.name}: skipped {bad} records with a bad CAS number, country code or company", file=sys.stderr)
     if problems:
         sys.exit(f"{path.name} refused:\n  " + "\n  ".join(problems))
-    return src, recs, names
+    return src, recs, names, syns
+
+
+def add_syns(syns, cas, items):
+    for x in items:
+        x = clean(x)
+        if 2 <= len(x) <= 200:
+            syns.setdefault(cas, []).append(x)
+
+
+def norm_name(x):
+    return re.sub(r"[^a-z0-9]+", " ", x.lower()).strip()
 
 
 def dedupe(recs):
@@ -136,9 +164,9 @@ def main():
     if a.out:
         OUT = pathlib.Path(a.out)
 
-    sources, merged, names = [], {}, {}
+    sources, merged, names, syns = [], {}, {}, {}
     for p in sorted(SRC_DIR.glob("*.json")) if SRC_DIR.exists() else []:
-        src, recs, nm = load_source(p)
+        src, recs, nm, sy = load_source(p)
         src = {k: src[k] for k in ("id", "name", "url", "license", "licenseUrl", "retrieved") if k in src}
         src["records"] = sum(len(v) for v in recs.values())
         src["chemicals"] = len(recs)
@@ -147,7 +175,9 @@ def main():
             merged.setdefault(cas, []).extend(rs)
         for cas, n in nm.items():
             names.setdefault(cas, n)
-    print(f"{len(sources)} source file(s), {sum(len(v) for v in merged.values())} records for {len(merged)} chemicals", file=sys.stderr)
+        for cas, n in sy.items():
+            syns.setdefault(cas, []).extend(n)
+    print(f"{len(sources)} source file(s), {sum(len(v) for v in merged.values())} records for {len(merged)} chemicals, names for {len(syns)}", file=sys.stderr)
     if a.check:
         return
 
@@ -182,6 +212,26 @@ def main():
         row = rows[pos[cas]]
         row.append(sorted({r["cc"] for r in recs} | ({"US"} if entry["sites"] else set())))
 
+    # 3. extra names and synonyms, for name and * wildcard search (9th index field)
+    skipped = named = 0
+    for cas in sorted(syns):
+        if cas not in pos:
+            skipped += 1
+            continue
+        row = rows[pos[cas]]
+        have = {norm_name(x) for x in [row[1]] + list(row[5] or [])}
+        extra = []
+        for x in syns[cas]:
+            k = norm_name(x)
+            if k and k not in have:
+                have.add(k)
+                extra.append(x)
+        if extra:
+            if len(row) == 7:
+                row.append([])
+            row.append(extra)
+            named += 1
+
     for i, sh in enumerate(shards):
         (OUT / "s" / f"{i:02d}.json").write_text(json.dumps(sh, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     idx["chems"] = rows
@@ -191,7 +241,8 @@ def main():
     else:
         idx["meta"].pop("globalSources", None)
     idx_path.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    print(f"merged into {len(merged)} chemicals ({added} new, not in CDR); index now {len(rows)} chemicals", file=sys.stderr)
+    print(f"merged into {len(merged)} chemicals ({added} new, not in CDR); extra names on {named} chemicals"
+          f" ({skipped} name-only CAS numbers not in the lookup, skipped); index now {len(rows)} chemicals", file=sys.stderr)
 
 
 if __name__ == "__main__":

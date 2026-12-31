@@ -85,6 +85,7 @@ body.cl-page main{padding:0 1.25rem}
 .cl .cl-matches button{width:100%;text-align:left;padding:.55rem .85rem;border:0;background:#fff;cursor:pointer;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline}
 .cl .cl-matches button:hover{background:var(--sky)}
 .cl .m-name{font-weight:500}
+.cl .m-via{font-weight:400;font-size:.82rem;color:var(--muted)}
 .cl .m-cas{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
 .cl .m-n{font-size:.82rem;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
 

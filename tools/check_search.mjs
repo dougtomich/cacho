@@ -1,0 +1,40 @@
+// Checks chemical name search, * wildcards included, by running lookup/app.js in a fake page.
+// Usage: node tools/check_search.mjs [site dir, default dist]   (exits 1 if a check fails)
+// Run it after `npm run build`. Name search is the main way into cacho55, so every data change
+// must keep these passing; add a check when a new source brings new names.
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+const dir = path.resolve(process.argv[2] || 'dist');
+const els = {};
+const el = id => els[id] || (els[id] = { id, value: '', innerHTML: '', textContent: '', hidden: true, checked: false, dataset: {}, listeners: {}, addEventListener(t, f) { this.listeners[t] = f; } });
+const ctx = { document: { getElementById: el }, location: { search: '' }, window: { addEventListener() {} }, URLSearchParams, console, setTimeout,
+  history: { pushState() {}, replaceState() {} },
+  fetch: async u => { const f = path.join(dir, u.replace(/^\//, '')); return fs.existsSync(f) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(f, 'utf8')) } : { ok: false }; } };
+vm.runInNewContext(fs.readFileSync(path.join(dir, 'app.js'), 'utf8'), ctx);
+
+async function look(qv) {
+  el('q').value = qv; el('result').innerHTML = ''; el('matches').innerHTML = ''; el('status').textContent = '';
+  await el('search-form').listeners.submit({ preventDefault() {} });
+  await new Promise(r => setTimeout(r, 30));
+  const ids = [...el('matches').innerHTML.matchAll(/data-id="([^"]+)"/g)].map(m => m[1]);
+  const opened = (el('result').innerHTML.match(/<h2>(.*?)<\/h2>/) || [])[1] || '';
+  return { ids, opened };
+}
+
+// [query, CAS that must be the first match or the page that opens]
+const CHECKS = [
+  ['toluene', '108-88-3'], ['Toluene', '108-88-3'], ['tolu*', '108-88-3'],
+  ['methyl benzene', '108-88-3'], ['benzene methyl', '108-88-3'], ['benz* methyl*', '108-88-3'],
+  ['ethylene glycol', '107-21-1'], ['glycol ethylene', '107-21-1'], ['*glycol*', '107-21-1'],
+  ['isothiaz*', '2682-20-4'], ['2682-*', '2682-20-4'], ['108-88-3', '108-88-3'],
+  ['sodium hydrox*', '1310-73-2'], ['acid acetic', '64-19-7'], ['glycer?n', '56-81-5'],
+];
+let fail = 0;
+const titleOf = cas => { const r = JSON.parse(fs.readFileSync(path.join(dir, 'data/index.json'), 'utf8')).chems.find(x => x[0] === cas); return r ? (r[5] && r[5][0]) || r[1] : cas; };
+for (const [qv, cas] of CHECKS) {
+  const { ids, opened } = await look(qv);
+  const ok = ids.length ? ids[0] === cas : opened.replace(/&#39;/g, "'") === titleOf(cas);
+  if (!ok) fail++;
+  console.log((ok ? 'ok   ' : 'FAIL ') + JSON.stringify(qv) + ' -> ' + (ids.length ? ids.slice(0, 3).join(', ') : 'opened ' + opened));
+}
+console.log(fail ? fail + ' search check(s) failed' : 'all ' + CHECKS.length + ' search checks passed');
+process.exit(fail ? 1 : 0);

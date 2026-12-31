@@ -55,6 +55,7 @@ Planning notes for that vision:
      `build_chem_lookup.py`, and before `build_company_index.py`.
    - `--check` validates the source files without writing.
 4. `npm run build` (vite + copy `lookup/` + `tools/build_pages.mjs`) makes `dist/`.
+5. `node tools/check_search.mjs` checks name, wildcard and CAS search in `dist/`.
 
 US-only parts (supply facts, company index, US map, report) read only `sites`, so the
 `global` records don't change them.
@@ -70,6 +71,27 @@ US-only parts (supply facts, company index, US map, report) read only `sites`, s
 - Checked licences (see the two lists below).
 - `npm run build` passes with the unchanged data.
 
+### Run 2 (2026-12-31, 03:00 UTC): name and synonym search
+Hosts still blocked (see Blockers), so this run did the no-download chunk: Next item 0.
+- `tools/merge_sources.py`: source records can carry `synonyms`, and a source file can carry a
+  top-level `names` list (`{cas, synonyms}`) for names with no producer record. They go into a
+  new 9th index field (field 8 is now always present, `[]` when no country records) and never
+  replace CDR's curated aliases, which set the display title. Re-runs strip and re-add them;
+  tested on a copy: two runs give identical output, and a run with no sources restores
+  `lookup/data` byte for byte. Name-only CAS numbers not in the lookup are counted and skipped.
+- `lookup/app.js` search:
+  - synonyms are searched like names (plain and `*`/`?`), and a full synonym opens the chemical
+  - words in any order: "methyl benzene", "acid acetic", "glycol ethylene" now find EPA's
+    inverted names ("Benzene, methyl-"); this blends with phrase hits, never replaces them
+  - wildcard results ranked: whole name, then name starting with the pattern, then word start,
+    then anywhere (before: by site count only)
+  - a match found through a name that isn't on screen shows "also called <name>"
+  - the no-match message suggests trying a few words
+- `tools/build_pages.mjs`: chemical pages list source synonyms under "Also known as".
+- New `tools/check_search.mjs`: 15 name/CAS/wildcard checks run against `dist/` (all pass; the
+  previous app.js fails 3 of them). Run it after every `npm run build`.
+- `npm run build` passes; no data files changed in this run.
+
 ## Blockers
 
 **Network:** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
@@ -79,6 +101,12 @@ proxy, 2026-12-31), so no source can be downloaded until Doug allows them:
 - `data.epa.gov`, `www.epa.gov` (EPA TRI / Envirofacts / ChemView)
 - likely also `www.cepii.fr` (BACI) and `api.census.gov` (US Census trade); not tested, since
   the proxy asks not to probe hosts
+
+Update 2026-12-31 03:00 UTC (run 2, a fresh session): all five still refused with HTTP 403
+("this session's network settings don't allow this host"): pubchem.ncbi.nlm.nih.gov,
+data.epa.gov, www.epa.gov, www.cepii.fr, api.census.gov. The allow list may need saving again
+in the environment's Network access settings, or may need a custom network setting rather
+than the default.
 
 If a host is still blocked, the run should note it here and move to the next task, not try
 workarounds.
@@ -97,8 +125,9 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 
 ## Next (in order)
 
-0. **Names into search**: let source records carry `synonyms` and have `merge_sources.py`
-   add them to index aliases (tracked, idempotent); test `*` searches on them.
+0. ~~Names into search~~ done in run 2. Next name-search step that needs no download: a
+   check in `merge_sources.py --check` that warns when a synonym is shared by many CAS numbers
+   (group names like "ISO"), and fuzzy "did you mean" for typos.
 1. **BACI (CEPII) world trade flows**, the best open path to the flow map: bilateral
    exporter-importer flows at HS 6-digit, values (USD thousands) and quantities (tonnes),
    ~200 countries, 1995-2024. Licence: Etalab Open Licence 2.0, "any use is authorized, provided
@@ -121,3 +150,10 @@ should start on Next item 1 (BACI) and record here whether the hosts now work.
 - `dist/chemical/` has page folders named with encoded slashes (`1%2F2%2F3637`, from
   ids like "1/2/3637"), present on master too. Check whether those pages resolve on
   GitHub Pages before relying on them.
+
+## Overnight log (Dec 30 to 31)
+
+- 2026-12-31 02:47 UTC, run 1: country/source merge layer; no data (hosts blocked).
+- 2026-12-31 02:57 UTC, scheduled run: skipped (run 1's commit was under 30 minutes old).
+- 2026-12-31 03:00 UTC, run 2 (on demand): hosts still blocked; built synonym search,
+  any-order word search and wildcard ranking, plus `tools/check_search.mjs`.

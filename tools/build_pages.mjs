@@ -125,7 +125,8 @@ const epaSlug = [];
 const epaCos = cos.epa ? cos.epa.companies : [];
 
 // ---------- chemical pages ----------
-const chems = idx.chems.map(([id, name, sites, mfg, shard, aliases, sole]) => ({ id, name, mfg, aliases: aliases || [], sole: sole === 1 }));
+// syn: extra names and synonyms that tools/merge_sources.py adds from open sources (index field 9).
+const chems = idx.chems.map(([id, name, sites, mfg, shard, aliases, sole, countries, syn]) => ({ id, name, mfg, aliases: aliases || [], syn: syn || [], sole: sole === 1 }));
 const display = c => c.aliases[0] || c.name;
 // Group names such as ISO point at several chemicals; keep them off any one chemical's page as a synonym.
 const aliasUse = {};
@@ -184,7 +185,7 @@ for (const c of chems) {
     const co = s.co.startsWith('Company withheld') ? esc(s.co) : `<a href="/company/${cdrCoSlug[s.co]}/">${esc(coName(s.co))}</a>`;
     return `<tr><td>${co}${s.site && s.site.toLowerCase() !== s.co.toLowerCase() ? `<br><span class="cl-muted">${esc(s.site)}</span>` : ''}</td><td>${esc([s.city, s.st].filter(Boolean).join(', '))}</td><td>${esc(s.act || '')}</td><td>${pv ? esc(pv) + (py !== yr ? ` (${esc(py)})` : '') : '<span class="cl-muted">Not reported</span>'}</td></tr>`;
   };
-  const otherNames = c.aliases.slice(1).concat(pnames[c.id] || []).filter((n, i, a) => n && a.indexOf(n) === i && n !== shown && n !== d.name).slice(0, 12);
+  const otherNames = c.aliases.slice(1).concat(pnames[c.id] || [], c.syn).filter((n, i, a) => n && a.indexOf(n) === i && n !== shown && n !== d.name).slice(0, 12);
   const descr = d.biocide
     ? `${shown} (${idLabel}): US sites reported to EPA's Chemical Data Reporting, and EPA-registered biocide products and registrants. Free from Made in America Chemicals.`
     : f.mfg
