@@ -1,0 +1,86 @@
+{
+ "source": {
+  "id": "company-world-asahikasei",
+  "name": "Asahi Kasei Mizushima reconfiguration release, May 2026 (asahi-kasei.com)",
+  "url": "https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/initiative/pdf/260512.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Mizushima Works, Kurashiki, Japan."
+ },
+ "records": [
+  {
+   "cas": "100-42-5",
+   "name": "Ethenylbenzene",
+   "synonyms": [
+    "Styrene",
+    "Styrene monomer",
+    "SM"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Mizushima Works",
+   "city": "Kurashiki",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Mizushima Works, Kurashiki, Japan",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Monomer for polystyrene, ABS and SBR.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/initiative/pdf/260512.pdf",
+   "vol": "370,000 t/yr",
+   "plantNote": "Asahi Kasei plans to stop this production by fiscal 2030 (May 2026 release)."
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE",
+    "LDPE",
+    "HDPE"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Mizushima Works",
+   "city": "Kurashiki",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Mizushima Works, Kurashiki, Japan",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Packaging film, bottles and pipe.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/initiative/pdf/260512.pdf",
+   "vol": "120,000 t/yr LDPE plus 120,000 t/yr HDPE",
+   "plantNote": "Asahi Kasei plans to stop this production by fiscal 2030 (May 2026 release)."
+  },
+  {
+   "cas": "107-13-1",
+   "name": "Prop-2-enenitrile",
+   "synonyms": [
+    "Acrylonitrile",
+    "AN"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Mizushima Works",
+   "city": "Kurashiki",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Mizushima Works, Kurashiki, Japan",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Monomer for acrylic fiber, ABS and nitrile rubber.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/initiative/pdf/260512.pdf",
+   "plantNote": "Asahi Kasei plans to shrink this line by fiscal 2030 (May 2026 release)."
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "source": {
+  "id": "company-world-shinetsu",
+  "name": "Shin-Etsu Chemical plants page (shinetsu.co.jp)",
+  "url": "https://www.shinetsu.co.jp/en/company/network/plant/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Japan plants; no capacities stated."
+ },
+ "records": [
+  {
+   "cas": "63148-62-9",
+   "name": "Poly(dimethylsiloxane)",
+   "synonyms": [
+    "Silicone",
+    "Silicones",
+    "PDMS"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Naoetsu Plant",
+   "city": "Joetsu",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Naoetsu Plant, Joetsu, Japan",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Electronics; Personal care",
+   "desc": "Silicone fluids, rubbers and resins for sealants, electronics and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "60676-86-0",
+   "name": "Silicon dioxide, vitreous",
+   "synonyms": [
+    "Synthetic quartz",
+    "Fused silica"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Naoetsu Plant",
+   "city": "Joetsu",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Naoetsu Plant, Joetsu, Japan",
+   "trade": "",
+   "cat": "Electronics",
+   "desc": "High-purity quartz for photomasks, optical fiber and lenses.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "1310-73-2",
+   "name": "Sodium hydroxide",
+   "synonyms": [
+    "Caustic soda"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Naoetsu Plant",
+   "city": "Joetsu",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Naoetsu Plant, Joetsu, Japan",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Chlor-alkali product for chemical making and water treatment.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "63148-62-9",
+   "name": "Poly(dimethylsiloxane)",
+   "synonyms": [
+    "Silicone",
+    "Silicones",
+    "PDMS"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Takefu Plant",
+   "city": "Echizen",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Takefu Plant, Echizen, Japan",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Electronics; Personal care",
+   "desc": "Silicone fluids, rubbers and resins for sealants, electronics and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "7440-21-3",
+   "name": "Silicon",
+   "synonyms": [
+    "Semiconductor silicon",
+    "Silicon wafers"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Takefu Plant",
+   "city": "Echizen",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Takefu Plant, Echizen, Japan",
+   "trade": "",
+   "cat": "Electronics",
+   "desc": "Single-crystal silicon for chips, made by Shin-Etsu Handotai.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "63148-62-9",
+   "name": "Poly(dimethylsiloxane)",
+   "synonyms": [
+    "Silicone",
+    "Silicones",
+    "PDMS"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Gunma Complex Isobe Plant",
+   "city": "Annaka",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Gunma Complex Isobe Plant, Annaka, Japan",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Electronics; Personal care",
+   "desc": "Silicone fluids, rubbers and resins for sealants, electronics and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "7440-21-3",
+   "name": "Silicon",
+   "synonyms": [
+    "Semiconductor silicon",
+    "Silicon wafers"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Gunma Complex Isobe Plant",
+   "city": "Annaka",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Gunma Complex Isobe Plant, Annaka, Japan",
+   "trade": "",
+   "cat": "Electronics",
+   "desc": "Single-crystal silicon for chips, made by Shin-Etsu Handotai.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "10043-11-5",
+   "name": "Boron nitride",
+   "synonyms": [
+    "PBN",
+    "Pyrolytic boron nitride"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Gunma Complex Isobe Plant",
+   "city": "Annaka",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Gunma Complex Isobe Plant, Annaka, Japan",
+   "trade": "",
+   "cat": "Electronics",
+   "desc": "Heat-resistant ceramic for crucibles and semiconductor equipment.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "63148-62-9",
+   "name": "Poly(dimethylsiloxane)",
+   "synonyms": [
+    "Silicone",
+    "Silicones",
+    "PDMS"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Gunma Complex Matsuida Plant",
+   "city": "Annaka",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Gunma Complex Matsuida Plant, Annaka, Japan",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Electronics; Personal care",
+   "desc": "Silicone fluids, rubbers and resins for sealants, electronics and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "9002-86-2",
+   "name": "Poly(vinyl chloride)",
+   "synonyms": [
+    "PVC"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Kashima Plant",
+   "city": "Kamisu",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Kashima Plant, Kamisu, Japan",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Plastic for pipes, window frames and cable.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  },
+  {
+   "cas": "60676-86-0",
+   "name": "Silicon dioxide, vitreous",
+   "synonyms": [
+    "Synthetic quartz",
+    "Fused silica"
+   ],
+   "co": "Shin-Etsu Chemical",
+   "site": "Shin-Etsu Kashima Plant",
+   "city": "Kamisu",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Shin-Etsu Kashima Plant, Kamisu, Japan",
+   "trade": "",
+   "cat": "Electronics",
+   "desc": "High-purity quartz for photomasks, optical fiber and lenses.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shinetsu.co.jp/en/company/network/plant/"
+  }
+ ]
+}

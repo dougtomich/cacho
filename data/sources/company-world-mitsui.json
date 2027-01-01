@@ -1,0 +1,51 @@
+{
+ "source": {
+  "id": "company-world-mitsui",
+  "name": "Mitsui Chemicals news release, Apr 2024 (mitsuichemicals.com)",
+  "url": "https://jp.mitsuichemicals.com/en/release/2024/2024_0404/index.htm",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Phenol at Takaishi JP and Shanghai CN; Ichihara plant closing by fiscal 2026."
+ },
+ "records": [
+  {
+   "cas": "108-95-2",
+   "name": "Phenol",
+   "synonyms": [],
+   "co": "Mitsui Chemicals",
+   "site": "Mitsui Chemicals Osaka Works",
+   "city": "Takaishi",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Mitsui Chemicals Osaka Works, Takaishi, Japan",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material for bisphenol A, resins and nylon intermediates.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://jp.mitsuichemicals.com/en/release/2024/2024_0404/index.htm"
+  },
+  {
+   "cas": "108-95-2",
+   "name": "Phenol",
+   "synonyms": [],
+   "co": "Mitsui Chemicals",
+   "site": "Mitsui Chemicals Shanghai",
+   "city": "Shanghai",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Mitsui Chemicals Shanghai, Shanghai, China",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material for bisphenol A, resins and nylon intermediates.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://jp.mitsuichemicals.com/en/release/2024/2024_0404/index.htm"
+  }
+ ]
+}

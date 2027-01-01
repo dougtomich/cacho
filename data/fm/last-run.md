@@ -1,6 +1,6 @@
 # Force majeure watch, last run 2027-01-01
 
-23 of 29 company news pages read; 8 new notices; 8 kept.
+23 of 29 company news pages read; 0 new notices; 8 kept.
 
 - Dow: read 13 headlines on https://corporate.dow.com/en-us/news.html; 0 flagged
 - BASF: read 4 headlines on https://www.basf.com/us/en/media; 0 flagged

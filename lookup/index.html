@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Made in America Chemicals: Free US Manufacturer Lookup by CAS Number</title>
-  <meta name="description" content="Free lookup of US chemical manufacturers by CAS number or chemical name. See every US site on record with EPA, plant city and state, and reported production volume band, from EPA Chemical Data Reporting.">
+  <title>cacho55: Find and Vet Chemical Suppliers by CAS Number or Name</title>
+  <meta name="description" content="Free lookup of chemical makers and their plants by CAS number or name: every US site on record with EPA, plus plants worldwide from makers' own pages. Slice by chemical, company, country and end use, and watch for force majeure notices.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cacho55.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Made in America Chemicals: free US manufacturer lookup">
-  <meta property="og:description" content="Who makes your raw material in the US? Search by CAS number or chemical name. Free, from EPA Chemical Data Reporting.">
+  <meta property="og:title" content="cacho55: find and vet chemical suppliers">
+  <meta property="og:description" content="Who makes your raw material, and where? Search by CAS number or name, compare plants, and watch makers' force majeure notices. Free.">
   <meta property="og:url" content="https://cacho55.com/">
   <meta property="og:image" content="https://cacho55.com/og.png">
   <meta property="og:image:width" content="1200">
@@ -27,23 +27,28 @@
     gtag('js', new Date());
     gtag('config', 'G-FSLYPCP9PD');
   </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Made in America Chemicals lookup", "url": "https://cacho55.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Look up US manufacturers of a chemical by CAS number or name, from EPA Chemical Data Reporting.", "publisher": {"@type": "Organization", "name": "cacho55"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who makes a chemical in the United States?","acceptedAnswer":{"@type":"Answer","text":"Search any CAS number or chemical name to see every US site that reported making or importing it to EPA's Chemical Data Reporting — the company, plant city and state, and reported production-volume band. Free, no sign-up."}},{"@type":"Question","name":"What does \"sole US source\" mean?","acceptedAnswer":{"@type":"Answer","text":"Only one company reported making that chemical at a US site in EPA's data. A site whose company EPA keeps confidential counts as its own producer, since it may be a different company."}},{"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Public US EPA Chemical Data Reporting for chemical manufacturing and import sites, and EPA pesticide product registrations for pesticide and biocide active ingredients. Facts from public filings, not a forecast."}},{"@type":"Question","name":"Can I see where US chemical and pesticide plants are?","acceptedAnswer":{"@type":"Answer","text":"Yes — the US plant map at /map/ shows chemical manufacturing sites (EPA Chemical Data Reporting) and pesticide-producing plants by state, with the top companies in each state."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The chemical lookup and the plant map are free to use with no sign-up, and you can request a free US supply report for the raw materials you buy."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "cacho55 chemical supplier lookup", "url": "https://cacho55.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Look up chemical makers and their plants by CAS number or name, from US EPA filings and makers' own published facts.", "publisher": {"@type": "Organization", "name": "cacho55"}}</script>
 </head>
 <body class="cl-page">
+<script>if(location.hash==="#method")location.replace("/about/#method");</script>
 <div class="cl"><a class="skip-link" href="#lookup">Skip to the lookup</a></div>
 
-  <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a></div></header>
+  <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand"><strong>cacho55</strong></a></div></header>
 
   <main>
     <div class="cl">
 
       <section class="cl-hero">
-        <p class="eyebrow">US chemical supply data</p>
-        <h1>US manufacturers by CAS number</h1>
-        <p class="cl-lede">Search EPA filings for every US site that reported making or importing a chemical, with plant location, reported volume band and EPA pesticide registrations.</p>
-        <p class="cl-for">For coatings, adhesives and personal care buyers qualifying a second source. Free to use, no sign-up.</p>
-        <p class="cl-hero-cta"><a class="cl-demo-btn" href="/demo/">See the live supply-risk demo &rarr;</a> <a href="/map/" style="margin-left:.8rem;white-space:nowrap">US plant map &rarr;</a></p>
+        <p class="eyebrow">Chemical supplier data</p>
+        <h1>Find and vet chemical suppliers</h1>
+        <p class="cl-lede">See who makes a raw material and at which plants: every US site on record with EPA, plus plants worldwide from makers' own published facts. Then watch those makers for force majeure and plant news.</p>
+        <p class="cl-for">For purchasing and supply-chain teams at coatings, adhesives and personal care makers who need a second source or a check on a current one. Free to use, no sign-up.</p>
+      </section>
+
+      <section class="cl-tools" aria-label="Main tools">
+        <a class="cl-tool" href="/explore/"><b>Explore</b><span>Slice the whole table by chemical, company, country, plant and end-use industry, then download it as CSV.</span></a>
+        <a class="cl-tool" href="/watch/"><b>Force majeure watch</b><span>New force majeure, outage, closure and restart notices from large makers' news pages, checked every week.</span></a>
+        <a class="cl-tool" href="#lookup"><b>Lookup</b><span>Type a CAS number or chemical name, with * for the parts you're unsure of, and see every maker on record.</span></a>
       </section>
 
       <section id="lookup" class="cl-search" aria-label="Chemical lookup">
@@ -69,53 +74,14 @@
       <section id="result" class="cl-result" hidden aria-live="polite"></section>
 
       <!--STATS-->
-      <!--CHARTS-->
+      <p class="cl-small cl-morelink">Where the data comes from, how we count and common questions: <a href="/about/">FAQ and data sources</a>.</p>
 
       <section id="alerts" class="cl-cta" aria-labelledby="cta-h">
-        <p class="eyebrow">Free report</p>
-        <h2 id="cta-h">US supply report for your raw materials</h2>
-        <p>List the raw materials you buy. We'll send the US producers, plant locations and reported volumes for each one.</p>
-        <p class="cl-cta-sub">Monthly change alerts are in beta: a short note when a producer, plant or EPA registration changes for something on your list.</p>
-        <div class="cl-tally">
-          <iframe id="tally-form" data-tally-src="https://tally.so/embed/BEByPK?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1&amp;utm_source=lookup" loading="lazy" width="100%" height="620" frameborder="0" marginheight="0" marginwidth="0" title="Free US Chemical Supply Report sign-up"></iframe>
-        </div>
-        <p class="cl-small">Form not showing? <a href="https://tally.so/r/BEByPK?utm_source=lookup" target="_blank" rel="noopener noreferrer">Open the sign-up form</a>.</p>
-      </section>
-
-      <section class="cl-faq" aria-labelledby="faq-h">
-        <h2 id="faq-h">Frequently asked questions</h2>
-        <h3>Who makes a chemical in the United States?</h3>
-        <p>Search any CAS number or chemical name above to see every US site that reported making or importing it to EPA's Chemical Data Reporting &mdash; the company, plant city and state, and reported production-volume band. Free, no sign-up.</p>
-        <h3>What does "sole US source" mean?</h3>
-        <p>Only one company reported making that chemical at a US site in EPA's data. A site whose company EPA keeps confidential counts as its own producer, since it may be a different company.</p>
-        <h3>Where does the data come from?</h3>
-        <p>Public US EPA Chemical Data Reporting for chemical manufacturing and import sites, and EPA pesticide product registrations for pesticide and biocide active ingredients. These are facts from public filings, not a forecast.</p>
-        <h3>Can I see where US chemical and pesticide plants are?</h3>
-        <p>Yes &mdash; the <a href="/map/">US plant map</a> shows chemical manufacturing sites (EPA CDR) and pesticide-producing plants by state, with the top companies in each state.</p>
-        <h3>Is it free?</h3>
-        <p>Yes. The chemical lookup and the plant map are free to use with no sign-up, and you can request a free US supply report for the raw materials you buy.</p>
-      </section>
-
-      <section class="cl-about" aria-labelledby="about-h">
-        <h2 id="about-h">Data sources</h2>
-        <p>Every result comes from the public version of EPA's <a href="https://www.epa.gov/chemical-data-reporting" target="_blank" rel="noopener noreferrer">Chemical Data Reporting (CDR)</a> database. Under the Toxic Substances Control Act, US sites that make or import a listed chemical above a set volume report it to EPA every four years.</p>
-        <p id="vintage">Data vintage loads with the lookup.</p>
-        <ul>
-          <li><strong>Volumes are bands, not exact figures.</strong> We group each site's reported pounds into a range. Many companies claim their volume as confidential business information (CBI), and the page says so when they do.</li>
-          <li><strong>The list can be incomplete.</strong> Sites below the reporting threshold, and identities a company claims as confidential, are not in the public data. Some chemicals appear only under an EPA accession number.</li>
-          <li><strong>Search by company</strong> covers parent companies and site names reported to CDR, plus EPA pesticide registrants with their active registered products (EPA pesticide product data, refreshed monthly). A registrant's address is its office, not a plant, and EPA doesn't publish which plant makes each pesticide product.</li>
-          <li><strong>Biocides can be missing.</strong> Pesticide and biocide active ingredients made for that use are registered with EPA's pesticide office under a different law (FIFRA) and aren't reported to CDR. For biocides such as DBNPA or the isothiazolinones, this list may show only the plants that reported them for other uses, so each chemical also lists EPA's active registered pesticide products that contain it (EPA pesticide product data, refreshed monthly). A CAS number that is only a pesticide, like PHMB (32289-58-0), shows those products alone. Each registrant also lists the plants it has registered with EPA to make pesticides.</li>
-          <li><strong>It's a starting point.</strong> A site on this list reported the chemical for the years shown. Confirm current supply with the producer before you qualify a source.</li>
-          <li><strong>Names follow EPA's chemical inventory</strong>, so toluene is listed as "Benzene, methyl-". We've added common names for about 120 everyday raw materials. Trade names are not in CDR.</li>
-        </ul>
-        <h2 id="method">Methodology</h2>
-        <ul>
-          <li><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> <strong>Sole US source:</strong></span> only one company reported making the chemical in the US. A site whose company EPA keeps confidential counts as its own producer, since it may be a different company.</li>
-          <li><strong>Producers and sites:</strong> companies and plants that reported manufacturing the chemical in the US. Importers are listed separately.</li>
-          <li><strong>Most in one state:</strong> counts the sites that reported 1 million lb or more, or kept their volume confidential. For chemicals made in small amounts, every site counts.</li>
-          <li><strong>US volume trend:</strong> compares EPA's national volume range for the first and latest reporting years. "No clear change" means the ranges overlap.</li>
-        </ul>
-        <p>These are facts from public filings, not a forecast. They don't show outages, weather, plant news or prices.</p>
+        <p class="eyebrow">Free for your raw materials</p>
+        <h2 id="cta-h">Watch your raw materials</h2>
+        <p>List the raw materials you buy. We'll send a free supply report with the producers, plant locations and reported volumes we have for each one.</p>
+        <p class="cl-cta-sub">Then we keep watching them: you get a short note when a maker of something on your list posts a force majeure, outage or plant closure, or when a producer or plant changes in the data. This is in beta and starts with the makers on the <a href="/watch/">Watch page</a>.</p>
+        <p class="cl-cta-go"><button type="button" class="cl-demo-btn" data-tally-open="BEByPK" data-tally-layout="modal" data-tally-width="560" data-tally-hide-title="1" data-tally-emoji-animation="none">Get my free report &rarr;</button> <a class="cl-small" href="https://tally.so/r/BEByPK?utm_source=lookup" target="_blank" rel="noopener noreferrer">or open the form in a new tab</a></p>
       </section>
 
     </div>

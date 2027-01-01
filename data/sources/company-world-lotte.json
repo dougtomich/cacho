@@ -1,0 +1,77 @@
+{
+ "source": {
+  "id": "company-world-lotte",
+  "name": "Lotte Chemical business network page (lottechem.com)",
+  "url": "https://www.lottechem.com/en/company/network2.do",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Yeosu advanced materials plant; Daesan moved to a joint company with HD Hyundai in 2026, so it is not listed here."
+ },
+ "records": [
+  {
+   "cas": "9003-56-9",
+   "name": "Acrylonitrile-butadiene-styrene copolymer",
+   "synonyms": [
+    "ABS"
+   ],
+   "co": "Lotte Chemical",
+   "site": "Lotte Chemical Yeosu Plant (Advanced Materials)",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "Lotte Chemical Yeosu Plant (Advanced Materials), Yeosu, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Tough plastic for appliances, electronics and car interiors.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lottechem.com/en/company/network2.do"
+  },
+  {
+   "cas": "9003-53-6",
+   "name": "Polystyrene",
+   "synonyms": [
+    "PS"
+   ],
+   "co": "Lotte Chemical",
+   "site": "Lotte Chemical Yeosu Plant (Advanced Materials)",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "Lotte Chemical Yeosu Plant (Advanced Materials), Yeosu, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic for packaging, appliance parts and insulation.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lottechem.com/en/company/network2.do"
+  },
+  {
+   "cas": "25037-45-0",
+   "name": "Poly(bisphenol A carbonate)",
+   "synonyms": [
+    "Polycarbonate",
+    "PC"
+   ],
+   "co": "Lotte Chemical",
+   "site": "Lotte Chemical Yeosu Plant (Advanced Materials)",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "Lotte Chemical Yeosu Plant (Advanced Materials), Yeosu, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Clear, tough plastic for electronics, cars and glazing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lottechem.com/en/company/network2.do"
+  }
+ ]
+}

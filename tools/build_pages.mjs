@@ -330,7 +330,7 @@ azIndex('companies', [...coPages].map(([s, co]) => [coName(co.name), `/company/$
 
 // ---------- sitemap, robots, llms.txt ----------
 const today = new Date().toISOString().slice(0, 10);
-const top = [[`${SITE}/`, '1.0'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9']];
+const top = [[`${SITE}/`, '1.0'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9'], [`${SITE}/about/`, '0.5']];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${top.concat(urls).map(([u, p]) => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}
@@ -409,10 +409,14 @@ const bars = (rows, unit) => { const max = Math.max(...rows.map(r => r[1])) || 1
     `<span class="lab" aria-hidden="true">${esc(lab)}</span><span class="trk" aria-hidden="true"><span class="bar${cls ? ' ' + cls : ''}" style="width:${(v / max * 100).toFixed(1)}%"></span></span><span class="val" aria-hidden="true">${nf(v)}</span>`).join('')}</div>`; };
 const top10 = o => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
 const soleTotal = chems.filter(c => c.sole).length;
+const MASTER = fs.existsSync(path.join(DATA, 'master/core.json')) ? read('master/core.json') : null;
+const worldPl = MASTER ? MASTER.pl.filter(p => p[3] && p[3] !== 'US' && p[3] !== 'ZZ') : [];
+const worldCc = new Set(worldPl.map(p => p[3]));
 const STATS = `<section class="cl-stats" aria-label="Key figures">
         <div><b>${nf(chems.length)}</b><span>chemicals in EPA's ${esc(META.cycle)} CDR public data</span></div>
         <div><b>${nf(mfgSiteIdx.size)}</b><span>US sites that reported manufacturing</span></div>
         <div><b>${nf(soleTotal)}</b><span>chemicals with one US producer on record ${FLAG}</span></div>
+        ${worldPl.length ? `<div><b>${nf(worldPl.length)}</b><span>plants in ${nf(worldCc.size)} other countries, from makers' own pages</span></div>` : ''}
         <div><b>${pest ? nf(pest.products.length) : '0'}</b><span>active EPA pesticide products with a listed active ingredient${pest ? `, from ${nf(pest.registrants.length)} registrants` : ''}</span></div>
       </section>`;
 const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
@@ -424,11 +428,12 @@ const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         </div>
         <p class="cl-small">Source: US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle. Counts are of reports to EPA, not of current capacity.</p>
       </section>`;
-for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch']]) {
+for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['map/index.html', 'map'], ['404.html', '']]) {
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
-  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--CHARTS-->', CHARTS)
+  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS);
+  if (rel === 'about/index.html') html = html.replace('<!--CHARTS-->', CHARTS)
     .replace('<p id="vintage">Data vintage loads with the lookup.</p>', `<p id="vintage">This lookup uses the <strong>${esc(META.cycle)} CDR</strong> cycle, which EPA published on ${esc(fmtDate(META.published))}. It covers production years ${esc(META.years[0])} to ${esc(META.latestYear)} and ${nf(META.chemicals)} chemicals. Last rebuilt from EPA's files on ${esc(fmtDate(META.built))}.</p>`);
   fs.writeFileSync(f, html);
 }

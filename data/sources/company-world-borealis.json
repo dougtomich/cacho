@@ -1,0 +1,204 @@
+{
+ "source": {
+  "id": "company-world-borealis",
+  "name": "Borealis locations page (borealisgroup.com)",
+  "url": "https://www.borealisgroup.com/locations",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "European production sites; only Burghausen has a stated capacity."
+ },
+ "records": [
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Schwechat",
+   "city": "Schwechat",
+   "region": "",
+   "cc": "AT",
+   "act": "Manufacture",
+   "plant": "Borealis Schwechat, Schwechat, Austria",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic for packaging, car parts and fibers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Schwechat",
+   "city": "Schwechat",
+   "region": "",
+   "cc": "AT",
+   "act": "Manufacture",
+   "plant": "Borealis Schwechat, Schwechat, Austria",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Packaging film, pipe and cable plastic.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations"
+  },
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Porvoo",
+   "city": "Porvoo",
+   "region": "",
+   "cc": "FI",
+   "act": "Manufacture",
+   "plant": "Borealis Porvoo, Porvoo, Finland",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Cracker olefin feeding the site's polyethylene plants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations",
+   "plantNote": "The page says the Porvoo complex makes olefins; ethylene is the olefin its PE plants use."
+  },
+  {
+   "cas": "108-95-2",
+   "name": "Phenol",
+   "synonyms": [],
+   "co": "Borealis",
+   "site": "Borealis Porvoo",
+   "city": "Porvoo",
+   "region": "",
+   "cc": "FI",
+   "act": "Manufacture",
+   "plant": "Borealis Porvoo, Porvoo, Finland",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material for bisphenol A, resins and nylon intermediates.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Porvoo",
+   "city": "Porvoo",
+   "region": "",
+   "cc": "FI",
+   "act": "Manufacture",
+   "plant": "Borealis Porvoo, Porvoo, Finland",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic for packaging, car parts and fibers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Porvoo",
+   "city": "Porvoo",
+   "region": "",
+   "cc": "FI",
+   "act": "Manufacture",
+   "plant": "Borealis Porvoo, Porvoo, Finland",
+   "trade": "Borstar",
+   "cat": "Plastics and polymers",
+   "desc": "Packaging film, pipe and cable plastic; one plant uses the Borstar process.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Burghausen",
+   "city": "Burghausen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Borealis Burghausen, Burghausen, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic for packaging, car parts and fibers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations",
+   "vol": "about 560,000 t/yr (two plants)"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP",
+    "PP compounds"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Monza",
+   "city": "Monza",
+   "region": "",
+   "cc": "IT",
+   "act": "Manufacture",
+   "plant": "Borealis Monza, Monza, Italy",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Compounded polypropylene for car and appliance parts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations",
+   "plantNote": "The page says Monza makes polypropylene compounds."
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE"
+   ],
+   "co": "Borealis",
+   "site": "Borealis Stenungsund",
+   "city": "Stenungsund",
+   "region": "",
+   "cc": "SE",
+   "act": "Manufacture",
+   "plant": "Borealis Stenungsund, Stenungsund, Sweden",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Polyethylene for wire and cable and special plastics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.borealisgroup.com/locations"
+  }
+ ]
+}

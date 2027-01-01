@@ -700,6 +700,103 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Formosa Chemicals & Fibre's locations page names Taiwan branches but no products; skipped.
 - Totals for the worldwide pass so far: 9 companies, 57 rows in Germany, Netherlands, Portugal,
   China, South Korea, Saudi Arabia and India.
+
+### Run 51 (2027-01-01, 15:15 UTC): big makers worldwide, batch 4 (after PR #10 merged)
+- PR #10 merged at 14:52 UTC and published; `data-expansion` fast-forwarded to master, new PR opened.
+- Borealis (9, locations page): Schwechat PP and PE; Porvoo ethylene, phenol, PP, PE (Borstar);
+  Burghausen PP about 560,000 t/yr; Monza PP compounds; Stenungsund PE.
+- Braskem (20, around-the-world page, non-US units only; US plants already come from EPA): Maceió
+  DCE; Marechal Deodoro PVC; Camaçari PP, PE, EVA, UTEC UHMWPE, PVC, chlorine, caustic; Duque de
+  Caxias and Triunfo PP and PE (Triunfo includes sugarcane PE); Cubatão PE; Paulínia and Mauá PP;
+  Wesseling PP 225,000 t/yr and Schkopau PP 320,000 t/yr in Germany; Braskem Idesa Nanchital MX
+  ethylene and PE.
+- Solvay (4): soda ash and sodium bicarbonate at Rosignano IT and Dombasle FR.
+- Lotte Chemical (3): Yeosu advanced materials ABS, polystyrene, polycarbonate. Daesan left out: it
+  was spun off in 2026 to merge into a joint company with HD Hyundai (hydrocarbonprocessing.com).
+- Skipped: Mitsubishi Chemical's plant page lists sites with no products; Sinopec's pages would not
+  load. Both stay on the list for a later try (annual reports).
+- `CDR_PARENTS` gets Borealis, Braskem, Solvay, Lotte Chemical. Master table 105,685 rows.
+
+### Run 52 (2027-01-01, 15:35 UTC): big makers worldwide, batch 5
+- Sumitomo Chemical (14, virtual plant tour page): Ehime Niihama methionine, acrylonitrile,
+  sulfuric and nitric acid, MMA, aniline; Kikumoto high-purity alumina, PES; Chiba Anesaki PE,
+  acetaldehyde; Sodegaura resorcinol, propylene oxide; Oita fenitrothion (Sumithion), flumioxazin.
+- Wacker Nünchritz (3): silicones, fumed silica, polysilicon. Burghausen's page names no products.
+- Arkema France (2): Saint-Auban 1,1,1-trichloroethane; Pierre-Bénite PVDF (Kynar). The France
+  production-centers page names 16 sites but no products; only these two site pages did.
+- LANXESS Krefeld-Uerdingen (1): iron oxide pigment (Jun 2026 release; its 300,000 t/yr is
+  group-wide, so no plant volume).
+- Mitsui Chemicals (2): phenol at Takaishi JP and Shanghai CN; Ichihara phenol left out (closing
+  by fiscal 2026, per its Apr 2024 release).
+- `CDR_PARENTS` gets Wacker Chemie, Lanxess, Sumitomo Chemical, Mitsui Chemicals. Master 105,700 rows.
+
+### Run 53 (2027-01-01, 15:40 UTC): big makers worldwide, batch 6
+- Toray (20, production capacity page as of end of March 2026): ABS Chiba 72,000 and Malaysia
+  425,000 t/yr (TOYOLAC); nylon resin Nagoya 52,000 (AMILAN); PBT Ehime 23,000 and Malaysia 63,000
+  (TORAYCON); PPS Tokai 19,000 and Korea 13,800 (TORELINA); PET resin Indonesia 80,000; carbon
+  fiber Ehime, France, Korea and Zoltek Hungary/Mexico (TORAYCA); PET film Mishima, Gifu, France,
+  Korea, Malaysia (LUMIRROR); PP film Tsuchiura and France (TORAYFAN). Textiles left out. Plants the
+  page names only by company code show no city.
+- Nouryon Europe (23, ISO 9001 certificate appendix, 2022): sodium chlorate Oulu, Ambès, Alby,
+  Sundsvall; hydrogen peroxide Rjukan, Bohus, Alby; colloidal silica Leverkusen, Wurzen, Bohus;
+  CS2 and NaSH Köln; caustic soda and potash Bohus; potassium chlorate Alby; EO, MEA, EDA, MEG
+  Stenungsund; CMC Arnhem and Äänekoski; MCA Delfzijl; DME Rotterdam.
+- Sinopec (2, 2025 annual report): ethylene at Maoming and Qilu, named as project sites; only
+  company-wide output (15.28 Mt in 2025) is given.
+- Skipped: Mitsubishi Chemical (no product-per-plant page; the only capacity found is a 2016 joint
+  cracker release); Air Liquide Normand'Hy (200 MW electrolyzer, still under construction).
+- `CDR_PARENTS` gets Toray, Sinopec. Master 105,744 rows.
+
+### Run 54 (2027-01-01, 15:50 UTC): big makers worldwide, batch 7
+- Shin-Etsu Chemical (11, plants page): silicones at Naoetsu, Takefu, Isobe, Matsuida; synthetic
+  quartz at Naoetsu and Kashima; semiconductor silicon at Takefu and Isobe; caustic soda Naoetsu;
+  PBN Isobe; PVC Kashima (Kamisu).
+- Asahi Kasei Mizushima (3, May 2026 release): styrene 370,000 t/yr, LDPE and HDPE 120,000 t/yr
+  each, acrylonitrile; each row notes the plan to stop or shrink by fiscal 2030.
+- Yara (4): ammonia at Sluiskil (Sep 2026 release); ammonia, nitric acid, calcium nitrate at
+  Porsgrunn (Oct 2014 release). Yara's 2020 capacity table could not be read column by column.
+- Celanese (1): polyacetal at Frankfurt Höchst (Oct 2018 release, +20 kt debottleneck).
+- Skipped: Tosoh (its site and PDFs refused the fetch); Hanwha Solutions (company deck names no
+  plants or products).
+- `CDR_PARENTS` gets Asahi Kasei, Shin-Etsu Chemical, Celanese, Yara. Master 105,762 rows.
+
+### Run 55 (2027-01-01, 16:00 UTC): homepage rewrite for supplier buyers (Doug: "Do the rewrite")
+- Homepage headline is now "Find and vet chemical suppliers" (title, meta, Open Graph and JSON-LD
+  match); the lede says US EPA sites plus plants worldwide from makers' own pages, without claiming
+  worldwide coverage it doesn't have (about 20,500 US plants versus about 100 elsewhere).
+- Three tool cards under the hero: Explore, Force majeure watch, Lookup.
+- Sign-up reframed as "Watch your raw materials": free supply report, then a note on force
+  majeure, outage, closure or producer changes for the listed raw materials (beta, starting with
+  the Watch page's makers). Same Tally form.
+- New key figure: plants in other countries from makers' pages (104 in 25 countries at build).
+- FAQ gains the force majeure watch; data sources and methodology mention makers' pages and point
+  plant news to Watch. Header brand on every page now reads cacho55; page title suffixes on other
+  pages still say Made in America Chemicals (left for search continuity).
+
+### Run 56 (2027-01-01, 16:10 UTC): lighter homepage (Doug: homepage "kind of clunky")
+- FAQ, data sources, methodology and the US charts moved to a new page, /about/ ("FAQ and
+  sources" in the nav and footer, replacing the old /#method link); FAQ JSON-LD moved with them;
+  /about/ added to the sitemap. The lookup's "How we count" link points there.
+- The embedded Tally form (it sizes itself to the form, about 620 px) is replaced by one button,
+  "Get my free report", that opens the same form as a popup, plus a new-tab link.
+- Homepage is now hero, three tool cards, lookup, key figures, a one-line link to FAQ and sources,
+  and the short sign-up: about 9 KB of HTML, down from about 25 KB.
+- Old links to /#method now forward to /about/#method (there was never a /methodology/ page).
+
+### Run 57 (2027-01-01, 16:20 UTC): dated Watch page (Doug: a listed notice was from 2024)
+- `fm_watch.py` now reads each notice page once for the date the company posted it (meta
+  published time, JSON-LD datePublished, a time tag, or a written date under the headline) and
+  stores it as `posted`, or null when the page states none. Notices sort by posted date.
+- Watch page: a beta note at the top (began January 2027, weekly, public notices only, can miss
+  some); each row shows the posted date or "Date not stated"; two tables, "Recent (last 90 days)"
+  and "Earlier notices", the second marked as history.
+
+### Run 58 (2027-01-01, 16:20 UTC): Map page on the shared shell (Doug: it looked different)
+- Map and 404 pages now get the shared cacho55 header, nav and footer at build time like the
+  other pages; no page in dist still shows the old "Made in America Chemicals" header.
+- Map text cut to one line; the figures are four stat boxes per dataset (sites, states,
+  chemicals or overseas plants, top state), switched with the dataset toggle. The sentence listing
+  the top five states is gone, since the map colors and the table show it.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
