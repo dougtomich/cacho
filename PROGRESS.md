@@ -782,6 +782,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Homepage is now hero, three tool cards, lookup, key figures, a one-line link to FAQ and sources,
   and the short sign-up: about 9 KB of HTML, down from about 25 KB.
 - Old links to /#method now forward to /about/#method (there was never a /methodology/ page).
+
+### Run 57 (2027-01-01, 16:20 UTC): dated Watch page (Doug: a listed notice was from 2024)
+- `fm_watch.py` now reads each notice page once for the date the company posted it (meta
+  published time, JSON-LD datePublished, a time tag, or a written date under the headline) and
+  stores it as `posted`, or null when the page states none. Notices sort by posted date.
+- Watch page: a beta note at the top (began January 2027, weekly, public notices only, can miss
+  some); each row shows the posted date or "Date not stated"; two tables, "Recent (last 90 days)"
+  and "Earlier notices", the second marked as history.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

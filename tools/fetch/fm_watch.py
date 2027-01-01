@@ -2,8 +2,9 @@
 """Force majeure watch (runs in GitHub Actions, fm-watch.yml). For each company in
 data/fm/sources.json it reads the headlines linked from the company's own news or press page and
 flags the ones that point to a force majeure, outage or shutdown, plant closure, restart or plant
-incident. It keeps only facts: company, kind of notice, date first seen, the plant named (matched to
-the company's plants in our master table) and the link. No page text is copied.
+incident. It keeps only facts: company, kind of notice, the date the company posted it (read from the
+notice page's own date markup, or "not stated"), date first seen, the plant named (matched to the
+company's plants in our master table) and the link. No page text is copied.
 Writes lookup/data/fm/notices.json (merged with earlier runs, one entry per link) and
 data/fm/last-run.md (which sources worked).
 """
@@ -21,6 +22,39 @@ KINDS = [  # order matters: the first match names the kind shown on the page
     ("Plant incident", re.compile(r"\b(fire|explosion|blast|leak|evacuat\w*|shelter[- ]in[- ]place)\b", re.I)),
 ]
 NOT_EVENT = re.compile(r"\b(construction|expansion|brownfield|project|acquisition|acquires|results|earnings|dividend|webcast|conference call)\b", re.I)
+
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], 1)}
+DATE_META = re.compile(r'<meta[^>]+(?:property|name|itemprop)=["\'](?:article:published_time|og:published_time|datePublished|date|pubdate|publishdate|dc\.date|dcterms\.date|parsely-pub-date)["\'][^>]*>', re.I)
+ISO = re.compile(r"(20\d\d)-(\d\d)-(\d\d)")
+TEXT_DATE = re.compile(r"\b(?:(\d{1,2})\s+(%s)|(%s)\.?\s+(\d{1,2}),?)\s+(20\d\d)\b" % ("|".join(MONTHS), "|".join(MONTHS)), re.I)
+
+def _ok(y, m, d):
+    try:
+        v = dt.date(int(y), int(m), int(d))
+    except ValueError:
+        return None
+    return v.isoformat() if dt.date(2000, 1, 1) <= v <= dt.date.today() else None
+
+def posted_date(page):
+    """The date the notice page says it was published, from its own markup; None when not stated."""
+    for m in DATE_META.finditer(page):
+        c = re.search(r'content=["\']([^"\']+)', m.group(0), re.I)
+        iso = c and ISO.search(c.group(1))
+        if iso and _ok(*iso.groups()): return _ok(*iso.groups())
+    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
+    iso = m and ISO.search(m.group(1))
+    if iso and _ok(*iso.groups()): return _ok(*iso.groups())
+    m = re.search(r"<time[^>]+datetime=[\"']([^\"']+)", page, re.I)
+    iso = m and ISO.search(m.group(1))
+    if iso and _ok(*iso.groups()): return _ok(*iso.groups())
+    h1 = re.search(r"<h1\b", page, re.I)
+    if h1:
+        text = re.sub(r"<[^>]+>", " ", page[h1.start():h1.start() + 6000])
+        m = TEXT_DATE.search(text)
+        if m:
+            d1, mo1, mo2, d2, y = m.groups()
+            return _ok(y, MONTHS[(mo1 or mo2).lower()], d1 or d2)
+    return None
 
 class Links(HTMLParser):
     def __init__(self):
@@ -111,9 +145,18 @@ def main():
         except Exception as e:
             log.append(f"- {co}: could not read ({type(e).__name__}: {str(e)[:80]})")
         time.sleep(2)
-    notices = sorted(known.values(), key=lambda n: (n["firstSeen"], n["co"]), reverse=True)
+    dated = 0
+    for n in known.values():  # read each notice's own page once for the date it was posted
+        if "posted" in n: continue
+        try:
+            _, pg = fetch(n["url"]); n["posted"] = posted_date(pg)
+        except Exception as e:
+            n["posted"] = None; log.append(f"- date not read for {n['url']} ({type(e).__name__})")
+        dated += 1 if n["posted"] else 0
+        time.sleep(1)
+    notices = sorted(known.values(), key=lambda n: (n.get("posted") or "0000", n["firstSeen"], n["co"]), reverse=True)
     nf.parent.mkdir(parents=True, exist_ok=True)
-    nf.write_text(json.dumps({"updated": today, "started": prev.get("started") or today, "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; open the link for the facts.", "notices": notices}, indent=1, ensure_ascii=False) + "\n")
+    nf.write_text(json.dumps({"updated": today, "started": prev.get("started") or today, "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; posted is the date on the notice page itself, or null when the page states none. Open the link for the facts.", "notices": notices}, indent=1, ensure_ascii=False) + "\n")
     ok = sum(1 for l in log if "headlines" in l)
     (ROOT / "data/fm/last-run.md").write_text(f"# Force majeure watch, last run {today}\n\n{ok} of {len(src)} company news pages read; {new} new notices; {len(notices)} kept.\n\n" + "\n".join(log) + "\n")
     print(f"{ok}/{len(src)} sources read, {new} new, {len(notices)} total")
