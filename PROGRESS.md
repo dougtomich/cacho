@@ -651,6 +651,13 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   refinery by-product streams left untagged.
 - 1,384 chemicals now carry industries; 61% of the main table's rows (33,223 of 54,905) filter by
   industry on the Explore page (was 52%).
+
+### Run 46 (2027-01-01, 14:15 UTC): end-use tags batch 4 (Doug: "More industry tags")
+- `tools/enduse_seed.py`: 298 more chemicals tagged (1,047 in all): crop protection actives,
+  pheromones and biologicals, lubricant and grease additives, plasticizers, UV-cure monomers,
+  epoxy hardeners, pigments, fragrance materials, surfactants, battery and electronics materials.
+- 1,682 chemicals now carry industries; 66% of the main table's rows (36,409 of 54,905) filter by
+  industry (was 61%).
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

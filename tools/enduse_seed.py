@@ -761,6 +761,304 @@ T = """
 929-06-6 EL OG CI                     # diglycolamine: gas treating, electronics
 56-40-6 FD PH                         # glycine
 68527-19-5 EN                         # C1-4 hydrocarbons
+1332-03-2 AG                          # basic copper sulfate
+68921-67-5 EN CI                      # cracker distillation residues
+68038-71-1 AG                         # Bt galleriae biological insecticide
+70901-20-1 AG                         # glyphosate potassium salt
+67701-05-7 CL PC CI                   # fatty acids C8-18
+11138-60-6 EN AU                      # TMP caprylate/caprate ester lubricant
+61790-50-9 PP RU                      # potassium rosinate: sizing, emulsifier
+11097-59-9 PL PH                      # hydrotalcite: PVC stabilizer, antacid
+63231-60-7 PC CO RU FD                # microcrystalline wax
+120-32-1 CL                           # chlorophene disinfectant
+16484-77-8 AG                         # mecoprop-P
+19408-84-5 PH PC                      # dihydrocapsaicin
+199111-50-7 TX CL                     # silane quat antimicrobial
+28789-35-7 PH AG                      # capsaicin
+2921-88-2 AG                          # chlorpyrifos
+33956-49-9 AG                         # codling moth pheromone
+404-86-4 PH AG FD                     # capsaicin
+8002-65-1 AG PC                       # neem oil
+9012-76-4 AG WT PC FD                 # chitosan
+62-54-4 FD CN                         # calcium acetate
+78-10-4 CO CN EL                      # TEOS: silica binder
+13598-37-3 CO MM                      # zinc dihydrogen phosphate: metal pretreatment
+6317-18-6 WT PP                       # MBT biocide
+3648-20-2 PL AU                       # DUP plasticizer
+10543-57-4 CL TX                      # TAED bleach activator
+10124-65-9 CL PC                      # potassium laurate
+7757-93-9 FD PH                       # dicalcium phosphate
+112-12-9 AG PC                        # 2-undecanone: repellent
+68937-75-7 CI PC                      # C8-10 fatty acids
+94-28-0 PL                            # TEG di-2-ethylhexanoate plasticizer
+2425-79-8 CO EL                       # butanediol diglycidyl ether
+3332-27-2 CL PC                       # myristamine oxide
+127-19-5 PL TX PH                     # DMAc solvent
+1317-36-8 EL AU                       # lead monoxide: batteries
+12054-48-7 EL                         # nickel hydroxide: batteries
+2786-76-7 CO PL                       # pigment red 170
+111-82-0 PC CI                        # methyl laurate
+61789-86-4 EN AU                      # calcium petroleum sulfonate detergent
+10534-87-9 EL                         # copper tetraammine chloride: PCB etch
+78-69-3 PC CL                         # tetrahydrolinalool
+119-36-8 PC FD PH                     # methyl salicylate
+1314-84-7 AG                          # zinc phosphide rodenticide
+722503-68-6 EN AU                     # calcium alkyltoluene sulfonate detergent
+12125-01-8 EL MM                      # ammonium fluoride: glass etch
+3159-62-4 EN AU                       # calcium 12-hydroxystearate grease
+1066-33-7 FD AG                       # ammonium bicarbonate
+61790-44-1 CL MM                      # potassium tall oil soap
+67989-23-5 PL                         # trimellitate plasticizer
+1559-34-8 EN AU                       # butyl tetraglycol: brake fluid
+143-18-0 CL PC                        # potassium oleate
+5102-83-0 CO PL                       # pigment yellow 13
+78-40-0 PL CI                         # triethyl phosphate
+67762-79-2 EN AU                      # polybutenyl succinic anhydride
+104-15-4 CI CO PL                     # p-toluenesulfonic acid: catalyst
+7440-69-9 MM PH                       # bismuth
+137-26-8 RU AG                        # thiram: accelerator, fungicide
+123-11-5 PC FD                        # anisaldehyde
+27178-16-1 PL                         # DIDA plasticizer
+22047-49-0 PC                         # ethylhexyl stearate
+64359-81-5 CO                         # DCOIT antifouling biocide
+106-22-9 PC CL                        # citronellol
+7727-54-0 PL EL PC                    # ammonium persulfate
+68584-23-6 AG CL                      # calcium alkylbenzene sulfonate
+8001-31-8 FD PC CL                    # coconut oil
+627-83-8 PC                           # glycol distearate
+149-30-4 RU                           # MBT rubber accelerator
+7534-94-3 CO                          # isobornyl methacrylate
+544-17-2 FD CN                        # calcium formate
+68411-78-9 EL                         # lead oxide (battery)
+68989-98-0 EN                         # vegetable oil residues
+68476-46-0 EN                         # catalytic cracker distillates
+2235-43-0 WT                          # ATMP sodium salt
+141517-21-7 AG                        # trifloxystrobin
+175013-18-0 AG                        # pyraclostrobin
+203313-25-1 AG                        # spirotetramat
+32289-58-0 PC WT                      # PHMB biocide
+51235-04-2 AG                         # hexazinone
+66215-27-8 AG                         # cyromazine
+79241-46-6 AG                         # fluazifop-P-butyl
+81777-89-1 AG                         # clomazone
+126-58-9 CO PL                        # dipentaerythritol
+124-41-4 EN CI PH                     # sodium methoxide: biodiesel catalyst
+79-94-7 PL EL                         # TBBPA flame retardant
+108-45-2 CO PL TX                     # m-phenylenediamine
+513-77-9 CN EL                        # barium carbonate: glass, ceramics
+68910-32-7 OG CL                      # MEA alkylbenzene sulfonate
+8015-86-9 FD PC CO                    # carnauba wax
+598-62-9 AG FD                        # manganese carbonate
+1317-42-6 CI                          # cobalt sulfide catalyst
+77-93-0 FD PC PL                      # triethyl citrate
+73138-40-6 EN AU                      # TMP cocoate lubricant
+68140-00-1 PC CL                      # cocamide MEA
+1332-07-6 PL CO                       # zinc borate: flame retardant
+33703-08-1 PL                         # DINA plasticizer
+7722-64-7 WT CI                       # potassium permanganate
+1314-62-1 CI EL                       # vanadium pentoxide catalyst
+68476-40-4 EN                         # C3-4 hydrocarbons
+7446-14-2 EL                          # lead sulfate: batteries
+108-67-8 CO EN                        # mesitylene
+75-37-6 CN PC                         # HFC-152a propellant
+57-48-7 FD                            # fructose
+94270-86-7 EN AU                      # tolyltriazole amine: lubricant additive
+68956-68-3 FD EN                      # vegetable oils
+119-61-9 CO PC                        # benzophenone: photoinitiator
+8009-03-8 PC PH                       # petrolatum
+4292-10-8 PC CL                       # lauramidopropyl betaine
+110-43-0 PC FD                        # 2-heptanone
+84605-29-8 EN AU                      # ZDDP
+7452-79-1 FD PC                       # ethyl 2-methylbutyrate
+111-44-4 CI                           # bis(2-chloroethyl) ether
+63231-67-4 FD PC CI                   # silica gel desiccant
+98-86-2 PC CI                         # acetophenone
+68952-94-3 EN CI                      # vegetable oil soapstock
+7446-11-9 CI CL                       # sulfur trioxide: sulfonation
+142-92-7 PC FD                        # hexyl acetate
+75-75-2 EL CI MM                      # methanesulfonic acid
+15827-60-8 WT OG CL                   # DTPMP scale inhibitor
+142-90-5 CO EN                        # lauryl methacrylate
+68604-40-0 EN                         # FAME distillation residues
+123-77-3 PL RU                        # azodicarbonamide blowing agent
+68476-80-2 FD PH                      # deodorizer distillate (tocopherols)
+41098-56-0 PP TX                      # optical brightener
+67701-09-1 CL                         # potassium fatty acid soap
+12645-31-7 MM OG                      # 2-ethylhexyl phosphate
+8052-41-3 CO CL                       # Stoddard solvent
+1760-24-3 CO PL                       # diamino silane coupling agent
+100-79-8 PC CO                        # solketal
+98-55-5 PC CL                         # alpha-terpineol
+420-46-2 CN                           # HFC-143a refrigerant
+7719-12-2 CI AG                       # phosphorus trichloride
+41556-26-7 PL CO                      # HALS 292
+7440-33-7 MM EL                       # tungsten
+112-57-2 CO OG CI                     # TEPA: epoxy hardener
+3622-84-2 PL                          # BBSA plasticizer for nylon
+114370-14-8 AG                        # glyphosate ammonium salt
+116714-46-6 AG                        # novaluron
+127277-53-6 AG                        # prohexadione-calcium
+153719-23-4 AG                        # thiamethoxam
+18584-79-7 AG                         # 2,4-D TIPA salt
+1942-71-8 AG                          # propargite
+210631-68-8 AG                        # topramezone
+2312-35-8 AG                          # propargite
+26225-79-6 AG                         # phenmedipham
+28079-04-1 AG                         # fruit moth pheromone
+32341-80-3 AG                         # 2,4-D TIPA salt
+38363-29-0 AG                         # fruit moth pheromone
+40642-40-8 AG                         # fruit moth pheromone
+63-25-2 AG CL                         # carbaryl
+73049-75-9 CL WT                      # quat disinfectant
+76-06-2 AG                            # chloropicrin fumigant
+80844-07-1 AG                         # etofenprox
+22984-54-9 CN CO                      # oxime silane: sealant crosslinker
+10081-67-1 EN AU RU                   # dicumyl diphenylamine antioxidant
+1338-41-6 FD PC                       # sorbitan stearate
+7785-87-7 AG FD                       # manganese sulfate
+7738-94-5 MM                          # chromic acid: plating
+12001-26-2 CO PC CN                   # mica
+106-14-9 EN AU PC                     # 12-hydroxystearic acid
+8008-57-9 FD PC CL                    # sweet orange oil
+1314-36-9 EL                          # yttrium oxide: phosphors, ceramics
+3926-62-3 AG CI                       # sodium chloroacetate
+7681-53-0 EL MM                       # sodium hypophosphite: electroless nickel
+9016-45-9 CL OG AG                    # nonylphenol ethoxylate
+1317-80-2 CO PL                       # rutile TiO2
+12042-68-1 CN                         # calcium aluminate
+101-84-8 PC CI                        # diphenyl ether
+7440-24-6 MM EL                       # strontium
+139-08-2 CL WT                        # myristalkonium chloride
+16455-61-1 AG                         # iron EDDHA
+96-29-7 CO                            # MEKO anti-skinning agent
+57455-37-5 CO PL                      # ultramarine blue
+123-92-2 PC FD CO                     # isoamyl acetate
+23783-42-8 EN AU                      # methyl tetraglycol: brake fluid
+27323-41-7 CL PC                      # TEA dodecylbenzenesulfonate
+15096-52-3 MM                         # cryolite: aluminum smelting
+1344-00-9 FD PP CO                    # sodium aluminosilicate
+67485-29-4 AG CL                      # hydramethylnon bait
+78-92-2 CI CO                         # 2-butanol
+108-46-3 RU CO PH                     # resorcinol
+67989-88-2 AG                         # copper EDTA
+15245-12-2 AG                         # calcium ammonium nitrate
+68081-96-9 PC CL                      # ammonium alkyl sulfate
+10102-17-7 MM WT                      # sodium thiosulfate pentahydrate
+127-68-4 TX MM                        # sodium nitrobenzenesulfonate
+2768-02-7 PL CN                       # vinyltrimethoxysilane: cable crosslinking
+24634-61-5 FD PC                      # potassium sorbate
+68424-61-3 FD PC PL                   # mono/diglycerides
+108-83-8 CO                           # diisobutyl ketone
+7440-38-2 EL MM                       # arsenic: semiconductors
+14025-15-1 AG                         # copper EDTA
+7440-55-3 EL                          # gallium
+631-61-8 FD CI                        # ammonium acetate
+68186-90-3 CO PL                      # pigment brown 24
+93-92-5 PC                            # styrallyl acetate
+121-32-4 FD PC                        # ethyl vanillin
+7550-45-0 CO CI                       # titanium tetrachloride: TiO2 route
+25496-72-4 FD PC                      # glyceryl oleate
+112-31-2 PC FD                        # decanal
+30989-05-0 EN AU                      # borate ester: brake fluid
+7779-88-6 CI AG                       # zinc nitrate
+8000-41-7 PC CL                       # terpineol
+40372-66-5 WT                         # PBTC sodium salt
+77-83-8 PC FD                         # strawberry aldehyde
+8000-48-4 PC PH                       # eucalyptus oil
+84632-65-5 CO PL                      # pigment red 254 (DPP)
+10034-99-8 AG FD PH                   # Epsom salt
+37640-57-6 PL                         # melamine cyanurate: flame retardant
+839-90-7 PL CO                        # THEIC
+112-75-4 CI CL                        # dimethyl tetradecylamine
+141-97-9 CI FD                        # ethyl acetoacetate
+2855-13-2 CO CN                       # IPDA: epoxy hardener
+105839-69-8 EN AU                     # neopentyl glycol ester lubricant
+7789-23-3 CI MM                       # potassium fluoride
+155-04-4 RU                           # ZMBT rubber accelerator
+93-83-4 PC CL                         # oleamide DEA
+100-52-7 FD PC CI                     # benzaldehyde
+6864-37-5 CO                          # MACM: epoxy hardener
+68476-42-6 EN                         # C4-5 hydrocarbons
+93-04-9 PC                            # nerolin fragrance
+68515-43-5 PL                         # C9-11 phthalate plasticizer
+6413-10-1 PC                          # fructone fragrance
+6041-94-7 CO PL                       # pigment red 2
+111-84-2 CI EN                        # nonane
+111-57-9 PL PC                        # stearamide MEA
+6846-50-0 PL                          # TXIB plasticizer
+48145-04-6 CO EL                      # phenoxyethyl acrylate
+67762-27-0 PC CL                      # cetearyl alcohol
+157905-74-3 CL                        # esterquat fabric softener
+125401-92-5 AG                        # bispyribac-sodium
+133-06-2 AG                           # captan
+141776-32-1 AG                        # sulfosulfuron
+14215-52-2 AG WT                      # copper ethanolamine algaecide
+181274-17-9 AG                        # flucarbazone-sodium
+1929-73-3 AG                          # 2,4-D butoxyethyl ester
+2302-17-2 AG                          # asulam sodium
+243973-20-8 AG                        # pinoxaden
+25606-41-1 AG                         # propamocarb hydrochloride
+3100-04-7 AG FD                       # 1-MCP: produce ripening control
+34014-18-1 AG                         # tebuthiuron
+55335-06-3 AG                         # triclopyr
+74222-97-2 AG                         # sulfometuron-methyl
+77501-63-4 AG                         # lactofen
+78587-05-0 AG                         # hexythiazox
+81362-49-4 AG                         # lactofen
+83513-60-4 AG                         # lactofen
+94-74-6 AG                            # MCPA
+36888-99-0 CO PL                      # pigment yellow 139
+6440-58-0 PC CL                       # DMDM hydantoin preservative
+8002-75-3 FD PC EN                    # palm oil
+298-07-7 MM                           # D2EHPA: metal extraction
+112-24-3 CO OG CI                     # TETA: epoxy hardener
+683-10-3 PC CL                        # lauryl betaine
+68039-49-6 PC CL                      # triplal fragrance
+23128-74-7 PL                         # antioxidant 1098
+1345-25-1 MM                          # wustite
+1928735-59-4 EN AU                    # molybdenum dithiocarbamate friction modifier
+706-14-9 FD PC                        # gamma-decalactone
+1306-19-0 EL                          # cadmium oxide
+108-90-7 CI                           # chlorobenzene
+151-05-3 PC                           # dimethyl benzyl carbinyl acetate
+4986-89-4 CO EL                       # PETTA: UV-cure monomer
+68424-16-8 PL                         # calcium fatty acid salts
+1302-93-8 CN MM                       # mullite refractory
+68610-51-5 RU PL                      # Wingstay L antioxidant
+28629-66-5 EN AU                      # ZDDP
+62125-22-8 PC                         # pentaerythrityl tetraisostearate
+56539-66-3 CO CL                      # methoxymethylbutanol solvent
+2235-00-9 PC CO                       # N-vinylcaprolactam
+68476-25-5 CN                         # feldspar: glass, ceramics
+143-24-8 EL CI                        # tetraglyme
+5160-02-1 CO PL                       # pigment red 53
+2216-51-5 PC FD PH                    # menthol
+14726-36-4 RU                         # ZBEC rubber accelerator
+74-83-9 AG                            # methyl bromide fumigant
+110-94-1 CI PL                        # glutaric acid
+3896-11-5 PL                          # UV-326 absorber
+8001-21-6 FD PC                       # sunflower oil
+68515-48-0 PL                         # DINP (C9-rich)
+97503-12-3 EN AU                      # thiadiazole lubricant additive
+7440-42-8 MM EL                       # boron
+137-16-6 PC                           # sodium lauroyl sarcosinate
+10101-50-5 EL WT                      # sodium permanganate
+65997-13-9 CO PC                      # hydrogenated rosin ester
+112-36-7 EL CI                        # diethylene glycol diethyl ether
+3164-85-0 PL CO                       # potassium octoate: PU catalyst
+68512-91-4 EN                         # C3-4 distillates
+65996-89-6 CN MM                      # coal tar
+112-69-6 CI PC                        # dimethyl hexadecylamine
+7447-41-8 EL                          # lithium chloride
+115-10-6 PC EN                        # dimethyl ether propellant
+8000-29-1 AG PC                       # citronella oil
+123-28-4 PL                           # DLTDP antioxidant
+470-82-6 PC FD PH                     # eucalyptol
+110553-27-0 RU PL                     # antioxidant 1520
+1318-02-1 CI CL PL                    # zeolites
+27676-62-6 PL                         # antioxidant 3114
+513-35-9 CI                           # 2-methyl-2-butene
+68990-47-6 OG                         # tall oil amidoamine maleic adduct
 """
 cas = {}
 for line in T.strip().splitlines():
