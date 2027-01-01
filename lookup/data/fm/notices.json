@@ -1,7 +1,7 @@
 {
  "updated": "2027-01-01",
  "started": "2027-01-01",
- "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; open the link for the facts.",
+ "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; posted is the date on the notice page itself, or null when the page states none. Open the link for the facts.",
  "notices": [
   {
    "co": "Methanex",
@@ -13,7 +13,8 @@
    ],
    "url": "https://www.methanex.com/news/release/methanex-announces-the-successful-restart-of-geismar-3-2/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2025-05-01"
   },
   {
    "co": "Methanex",
@@ -23,7 +24,8 @@
    "plants": [],
    "url": "https://www.methanex.com/news/release/methanex-corporation-to-temporarily-idle-new-zealand-operations-to-assist-in-improving-energy-balances/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2024-08-12"
   },
   {
    "co": "Methanex",
@@ -33,7 +35,8 @@
    "plants": [],
    "url": "https://www.methanex.com/news/release/methanex-completes-the-restart-of-its-chile-iv-plant-and-begins-receiving-argentine-natural-gas-supply/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2018-10-09"
   },
   {
    "co": "Methanex",
@@ -43,7 +46,8 @@
    "plants": [],
    "url": "https://www.methanex.com/news/release/methanex-restarts-chile-plant/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2014-09-18"
   },
   {
    "co": "Methanex",
@@ -53,7 +57,8 @@
    "plants": [],
    "url": "https://www.methanex.com/news/release/methanex-announces-upcoming-temporary-shutdown-of-its-operations-in-chile/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2013-01-10"
   },
   {
    "co": "Methanex",
@@ -63,7 +68,8 @@
    "plants": [],
    "url": "https://www.methanex.com/news/release/methanex-completes-the-restart-of-a-second-plant-in-new-zealand/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2012-07-05"
   },
   {
    "co": "Methanex",
@@ -73,7 +79,8 @@
    "plants": [],
    "url": "https://www.methanex.com/news/release/methanex-signs-long-term-gas-supply-agreement-and-announces-the-planned-restart-of-a-second-plant-in-new-zealand/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2012-01-17"
   },
   {
    "co": "Methanex",
@@ -85,7 +92,8 @@
    ],
    "url": "https://www.methanex.com/news/release/methanex-plans-to-restart-its-methanol-plant-in-medicine-hat-alberta/",
    "source": "https://www.methanex.com/news/",
-   "baseline": true
+   "baseline": true,
+   "posted": "2010-09-08"
   }
  ]
 }
