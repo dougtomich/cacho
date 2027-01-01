@@ -409,10 +409,14 @@ const bars = (rows, unit) => { const max = Math.max(...rows.map(r => r[1])) || 1
     `<span class="lab" aria-hidden="true">${esc(lab)}</span><span class="trk" aria-hidden="true"><span class="bar${cls ? ' ' + cls : ''}" style="width:${(v / max * 100).toFixed(1)}%"></span></span><span class="val" aria-hidden="true">${nf(v)}</span>`).join('')}</div>`; };
 const top10 = o => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
 const soleTotal = chems.filter(c => c.sole).length;
+const MASTER = fs.existsSync(path.join(DATA, 'master/core.json')) ? read('master/core.json') : null;
+const worldPl = MASTER ? MASTER.pl.filter(p => p[3] && p[3] !== 'US' && p[3] !== 'ZZ') : [];
+const worldCc = new Set(worldPl.map(p => p[3]));
 const STATS = `<section class="cl-stats" aria-label="Key figures">
         <div><b>${nf(chems.length)}</b><span>chemicals in EPA's ${esc(META.cycle)} CDR public data</span></div>
         <div><b>${nf(mfgSiteIdx.size)}</b><span>US sites that reported manufacturing</span></div>
         <div><b>${nf(soleTotal)}</b><span>chemicals with one US producer on record ${FLAG}</span></div>
+        ${worldPl.length ? `<div><b>${nf(worldPl.length)}</b><span>plants in ${nf(worldCc.size)} other countries, from makers' own pages</span></div>` : ''}
         <div><b>${pest ? nf(pest.products.length) : '0'}</b><span>active EPA pesticide products with a listed active ingredient${pest ? `, from ${nf(pest.registrants.length)} registrants` : ''}</span></div>
       </section>`;
 const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">

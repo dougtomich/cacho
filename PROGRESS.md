@@ -759,6 +759,19 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Skipped: Tosoh (its site and PDFs refused the fetch); Hanwha Solutions (company deck names no
   plants or products).
 - `CDR_PARENTS` gets Asahi Kasei, Shin-Etsu Chemical, Celanese, Yara. Master 105,762 rows.
+
+### Run 55 (2027-01-01, 16:00 UTC): homepage rewrite for supplier buyers (Doug: "Do the rewrite")
+- Homepage headline is now "Find and vet chemical suppliers" (title, meta, Open Graph and JSON-LD
+  match); the lede says US EPA sites plus plants worldwide from makers' own pages, without claiming
+  worldwide coverage it doesn't have (about 20,500 US plants versus about 100 elsewhere).
+- Three tool cards under the hero: Explore, Force majeure watch, Lookup.
+- Sign-up reframed as "Watch your raw materials": free supply report, then a note on force
+  majeure, outage, closure or producer changes for the listed raw materials (beta, starting with
+  the Watch page's makers). Same Tally form.
+- New key figure: plants in other countries from makers' pages (104 in 25 countries at build).
+- FAQ gains the force majeure watch; data sources and methodology mention makers' pages and point
+  plant news to Watch. Header brand on every page now reads cacho55; page title suffixes on other
+  pages still say Made in America Chemicals (left for search continuity).
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
