@@ -1,6 +1,6 @@
 # Open-data fetch log
 
-Run 53150536501 at 2027-01-01T14:18Z on 46c904d
+Run 53161789443 at 2027-01-01T15:57Z on 64af715
 
 - EPA TRI: success
 - CEPII BACI: success
