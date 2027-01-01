@@ -813,7 +813,8 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Could not read: SABIC, Lotte, Yara plant pages; Huntsman 10-K properties table (SEC blocked here; PDF cut short).
 - Known gaps unchanged: Nouryon 78 rows, Dow glycol ethers 18, BASF acrylates 27 have no public plant.
 - Batch 3 (13 rows): INEOS Oxide Köln, Antwerp, Lavera (EO, PO, glycols, ENB, ethanolamines); Reliance Jamnagar polyethylene; Wanhua Yantai PO.
-- Master 105,874 rows; build 12,689 pages; check_search 89/89.
+- Batch 4, catalog grades (Doug: "Add catalog grades"; 41 rows, plant not stated): BASF 15 metalworking-fluid amines, LyondellBasell 22 solvent grades (Glycol Ether PM, DPM, PNB, Tebol 99 TBA, TBAc and more), ExxonMobil 4 oxygenated solvents. EPA CDR filled 16 more plants. ExxonMobil hydrocarbon fluids (Isopar, Exxsol, Varsol, Aromatic) left out: mixtures with no CAS on the page.
+- Master 105,899 rows; build 12,690 pages; check_search 89/89.
 
 ## Blockers
 

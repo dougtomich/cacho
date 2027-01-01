@@ -236,3 +236,63 @@ write("company-grades-wanhua", "Wanhua profile page (whchem.com)", "https://en.w
       "Yantai PO/AE integration started 2015; MDI rows were already in the table.", [
  rec("Wanhua Chemical", "Wanhua Yantai Industrial Park", "Yantai", "CN", "https://en.whchem.com/column/79/", "75-56-9", "Methyloxirane", ["Propylene oxide", "PO"], "Raw material for polyether polyols and propylene glycol.", CI + "; " + PL),
 ])
+
+# ---------- Batch 5 (catalog grades, Doug: "Add catalog grades"; plant not stated) ----------
+B = "BASF"; BA = "https://chemicals.basf.com/dam/jcr:b44e1b90-c374-3fd3-9184-28c0bc8b4a16/basf/chemicals/global/intermediates/brochues-for-special-applications/BASF_Amines_for_Metalworking_Fluids.pdf"
+MWF = "Metalworking fluids"
+def ba(cas, name, syn, desc, cat=CO + "; " + CL):
+    return rec(B, "", "", "", BA, cas, name, syn, desc, cat)
+write("company-grades-basf-amines", "BASF Amines for Metalworking Fluids selection guide (basf.com)", BA,
+      "Amines BASF lists with CAS numbers; no plant per amine, so the EPA cross-reference fills it where it can.", [
+ ba("102-71-6", "2,2',2''-Nitrilotriethanol", ["Triethanolamine", "TEA"], "Neutralizing amine for metalworking fluids, cement aids and cosmetics."),
+ ba("122-20-3", "1,1',1''-Nitrilotripropan-2-ol", ["Triisopropanolamine", "TIPA"], "Amine for cement grinding aids and metalworking fluids.", CNS + "; " + CL),
+ ba("105-59-9", "2,2'-(Methylimino)diethanol", ["Methyldiethanolamine", "MDEA"], "Amine for gas treating and metalworking fluids.", OG + "; " + CL),
+ ba("4402-30-6", "1,1'-(Methylimino)dipropan-2-ol", ["Methyldiisopropanolamine", "MDIPA"], "Amine for metalworking fluids and coatings."),
+ ba("102-79-4", "2,2'-(Butylimino)diethanol", ["Butyldiethanolamine", "BDEA"], "Corrosion-inhibiting amine for metalworking fluids."),
+ ba("1704-62-7", "2-[2-(Dimethylamino)ethoxy]ethanol", ["Dimethylaminoethoxyethanol", "DMAEE"], "Amine catalyst for polyurethane foam and a metalworking fluid amine.", PL + "; " + CL),
+ ba("108-01-0", "2-(Dimethylamino)ethanol", ["Dimethylethanolamine", "DMEA", "DMAE"], "Neutralizing amine for water-based paints and metalworking fluids."),
+ ba("141-43-5", "2-Aminoethanol", ["Monoethanolamine", "MEA"], "Amine for gas treating, detergents and metalworking fluids.", OG + "; " + CL),
+ ba("929-06-6", "2-(2-Aminoethoxy)ethanol", ["Diglycolamine", "DGA", "Aminoethoxyethanol"], "Amine for gas treating and metalworking fluids.", OG + "; " + CL),
+ ba("78-96-6", "1-Aminopropan-2-ol", ["Monoisopropanolamine", "MIPA"], "Amine for metalworking fluids and surfactants.", CL),
+ ba("108-16-7", "1-(Dimethylamino)propan-2-ol", ["N,N-Dimethylisopropanolamine", "DMIPA"], "Amine for coatings and metalworking fluids."),
+ ba("100-37-8", "2-(Diethylamino)ethanol", ["Diethylethanolamine", "DEEA"], "Amine for corrosion inhibitors and metalworking fluids.", CL + "; " + WT),
+ ba("15520-05-5", "2,2'-(Octylimino)diethanol", ["Octyldiethanolamine"], "Amine for metalworking fluids.", CL),
+ ba("102-81-8", "2-(Dibutylamino)ethanol", ["N,N-Dibutylethanolamine", "DBAE"], "Amine for corrosion inhibitors and metalworking fluids.", CL),
+ ba("101-83-7", "N-Cyclohexylcyclohexanamine", ["Dicyclohexylamine", "DCHA"], "Corrosion inhibitor and rubber chemical intermediate.", CL + "; " + RU),
+])
+X = "ExxonMobil"; XF = "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/1/americas_faag_brochure_fluids_at_a_glance_en.pdf"
+write("company-grades-exxonmobil-oxy", "ExxonMobil Fluids at a glance, Americas 2023 (exxonmobilchemical.com)", XF,
+      "Only the single-substance oxygenated solvents; Isopar, Exxsol, Varsol and Aromatic grades are mixtures with no CAS on the page.", [
+ rec(X, "", "", "", XF, "67-63-0", "Propan-2-ol", ["Isopropanol", "IPA", "Isopropyl alcohol"], "Solvent for coatings, cleaners and electronics.", CL + "; " + CO + "; " + EL, trade="ExxonMobil IPA"),
+ rec(X, "", "", "", XF, "108-20-3", "2-Isopropoxypropane", ["Diisopropyl ether", "IPE"], "Extraction solvent and gasoline component.", CI, trade="ExxonMobil IPE"),
+ rec(X, "", "", "", XF, "78-93-3", "Butan-2-one", ["Methyl ethyl ketone", "MEK"], "Fast ketone solvent for coatings, adhesives and inks.", CO, trade="ExxonMobil MEK"),
+ rec(X, "", "", "", XF, "78-92-2", "Butan-2-ol", ["sec-Butyl alcohol", "SBA", "2-Butanol"], "Solvent and raw material for MEK.", CI + "; " + CO, trade="ExxonMobil SBA"),
+])
+L = "LyondellBasell"; LS = "https://www.lyondellbasell.com/globalassets/lyb/our-solutions/products/documents/chemicals-technical-literature/lyondellbasell-chemicals-technicalliterature-solvent-selector-chart---printer-friendly-3061.pdf"
+def ly(cas, name, syn, desc, trade, cat=CO + "; " + CL):
+    return rec(L, "", "", "", LS, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-lyondellbasell-solvents", "LyondellBasell solvent selector chart (lyondellbasell.com)", LS,
+      "Solvent grades with the CAS numbers LyondellBasell prints; no plant per grade.", [
+ ly("107-98-2", "1-Methoxypropan-2-ol", ["Propylene glycol methyl ether", "PGME"], GE + ".", "Glycol Ether PM"),
+ ly("34590-94-8", "(2-Methoxymethylethoxy)propanol", ["Dipropylene glycol methyl ether", "DPGME"], GE + " and a coalescent.", "Glycol Ether DPM"),
+ ly("25498-49-1", "Tripropylene glycol methyl ether", ["TPGME"], "Slow glycol ether for coatings, cleaners and inks.", "Glycol Ether TPM"),
+ ly("52125-53-8", "1-Ethoxypropan-2-ol", ["Propylene glycol ethyl ether", "PGEE"], GE + ".", "Glycol Ether PE"),
+ ly("1569-01-3", "1-Propoxypropan-2-ol", ["Propylene glycol n-propyl ether", "PnP"], GE + ".", "Glycol Ether PNP"),
+ ly("29911-27-1", "Dipropylene glycol n-propyl ether", ["DPnP"], GE + ".", "Glycol Ether DPNP"),
+ ly("5131-66-8", "1-Butoxypropan-2-ol", ["Propylene glycol n-butyl ether", "PnB"], GE + ".", "Glycol Ether PNB"),
+ ly("29911-28-2", "Dipropylene glycol n-butyl ether", ["DPnB"], "Slow glycol ether and coalescent for coatings and cleaners.", "Glycol Ether DPNB"),
+ ly("55934-93-5", "Tripropylene glycol n-butyl ether", ["TPnB"], "Very slow glycol ether for cleaners and coatings.", "Glycol Ether TPNB"),
+ ly("111-77-3", "2-(2-Methoxyethoxy)ethanol", ["Diethylene glycol methyl ether", "DM solvent"], "Glycol ether for jet fuel de-icing additives and cleaners.", "Glycol Ether DM", cat=OG + "; " + CL),
+ ly("111-90-0", "2-(2-Ethoxyethoxy)ethanol", ["Diethylene glycol ethyl ether", "DE solvent"], GE + ".", "Glycol Ether DE"),
+ ly("111-76-2", "2-Butoxyethanol", ["Ethylene glycol butyl ether", "EB solvent"], GE + ".", "Glycol Ether EB"),
+ ly("112-34-5", "2-(2-Butoxyethoxy)ethanol", ["Diethylene glycol butyl ether", "DB solvent"], GE + ".", "Glycol Ether DB"),
+ ly("112-50-5", "2-[2-(2-Ethoxyethoxy)ethoxy]ethanol", ["Triethylene glycol ethyl ether", "TE solvent"], "Slow glycol ether for brake fluids and cleaners.", "Glycol Ether TE", cat=CL),
+ ly("108-65-6", "1-Methoxypropan-2-yl acetate", ["Propylene glycol methyl ether acetate", "PGMEA"], "Glycol ether ester solvent for coatings and electronics.", "Glycol Ether PMA", cat=CO + "; " + EL),
+ ly("112-07-2", "2-Butoxyethyl acetate", ["Ethylene glycol butyl ether acetate", "EBA"], "Slow ester solvent for coatings and inks.", "Glycol Ether EBA", cat=CO),
+ ly("124-17-4", "2-(2-Butoxyethoxy)ethyl acetate", ["Diethylene glycol butyl ether acetate", "DBA"], "Very slow solvent and coalescent for coatings.", "Glycol Ether DBA", cat=CO),
+ ly("64-17-5", "Ethanol", ["Ethyl alcohol", "200 proof ethanol"], "Solvent for personal care, coatings and pharmaceuticals.", "Ethanol, 200 Proof", cat=PC + "; " + PH + "; " + CO),
+ ly("872-50-4", "1-Methylpyrrolidin-2-one", ["N-Methyl-2-pyrrolidone", "NMP"], "Polar solvent for coatings, electronics and battery making.", "NMP", cat=CI + "; " + EL),
+ ly("540-88-5", "tert-Butyl acetate", ["TBAc"], "VOC-exempt ester solvent for coatings and inks in the US.", "TBAc Solvent", cat=CO),
+ ly("75-65-0", "2-Methylpropan-2-ol", ["tert-Butyl alcohol", "TBA"], "High-purity solvent and raw material for pharmaceuticals and chemicals.", "Tebol 99 High Purity TBA", cat=CI + "; " + PH),
+ ly("109-99-9", "Oxolane", ["Tetrahydrofuran", "THF"], "Solvent for PVC cements, coatings and pharmaceuticals; raw material for spandex.", "THF", cat=CI + "; " + CO + "; " + TX),
+])
