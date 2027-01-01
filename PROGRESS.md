@@ -781,6 +781,7 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   "Get my free report", that opens the same form as a popup, plus a new-tab link.
 - Homepage is now hero, three tool cards, lookup, key figures, a one-line link to FAQ and sources,
   and the short sign-up: about 9 KB of HTML, down from about 25 KB.
+- Old links to /#method now forward to /about/#method (there was never a /methodology/ page).
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
