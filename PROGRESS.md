@@ -729,6 +729,23 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Mitsui Chemicals (2): phenol at Takaishi JP and Shanghai CN; Ichihara phenol left out (closing
   by fiscal 2026, per its Apr 2024 release).
 - `CDR_PARENTS` gets Wacker Chemie, Lanxess, Sumitomo Chemical, Mitsui Chemicals. Master 105,700 rows.
+
+### Run 53 (2027-01-01, 15:40 UTC): big makers worldwide, batch 6
+- Toray (20, production capacity page as of end of March 2026): ABS Chiba 72,000 and Malaysia
+  425,000 t/yr (TOYOLAC); nylon resin Nagoya 52,000 (AMILAN); PBT Ehime 23,000 and Malaysia 63,000
+  (TORAYCON); PPS Tokai 19,000 and Korea 13,800 (TORELINA); PET resin Indonesia 80,000; carbon
+  fiber Ehime, France, Korea and Zoltek Hungary/Mexico (TORAYCA); PET film Mishima, Gifu, France,
+  Korea, Malaysia (LUMIRROR); PP film Tsuchiura and France (TORAYFAN). Textiles left out. Plants the
+  page names only by company code show no city.
+- Nouryon Europe (23, ISO 9001 certificate appendix, 2022): sodium chlorate Oulu, Ambès, Alby,
+  Sundsvall; hydrogen peroxide Rjukan, Bohus, Alby; colloidal silica Leverkusen, Wurzen, Bohus;
+  CS2 and NaSH Köln; caustic soda and potash Bohus; potassium chlorate Alby; EO, MEA, EDA, MEG
+  Stenungsund; CMC Arnhem and Äänekoski; MCA Delfzijl; DME Rotterdam.
+- Sinopec (2, 2025 annual report): ethylene at Maoming and Qilu, named as project sites; only
+  company-wide output (15.28 Mt in 2025) is given.
+- Skipped: Mitsubishi Chemical (no product-per-plant page; the only capacity found is a 2016 joint
+  cracker release); Air Liquide Normand'Hy (200 MW electrolyzer, still under construction).
+- `CDR_PARENTS` gets Toray, Sinopec. Master 105,744 rows.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

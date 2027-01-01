@@ -10,13 +10,13 @@ LIC = "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md"
 CN = {"DE": "Germany", "NL": "Netherlands", "PT": "Portugal", "BE": "Belgium", "FR": "France", "CN": "China", "JP": "Japan",
       "KR": "South Korea", "TW": "Taiwan", "SA": "Saudi Arabia", "IN": "India", "SG": "Singapore", "MY": "Malaysia", "GB": "United Kingdom",
       "IT": "Italy", "ES": "Spain", "AT": "Austria", "BR": "Brazil", "CA": "Canada",
-      "FI": "Finland", "SE": "Sweden", "MX": "Mexico", "BG": "Bulgaria", "JP": "Japan"}
+      "FI": "Finland", "SE": "Sweden", "MX": "Mexico", "BG": "Bulgaria", "JP": "Japan", "NO": "Norway", "ID": "Indonesia", "HU": "Hungary"}
 PL, CO, CI, WT, CN_, AU, PP, RU = ("Plastics and polymers", "Coatings, inks and adhesives", "Chemical intermediates", "Water treatment",
                                    "Construction", "Plastics and polymers", "Pulp and paper", "Rubber")
 
 def rec(co, site, city, cc, url, cas, name, syn, desc, cat, vol="", trade="", note=""):
     r = {"cas": cas, "name": name, "synonyms": syn, "co": co, "site": site, "city": city, "region": "", "cc": cc, "act": "Manufacture",
-         "plant": f"{site}, {city}, {CN[cc]}", "trade": trade, "cat": cat, "desc": desc, "soldIn": "", "hs": "", "year": "2026", "url": url}
+         "plant": f"{site}, {city}, {CN[cc]}" if city else f"{site}, {CN[cc]}", "trade": trade, "cat": cat, "desc": desc, "soldIn": "", "hs": "", "year": "2026", "url": url}
     if vol: r["vol"] = vol
     if note: r["plantNote"] = note
     return r
@@ -230,4 +230,71 @@ MU = "https://jp.mitsuichemicals.com/en/release/2024/2024_0404/index.htm"; MC = 
 write("company-world-mitsui", "Mitsui Chemicals news release, Apr 2024 (mitsuichemicals.com)", MU, "Phenol at Takaishi JP and Shanghai CN; Ichihara plant closing by fiscal 2026.", [
  rec(MC, "Mitsui Chemicals Osaka Works", "Takaishi", "JP", MU, "108-95-2", "Phenol", [], "Raw material for bisphenol A, resins and nylon intermediates.", CI),
  rec(MC, "Mitsui Chemicals Shanghai", "Shanghai", "CN", MU, "108-95-2", "Phenol", [], "Raw material for bisphenol A, resins and nylon intermediates.", CI),
+])
+# Batch 6. Sinopec 2025 annual report: ethylene projects named at Maoming and Qilu (no site capacity).
+SP = "https://www.sinopec.com/listco/content_file/en/investor/reports/areport/2026/12/1578471153863753728.pdf"
+write("company-world-sinopec", "Sinopec 2025 annual report (sinopec.com)", SP, "Only company-wide ethylene output is stated (15.28 Mt in 2025).", [
+ rec("Sinopec", "Sinopec Maoming", "Maoming", "CN", SP, "74-85-1", "Ethene", ["Ethylene"], "Cracker olefin for polyethylene and other chemicals.", CI + "; " + PL, note="The 2025 annual report names an ethylene project at Maoming; no site capacity is given."),
+ rec("Sinopec", "Sinopec Qilu", "", "CN", SP, "74-85-1", "Ethene", ["Ethylene"], "Cracker olefin for polyethylene and other chemicals.", CI + "; " + PL, note="The 2025 annual report names a Qilu ethylene project; no site capacity is given."),
+])
+# Toray production capacity page (as of end of March 2026). Chemicals, resins, films, carbon fiber; textiles left out.
+TU = "https://www.toray.com/ir/management/man_010.html"; T = "Toray"
+def tr(site, city, cc, cas, name, syn, desc, cat, vol, trade="", note=""):
+    return rec(T, site, city, cc, TU, cas, name, syn, desc, cat, vol=vol, trade=trade, note=note)
+ABSd = "Tough plastic for appliances, electronics and car interiors."; PETF = "Polyester film for packaging, electronics and labels."; CF = "Strong, light fiber for aircraft, cars, wind blades and sports gear."
+EQ = "Toray accounts for this company by the equity method."
+write("company-world-toray", "Toray production capacity page (toray.com)", TU, "Capacities as of end of March 2026; US plants come from EPA data.", [
+ tr("Toray Chiba Plant", "Chiba", "JP", "9003-56-9", "Acrylonitrile-butadiene-styrene copolymer", ["ABS"], ABSd, PL, "72,000 t/yr", trade="TOYOLAC"),
+ tr("Toray Plastics (Malaysia) TPM", "", "MY", "9003-56-9", "Acrylonitrile-butadiene-styrene copolymer", ["ABS"], ABSd, PL, "425,000 t/yr", trade="TOYOLAC"),
+ tr("Toray Nagoya Plant", "Nagoya", "JP", "63428-83-1", "Polyamide resin", ["Nylon resin", "Nylon"], "Engineering plastic for car parts and electrical connectors.", PL, "52,000 t/yr", trade="AMILAN"),
+ tr("Toray Ehime Plant", "Ehime", "JP", "26062-94-2", "Poly(butylene terephthalate)", ["PBT"], "Engineering plastic for connectors and car electrical parts.", PL + "; Electronics", "23,000 t/yr", trade="TORAYCON"),
+ tr("Toray BASF PBT Resin TBPR", "", "MY", "26062-94-2", "Poly(butylene terephthalate)", ["PBT"], "Engineering plastic for connectors and car electrical parts.", PL + "; Electronics", "63,000 t/yr", trade="TORAYCON", note=EQ),
+ tr("Toray Tokai Plant", "Tokai", "JP", "25212-74-2", "Poly(phenylene sulfide)", ["PPS"], "Heat- and chemical-resistant plastic for car and electronics parts.", PL + "; Electronics", "19,000 t/yr", trade="TORELINA"),
+ tr("Toray Advanced Materials Korea TAK", "", "KR", "25212-74-2", "Poly(phenylene sulfide)", ["PPS"], "Heat- and chemical-resistant plastic for car and electronics parts.", PL + "; Electronics", "13,800 t/yr", trade="TORELINA"),
+ tr("Toray PNR", "", "ID", "25038-59-9", "Poly(ethylene terephthalate)", ["PET resin", "PET"], "Resin for bottles, fiber and film.", PL + "; Textiles", "80,000 t/yr", note=EQ),
+ tr("Toray Ehime Plant", "Ehime", "JP", "7440-44-0", "Carbon fiber", ["Carbon fibre", "PAN-based carbon fiber"], CF, PL, "8,970 t/yr (regular tow)", trade="TORAYCA"),
+ tr("Toray Carbon Fibers Europe CFE", "", "FR", "7440-44-0", "Carbon fiber", ["Carbon fibre"], CF, PL, "5,200 t/yr (regular tow)", trade="TORAYCA"),
+ tr("Toray Advanced Materials Korea TAK", "", "KR", "7440-44-0", "Carbon fiber", ["Carbon fibre"], CF, PL, "4,700 t/yr (regular tow)", trade="TORAYCA"),
+ tr("Zoltek (Toray group)", "", "HU", "7440-44-0", "Carbon fiber", ["Carbon fibre", "Large tow"], CF, PL, "35,000 t/yr combined with Mexico (large tow)"),
+ tr("Zoltek (Toray group)", "", "MX", "7440-44-0", "Carbon fiber", ["Carbon fibre", "Large tow"], CF, PL, "35,000 t/yr combined with Hungary (large tow)"),
+ tr("Toray Mishima Plant", "Mishima", "JP", "25038-59-9", "Poly(ethylene terephthalate) film", ["PET film", "Polyester film"], PETF, PL + "; Electronics", "36,500 t/yr", trade="LUMIRROR"),
+ tr("Toray Gifu Plant", "Gifu", "JP", "25038-59-9", "Poly(ethylene terephthalate) film", ["PET film", "Polyester film"], PETF, PL + "; Electronics", "55,300 t/yr", trade="LUMIRROR"),
+ tr("Toray Films Europe TFE", "", "FR", "25038-59-9", "Poly(ethylene terephthalate) film", ["PET film", "Polyester film"], PETF, PL + "; Electronics", "30,600 t/yr", trade="LUMIRROR"),
+ tr("Toray Advanced Materials Korea TAK", "", "KR", "25038-59-9", "Poly(ethylene terephthalate) film", ["PET film", "Polyester film"], PETF, PL + "; Electronics", "150,000 t/yr", trade="LUMIRROR"),
+ tr("Penfibre", "", "MY", "25038-59-9", "Poly(ethylene terephthalate) film", ["PET film", "Polyester film"], PETF, PL + "; Electronics", "27,000 t/yr", trade="LUMIRROR"),
+ tr("Toray Tsuchiura Plant", "Tsuchiura", "JP", "9003-07-0", "Polypropylene film", ["BOPP film", "PP film"], "Film for capacitors, packaging and labels.", PL + "; Electronics", "12,500 t/yr", trade="TORAYFAN"),
+ tr("Toray Films Europe TFE", "", "FR", "9003-07-0", "Polypropylene film", ["BOPP film", "PP film"], "Film for capacitors, packaging and labels.", PL + "; Electronics", "19,400 t/yr", trade="TORAYFAN"),
+])
+# Nouryon Europe: ISO 9001 certificate appendix (2022) listing each site's manufacturing scope.
+NU = "https://www.nouryon.com/globalassets/nouryon/09-markets/2-market-segment-pages/pulp-and-paper/case-stories/nouryon-ab-9001-2022.pdf"; N = "Nouryon"
+def nu(site, city, cc, cas, name, syn, desc, cat):
+    return rec(N, site, city, cc, NU, cas, name, syn, desc, cat)
+CLO = ("7775-09-9", "Sodium chlorate", [], "Used to make chlorine dioxide for bleaching pulp.", PP)
+HPO = ("7722-84-1", "Hydrogen peroxide", [], "Bleach for pulp and textiles, and an oxidizer in chemical making.", PP + "; " + CI)
+CSI = ("7631-86-9", "Silicon dioxide, colloidal", ["Colloidal silica", "Silica sol"], "Binder and polishing agent for paper, coatings and electronics.", PP + "; " + CO)
+CMC = ("9004-32-4", "Sodium carboxymethyl cellulose", ["CMC", "Carboxymethylcellulose"], "Thickener for food, drilling fluids, detergents and personal care.", "Food and feed; Oil and gas")
+write("company-world-nouryon-europe", "Nouryon AB ISO 9001 certificate, 2022 (nouryon.com)", NU, "European sites and their stated manufacturing scope; no capacities.", [
+ nu("Nouryon Oulu", "Oulu", "FI", *CLO),
+ nu("Nouryon Ambès", "Ambès", "FR", *CLO),
+ nu("Nouryon Köln (Carbosulf)", "Köln", "DE", "75-15-0", "Carbon disulfide", [], "Raw material for viscose rayon, rubber chemicals and flotation agents.", CI + "; Textiles"),
+ nu("Nouryon Köln (Carbosulf)", "Köln", "DE", "16721-80-5", "Sodium hydrosulfide", ["Sodium bisulfide", "NaSH"], "Used in mining flotation, leather processing and pulping.", "Mining and metals; " + PP),
+ nu("Nouryon Leverkusen", "Leverkusen", "DE", *CSI),
+ nu("Nouryon Wurzen", "Wurzen", "DE", *CSI),
+ nu("Nouryon Rjukan", "Rjukan", "NO", *HPO),
+ nu("Nouryon Bohus", "Bohus", "SE", *HPO),
+ nu("Nouryon Bohus", "Bohus", "SE", "1310-73-2", "Sodium hydroxide", ["Caustic soda"], "Made here as pellets for chemical and cleaning uses.", CI + "; Cleaning and home care"),
+ nu("Nouryon Bohus", "Bohus", "SE", "1310-58-3", "Potassium hydroxide", ["Caustic potash"], "Made here as pellets for soaps, fertilizers and batteries.", CI),
+ nu("Nouryon Bohus", "Bohus", "SE", *CSI),
+ nu("Nouryon Alby", "Alby", "SE", *HPO),
+ nu("Nouryon Alby", "Alby", "SE", *CLO),
+ nu("Nouryon Alby", "Alby", "SE", "3811-04-9", "Potassium chlorate", [], "Oxidizer for matches and pyrotechnics.", "Other"),
+ nu("Nouryon Sundsvall", "Sundsvall", "SE", *CLO),
+ nu("Nouryon Stenungsund", "Stenungsund", "SE", "75-21-8", "Oxirane", ["Ethylene oxide", "EO"], "Made on site for ethanolamines, glycols and surfactants.", CI),
+ nu("Nouryon Stenungsund", "Stenungsund", "SE", "141-43-5", "2-Aminoethanol", ["Monoethanolamine", "MEA", "Ethanolamine"], "Used in gas treating, surfactants and cement additives.", CI + "; Oil and gas"),
+ nu("Nouryon Stenungsund", "Stenungsund", "SE", "107-15-3", "Ethane-1,2-diamine", ["Ethylenediamine", "EDA"], "Building block for chelates, fungicides and epoxy hardeners.", CI + "; Agriculture"),
+ nu("Nouryon Stenungsund", "Stenungsund", "SE", "107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Antifreeze and polyester raw material.", CI),
+ nu("Nouryon Arnhem", "Arnhem", "NL", *CMC),
+ nu("Nouryon Äänekoski", "Äänekoski", "FI", *CMC),
+ nu("Nouryon Delfzijl (Farmsum)", "Delfzijl", "NL", "79-11-8", "Chloroacetic acid", ["Monochloroacetic acid", "MCA"], "Raw material for CMC, herbicides and surfactants.", CI + "; Agriculture"),
+ nu("Nouryon Rotterdam (Rozenburg-Europoort)", "Rotterdam", "NL", "115-10-6", "Methoxymethane", ["Dimethyl ether", "DME"], "Aerosol propellant and fuel.", "Personal care; Other"),
 ])

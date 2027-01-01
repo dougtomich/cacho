@@ -1,0 +1,57 @@
+{
+ "source": {
+  "id": "company-world-sinopec",
+  "name": "Sinopec 2025 annual report (sinopec.com)",
+  "url": "https://www.sinopec.com/listco/content_file/en/investor/reports/areport/2026/12/1578471153863753728.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Only company-wide ethylene output is stated (15.28 Mt in 2025)."
+ },
+ "records": [
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "Sinopec",
+   "site": "Sinopec Maoming",
+   "city": "Maoming",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Sinopec Maoming, Maoming, China",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Cracker olefin for polyethylene and other chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sinopec.com/listco/content_file/en/investor/reports/areport/2026/12/1578471153863753728.pdf",
+   "plantNote": "The 2025 annual report names an ethylene project at Maoming; no site capacity is given."
+  },
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "Sinopec",
+   "site": "Sinopec Qilu",
+   "city": "",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Sinopec Qilu, China",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Cracker olefin for polyethylene and other chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sinopec.com/listco/content_file/en/investor/reports/areport/2026/12/1578471153863753728.pdf",
+   "plantNote": "The 2025 annual report names a Qilu ethylene project; no site capacity is given."
+  }
+ ]
+}
