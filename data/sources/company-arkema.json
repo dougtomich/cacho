@@ -1,0 +1,297 @@
+{
+ "source": {
+  "id": "company-arkema",
+  "name": "Arkema US site fact sheets (arkema.com)",
+  "url": "https://www.arkema.com/usa/en/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Beaumont, Houston, Clear Lake and Bayport, Texas."
+ },
+ "records": [
+  {
+   "cas": "74-93-1",
+   "name": "Methanethiol",
+   "synonyms": [
+    "Methyl mercaptan"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Beaumont Plant",
+   "city": "Beaumont",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Beaumont Plant, Beaumont, TX",
+   "trade": "",
+   "cat": "Food and feed; Agriculture; Chemical intermediates",
+   "desc": "Organosulfur intermediate used to make methionine for animal feed and agrochemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Beaumont%20Fact%20Sheet.pdf"
+  },
+  {
+   "cas": "75-08-1",
+   "name": "Ethanethiol",
+   "synonyms": [
+    "Ethyl mercaptan"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Beaumont Plant",
+   "city": "Beaumont",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Beaumont Plant, Beaumont, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Odorant added to propane so leaks can be smelled.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Beaumont%20Fact%20Sheet.pdf"
+  },
+  {
+   "cas": "75-18-3",
+   "name": "Methylsulfanylmethane",
+   "synonyms": [
+    "Dimethyl sulfide",
+    "DMS"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Beaumont Plant",
+   "city": "Beaumont",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Beaumont Plant, Beaumont, TX",
+   "trade": "",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Organosulfur chemical used as a gas odorant and catalyst sulfiding agent.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Beaumont%20Fact%20Sheet.pdf"
+  },
+  {
+   "cas": "3268-49-3",
+   "name": "3-(Methylsulfanyl)propanal",
+   "synonyms": [
+    "Methylmercaptopropionaldehyde",
+    "MMP",
+    "Methional"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Beaumont Plant",
+   "city": "Beaumont",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Beaumont Plant, Beaumont, TX",
+   "trade": "",
+   "cat": "Food and feed; Chemical intermediates",
+   "desc": "Intermediate used to make methionine, an amino acid for poultry and livestock feed.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Beaumont%20Fact%20Sheet.pdf"
+  },
+  {
+   "cas": "111-88-6",
+   "name": "Octane-1-thiol",
+   "synonyms": [
+    "n-Octyl mercaptan"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Rubber; Plastics and polymers",
+   "desc": "Chain-transfer agent and intermediate for rubber, plastics and antioxidants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Houston%20Fact%20Sheet(2024).pdf",
+   "plantNote": "Arkema's sheet says linear mercaptans; this CAS is one Arkema reported to EPA CDR 2024 at Houston."
+  },
+  {
+   "cas": "112-55-0",
+   "name": "Dodecane-1-thiol",
+   "synonyms": [
+    "n-Dodecyl mercaptan",
+    "NDM"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Rubber; Plastics and polymers",
+   "desc": "Chain-transfer agent used to control polymer size in rubber and plastics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Houston%20Fact%20Sheet(2024).pdf",
+   "plantNote": "Arkema's sheet says linear mercaptans; this CAS is one Arkema reported to EPA CDR 2024 at Houston."
+  },
+  {
+   "cas": "25103-58-6",
+   "name": "tert-Dodecanethiol",
+   "synonyms": [
+    "tert-Dodecyl mercaptan",
+    "TDM"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Rubber; Plastics and polymers",
+   "desc": "Chain-transfer agent used in making SBR rubber, latex and ABS.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Houston%20Fact%20Sheet(2024).pdf",
+   "plantNote": "Arkema's sheet says tertiary mercaptans; this CAS is one Arkema reported to EPA CDR 2024 at Houston."
+  },
+  {
+   "cas": "25360-10-5",
+   "name": "tert-Nonanethiol",
+   "synonyms": [
+    "tert-Nonyl mercaptan"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Oil and gas; Plastics and polymers",
+   "desc": "Organosulfur chemical used in lubricant additives and as a chain-transfer agent.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Houston%20Fact%20Sheet(2024).pdf",
+   "plantNote": "Arkema's sheet says tertiary mercaptans; this CAS is one Arkema reported to EPA CDR 2024 at Houston."
+  },
+  {
+   "cas": "75-15-0",
+   "name": "Methanedithione",
+   "synonyms": [
+    "Carbon disulfide",
+    "CS2"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Houston Plant",
+   "city": "Houston",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Houston Plant, Houston, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Rubber; Mining and metals",
+   "desc": "Intermediate used to make rubber chemicals, mining flotation agents and pesticides.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Houston%20Fact%20Sheet(2024).pdf"
+  },
+  {
+   "cas": "79-10-7",
+   "name": "Prop-2-enoic acid",
+   "synonyms": [
+    "Acrylic acid"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Clear Lake Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Clear Lake Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives; Water treatment",
+   "desc": "Monomer used to make superabsorbents, acrylate esters, paints and water treatment polymers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/23-Clear%20Lake%20Fact%20Sheet.pdf"
+  },
+  {
+   "cas": "141-32-2",
+   "name": "Butyl prop-2-enoate",
+   "synonyms": [
+    "Butyl acrylate"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Clear Lake Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Clear Lake Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer used in acrylic latex paints, adhesives and textile finishes.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/23-Clear%20Lake%20Fact%20Sheet.pdf"
+  },
+  {
+   "cas": "96-33-3",
+   "name": "Methyl prop-2-enoate",
+   "synonyms": [
+    "Methyl acrylate"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Clear Lake Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Clear Lake Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles",
+   "desc": "Monomer used in acrylic fibre, resins and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/23-Clear%20Lake%20Fact%20Sheet.pdf"
+  },
+  {
+   "cas": "103-11-7",
+   "name": "2-Ethylhexyl prop-2-enoate",
+   "synonyms": [
+    "2-Ethylhexyl acrylate",
+    "2-EHA"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer used in pressure-sensitive adhesives and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/files/live/sites/arkema_usa/files/downloads/arkema-in-the-americas/site-overviews/Bayport%20Fact%20Sheet%20(2024).pdf"
+  }
+ ]
+}

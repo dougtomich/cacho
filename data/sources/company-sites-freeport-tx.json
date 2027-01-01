@@ -1,0 +1,222 @@
+{
+ "source": {
+  "id": "company-sites-freeport-tx",
+  "name": "Company websites: plants in Freeport, Texas",
+  "url": "https://cacho55.com/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "What each company's own page says it makes at its Freeport plant, in our words, with a link to that page on every record."
+ },
+ "records": [
+  {
+   "cas": "101-68-8",
+   "name": "MDI",
+   "synonyms": [
+    "Methylene diphenyl diisocyanate",
+    "4,4'-Diphenylmethane diisocyanate"
+   ],
+   "co": "Dow",
+   "site": "Dow Texas Operations",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2023",
+   "url": "https://corporate.dow.com/en-us/news/press-releases/dow-mdi-distillation-and-prepolymers-facility.html"
+  },
+  {
+   "cas": "75-56-9",
+   "name": "Propylene oxide",
+   "synonyms": [
+    "PO",
+    "1,2-Epoxypropane"
+   ],
+   "co": "Dow",
+   "site": "Dow Texas Operations",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2024",
+   "url": "https://corporate.dow.com/en-us/news/press-releases/iscc-plus-certification-20240122.html"
+  },
+  {
+   "cas": "57-55-6",
+   "name": "Propylene glycol",
+   "synonyms": [
+    "PG"
+   ],
+   "co": "Dow",
+   "site": "Dow Texas Operations",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2024",
+   "url": "https://corporate.dow.com/en-us/news/press-releases/iscc-plus-certification-20240122.html"
+  },
+  {
+   "cas": "7664-41-7",
+   "name": "Ammonia",
+   "synonyms": [],
+   "co": "BASF",
+   "site": "BASF Freeport site",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://www.basf.com/us/en/who-we-are/organization/locations/find-out-about-basf-in---/texas/Freeport"
+  },
+  {
+   "cas": "7782-50-5",
+   "name": "Chlorine",
+   "synonyms": [],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "1310-73-2",
+   "name": "Caustic soda",
+   "synonyms": [
+    "Sodium hydroxide"
+   ],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "7681-52-9",
+   "name": "Bleach",
+   "synonyms": [
+    "Sodium hypochlorite"
+   ],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "107-06-2",
+   "name": "Ethylene dichloride",
+   "synonyms": [
+    "EDC",
+    "1,2-Dichloroethane"
+   ],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "7647-01-0",
+   "name": "Hydrochloric acid",
+   "synonyms": [
+    "Muriatic acid"
+   ],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "1333-74-0",
+   "name": "Hydrogen",
+   "synonyms": [],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "7664-93-9",
+   "name": "Sulfuric acid",
+   "synonyms": [],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "75-01-4",
+   "name": "Vinyl chloride monomer",
+   "synonyms": [
+    "Vinyl chloride",
+    "VCM",
+    "Chloroethene"
+   ],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "7647-14-5",
+   "name": "Salt",
+   "synonyms": [
+    "Sodium chloride"
+   ],
+   "co": "Olin",
+   "site": "Olin Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://olinchloralkali.com/about-us/locations/"
+  },
+  {
+   "cas": "9002-86-2",
+   "name": "PVC resin",
+   "synonyms": [
+    "PVC",
+    "Polyvinyl chloride",
+    "Poly(vinyl chloride)"
+   ],
+   "co": "Shintech",
+   "site": "Shintech Freeport",
+   "city": "Freeport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "year": "2026",
+   "url": "https://www.shintech.com/freeport"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "source": {
+  "id": "company-arkema-b2",
+  "name": "Arkema USA plant pages (arkema.com)",
+  "url": "https://www.arkema.com/usa/en/united-states/production-centers/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Calvert City, Bayport, Memphis and Geneseo."
+ },
+ "records": [
+  {
+   "cas": "24937-79-9",
+   "name": "Poly(1,1-difluoroethylene)",
+   "synonyms": [
+    "PVDF",
+    "Polyvinylidene fluoride",
+    "Kynar"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Calvert City Plant",
+   "city": "Calvert City",
+   "region": "KY",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Calvert City Plant, Calvert City, KY",
+   "trade": "Kynar",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives; Electronics",
+   "desc": "Fluoropolymer used in battery binders, chemical-resistant pipe and lining, wire jacketing and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/usa/en/united-states/production-centers/calvert-city-ky/"
+  },
+  {
+   "cas": "7647-01-0",
+   "name": "Hydrochloric acid",
+   "synonyms": [
+    "Muriatic acid",
+    "HCl"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Calvert City Plant",
+   "city": "Calvert City",
+   "region": "KY",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Calvert City Plant, Calvert City, KY",
+   "trade": "",
+   "cat": "Mining and metals; Oil and gas; Water treatment",
+   "desc": "Acid used in steel pickling, oil well acidizing, water treatment and food processing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/usa/en/united-states/production-centers/calvert-city-ky/"
+  },
+  {
+   "cas": "103-11-7",
+   "name": "2-Ethylhexyl prop-2-enoate",
+   "synonyms": [
+    "2-Ethylhexyl acrylate",
+    "2-EHA"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Bayport Plant",
+   "city": "Bayport",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Bayport Plant, Bayport, TX",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Acrylic monomer used in pressure-sensitive adhesives, coatings and sealants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/usa/en/united-states/production-centers/bayport-tx/"
+  },
+  {
+   "cas": "7722-84-1",
+   "name": "Hydrogen peroxide",
+   "synonyms": [
+    "H2O2"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Memphis Plant",
+   "city": "Memphis",
+   "region": "TN",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Memphis Plant, Memphis, TN",
+   "trade": "",
+   "cat": "Pulp and paper; Water treatment; Chemical intermediates",
+   "desc": "Oxidizer used to bleach pulp and textiles, treat water and make other chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/usa/en/united-states/production-centers/memphis-tn/"
+  },
+  {
+   "cas": "94-36-0",
+   "name": "Dibenzoyl peroxide",
+   "synonyms": [
+    "Benzoyl peroxide",
+    "BPO",
+    "Luperox"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Geneseo Plant",
+   "city": "Geneseo",
+   "region": "NY",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Arkema Geneseo Plant, Geneseo, NY",
+   "trade": "Luperox",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Organic peroxide used to start polymerization and cure resins.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/usa/en/united-states/production-centers/geneseo-ny/"
+  }
+ ]
+}

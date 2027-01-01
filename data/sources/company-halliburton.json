@@ -1,0 +1,170 @@
+{
+ "source": {
+  "id": "company-halliburton",
+  "name": "Halliburton specialty chemicals contract manufacturing page (halliburton.com)",
+  "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation)"
+ },
+ "records": [
+  {
+   "cas": "61790-69-0",
+   "name": "Tall oil fatty acids, reaction products with diethylenetriamine",
+   "synonyms": [
+    "TOFA imidazoline",
+    "Tall oil amidoamine"
+   ],
+   "co": "Halliburton",
+   "site": "Multi-Chem Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Multi-Chem Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Corrosion inhibitor base for oil and gas pipelines and wells.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+   "plantNote": "Halliburton's contract manufacturing page names this plant's Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation); this CAS is one Halliburton reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68153-60-6",
+   "name": "Tall oil fatty acids, reaction products with diethylenetriamine, acetates",
+   "synonyms": [
+    "Imidazoline acetate"
+   ],
+   "co": "Halliburton",
+   "site": "Multi-Chem Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Multi-Chem Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Water-soluble corrosion inhibitor for oilfield systems.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+   "plantNote": "Halliburton's contract manufacturing page names this plant's Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation); this CAS is one Halliburton reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68919-76-6",
+   "name": "Tall oil fatty acids, reaction products with aminoethylethanolamine",
+   "synonyms": [
+    "Hydroxyethyl imidazoline"
+   ],
+   "co": "Halliburton",
+   "site": "Multi-Chem Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Multi-Chem Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Corrosion inhibitor for oil and gas production.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+   "plantNote": "Halliburton's contract manufacturing page names this plant's Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation); this CAS is one Halliburton reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68424-85-1",
+   "name": "Benzyl-C12-16-alkyldimethylammonium chlorides",
+   "synonyms": [
+    "Benzalkonium chloride",
+    "ADBAC"
+   ],
+   "co": "Halliburton",
+   "site": "Multi-Chem Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Multi-Chem Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas; Water treatment",
+   "desc": "Biocide and corrosion inhibitor for oilfield water.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+   "plantNote": "Halliburton's contract manufacturing page names this plant's Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation); this CAS is one Halliburton reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "73138-80-4",
+   "name": "Benzylcocoalkylbis(2-hydroxypropyl)ammonium chlorides",
+   "synonyms": [
+    "Benzyl coco quat"
+   ],
+   "co": "Halliburton",
+   "site": "Multi-Chem Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Multi-Chem Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Quaternary amine used in oilfield corrosion inhibitors.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+   "plantNote": "Halliburton's contract manufacturing page names this plant's Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation); this CAS is one Halliburton reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68584-24-7",
+   "name": "C10-16-Alkylbenzenesulfonic acid, isopropylamine salt",
+   "synonyms": [
+    "IPA-DDBSA",
+    "Isopropylamine dodecylbenzenesulfonate"
+   ],
+   "co": "Halliburton",
+   "site": "Multi-Chem Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Multi-Chem Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Surfactant for emulsion breakers and well-treatment fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+   "plantNote": "Halliburton's contract manufacturing page names this plant's Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation); this CAS is one Halliburton reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "140-07-8",
+   "name": "N,N,N',N'-Tetrakis(2-hydroxyethyl)ethylenediamine",
+   "synonyms": [
+    "THEED"
+   ],
+   "co": "Halliburton",
+   "site": "Multi-Chem Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Multi-Chem Bayport Plant, Pasadena, TX",
+   "trade": "",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Chelant and intermediate for oilfield additives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://halliburton.com/en/production/specialty-chemicals/contract-manufacturing-and-wholesale",
+   "plantNote": "Halliburton's contract manufacturing page names this plant's Gulf Coast chemistries (imidazolines, alkylation, quats, phosphation); this CAS is one Halliburton reported to EPA CDR 2024 as made there."
+  }
+ ]
+}

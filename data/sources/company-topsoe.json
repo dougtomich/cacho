@@ -1,0 +1,128 @@
+{
+ "source": {
+  "id": "company-topsoe",
+  "name": "Topsoe news release (topsoe.com)",
+  "url": "https://www.topsoe.com/news/haldor-topsoe-to-build-catalyst-plant-in-the-us",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Bayport, Pasadena TX hydroprocessing catalyst plant."
+ },
+ "records": [
+  {
+   "cas": "1313-27-5",
+   "name": "Molybdenum trioxide",
+   "synonyms": [
+    "Molybdenum oxide",
+    "MoO3"
+   ],
+   "co": "Topsoe",
+   "site": "Topsoe Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Topsoe Bayport Plant, Pasadena, TX",
+   "trade": "TK catalysts",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Ingredient of Topsoe's TK hydroprocessing catalysts, used to remove sulfur from fuels and make renewable diesel.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.topsoe.com/news/haldor-topsoe-to-build-catalyst-plant-in-the-us",
+   "plantNote": "Topsoe names its TK hydroprocessing catalyst plant at Bayport; this CAS is one it reported to EPA CDR 2024 as made there.",
+   "vol": "15,000 t/yr catalyst (plant design)"
+  },
+  {
+   "cas": "1313-99-1",
+   "name": "Nickel(II) oxide",
+   "synonyms": [
+    "Nickel oxide",
+    "NiO"
+   ],
+   "co": "Topsoe",
+   "site": "Topsoe Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Topsoe Bayport Plant, Pasadena, TX",
+   "trade": "TK catalysts",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Ingredient of Topsoe's TK hydroprocessing catalysts, used to remove sulfur from fuels and make renewable diesel.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.topsoe.com/news/haldor-topsoe-to-build-catalyst-plant-in-the-us",
+   "plantNote": "Topsoe names its TK hydroprocessing catalyst plant at Bayport; this CAS is one it reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "1307-96-6",
+   "name": "Cobalt(II) oxide",
+   "synonyms": [
+    "Cobalt oxide",
+    "CoO"
+   ],
+   "co": "Topsoe",
+   "site": "Topsoe Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Topsoe Bayport Plant, Pasadena, TX",
+   "trade": "TK catalysts",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Ingredient of Topsoe's TK hydroprocessing catalysts, used to remove sulfur from fuels and make renewable diesel.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.topsoe.com/news/haldor-topsoe-to-build-catalyst-plant-in-the-us",
+   "plantNote": "Topsoe names its TK hydroprocessing catalyst plant at Bayport; this CAS is one it reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "1344-28-1",
+   "name": "Aluminium oxide",
+   "synonyms": [
+    "Alumina",
+    "Aluminum oxide"
+   ],
+   "co": "Topsoe",
+   "site": "Topsoe Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Topsoe Bayport Plant, Pasadena, TX",
+   "trade": "TK catalysts",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Ingredient of Topsoe's TK hydroprocessing catalysts, used to remove sulfur from fuels and make renewable diesel.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.topsoe.com/news/haldor-topsoe-to-build-catalyst-plant-in-the-us",
+   "plantNote": "Topsoe names its TK hydroprocessing catalyst plant at Bayport; this CAS is one it reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "1318-23-6",
+   "name": "Aluminium oxide hydroxide",
+   "synonyms": [
+    "Boehmite"
+   ],
+   "co": "Topsoe",
+   "site": "Topsoe Bayport Plant",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Topsoe Bayport Plant, Pasadena, TX",
+   "trade": "TK catalysts",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Ingredient of Topsoe's TK hydroprocessing catalysts, used to remove sulfur from fuels and make renewable diesel.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.topsoe.com/news/haldor-topsoe-to-build-catalyst-plant-in-the-us",
+   "plantNote": "Topsoe names its TK hydroprocessing catalyst plant at Bayport; this CAS is one it reported to EPA CDR 2024 as made there."
+  }
+ ]
+}

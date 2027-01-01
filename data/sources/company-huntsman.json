@@ -1,0 +1,124 @@
+{
+ "source": {
+  "id": "company-huntsman",
+  "name": "Huntsman annual report 2025 (huntsman.com)",
+  "url": "https://www.huntsman.com/investors/financials/sec-filings/content/0001437749-26-004524/0001437749-26-004524.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Geismar MDI, maleic anhydride, aniline and DPA."
+ },
+ "records": [
+  {
+   "cas": "101-68-8",
+   "name": "4,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "MDI",
+    "Methylene diphenyl diisocyanate"
+   ],
+   "co": "Huntsman",
+   "site": "Huntsman Geismar Site",
+   "city": "Geismar",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Huntsman Geismar Site, Geismar, LA",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Isocyanate used to make polyurethane foam insulation, adhesives and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.huntsman.com/investors/financials/sec-filings/content/0001437749-26-004524/0001437749-26-004524.pdf"
+  },
+  {
+   "cas": "108-31-6",
+   "name": "Furan-2,5-dione",
+   "synonyms": [
+    "Maleic anhydride",
+    "MAN"
+   ],
+   "co": "Huntsman",
+   "site": "Huntsman Geismar Site",
+   "city": "Geismar",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Huntsman Geismar Site, Geismar, LA",
+   "trade": "",
+   "cat": "Plastics and polymers; Oil and gas; Chemical intermediates",
+   "desc": "Intermediate used to make unsaturated polyester resins, lubricant additives and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.huntsman.com/investors/financials/sec-filings/content/0001437749-26-004524/0001437749-26-004524.pdf"
+  },
+  {
+   "cas": "62-53-3",
+   "name": "Aniline",
+   "synonyms": [
+    "Benzenamine",
+    "Aminobenzene"
+   ],
+   "co": "Huntsman",
+   "site": "Huntsman Geismar Site",
+   "city": "Geismar",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Huntsman Geismar Site, Geismar, LA",
+   "trade": "",
+   "cat": "Chemical intermediates; Rubber",
+   "desc": "Intermediate used to make MDI, rubber chemicals and dyes.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.huntsman.com/about/polyurethanes/management-system-certificates"
+  },
+  {
+   "cas": "122-39-4",
+   "name": "N-Phenylaniline",
+   "synonyms": [
+    "Diphenylamine",
+    "DPA"
+   ],
+   "co": "Huntsman",
+   "site": "Huntsman Geismar Site",
+   "city": "Geismar",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Huntsman Geismar Site, Geismar, LA",
+   "trade": "",
+   "cat": "Rubber; Oil and gas; Chemical intermediates",
+   "desc": "Intermediate used to make rubber antioxidants and lubricant additives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.huntsman.com/about/polyurethanes/management-system-certificates"
+  },
+  {
+   "cas": "5873-54-1",
+   "name": "2,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "2,4'-MDI",
+    "MDI"
+   ],
+   "co": "Huntsman",
+   "site": "Huntsman Geismar Site",
+   "city": "Geismar",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Huntsman Geismar Site, Geismar, LA",
+   "trade": "",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Isocyanate used in polyurethane foams, elastomers and adhesives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.huntsman.com/about/polyurethanes/management-system-certificates",
+   "plantNote": "Huntsman's certificate names MDI products at Geismar; this CAS is one Huntsman reported to EPA CDR 2024 there."
+  }
+ ]
+}

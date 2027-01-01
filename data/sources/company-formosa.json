@@ -1,0 +1,319 @@
+{
+ "source": {
+  "id": "company-formosa",
+  "name": "Formosa Plastics USA operations page (fpcusa.com)",
+  "url": "https://www.fpcusa.com/about-formosa/our-operations",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Point Comfort, Texas and Baton Rouge, Louisiana."
+ },
+ "records": [
+  {
+   "cas": "75-01-4",
+   "name": "Chloroethene",
+   "synonyms": [
+    "Vinyl chloride",
+    "VCM"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Monomer used to make PVC.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "9002-86-2",
+   "name": "Poly(vinyl chloride)",
+   "synonyms": [
+    "PVC"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Plastic used for pipe, siding, window frames, wire coating and flooring.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Basic building block for polyethylene, EDC and glycols.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "115-07-1",
+   "name": "Propene",
+   "synonyms": [
+    "Propylene"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Basic building block for polypropylene.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE",
+    "HDPE",
+    "LLDPE",
+    "LDPE"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for film, bags, bottles and moulded parts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Plastic used for packaging, fibres, car parts and household goods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "7782-50-5",
+   "name": "Chlorine",
+   "synonyms": [
+    "Cl2"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Water treatment",
+   "desc": "Basic chemical used to make PVC, solvents and water disinfectants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "1310-73-2",
+   "name": "Sodium hydroxide",
+   "synonyms": [
+    "Caustic soda",
+    "Lye"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Pulp and paper; Water treatment",
+   "desc": "Strong alkali used in pulp and paper, alumina, soaps and water treatment.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "107-06-2",
+   "name": "1,2-Dichloroethane",
+   "synonyms": [
+    "Ethylene dichloride",
+    "EDC"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Intermediate used to make vinyl chloride for PVC.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "107-21-1",
+   "name": "Ethane-1,2-diol",
+   "synonyms": [
+    "Ethylene glycol",
+    "MEG"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Textiles; Plastics and polymers",
+   "desc": "Glycol used to make polyester fibre and PET, and in antifreeze.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "9002-86-2",
+   "name": "Poly(vinyl chloride)",
+   "synonyms": [
+    "PVC"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Baton Rouge Plant",
+   "city": "Baton Rouge",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Baton Rouge Plant, Baton Rouge, LA",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Plastic used for pipe, siding, window frames, wire coating and flooring.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "75-01-4",
+   "name": "Chloroethene",
+   "synonyms": [
+    "Vinyl chloride",
+    "VCM"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Baton Rouge Plant",
+   "city": "Baton Rouge",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Baton Rouge Plant, Baton Rouge, LA",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Monomer used to make PVC.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/about-formosa/our-operations"
+  },
+  {
+   "cas": "7647-01-0",
+   "name": "Hydrochloric acid",
+   "synonyms": [
+    "Muriatic acid",
+    "HCl"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Mining and metals; Oil and gas; Water treatment",
+   "desc": "Acid used in steel pickling, oil well acidizing, water treatment and food processing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/products/chlor-alkali/",
+   "plantNote": "Formosa's chlor-alkali page lists this product; its operations page names chlor-alkali only at Point Comfort."
+  },
+  {
+   "cas": "7681-52-9",
+   "name": "Sodium hypochlorite",
+   "synonyms": [
+    "Bleach",
+    "Industrial bleach"
+   ],
+   "co": "Formosa Plastics",
+   "site": "Formosa Point Comfort Plant",
+   "city": "Point Comfort",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Formosa Point Comfort Plant, Point Comfort, TX",
+   "trade": "",
+   "cat": "Water treatment; Cleaning and home care",
+   "desc": "Disinfectant used to treat drinking water, pools and wastewater, and in cleaners.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.fpcusa.com/products/chlor-alkali/",
+   "plantNote": "Formosa's chlor-alkali page lists this product; its operations page names chlor-alkali only at Point Comfort."
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "_note": "Force majeure watch sources: each company's own website. The job finds the company's news or press page from its home page when no news page is given, then reads only the headlines linked there. Public pages only; no text is copied, only the kind of notice, the date first seen, the plant it names (from our master table) and the link.",
+ "companies": [
+  {
+   "co": "Dow",
+   "home": "https://corporate.dow.com/"
+  },
+  {
+   "co": "BASF",
+   "home": "https://www.basf.com/us/en.html"
+  },
+  {
+   "co": "LyondellBasell",
+   "home": "https://www.lyondellbasell.com/",
+   "news": "https://www.lyondellbasell.com/en/news-events/corporate--financial-news/"
+  },
+  {
+   "co": "Shell",
+   "home": "https://www.shell.us/"
+  },
+  {
+   "co": "ExxonMobil",
+   "home": "https://corporate.exxonmobil.com/"
+  },
+  {
+   "co": "Marathon",
+   "home": "https://www.marathonpetroleum.com/"
+  },
+  {
+   "co": "Chevron Phillips Chemical",
+   "home": "https://www.cpchem.com/"
+  },
+  {
+   "co": "Sasol",
+   "home": "https://www.sasol.com/"
+  },
+  {
+   "co": "Indorama Ventures",
+   "home": "https://indoramaventures.com/"
+  },
+  {
+   "co": "INEOS",
+   "home": "https://www.ineos.com/"
+  },
+  {
+   "co": "Huntsman",
+   "home": "https://www.huntsman.com/"
+  },
+  {
+   "co": "TotalEnergies",
+   "home": "https://totalenergies.com/"
+  },
+  {
+   "co": "OxyChem",
+   "home": "https://www.oxy.com/"
+  },
+  {
+   "co": "Arkema",
+   "home": "https://www.arkema.com/"
+  },
+  {
+   "co": "INVISTA",
+   "home": "https://www.invista.com/"
+  },
+  {
+   "co": "Nouryon",
+   "home": "https://www.nouryon.com/"
+  },
+  {
+   "co": "Olin",
+   "home": "https://www.olin.com/"
+  },
+  {
+   "co": "Westlake",
+   "home": "https://investors.westlake.com/"
+  },
+  {
+   "co": "Shintech",
+   "home": "https://www.shintech.com/"
+  },
+  {
+   "co": "Formosa Plastics",
+   "home": "https://www.fpcusa.com/"
+  },
+  {
+   "co": "W. R. Grace",
+   "home": "https://grace.com/"
+  },
+  {
+   "co": "Methanex",
+   "home": "https://www.methanex.com/"
+  },
+  {
+   "co": "TPC Group",
+   "home": "https://www.tpcgrp.com/"
+  },
+  {
+   "co": "Topsoe",
+   "home": "https://www.topsoe.com/",
+   "news": "https://www.topsoe.com/news"
+  },
+  {
+   "co": "Covestro",
+   "home": "https://www.covestro.com/",
+   "news": "https://www.covestro.com/press/"
+  },
+  {
+   "co": "Ecolab",
+   "home": "https://www.ecolab.com/"
+  },
+  {
+   "co": "Halliburton",
+   "home": "https://www.halliburton.com/"
+  },
+  {
+   "co": "Baker Hughes",
+   "home": "https://www.bakerhughes.com/",
+   "news": "https://www.bakerhughes.com/company/news"
+  },
+  {
+   "co": "MacDermid",
+   "home": "https://www.macdermidoffshore.com/"
+  }
+ ]
+}

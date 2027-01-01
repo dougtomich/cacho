@@ -1,0 +1,202 @@
+{
+ "source": {
+  "id": "company-world-covestro",
+  "name": "Covestro Germany production page (covestro.com)",
+  "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "German sites; only Dormagen TDI has a stated capacity."
+ },
+ "records": [
+  {
+   "cas": "822-06-0",
+   "name": "Hexamethylene diisocyanate",
+   "synonyms": [
+    "HDI"
+   ],
+   "co": "Covestro",
+   "site": "Covestro Leverkusen",
+   "city": "Leverkusen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Leverkusen, Leverkusen, Germany",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Isocyanate for light-stable car and industrial coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  },
+  {
+   "cas": "26471-62-5",
+   "name": "Toluene diisocyanate",
+   "synonyms": [
+    "TDI"
+   ],
+   "co": "Covestro",
+   "site": "Covestro Dormagen",
+   "city": "Dormagen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Dormagen, Dormagen, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Isocyanate used mainly for flexible foam in mattresses and car seats.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion",
+   "vol": "300,000 t/yr"
+  },
+  {
+   "cas": "25376-45-8",
+   "name": "Methylbenzenediamine",
+   "synonyms": [
+    "Toluenediamine",
+    "TDA"
+   ],
+   "co": "Covestro",
+   "site": "Covestro Dormagen",
+   "city": "Dormagen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Dormagen, Dormagen, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate made on site to produce TDI.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  },
+  {
+   "cas": "7697-37-2",
+   "name": "Nitric acid",
+   "synonyms": [],
+   "co": "Covestro",
+   "site": "Covestro Dormagen",
+   "city": "Dormagen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Dormagen, Dormagen, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Made on site for the nitration step of TDI production.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  },
+  {
+   "cas": "101-77-9",
+   "name": "4,4'-Methylenedianiline",
+   "synonyms": [
+    "MDA",
+    "Methylenedianiline"
+   ],
+   "co": "Covestro",
+   "site": "Covestro Krefeld-Uerdingen",
+   "city": "Krefeld",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Krefeld-Uerdingen, Krefeld, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate used to make MDI.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  },
+  {
+   "cas": "25037-45-0",
+   "name": "Poly(bisphenol A carbonate)",
+   "synonyms": [
+    "Polycarbonate",
+    "PC"
+   ],
+   "co": "Covestro",
+   "site": "Covestro Krefeld-Uerdingen",
+   "city": "Krefeld",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Krefeld-Uerdingen, Krefeld, Germany",
+   "trade": "Makrolon",
+   "cat": "Plastics and polymers",
+   "desc": "Clear, tough plastic for car lights, electronics housings and glazing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  },
+  {
+   "cas": "7782-50-5",
+   "name": "Chlorine",
+   "synonyms": [],
+   "co": "Covestro",
+   "site": "Covestro Krefeld-Uerdingen",
+   "city": "Krefeld",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Krefeld-Uerdingen, Krefeld, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Made by chlor-alkali electrolysis for phosgene and polycarbonate.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  },
+  {
+   "cas": "1310-73-2",
+   "name": "Sodium hydroxide",
+   "synonyms": [
+    "Caustic soda"
+   ],
+   "co": "Covestro",
+   "site": "Covestro Krefeld-Uerdingen",
+   "city": "Krefeld",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Krefeld-Uerdingen, Krefeld, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Co-product of chlorine electrolysis.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  },
+  {
+   "cas": "101-68-8",
+   "name": "4,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "MDI"
+   ],
+   "co": "Covestro",
+   "site": "Covestro Brunsbüttel",
+   "city": "Brunsbüttel",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Covestro Brunsbüttel, Brunsbüttel, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Isocyanate for rigid foam insulation, adhesives and elastomers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.covestro.com/en/company/covestro-worldwide/deutschland/covestro-in-deutschland/produktion"
+  }
+ ]
+}

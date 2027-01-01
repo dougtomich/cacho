@@ -1,0 +1,58 @@
+{
+ "source": {
+  "id": "company-grace",
+  "name": "Grace Lake Charles location page (grace.com)",
+  "url": "https://www.grace.com/about-grace/locations/lake-charles",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Lake Charles, Louisiana; Curtis Bay (Baltimore), Maryland silicas (batch 2)."
+ },
+ "records": [
+  {
+   "cas": "1344-09-8",
+   "name": "Sodium silicate",
+   "synonyms": [
+    "Water glass"
+   ],
+   "co": "W. R. Grace",
+   "site": "Grace Lake Charles Plant",
+   "city": "Lake Charles",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Grace Lake Charles Plant, Lake Charles, LA",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material Grace uses to make silica and refinery catalysts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.grace.com/about-grace/locations/lake-charles",
+   "plantNote": "The page also lists FCC catalysts, hydroprocessing catalysts and chemical precursors, which have no single CAS and are left out."
+  },
+  {
+   "cas": "7631-86-9",
+   "name": "Silicon dioxide",
+   "synonyms": [
+    "Silica",
+    "Silica gel",
+    "Precipitated silica"
+   ],
+   "co": "W. R. Grace",
+   "site": "Grace Curtis Bay Plant",
+   "city": "Curtis Bay",
+   "region": "MD",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Grace Curtis Bay Plant, Curtis Bay, MD",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates; Food and feed",
+   "desc": "Synthetic silica used as a matting agent, adsorbent, catalyst support and in food and beverage processing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://grace.com/about-grace/locations/curtis-bay/"
+  }
+ ]
+}

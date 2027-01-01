@@ -85,6 +85,10 @@ body.cl-page main{padding:0 1.25rem}
 .cl .cl-matches button{width:100%;text-align:left;padding:.55rem .85rem;border:0;background:#fff;cursor:pointer;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline}
 .cl .cl-matches button:hover{background:var(--sky)}
 .cl .m-name{font-weight:500}
+.cl .cl-dym{font-size:1.05rem;margin:.75rem 0 .25rem}
+.cl .cl-dym-list{list-style:none;padding:0;margin:0 0 1rem}
+.cl .cl-dym-list li{padding:.15rem 0}
+.cl .m-via{font-weight:400;font-size:.82rem;color:var(--muted)}
 .cl .m-cas{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
 .cl .m-n{font-size:.82rem;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
 

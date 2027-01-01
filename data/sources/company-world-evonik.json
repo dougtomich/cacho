@@ -1,0 +1,99 @@
+{
+ "source": {
+  "id": "company-world-evonik",
+  "name": "Evonik Marl site and C4 production pages (evonik.com)",
+  "url": "https://www.evonik.com/en/company/worldwide-locations/europe/germany/marl.html",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Marl DE. PVC on the Marl park is not Evonik's, so it is left out."
+ },
+ "records": [
+  {
+   "cas": "27458-92-0",
+   "name": "Isotridecan-1-ol",
+   "synonyms": [
+    "Isotridecanol",
+    "ITDA"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Marl",
+   "city": "Marl",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Evonik Marl, Marl, Germany",
+   "trade": "ELUCARE TD",
+   "cat": "Chemical intermediates; Cleaning and home care",
+   "desc": "C13 alcohol for surfactants, lubricants and plasticizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://c4-chemicals.evonik.com/en/who-we-are/production"
+  },
+  {
+   "cas": "79-10-7",
+   "name": "Prop-2-enoic acid",
+   "synonyms": [
+    "Acrylic acid"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Marl",
+   "city": "Marl",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Evonik Marl, Marl, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates; Personal care",
+   "desc": "Feedstock for superabsorbents and acrylate esters.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/worldwide-locations/europe/germany/marl.html"
+  },
+  {
+   "cas": "141-32-2",
+   "name": "Butyl prop-2-enoate",
+   "synonyms": [
+    "Butyl acrylate"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Marl",
+   "city": "Marl",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Evonik Marl, Marl, Germany",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Monomer for paints, adhesives and sealants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/worldwide-locations/europe/germany/marl.html"
+  },
+  {
+   "cas": "9003-04-7",
+   "name": "Sodium polyacrylate",
+   "synonyms": [
+    "Superabsorbent polymer",
+    "SAP"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Marl",
+   "city": "Marl",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Evonik Marl, Marl, Germany",
+   "trade": "",
+   "cat": "Personal care; Plastics and polymers",
+   "desc": "Absorbs water in diapers and hygiene products.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/worldwide-locations/europe/germany/marl.html"
+  }
+ ]
+}

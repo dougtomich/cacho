@@ -1,0 +1,102 @@
+{
+ "source": {
+  "id": "company-invista",
+  "name": "INVISTA news releases (invista.com)",
+  "url": "https://www.invista.com/news",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Adiponitrile at Victoria and HMD at Orange, Texas; INVISTA is a Koch company."
+ },
+ "records": [
+  {
+   "cas": "111-69-3",
+   "name": "Hexanedinitrile",
+   "synonyms": [
+    "Adiponitrile",
+    "ADN"
+   ],
+   "co": "INVISTA",
+   "site": "INVISTA Victoria Site",
+   "city": "Victoria",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INVISTA Victoria Site, Victoria, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers; Textiles",
+   "desc": "Intermediate used to make hexamethylene diamine for nylon 6,6.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.invista.com/news/invista-completes-technology-upgrade-in-victoria-texas"
+  },
+  {
+   "cas": "124-09-4",
+   "name": "Hexane-1,6-diamine",
+   "synonyms": [
+    "Hexamethylene diamine",
+    "HMD",
+    "HMDA"
+   ],
+   "co": "INVISTA",
+   "site": "INVISTA Orange Site",
+   "city": "Orange",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INVISTA Orange Site, Orange, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles; Coatings, inks and adhesives",
+   "desc": "Monomer used to make nylon 6,6 and polyurethane coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.invista.com/news/invista-to-continue-hmd-production-in-orange-texas"
+  },
+  {
+   "cas": "124-04-9",
+   "name": "Hexanedioic acid",
+   "synonyms": [
+    "Adipic acid"
+   ],
+   "co": "INVISTA",
+   "site": "INVISTA Victoria Site",
+   "city": "Victoria",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INVISTA Victoria Site, Victoria, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles; Chemical intermediates",
+   "desc": "Monomer used to make nylon 6,6, polyurethanes and plasticizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.invista.com/news/invista-victoria-site-achieves-iscc-plus-recertification"
+  },
+  {
+   "cas": "124-09-4",
+   "name": "Hexane-1,6-diamine",
+   "synonyms": [
+    "Hexamethylene diamine",
+    "HMD",
+    "HMDA"
+   ],
+   "co": "INVISTA",
+   "site": "INVISTA Victoria Site",
+   "city": "Victoria",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "INVISTA Victoria Site, Victoria, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles; Coatings, inks and adhesives",
+   "desc": "Monomer used to make nylon 6,6 and polyurethane coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.invista.com/news/invista-victoria-site-achieves-iscc-plus-recertification"
+  }
+ ]
+}

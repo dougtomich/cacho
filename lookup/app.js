@@ -21,11 +21,16 @@
     if (!r.ok) throw new Error('no data');
     const d = await r.json();
     META = d.meta;
-    IDX = d.chems.map(([id, name, sites, mfg, shard, aliases, sole]) => ({
-      id, name, sites, mfg, shard, aliases: aliases || [], sole: sole === 1,
-      digits: casDigits(id), key: norm([name, id].concat(aliases || []).join(' | ')),
-      fields: [name, id].concat(aliases || []).map(norm)
-    }));
+    // Row: [id, name, sites, mfg, shard, aliases, sole, countries?, synonyms?]. Synonyms come from
+    // tools/merge_sources.py and are searched like names, but never replace the display title.
+    IDX = d.chems.map(([id, name, sites, mfg, shard, aliases, sole, countries, syn]) => {
+      const names = [name].concat(aliases || [], syn || []);
+      return {
+        id, name, sites, mfg, shard, aliases: aliases || [], syn: syn || [], cc: countries || [], sole: sole === 1,
+        digits: casDigits(id), key: norm(names.concat(id).join(' | ')),
+        names, fields: names.map(norm).concat(norm(id))
+      };
+    });
     status.textContent = '';
     const v = $('vintage');
     if (v && META) v.innerHTML = 'This lookup uses the <strong>' + esc(META.cycle) + ' CDR</strong> cycle, which EPA published on ' + esc(fmtDate(META.published)) +
@@ -75,10 +80,10 @@
       return [];
     }
     if (hasWild(s)) {
-      const parts = s.split(/([*?])/).map(p => (p === '*' || p === '?') ? p : norm(p)).join('').replace(/^[*?\s]+$/, '');
+      const parts = wildParts(s);
       if (parts.replace(/[*?\s]/g, '').length < 2) return [];
-      const re = new RegExp(wildRe(parts, '.*', '.'));
-      return IDX.filter(c => c.fields.some(f => re.test(f))).sort((a, b) => b.mfg - a.mfg || a.name.length - b.name.length).slice(0, 30);
+      // e.g. "benz* methyl*" also finds "Benzene, methyl-": words in any order count too
+      return blend(rankWild(new RegExp(wildRe(parts, '.*', '.'))), allTerms(s));
     }
     const t = norm(s);
     if (t.length < 2) return [];
@@ -87,23 +92,124 @@
       const i = c.key.indexOf(t);
       if (i === -1) continue;
       const viaAlias = c.aliases.some(a => norm(a) === t);
-      const rank = viaAlias ? -1 : norm(c.name) === t ? 0 : i === 0 ? 1 : c.key.includes(' ' + t) ? 2 : 3;
+      const viaSyn = !viaAlias && c.syn.some(a => norm(a) === t);
+      const rank = viaAlias ? -1 : norm(c.name) === t || viaSyn ? 0 : i === 0 ? 1 : c.key.includes(' ' + t) ? 2 : 3;
       hits.push([rank, c.name.length, c]);
     }
     hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     const common = hits.filter(h => h[0] === -1);
     if (common.length === 1) return [common[0][2]];  // a common name typed in full (e.g. toluene) opens straight away
     if (common.length > 1) return common.map(h => h[2]);  // a group name (e.g. ISO) lists just its members
-    return hits.slice(0, 30).map(h => h[2]);
+    // Words in any order count too: "methyl benzene" finds EPA's inverted "Benzene, methyl-".
+    return blend(hits.map(h => [h[0] <= 1 ? 0 : 2, h[2]]), allTerms(s));
+  }
+
+  // Normalise a wildcard query but keep its * and ? ("1,2-Benz*" becomes "1 2 benz*").
+  const wildParts = s => s.split(/([*?])/).map(p => (p === '*' || p === '?') ? p : norm(p)).join('').replace(/^[*?\s]+$/, '');
+
+  // Rank wildcard hits: a whole name matching first, then a name starting with the pattern, then the
+  // pattern at the start of a word, then anywhere. Among equals, more US manufacturing sites first.
+  function rankWild(re) {
+    const whole = new RegExp('^(?:' + re.source + ')$'), start = new RegExp('^(?:' + re.source + ')'), word = new RegExp('(^| )(?:' + re.source + ')');
+    const hits = [];
+    for (const c of IDX) {
+      if (!c.fields.some(f => re.test(f))) continue;
+      const rank = c.fields.some(f => whole.test(f)) ? 0 : c.fields.some(f => start.test(f)) ? 1 : c.fields.some(f => word.test(f)) ? 2 : 3;
+      hits.push([rank, c]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || b[1].mfg - a[1].mfg || a[1].name.length - b[1].name.length);
+    return hits.map(h => [h[0] <= 1 ? 0 : 2, h[1]]);
+  }
+
+  // Merge phrase hits [tier, chem] with any-order word hits: strong phrase hits (tier 0) first, then
+  // chemicals with every word as a whole word, then weaker phrase hits, then the rest. 30 at most.
+  function blend(phrase, words) {
+    const order = [], seen = new Set(), put = c => { if (!seen.has(c.id)) { seen.add(c.id); order.push(c); } };
+    phrase.filter(h => h[0] === 0).forEach(h => put(h[1]));
+    words.filter(h => h[0] === 0).forEach(h => put(h[1]));
+    phrase.filter(h => h[0] !== 0).forEach(h => put(h[1]));
+    words.filter(h => h[0] !== 0).forEach(h => put(h[1]));
+    return order.slice(0, 30);
+  }
+
+  // Every word (each may hold * or ?) must be in one of the chemical's names, in any order.
+  function allTerms(s) {
+    const terms = wildParts(s).split(' ').filter(w => w.replace(/[*?]/g, '').length >= 2);
+    if (terms.length < 2) return [];
+    const res = terms.map(w => new RegExp('(^| )' + wildRe(w, '[a-z0-9]*', '[a-z0-9]') + '( |$)'));
+    const loose = terms.map(w => new RegExp(wildRe(w, '[a-z0-9]*', '[a-z0-9]')));
+    const hits = [];
+    for (const c of IDX) {
+      const exact = c.fields.some(f => res.every(r => r.test(f)));
+      if (exact || c.fields.some(f => loose.every(r => r.test(f)))) hits.push([exact ? 0 : 1, c]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || b[1].mfg - a[1].mfg || a[1].name.length - b[1].name.length);
+    return hits;
+  }
+
+  // When a hit came in through a name that isn't on screen, say which one.
+  function viaName(c) {
+    const raw = q.value.trim();
+    if (!raw || /^[\d\s*?-]+$/.test(raw)) return '';
+    const shown = norm(c.aliases[0] ? c.aliases[0] + ' ' + c.name : c.name);
+    const re = hasWild(raw) ? new RegExp(wildRe(wildParts(raw), '.*', '.')) : null, t = norm(raw);
+    const hit = (c.names || []).find(n => { const k = norm(n); return re ? re.test(k) : k.includes(t); });
+    return hit && !shown.includes(norm(hit)) ? hit : '';
+  }
+
+  // "Did you mean": when a name finds nothing, swap each misspelled word for the closest word in any
+  // chemical name or synonym (1 letter off for short words, up to 3 for long ones) and search again.
+  let VOCAB = null;
+  function editDist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let low = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < low) low = cur[j];
+      }
+      if (low > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function didYouMean(raw) {
+    if (!IDX || hasWild(raw) || /^[\d\s-]+$/.test(raw)) return null;
+    const words = norm(raw).split(' ').filter(Boolean);
+    if (!words.length || !words.some(w => w.length >= 4)) return null;
+    if (!VOCAB) {
+      const cnt = new Map();
+      for (const c of IDX) for (const f of c.fields) for (const w of f.split(' ')) if (w.length >= 3 && !/^\d+$/.test(w)) cnt.set(w, (cnt.get(w) || 0) + 1);
+      VOCAB = cnt;
+    }
+    let changed = false;
+    const fixed = words.map(w => {
+      if (w.length < 4 || VOCAB.has(w)) return w;
+      const max = w.length <= 5 ? 1 : w.length <= 9 ? 2 : 3;
+      let best = null, bd = max + 1, bn = 0;
+      for (const [v, n] of VOCAB) {
+        const d = editDist(w, v, max);
+        if (d < bd || (d === bd && n > bn)) { best = v; bd = d; bn = n; }
+      }
+      if (best && bd <= max) { changed = true; return best; }
+      return w;
+    });
+    if (!changed) return null;
+    const text = fixed.join(' '), hits = search(text);
+    return hits.length ? { text, hits: hits.slice(0, 5) } : null;
   }
 
   // Shown when nothing matches, so a visitor knows why a chemical can be missing from CDR.
   function missHtml(query) {
     const m = lastMiss;
+    const dym = m && m.cas ? null : didYouMean(query);
+    const sugg = dym ? '<p class="cl-dym">Did you mean <b>' + esc(dym.text) + '</b>?</p><ul class="cl-dym-list">' +
+      dym.hits.map(c => '<li><button type="button" class="cl-link" data-id="' + esc(c.id) + '">' + esc(c.aliases[0] || c.name) + '</button> <span class="cl-muted">' + esc(c.id) + '</span></li>').join('') + '</ul>' : '';
     const head = m && m.cas
       ? (m.valid ? '<h2>CAS ' + esc(m.cas) + ' isn\'t in EPA\'s CDR data</h2>' : '<h2>No CAS number in the CDR data matches ' + esc(m.cas) + '</h2><p>Its check digit doesn\'t add up, so there may be a typo. You can put * in place of digits you\'re not sure of, like 2682-*.</p>')
-      : '<h2>No match for “' + esc(query) + '”</h2><p>CDR lists chemicals by EPA\'s inventory name, so try the CAS number, or part of the name with *, like isothiaz*.</p>';
-    return head +
+      : '<h2>No match for “' + esc(query) + '”</h2><p>CDR lists chemicals by EPA\'s inventory name, which often puts words in a different order (\u201cBenzene, methyl-\u201d). Try the CAS number, part of the name with *, like isothiaz*, or a few words, like methyl benzene.</p>';
+    return head + sugg +
       '<p>A real chemical can be missing from CDR for a few reasons:</p><ul class="cl-why">' +
       '<li><b>It\'s a pesticide or biocide active ingredient.</b> When it\'s made for that use, EPA\'s pesticide office registers it under a different law (FIFRA), and it isn\'t reported to CDR.</li>' +
       '<li><b>Each US site makes or imports under 25,000 lb a year</b> (2,500 lb for some chemicals EPA regulates more closely). CDR doesn\'t collect smaller amounts.</li>' +
@@ -114,6 +220,7 @@
 
   function showMatches(list) {
     matches.innerHTML = list.map(c => '<li><button type="button" data-id="' + esc(c.id) + '"><span class="m-name">' + esc(c.aliases[0] ? c.aliases[0] + ' (' + c.name + ')' : c.name) +
+      (viaName(c) ? ' <span class="m-via">also called ' + esc(viaName(c)) + '</span>' : '') +
       '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + (c.pestOnly ? 'EPA pesticide registrations' + (c.label && c.label !== c.name ? ' · ' + esc(c.label) : '') : c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's')) + (c.sole ? ' ' + FLAG + '<span class="sr-only"> Sole US source</span>' : '') + '</span></button></li>').join('');
     matches.hidden = list.length === 0;
   }
@@ -140,6 +247,26 @@
     return '<div class="cl-supply">' + (f.sole ? '<p class="cl-sole">' + FLAG + ' <b>Sole US source</b></p>' : '') +
       '<p class="cl-supply-head">US supply at a glance <a href="#method">How we count</a></p>' +
       '<ul>' + rows.map(r => '<li>' + r + '</li>').join('') + '</ul></div>';
+  }
+
+  // Producer records from other sources (tools/merge_sources.py): company websites, and later other
+  // countries' open data. Each row links to the page it came from.
+  const CC_NAME = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', TT: 'Trinidad and Tobago', NZ: 'New Zealand', EG: 'Egypt', BR: 'Brazil', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', FR: 'France', GB: 'United Kingdom', SE: 'Sweden', CN: 'China', JP: 'Japan', KR: 'South Korea', IN: 'India', SA: 'Saudi Arabia', SG: 'Singapore', PT: 'Portugal', IT: 'Italy', ES: 'Spain', AT: 'Austria', TW: 'Taiwan', MY: 'Malaysia', TH: 'Thailand', AE: 'United Arab Emirates', QA: 'Qatar', AU: 'Australia', ZA: 'South Africa', ID: 'Indonesia', VN: 'Vietnam', PL: 'Poland', CH: 'Switzerland', FI: 'Finland', NO: 'Norway', ZZ: '' };
+  function globalHtml(d) {
+    const g = d.global || [];
+    if (!g.length) return '';
+    const srcName = id => ((META.globalSources || []).find(x => x.id === id) || {}).name || id;
+    const xref = r => r.plantSource ? '<span class="cl-site">Plant from ' + esc(r.plantSource) + '</span>' : r.cdrSites ? '<span class="cl-site">Also reported to EPA CDR at this plant</span>' : r.triSites ? '<span class="cl-site">Same company reports this chemical here to EPA TRI</span>' : '';
+    const where = r => r.plant ? esc(r.plant) + xref(r) + (r.plantNote && !r.plantSource ? '<span class="cl-site">' + esc(r.plantNote) + '</span>' : '')
+      : esc([r.city, r.region, CC_NAME[r.cc] != null ? CC_NAME[r.cc] : r.cc].filter(Boolean).join(', ')) + xref(r);
+    return '<h3 class="cl-gh">Other sources: who says they make or sell it</h3>' +
+      '<p class="cl-small">What each company\'s own website or another open source says, in our words. These aren\'t EPA reports, and they give no volume.</p>' +
+      '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Plant or location</th><th scope="col">Trade name</th><th scope="col">Use</th><th scope="col">Source</th></tr></thead><tbody>' +
+      g.map(r => '<tr><td>' + esc(r.co) + (r.site && r.site.toLowerCase() !== r.co.toLowerCase() ? '<span class="cl-site">' + esc(r.site) + '</span>' : '') +
+        (r.act && r.act !== 'Manufacture' ? '<span class="cl-site">' + esc(r.act) + '</span>' : '') + '</td><td>' + where(r) + '</td><td>' + esc(r.trade || '') + '</td><td>' +
+        esc(r.cat || '') + (r.desc ? '<span class="cl-site">' + esc(r.desc) + '</span>' : '') + (r.soldIn ? '<span class="cl-site">Sold in: ' + esc(r.soldIn) + '</span>' : '') + '</td><td>' +
+        (r.url ? '<a href="' + esc(r.url) + '" rel="nofollow noopener" target="_blank">' + esc(srcName(r.src)) + '</a>' : esc(srcName(r.src))) + (r.year ? ' <span class="cl-yr">(' + esc(r.year) + ')</span>' : '') + '</td></tr>').join('') +
+      '</tbody></table></div>';
   }
 
   async function open(id, push) {
@@ -176,7 +303,9 @@
       '</dl>' +
       (nImp ? '<p><label class="cl-toggle"><input type="checkbox" id="imp-toggle"' + (showImp ? ' checked' : '') + '> Also show ' + nImp + ' other site' + (nImp === 1 ? '' : 's') + ' (import only, or activity withheld or not reported)</label></p>' : '') +
       (rows ? '<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Company and site</th><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Reported volume, ' + esc(yr) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        : d.globalOnly ? '<p>This chemical isn\'t in EPA\'s CDR data. The sources below say who makes or sells it.</p>'
         : '<p>No US manufacturing site is on record for this chemical in the public data' + (nImp ? '. Tick the box above to see the sites that reported it another way.' : '. EPA publishes only its national volume.') + '</p>') +
+      globalHtml(d) +
       '<p class="cl-small">Source: EPA Chemical Data Reporting. Volume is the site\'s domestic production in pounds, grouped into a band. ' + (accession ? '' : '<a href="/chemical/' + encodeURIComponent(id) + '/">Full profile page</a> · ') + '<a href="#alerts">Free supply report on this chemical</a>.</p>' +
       '<div id="pest-slot"></div>';
     result.hidden = false;

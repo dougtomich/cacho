@@ -1,0 +1,121 @@
+{
+ "source": {
+  "id": "company-world-basf",
+  "name": "BASF Ludwigshafen production Verbund pages (basf.com)",
+  "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Ludwigshafen DE Verbund site."
+ },
+ "records": [
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "BASF",
+   "site": "BASF Ludwigshafen Verbund Site",
+   "city": "Ludwigshafen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "BASF Ludwigshafen Verbund Site, Ludwigshafen, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Made in two steam crackers as a feedstock for the Verbund.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund"
+  },
+  {
+   "cas": "115-07-1",
+   "name": "Propene",
+   "synonyms": [
+    "Propylene"
+   ],
+   "co": "BASF",
+   "site": "BASF Ludwigshafen Verbund Site",
+   "city": "Ludwigshafen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "BASF Ludwigshafen Verbund Site, Ludwigshafen, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Made in the steam crackers as a feedstock for the Verbund.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund"
+  },
+  {
+   "cas": "79-10-7",
+   "name": "Prop-2-enoic acid",
+   "synonyms": [
+    "Acrylic acid"
+   ],
+   "co": "BASF",
+   "site": "BASF Ludwigshafen Verbund Site",
+   "city": "Ludwigshafen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "BASF Ludwigshafen Verbund Site, Ludwigshafen, Germany",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Personal care",
+   "desc": "Made in the site's acrylic acid works for superabsorbents, coatings and adhesives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund"
+  },
+  {
+   "cas": "74-86-2",
+   "name": "Ethyne",
+   "synonyms": [
+    "Acetylene"
+   ],
+   "co": "BASF",
+   "site": "BASF Ludwigshafen Verbund Site",
+   "city": "Ludwigshafen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "BASF Ludwigshafen Verbund Site, Ludwigshafen, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Made from natural gas and oxygen; feeds about 20 plants on site, mostly butanediol.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund/new_acetylene_facility",
+   "vol": "90,000 t/yr"
+  },
+  {
+   "cas": "110-63-4",
+   "name": "Butane-1,4-diol",
+   "synonyms": [
+    "1,4-Butanediol",
+    "BDO"
+   ],
+   "co": "BASF",
+   "site": "BASF Ludwigshafen Verbund Site",
+   "city": "Ludwigshafen",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "BASF Ludwigshafen Verbund Site, Ludwigshafen, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers; Textiles",
+   "desc": "Made from acetylene; used for THF, PolyTHF spandex and PBT plastic.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund/new_acetylene_facility",
+   "plantNote": "BASF's acetylene page says most of the site's acetylene goes to butanediol."
+  }
+ ]
+}

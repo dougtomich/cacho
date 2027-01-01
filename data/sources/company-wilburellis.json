@@ -1,0 +1,169 @@
+{
+ "source": {
+  "id": "company-wilburellis",
+  "name": "News report on Nachurs Alpine Solutions Louisiana plant (agropages.com)",
+  "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Liquid fertilizer plant, St. Gabriel LA, opened 2014."
+ },
+ "records": [
+  {
+   "cas": "7722-76-1",
+   "name": "Ammonium dihydrogen phosphate",
+   "synonyms": [
+    "Monoammonium phosphate",
+    "MAP"
+   ],
+   "co": "Wilbur-Ellis",
+   "site": "Nachurs Alpine Solutions St. Gabriel Plant",
+   "city": "Saint Gabriel",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nachurs Alpine Solutions St. Gabriel Plant, Saint Gabriel, LA",
+   "trade": "",
+   "cat": "Agriculture",
+   "desc": "Nitrogen and phosphate source in liquid crop fertilizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+   "plantNote": "News report names a liquid fertilizer plant at St. Gabriel; this CAS is one the plant reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "7783-28-0",
+   "name": "Diammonium hydrogen phosphate",
+   "synonyms": [
+    "Diammonium phosphate",
+    "DAP"
+   ],
+   "co": "Wilbur-Ellis",
+   "site": "Nachurs Alpine Solutions St. Gabriel Plant",
+   "city": "Saint Gabriel",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nachurs Alpine Solutions St. Gabriel Plant, Saint Gabriel, LA",
+   "trade": "",
+   "cat": "Agriculture",
+   "desc": "Nitrogen and phosphate source in liquid crop fertilizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+   "plantNote": "News report names a liquid fertilizer plant at St. Gabriel; this CAS is one the plant reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "7758-11-4",
+   "name": "Dipotassium hydrogen phosphate",
+   "synonyms": [
+    "Dipotassium phosphate"
+   ],
+   "co": "Wilbur-Ellis",
+   "site": "Nachurs Alpine Solutions St. Gabriel Plant",
+   "city": "Saint Gabriel",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nachurs Alpine Solutions St. Gabriel Plant, Saint Gabriel, LA",
+   "trade": "",
+   "cat": "Agriculture",
+   "desc": "Potassium and phosphate source in liquid starter fertilizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+   "plantNote": "News report names a liquid fertilizer plant at St. Gabriel; this CAS is one the plant reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "584-08-7",
+   "name": "Potassium carbonate",
+   "synonyms": [
+    "Potash carbonate"
+   ],
+   "co": "Wilbur-Ellis",
+   "site": "Nachurs Alpine Solutions St. Gabriel Plant",
+   "city": "Saint Gabriel",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nachurs Alpine Solutions St. Gabriel Plant, Saint Gabriel, LA",
+   "trade": "",
+   "cat": "Agriculture",
+   "desc": "Potassium source in liquid fertilizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+   "plantNote": "News report names a liquid fertilizer plant at St. Gabriel; this CAS is one the plant reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "127-08-2",
+   "name": "Potassium acetate",
+   "synonyms": [],
+   "co": "Wilbur-Ellis",
+   "site": "Nachurs Alpine Solutions St. Gabriel Plant",
+   "city": "Saint Gabriel",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nachurs Alpine Solutions St. Gabriel Plant, Saint Gabriel, LA",
+   "trade": "",
+   "cat": "Agriculture",
+   "desc": "Low-salt potassium source in liquid fertilizers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+   "plantNote": "News report names a liquid fertilizer plant at St. Gabriel; this CAS is one the plant reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "67859-51-2",
+   "name": "Zinc EDTA complex (disodium)",
+   "synonyms": [
+    "Zinc EDTA",
+    "Chelated zinc"
+   ],
+   "co": "Wilbur-Ellis",
+   "site": "Nachurs Alpine Solutions St. Gabriel Plant",
+   "city": "Saint Gabriel",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nachurs Alpine Solutions St. Gabriel Plant, Saint Gabriel, LA",
+   "trade": "",
+   "cat": "Agriculture",
+   "desc": "Chelated zinc micronutrient for crops.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+   "plantNote": "News report names a liquid fertilizer plant at St. Gabriel; this CAS is one the plant reported to EPA CDR 2024 as made there."
+  },
+  {
+   "cas": "68015-77-0",
+   "name": "Manganese EDTA complex (disodium)",
+   "synonyms": [
+    "Manganese EDTA",
+    "Chelated manganese"
+   ],
+   "co": "Wilbur-Ellis",
+   "site": "Nachurs Alpine Solutions St. Gabriel Plant",
+   "city": "Saint Gabriel",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Nachurs Alpine Solutions St. Gabriel Plant, Saint Gabriel, LA",
+   "trade": "",
+   "cat": "Agriculture",
+   "desc": "Chelated manganese micronutrient for crops.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2024",
+   "url": "https://news.agropages.com/News/NewsDetail---11320.htm",
+   "plantNote": "News report names a liquid fertilizer plant at St. Gabriel; this CAS is one the plant reported to EPA CDR 2024 as made there."
+  }
+ ]
+}

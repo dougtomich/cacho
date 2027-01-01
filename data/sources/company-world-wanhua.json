@@ -1,0 +1,101 @@
+{
+ "source": {
+  "id": "company-world-wanhua",
+  "name": "Wanhua Chemical profile page (whchem.com)",
+  "url": "https://en.whchem.com/column/79/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "China production bases; capacities as the profile states them."
+ },
+ "records": [
+  {
+   "cas": "101-68-8",
+   "name": "4,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "MDI"
+   ],
+   "co": "Wanhua Chemical",
+   "site": "Wanhua Chemical Ningbo",
+   "city": "Ningbo",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Wanhua Chemical Ningbo, Ningbo, China",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Isocyanate for insulation foam, coatings and adhesives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://en.whchem.com/column/79/",
+   "vol": "160,000 t/yr (2005) plus 300,000 t/yr phase II (2010)"
+  },
+  {
+   "cas": "101-68-8",
+   "name": "4,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "MDI"
+   ],
+   "co": "Wanhua Chemical",
+   "site": "Wanhua Chemical Yantai Industrial Park",
+   "city": "Yantai",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Wanhua Chemical Yantai Industrial Park, Yantai, China",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Isocyanate for insulation foam, coatings and adhesives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://en.whchem.com/column/79/",
+   "vol": "600,000 t/yr integration project (2014)"
+  },
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "Wanhua Chemical",
+   "site": "Wanhua Chemical Yantai Industrial Park",
+   "city": "Yantai",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Wanhua Chemical Yantai Industrial Park, Yantai, China",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Cracker feedstock for polyolefins and chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://en.whchem.com/column/79/",
+   "vol": "1 million t/yr project"
+  },
+  {
+   "cas": "25037-45-0",
+   "name": "Poly(bisphenol A carbonate)",
+   "synonyms": [
+    "Polycarbonate",
+    "PC"
+   ],
+   "co": "Wanhua Chemical",
+   "site": "Wanhua Chemical Yantai Industrial Park",
+   "city": "Yantai",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Wanhua Chemical Yantai Industrial Park, Yantai, China",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Clear, tough plastic for electronics, cars and glazing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://en.whchem.com/column/79/"
+  }
+ ]
+}

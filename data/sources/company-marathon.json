@@ -1,0 +1,222 @@
+{
+ "source": {
+  "id": "company-marathon",
+  "name": "Marathon Petroleum website (industrial products, refinery pages)",
+  "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "Petrochemicals, asphalt, coke and propane; refinery fuels left out."
+ },
+ "records": [
+  {
+   "cas": "115-07-1",
+   "name": "Propene",
+   "synonyms": [
+    "Propylene"
+   ],
+   "co": "Marathon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Basic building block for polypropylene, propylene oxide and acrylics.",
+   "soldIn": "United States",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "1330-20-7",
+   "name": "Xylene",
+   "synonyms": [
+    "Xylenes",
+    "Mixed xylenes",
+    "Dimethylbenzene"
+   ],
+   "co": "Marathon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Chemical intermediates; Coatings, inks and adhesives",
+   "desc": "Aromatic solvent and raw material for paraxylene, PET and coatings.",
+   "soldIn": "United States",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "106-97-8",
+   "name": "Butane",
+   "synonyms": [
+    "n-Butane"
+   ],
+   "co": "Marathon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Gas used for gasoline blending, as a petrochemical feed and as a fuel.",
+   "soldIn": "United States",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "71-43-2",
+   "name": "Benzene",
+   "synonyms": [],
+   "co": "Marathon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Aromatic building block for styrene, cumene, phenol and nylon intermediates.",
+   "soldIn": "United States",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "108-88-3",
+   "name": "Toluene",
+   "synonyms": [
+    "Methylbenzene"
+   ],
+   "co": "Marathon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Chemical intermediates; Oil and gas",
+   "desc": "Aromatic solvent and building block for TDI and gasoline blending.",
+   "soldIn": "United States",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "98-82-8",
+   "name": "Propan-2-ylbenzene",
+   "synonyms": [
+    "Cumene",
+    "Isopropylbenzene"
+   ],
+   "co": "Marathon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate used to make phenol and acetone.",
+   "soldIn": "United States",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "8052-42-4",
+   "name": "Asphalt",
+   "synonyms": [
+    "Bitumen",
+    "Asphalt cement"
+   ],
+   "co": "Marathon",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "",
+   "cat": "Construction",
+   "desc": "Binder used for road paving and roofing shingles.",
+   "soldIn": "United States",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "",
+   "region": ""
+  },
+  {
+   "cas": "64741-79-3",
+   "name": "Petroleum coke",
+   "synonyms": [
+    "Fuel-grade coke",
+    "Petcoke"
+   ],
+   "co": "Marathon",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Marathon Garyville Refinery, Garyville, LA",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Solid carbon fuel used for power generation and industrial heat.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "Garyville",
+   "region": "LA",
+   "site": "Marathon Garyville Refinery",
+   "plantNote": "Fuel-grade coke."
+  },
+  {
+   "cas": "64741-79-3",
+   "name": "Petroleum coke",
+   "synonyms": [
+    "Fuel-grade coke",
+    "Petcoke"
+   ],
+   "co": "Marathon",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Marathon Galveston Bay Refinery, Texas City, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Solid carbon fuel used for power generation and industrial heat.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Industrial-Products/",
+   "city": "Texas City",
+   "region": "TX",
+   "site": "Marathon Galveston Bay Refinery",
+   "plantNote": "Fuel-grade coke."
+  },
+  {
+   "cas": "74-98-6",
+   "name": "Propane",
+   "synonyms": [
+    "LPG"
+   ],
+   "co": "Marathon",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Marathon Galveston Bay Refinery, Texas City, TX",
+   "trade": "",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Fuel gas and petrochemical feedstock.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.marathonpetroleum.com/Operations/Refining/Galveston-Bay-Refinery/",
+   "city": "Texas City",
+   "region": "TX",
+   "site": "Marathon Galveston Bay Refinery"
+  }
+ ]
+}

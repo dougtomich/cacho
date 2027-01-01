@@ -1,0 +1,343 @@
+{
+ "source": {
+  "id": "company-indorama",
+  "name": "Indorama Ventures site pages (indoramaventures.com)",
+  "url": "https://indoramaventures.com/en/worldwide",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2026-12-31",
+  "note": "First batch: Port Neches, Chocolate Bayou and Westlake."
+ },
+ "records": [
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Basic building block for polyethylene, ethylene oxide and many plastics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "75-21-8",
+   "name": "Oxirane",
+   "synonyms": [
+    "Ethylene oxide",
+    "EO"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate used to make glycols, ethanolamines and surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "107-21-1",
+   "name": "Ethane-1,2-diol",
+   "synonyms": [
+    "Ethylene glycol",
+    "MEG"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Textiles; Plastics and polymers",
+   "desc": "Glycol used in antifreeze and to make polyester fibre and PET.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "111-46-6",
+   "name": "2,2'-Oxydiethanol",
+   "synonyms": [
+    "Diethylene glycol",
+    "DEG"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Oil and gas",
+   "desc": "Glycol used in polyester resins, gas drying and as a solvent.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "141-43-5",
+   "name": "2-Aminoethanol",
+   "synonyms": [
+    "Monoethanolamine",
+    "MEA"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Amine used to scrub CO2 and H2S from gas and to make surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "111-42-2",
+   "name": "2,2'-Iminodiethanol",
+   "synonyms": [
+    "Diethanolamine",
+    "DEA"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Oil and gas; Agriculture; Chemical intermediates",
+   "desc": "Amine used in gas treating, surfactants and herbicides.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "102-71-6",
+   "name": "2,2',2''-Nitrilotriethanol",
+   "synonyms": [
+    "Triethanolamine",
+    "TEA"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Construction; Personal care",
+   "desc": "Amine used in cement grinding aids, personal care and metalworking fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "1634-04-4",
+   "name": "2-Methoxy-2-methylpropane",
+   "synonyms": [
+    "Methyl tert-butyl ether",
+    "MTBE"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Oil and gas",
+   "desc": "Octane-boosting gasoline blending component.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "115-07-1",
+   "name": "Propene",
+   "synonyms": [
+    "Propylene"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Basic building block for polypropylene, propylene oxide and acrylics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "57-55-6",
+   "name": "Propane-1,2-diol",
+   "synonyms": [
+    "Propylene glycol",
+    "PG"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Personal care; Food and feed",
+   "desc": "Glycol used in polyester resins, antifreeze, food and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "75-56-9",
+   "name": "2-Methyloxirane",
+   "synonyms": [
+    "Propylene oxide",
+    "PO"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Oxides Port Neches Plant",
+   "city": "Port Neches",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Oxides Port Neches Plant, Port Neches, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Intermediate used to make polyols for polyurethane foam and propylene glycol.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1508/indorama-ventures-oxides"
+  },
+  {
+   "cas": "68890-99-3",
+   "name": "Benzene, mono-C10-16-alkyl derivatives",
+   "synonyms": [
+    "Linear alkylbenzene",
+    "LAB"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Chocolate Bayou Plant",
+   "city": "Alvin",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Chocolate Bayou Plant, Alvin, TX",
+   "trade": "",
+   "cat": "Cleaning and home care; Chemical intermediates",
+   "desc": "Raw material for LAS, the main surfactant in laundry detergents.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1509/indorama-ventures-oxides-llc",
+   "plantNote": "Indorama's page says linear alkylbenzene; this CAS is one Indorama reported to EPA CDR 2024 at this plant."
+  },
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Olefins",
+   "city": "Westlake",
+   "region": "LA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Olefins, Westlake, LA",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Basic building block for polyethylene, ethylene oxide and many plastics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indoramaventures.com/en/worldwide/1214/indorama-ventures-olefins"
+  },
+  {
+   "cas": "57-55-6",
+   "name": "Propane-1,2-diol",
+   "synonyms": [
+    "Propylene glycol",
+    "PG"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Dayton Plant",
+   "city": "Dayton",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Dayton Plant, Dayton, TX",
+   "trade": "",
+   "cat": "Plastics and polymers; Personal care; Food and feed",
+   "desc": "Glycol used in polyester resins, antifreeze, food and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indovinya.indoramaventures.com/wp-content/uploads/2026/05/ISO14001_Woodlands_Woodlands_PNO_Dayton_Pasadena_03.2028.pdf",
+   "plantNote": "Indorama's certificate names glycols at Dayton; this CAS is one Indorama reported to EPA CDR 2024 there."
+  },
+  {
+   "cas": "111-46-6",
+   "name": "2,2'-Oxydiethanol",
+   "synonyms": [
+    "Diethylene glycol",
+    "DEG"
+   ],
+   "co": "Indorama Ventures",
+   "site": "Indorama Ventures Dayton Plant",
+   "city": "Dayton",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Indorama Ventures Dayton Plant, Dayton, TX",
+   "trade": "",
+   "cat": "Chemical intermediates; Oil and gas",
+   "desc": "Glycol used in polyester resins, gas drying and as a solvent.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://indovinya.indoramaventures.com/wp-content/uploads/2026/05/ISO14001_Woodlands_Woodlands_PNO_Dayton_Pasadena_03.2028.pdf",
+   "plantNote": "Indorama's certificate names glycols at Dayton; this CAS is one Indorama reported to EPA CDR 2024 there."
+  }
+ ]
+}

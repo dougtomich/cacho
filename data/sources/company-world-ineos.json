@@ -1,0 +1,80 @@
+{
+ "source": {
+  "id": "company-world-ineos",
+  "name": "INEOS Köln site and INEOS Nitriles sites pages (ineos.com)",
+  "url": "https://www.ineos.com/sites/koeln/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Köln DE: two naphtha crackers, polyethylene, nitriles."
+ },
+ "records": [
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Köln",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "INEOS Köln, Köln, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Made from naphtha in two crackers; feeds polyethylene and other chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/sites/koeln/"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "LDPE",
+    "mLLDPE",
+    "Low density polyethylene"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Köln",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "INEOS Köln, Köln, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Film and packaging plastic.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/sites/koeln/"
+  },
+  {
+   "cas": "107-13-1",
+   "name": "Prop-2-enenitrile",
+   "synonyms": [
+    "Acrylonitrile",
+    "ACN"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Köln",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "INEOS Köln, Köln, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles; Rubber",
+   "desc": "Monomer for acrylic fiber, ABS plastic and nitrile rubber.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-nitriles/sites/",
+   "vol": "320,000 t/yr (nitrile products)"
+  }
+ ]
+}

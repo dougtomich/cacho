@@ -1,0 +1,183 @@
+{
+ "source": {
+  "id": "company-world-dow",
+  "name": "Dow Stade and Netherlands location pages (dow.com)",
+  "url": "https://de.dow.com/de-de/standorte/stade.html",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Stade DE, Delfzijl NL, Estarreja PT."
+ },
+ "records": [
+  {
+   "cas": "7782-50-5",
+   "name": "Chlorine",
+   "synonyms": [],
+   "co": "Dow",
+   "site": "Dow Stade",
+   "city": "Stade",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Dow Stade, Stade, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Made by electrolysis as a building block for propylene oxide and MDI.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://de.dow.com/de-de/standorte/stade.html"
+  },
+  {
+   "cas": "1310-73-2",
+   "name": "Sodium hydroxide",
+   "synonyms": [
+    "Caustic soda"
+   ],
+   "co": "Dow",
+   "site": "Dow Stade",
+   "city": "Stade",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Dow Stade, Stade, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Co-product of chlorine electrolysis.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://de.dow.com/de-de/standorte/stade.html"
+  },
+  {
+   "cas": "1333-74-0",
+   "name": "Hydrogen",
+   "synonyms": [],
+   "co": "Dow",
+   "site": "Dow Stade",
+   "city": "Stade",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Dow Stade, Stade, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Co-product of chlorine electrolysis.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://de.dow.com/de-de/standorte/stade.html"
+  },
+  {
+   "cas": "75-56-9",
+   "name": "Methyloxirane",
+   "synonyms": [
+    "Propylene oxide",
+    "PO"
+   ],
+   "co": "Dow",
+   "site": "Dow Stade",
+   "city": "Stade",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Dow Stade, Stade, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Raw material for polyurethane polyols and propylene glycol.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://de.dow.com/de-de/standorte/stade.html"
+  },
+  {
+   "cas": "57-55-6",
+   "name": "Propane-1,2-diol",
+   "synonyms": [
+    "Propylene glycol",
+    "MPG"
+   ],
+   "co": "Dow",
+   "site": "Dow Stade",
+   "city": "Stade",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Dow Stade, Stade, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates; Food and feed",
+   "desc": "Used in de-icing fluids, resins, food and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://de.dow.com/de-de/standorte/stade.html"
+  },
+  {
+   "cas": "101-68-8",
+   "name": "4,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "MDI",
+    "Crude MDI"
+   ],
+   "co": "Dow",
+   "site": "Dow Stade",
+   "city": "Stade",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Dow Stade, Stade, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Isocyanate for foams; crude MDI goes to Delfzijl for distillation.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://de.dow.com/de-de/standorte/stade.html"
+  },
+  {
+   "cas": "101-68-8",
+   "name": "4,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "MDI",
+    "Pure MDI",
+    "MDI prepolymer"
+   ],
+   "co": "Dow",
+   "site": "Dow Delfzijl",
+   "city": "Delfzijl",
+   "region": "",
+   "cc": "NL",
+   "act": "Manufacture",
+   "plant": "Dow Delfzijl, Delfzijl, Netherlands",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Distills crude MDI into pure MDI, prepolymers and liquefied MDI.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://nl.dow.com/en-us/locations.html"
+  },
+  {
+   "cas": "101-68-8",
+   "name": "4,4'-Methylenediphenyl diisocyanate",
+   "synonyms": [
+    "MDI",
+    "Crude MDI"
+   ],
+   "co": "Dow",
+   "site": "Dow Estarreja",
+   "city": "Estarreja",
+   "region": "",
+   "cc": "PT",
+   "act": "Manufacture",
+   "plant": "Dow Estarreja, Estarreja, Portugal",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Crude MDI made here is distilled at Delfzijl.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://nl.dow.com/en-us/locations.html"
+  }
+ ]
+}

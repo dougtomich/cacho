@@ -1,0 +1,91 @@
+{
+ "updated": "2027-01-01",
+ "started": "2027-01-01",
+ "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; open the link for the facts.",
+ "notices": [
+  {
+   "co": "Methanex",
+   "kind": "Restart",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Methanex Usa Llc, Geismar, LA"
+   ],
+   "url": "https://www.methanex.com/news/release/methanex-announces-the-successful-restart-of-geismar-3-2/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  },
+  {
+   "co": "Methanex",
+   "kind": "Outage or shutdown",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.methanex.com/news/release/methanex-corporation-to-temporarily-idle-new-zealand-operations-to-assist-in-improving-energy-balances/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  },
+  {
+   "co": "Methanex",
+   "kind": "Restart",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.methanex.com/news/release/methanex-completes-the-restart-of-its-chile-iv-plant-and-begins-receiving-argentine-natural-gas-supply/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  },
+  {
+   "co": "Methanex",
+   "kind": "Restart",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.methanex.com/news/release/methanex-restarts-chile-plant/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  },
+  {
+   "co": "Methanex",
+   "kind": "Outage or shutdown",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.methanex.com/news/release/methanex-announces-upcoming-temporary-shutdown-of-its-operations-in-chile/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  },
+  {
+   "co": "Methanex",
+   "kind": "Restart",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.methanex.com/news/release/methanex-completes-the-restart-of-a-second-plant-in-new-zealand/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  },
+  {
+   "co": "Methanex",
+   "kind": "Restart",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.methanex.com/news/release/methanex-signs-long-term-gas-supply-agreement-and-announces-the-planned-restart-of-a-second-plant-in-new-zealand/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  },
+  {
+   "co": "Methanex",
+   "kind": "Restart",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Methanex Medicine Hat, Medicine Hat, AB"
+   ],
+   "url": "https://www.methanex.com/news/release/methanex-plans-to-restart-its-methanol-plant-in-medicine-hat-alberta/",
+   "source": "https://www.methanex.com/news/",
+   "baseline": true
+  }
+ ]
+}
