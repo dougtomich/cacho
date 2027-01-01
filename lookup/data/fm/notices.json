@@ -8,7 +8,9 @@
    "kind": "Plant closure",
    "firstSeen": "2027-01-01",
    "lastSeen": "2027-01-01",
-   "plants": [],
+   "plants": [
+    "Sasolburg, South Africa"
+   ],
    "url": "https://www.sasol.com/media-centre/media-releases/sasol-close-vcm-and-pvc-facilities",
    "source": "backfill",
    "baseline": false,
@@ -85,6 +87,20 @@
    "urlDate": true
   },
   {
+   "co": "Celanese",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Lanaken, Belgium"
+   ],
+   "url": "https://www.celanese.com/news-and-media/2025/october/celanese-announces-intent-to-cease-manufacturing-operations-lanaken-acetate-tow-facility",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-10-28"
+  },
+  {
    "co": "INEOS",
    "kind": "Plant closure",
    "firstSeen": "2027-01-01",
@@ -113,6 +129,20 @@
    "posted": "2025-09-24"
   },
   {
+   "co": "Lanxess",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Widnes, United Kingdom; Krefeld-Uerdingen, Germany"
+   ],
+   "url": "https://lanxess.com/en/investors/news-and-events/news/2025/08/lanxess-takes-action-to-counter-weak-market-environment",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-08-14"
+  },
+  {
    "co": "Dow",
    "kind": "Plant closure",
    "firstSeen": "2027-01-01",
@@ -127,6 +157,33 @@
    "posted": "2025-07-07"
   },
   {
+   "co": "Huntsman",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Moers, Germany"
+   ],
+   "url": "https://www.huntsman.com/news/media-releases/detail/605/huntsman-completes-european-maleic-anhydride-strategic",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-05-28"
+  },
+  {
+   "co": "Mitsui Chemicals",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://jp.mitsuichemicals.com/en/release/2025/2025_0526_1/index.htm",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-05-26",
+   "urlDate": true
+  },
+  {
    "co": "Methanex",
    "kind": "Restart",
    "firstSeen": "2027-01-01",
@@ -138,6 +195,20 @@
    "source": "https://www.methanex.com/news/",
    "baseline": true,
    "posted": "2025-05-01"
+  },
+  {
+   "co": "TotalEnergies",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Antwerp, Belgium"
+   ],
+   "url": "https://totalenergies.com/news/press-releases/antwerp-platform-adapts-energy-transition-challenges-and-market-trends",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-04-22"
   },
   {
    "co": "LyondellBasell",
@@ -166,6 +237,20 @@
    "baseline": false,
    "backfill": true,
    "posted": "2025-03-18"
+  },
+  {
+   "co": "Arkema",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Jarrie, France"
+   ],
+   "url": "https://www.arkema.com/global/en/media/newslist/news/global/corporate/2025/20250121-arkema-jarrie-activity-vencorex/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-01-21"
   },
   {
    "co": "Evonik",
@@ -211,6 +296,34 @@
    "posted": "2024-10-24"
   },
   {
+   "co": "Yara",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Tertre, Belgium"
+   ],
+   "url": "https://www.yara.com/news-and-media/news/archive/2024/yara-intends-to-transform-tertre-plant-to-strengthen-long-term-competitiveness/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-10-15"
+  },
+  {
+   "co": "Solvay",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Salindres, France"
+   ],
+   "url": "https://www.solvay.com/en/press-release/solvay-opens-consultation-cease-production-salindres-site",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-09-24"
+  },
+  {
    "co": "Sumitomo Chemical",
    "kind": "Plant closure",
    "firstSeen": "2027-01-01",
@@ -251,6 +364,20 @@
    "posted": "2024-08-12"
   },
   {
+   "co": "Celanese",
+   "kind": "Force majeure lifted",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Western Hemisphere"
+   ],
+   "url": "https://www.celanese.com/news-and-media/2024/august/celanese-corporation-lifts-force-majeure-on-western-hemisphere-acetic-acid-and-vam",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-08-08"
+  },
+  {
    "co": "Indorama Ventures",
    "kind": "Plant closure",
    "firstSeen": "2027-01-01",
@@ -289,6 +416,34 @@
    "baseline": false,
    "backfill": true,
    "posted": "2024-06-11"
+  },
+  {
+   "co": "Mitsui Chemicals",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Ichihara, Japan"
+   ],
+   "url": "https://jp.mitsuichemicals.com/en/release/2024/2024_0404/index.htm",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-04-04"
+  },
+  {
+   "co": "Trinseo",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Stade, Germany"
+   ],
+   "url": "https://investor.trinseo.com/home/news/news-details/2024/Trinseo-Announces-Potential-Closure-of-Stade-Germany-Virgin-Polycarbonate-Manufacturing-Facility/default.aspx",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-03-15"
   },
   {
    "co": "Methanex",
@@ -357,172 +512,6 @@
    "source": "https://www.methanex.com/news/",
    "baseline": true,
    "posted": "2010-09-08"
-  },
-  {
-   "co": "Westlake",
-   "kind": "Outage or shutdown",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Lake Charles, LA"
-   ],
-   "url": "https://www.westlake.com/news/westlake-chemical-encounters-unscheduled-shutdown-petro-ii-ethylene-unit-lake-charles",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Wacker Chemie",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Japan"
-   ],
-   "url": "https://wacker.com/cms/en-us/about-wacker/investor-relations/ad-hoc-disclosures/detail-101685.html",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Trinseo",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Stade, Germany"
-   ],
-   "url": "https://investor.trinseo.com/home/news/news-details/2024/Trinseo-Announces-Potential-Closure-of-Stade-Germany-Virgin-Polycarbonate-Manufacturing-Facility/default.aspx",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Solvay",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Salindres, France"
-   ],
-   "url": "https://www.solvay.com/en/press-release/solvay-opens-consultation-cease-production-salindres-site",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Mitsui Chemicals",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [],
-   "url": "https://jp.mitsuichemicals.com/en/release/2025/2025_0526_1/index.htm",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Celanese",
-   "kind": "Force majeure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Western Hemisphere"
-   ],
-   "url": "https://investors.celanese.com/websites/celanese/English/301020/news-detail.html?airportNewsID=268b3825-b899-4eca-a044-6ae6b7822772",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Celanese",
-   "kind": "Force majeure lifted",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Western Hemisphere"
-   ],
-   "url": "https://www.celanese.com/news-and-media/2024/august/celanese-corporation-lifts-force-majeure-on-western-hemisphere-acetic-acid-and-vam",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Celanese",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Ocotlán, Mexico"
-   ],
-   "url": "https://investors.celanese.com/websites/celanese/English/301020/news-detail.html?airportNewsID=6489674c-7f00-4fb3-93e9-997a446fac63",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Celanese",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Lanaken, Belgium"
-   ],
-   "url": "https://www.celanese.com/news-and-media/2025/october/celanese-announces-intent-to-cease-manufacturing-operations-lanaken-acetate-tow-facility",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Borealis",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Linz, Austria"
-   ],
-   "url": "https://www.borealisgroup.com/news/borealis-to-close-two-melamine-low-pressure-plants-in-linz-availability-and-quality-are-secured",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Borealis",
-   "kind": "Plant closure",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Norway"
-   ],
-   "url": "https://www.borealisgroup.com/news/borealis-to-close-hdpe-plant-in-norway",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
-  },
-  {
-   "co": "Arkema",
-   "kind": "Plant incident",
-   "firstSeen": "2027-01-01",
-   "lastSeen": "2027-01-01",
-   "plants": [
-    "Lavera, France"
-   ],
-   "url": "https://www.arkema.com/en/media/news/news-details/Fire-on-our-Lavera-plant",
-   "source": "backfill",
-   "baseline": false,
-   "backfill": true,
-   "posted": null
   }
  ]
 }

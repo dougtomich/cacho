@@ -62,8 +62,8 @@ BACKFILL_FROM = "2024-01-01"  # the one-time look back covers notices posted fro
 def url_date(u):
     """A full date written into the notice's own address (like 2024_0404 or 20241029), used only when the page states none."""
     path = urllib.parse.urlsplit(u).path
-    m = URL_DATE[0].search(path)
-    if m: return _ok(*m.groups())
+    for m in URL_DATE[0].finditer(path):
+        if _ok(*m.groups()): return _ok(*m.groups())
     m = URL_DATE[1].search(path)
     return _ok("20" + m.group(1), m.group(2), m.group(3)) if m else None
 
@@ -77,8 +77,10 @@ def merge_seed(known, today):
         if not u.startswith("https://"): continue
         if u in known:
             known[u]["backfill"] = True
+            if s.get("posted"): known[u]["posted"] = s["posted"]
             continue
         known[u] = {"co": s["co"], "kind": s["kind"], "firstSeen": today, "lastSeen": today, "plants": [s["place"]] if s.get("place") else [], "url": u, "source": "backfill", "baseline": False, "backfill": True}
+        if s.get("posted"): known[u]["posted"] = s["posted"]  # date read from the notice page by hand
         added += 1
     return added
 
