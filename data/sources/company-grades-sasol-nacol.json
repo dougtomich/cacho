@@ -1,0 +1,211 @@
+{
+ "source": {
+  "id": "company-grades-sasol-nacol",
+  "name": "Sasol NACOL and NAFOL linear alcohols brochure (sasol.com)",
+  "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Single-carbon NACOL grades; NAFOL blends left out (no single substance). No plant per grade."
+ },
+ "records": [
+  {
+   "cas": "111-27-3",
+   "name": "Hexan-1-ol",
+   "synonyms": [
+    "1-Hexanol",
+    "Hexyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 6-98",
+   "cat": "Chemical intermediates",
+   "desc": "Linear alcohol for plasticizers, flavors and solvents.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "111-87-5",
+   "name": "Octan-1-ol",
+   "synonyms": [
+    "1-Octanol",
+    "Octyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 8-98; NACOL 8-99",
+   "cat": "Personal care; Cleaning and home care; Chemical intermediates",
+   "desc": "Linear alcohol for esters, fragrances and surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "112-30-1",
+   "name": "Decan-1-ol",
+   "synonyms": [
+    "1-Decanol",
+    "Decyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 10-97; NACOL 10-99",
+   "cat": "Personal care; Cleaning and home care; Chemical intermediates",
+   "desc": "Linear alcohol for plasticizers, surfactants and crop chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "112-53-8",
+   "name": "Dodecan-1-ol",
+   "synonyms": [
+    "1-Dodecanol",
+    "Lauryl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 12-96; NACOL 12-99",
+   "cat": "Personal care; Cleaning and home care; Chemical intermediates",
+   "desc": "Fatty alcohol for surfactants such as lauryl sulfate.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "112-72-1",
+   "name": "Tetradecan-1-ol",
+   "synonyms": [
+    "1-Tetradecanol",
+    "Myristyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 14-95; NACOL 14-98",
+   "cat": "Personal care; Cleaning and home care; Chemical intermediates",
+   "desc": "Fatty alcohol for cosmetics and surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "36653-82-4",
+   "name": "Hexadecan-1-ol",
+   "synonyms": [
+    "1-Hexadecanol",
+    "Cetyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 16-95; NACOL 16-98",
+   "cat": "Personal care; Cleaning and home care; Chemical intermediates",
+   "desc": "Fatty alcohol that thickens creams and lotions.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "112-92-5",
+   "name": "Octadecan-1-ol",
+   "synonyms": [
+    "1-Octadecanol",
+    "Stearyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 18-98; NACOL 18-99",
+   "cat": "Personal care; Cleaning and home care; Chemical intermediates",
+   "desc": "Fatty alcohol for cosmetics, lubricants and plastics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "629-96-9",
+   "name": "Icosan-1-ol",
+   "synonyms": [
+    "1-Eicosanol",
+    "Arachidyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 20-95",
+   "cat": "Personal care; Cleaning and home care; Chemical intermediates",
+   "desc": "Long-chain alcohol for cosmetics and lubricants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  },
+  {
+   "cas": "661-19-8",
+   "name": "Docosan-1-ol",
+   "synonyms": [
+    "1-Docosanol",
+    "Behenyl alcohol"
+   ],
+   "co": "Sasol",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "NACOL 22-98",
+   "cat": "Personal care; Pharmaceuticals",
+   "desc": "Long-chain alcohol for cosmetics and hair care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+  }
+ ]
+}

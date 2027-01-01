@@ -296,3 +296,39 @@ write("company-grades-lyondellbasell-solvents", "LyondellBasell solvent selector
  ly("75-65-0", "2-Methylpropan-2-ol", ["tert-Butyl alcohol", "TBA"], "High-purity solvent and raw material for pharmaceuticals and chemicals.", "Tebol 99 High Purity TBA", cat=CI + "; " + PH),
  ly("109-99-9", "Oxolane", ["Tetrahydrofuran", "THF"], "Solvent for PVC cements, coatings and pharmaceuticals; raw material for spandex.", "THF", cat=CI + "; " + CO + "; " + TX),
 ])
+CP = "Chevron Phillips Chemical"; CPS = "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+NAO = "Normal alpha olefin"
+def cp(cas, name, syn, desc, trade, cat=PL + "; " + CI):
+    return rec(CP, "", "", "", CPS, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-cpchem-nao", "Chevron Phillips normal alpha olefins product stewardship summary (cpchem.com)", CPS,
+      "AlphaPlus products with the CAS numbers CPChem prints; blends listed only as mixtures are left out. No plant per product.", [
+ cp("106-98-9", "But-1-ene", ["1-Butene"], NAO + "; comonomer for polyethylene.", "AlphaPlus 1-Butene"),
+ cp("592-41-6", "Hex-1-ene", ["1-Hexene"], NAO + "; comonomer for polyethylene.", "AlphaPlus 1-Hexene"),
+ cp("111-66-0", "Oct-1-ene", ["1-Octene"], NAO + "; comonomer for polyethylene and elastomers, and a plasticizer alcohol feed.", "AlphaPlus 1-Octene"),
+ cp("872-05-9", "Dec-1-ene", ["1-Decene"], NAO + "; main feed for synthetic PAO lubricants.", "AlphaPlus 1-Decene", cat=OG + "; " + CI),
+ cp("112-41-4", "Dodec-1-ene", ["1-Dodecene"], NAO + "; feed for surfactants and PAO lubricants.", "AlphaPlus 1-Dodecene", cat=CL + "; " + CI),
+ cp("1120-36-1", "Tetradec-1-ene", ["1-Tetradecene"], NAO + "; feed for surfactants and drilling fluids.", "AlphaPlus 1-Tetradecene", cat=CL + "; " + OG),
+ cp("629-73-2", "Hexadec-1-ene", ["1-Hexadecene"], NAO + "; feed for drilling fluids, paper sizing and surfactants.", "AlphaPlus 1-Hexadecene", cat=OG + "; " + PP),
+ cp("112-88-9", "Octadec-1-ene", ["1-Octadecene"], NAO + "; feed for paper sizing, lubricant additives and surfactants.", "AlphaPlus 1-Octadecene", cat=PP + "; " + OG),
+ cp("26952-14-7", "Hexadecene", ["Isomerized alpha olefin C16", "IAO C16"], "Internal olefin used as a synthetic drilling fluid base.", "Isomerized Alpha Olefin C16", cat=OG),
+ cp("148617-59-8", "Alkenes, C18 isomerized", ["AlphaPlus C18 ISA"], "Isomerized olefin for drilling fluids and paper sizing.", "AlphaPlus C18 ISA", cat=OG + "; " + PP),
+ cp("93924-10-8", "Alkenes, C20-24 alpha-", ["Alpha olefin C20-24"], "Heavy alpha olefin for lubricant additives, waxes and oilfield chemicals.", "AlphaPlus C20-24", cat=OG + "; " + CI),
+ cp("93924-11-9", "Alkenes, C24-28 alpha-", ["Alpha olefin C24-28"], "Heavy alpha olefin for waxes and lubricant additives.", "AlphaPlus C24-28", cat=OG + "; " + CI),
+ cp("131459-42-2", "Alkenes, C30+ alpha-", ["Alpha olefin C30+"], "Waxy alpha olefin for candles, polishes and additives.", "AlphaPlus C30+", cat=CI),
+ cp("260255-62-7", "Alkenes, C30+ alpha-, high-aromatic free", ["Alpha olefin C30+ HA"], "Waxy alpha olefin grade for coatings and additives.", "AlphaPlus C30+ HA; Alpha Olefin C30+ High Solids", cat=CI),
+])
+SA = "Sasol"; SN = "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+def na(cas, name, syn, desc, trade, cat=PC + "; " + CL + "; " + CI):
+    return rec(SA, "", "", "", SN, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-sasol-nacol", "Sasol NACOL and NAFOL linear alcohols brochure (sasol.com)", SN,
+      "Single-carbon NACOL grades; NAFOL blends left out (no single substance). No plant per grade.", [
+ na("111-27-3", "Hexan-1-ol", ["1-Hexanol", "Hexyl alcohol"], "Linear alcohol for plasticizers, flavors and solvents.", "NACOL 6-98", cat=CI),
+ na("111-87-5", "Octan-1-ol", ["1-Octanol", "Octyl alcohol"], "Linear alcohol for esters, fragrances and surfactants.", "NACOL 8-98; NACOL 8-99"),
+ na("112-30-1", "Decan-1-ol", ["1-Decanol", "Decyl alcohol"], "Linear alcohol for plasticizers, surfactants and crop chemicals.", "NACOL 10-97; NACOL 10-99"),
+ na("112-53-8", "Dodecan-1-ol", ["1-Dodecanol", "Lauryl alcohol"], "Fatty alcohol for surfactants such as lauryl sulfate.", "NACOL 12-96; NACOL 12-99"),
+ na("112-72-1", "Tetradecan-1-ol", ["1-Tetradecanol", "Myristyl alcohol"], "Fatty alcohol for cosmetics and surfactants.", "NACOL 14-95; NACOL 14-98"),
+ na("36653-82-4", "Hexadecan-1-ol", ["1-Hexadecanol", "Cetyl alcohol"], "Fatty alcohol that thickens creams and lotions.", "NACOL 16-95; NACOL 16-98"),
+ na("112-92-5", "Octadecan-1-ol", ["1-Octadecanol", "Stearyl alcohol"], "Fatty alcohol for cosmetics, lubricants and plastics.", "NACOL 18-98; NACOL 18-99"),
+ na("629-96-9", "Icosan-1-ol", ["1-Eicosanol", "Arachidyl alcohol"], "Long-chain alcohol for cosmetics and lubricants.", "NACOL 20-95"),
+ na("661-19-8", "Docosan-1-ol", ["1-Docosanol", "Behenyl alcohol"], "Long-chain alcohol for cosmetics and hair care.", "NACOL 22-98", cat=PC + "; " + PH),
+])

@@ -1,0 +1,308 @@
+{
+ "source": {
+  "id": "company-grades-cpchem-nao",
+  "name": "Chevron Phillips normal alpha olefins product stewardship summary (cpchem.com)",
+  "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "AlphaPlus products with the CAS numbers CPChem prints; blends listed only as mixtures are left out. No plant per product."
+ },
+ "records": [
+  {
+   "cas": "106-98-9",
+   "name": "But-1-ene",
+   "synonyms": [
+    "1-Butene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Butene",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Normal alpha olefin; comonomer for polyethylene.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "592-41-6",
+   "name": "Hex-1-ene",
+   "synonyms": [
+    "1-Hexene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Hexene",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Normal alpha olefin; comonomer for polyethylene.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "111-66-0",
+   "name": "Oct-1-ene",
+   "synonyms": [
+    "1-Octene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Octene",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Normal alpha olefin; comonomer for polyethylene and elastomers, and a plasticizer alcohol feed.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "872-05-9",
+   "name": "Dec-1-ene",
+   "synonyms": [
+    "1-Decene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Decene",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Normal alpha olefin; main feed for synthetic PAO lubricants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "112-41-4",
+   "name": "Dodec-1-ene",
+   "synonyms": [
+    "1-Dodecene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Dodecene",
+   "cat": "Cleaning and home care; Chemical intermediates",
+   "desc": "Normal alpha olefin; feed for surfactants and PAO lubricants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "1120-36-1",
+   "name": "Tetradec-1-ene",
+   "synonyms": [
+    "1-Tetradecene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Tetradecene",
+   "cat": "Cleaning and home care; Oil and gas",
+   "desc": "Normal alpha olefin; feed for surfactants and drilling fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "629-73-2",
+   "name": "Hexadec-1-ene",
+   "synonyms": [
+    "1-Hexadecene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Hexadecene",
+   "cat": "Oil and gas; Pulp and paper",
+   "desc": "Normal alpha olefin; feed for drilling fluids, paper sizing and surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "112-88-9",
+   "name": "Octadec-1-ene",
+   "synonyms": [
+    "1-Octadecene"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus 1-Octadecene",
+   "cat": "Pulp and paper; Oil and gas",
+   "desc": "Normal alpha olefin; feed for paper sizing, lubricant additives and surfactants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "26952-14-7",
+   "name": "Hexadecene",
+   "synonyms": [
+    "Isomerized alpha olefin C16",
+    "IAO C16"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Isomerized Alpha Olefin C16",
+   "cat": "Oil and gas",
+   "desc": "Internal olefin used as a synthetic drilling fluid base.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "148617-59-8",
+   "name": "Alkenes, C18 isomerized",
+   "synonyms": [
+    "AlphaPlus C18 ISA"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus C18 ISA",
+   "cat": "Oil and gas; Pulp and paper",
+   "desc": "Isomerized olefin for drilling fluids and paper sizing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "93924-10-8",
+   "name": "Alkenes, C20-24 alpha-",
+   "synonyms": [
+    "Alpha olefin C20-24"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus C20-24",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Heavy alpha olefin for lubricant additives, waxes and oilfield chemicals.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "93924-11-9",
+   "name": "Alkenes, C24-28 alpha-",
+   "synonyms": [
+    "Alpha olefin C24-28"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus C24-28",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Heavy alpha olefin for waxes and lubricant additives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "131459-42-2",
+   "name": "Alkenes, C30+ alpha-",
+   "synonyms": [
+    "Alpha olefin C30+"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus C30+",
+   "cat": "Chemical intermediates",
+   "desc": "Waxy alpha olefin for candles, polishes and additives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  },
+  {
+   "cas": "260255-62-7",
+   "name": "Alkenes, C30+ alpha-, high-aromatic free",
+   "synonyms": [
+    "Alpha olefin C30+ HA"
+   ],
+   "co": "Chevron Phillips Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "AlphaPlus C30+ HA; Alpha Olefin C30+ High Solids",
+   "cat": "Chemical intermediates",
+   "desc": "Waxy alpha olefin grade for coatings and additives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+  }
+ ]
+}
