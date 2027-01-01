@@ -700,6 +700,22 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Formosa Chemicals & Fibre's locations page names Taiwan branches but no products; skipped.
 - Totals for the worldwide pass so far: 9 companies, 57 rows in Germany, Netherlands, Portugal,
   China, South Korea, Saudi Arabia and India.
+
+### Run 51 (2027-01-01, 15:15 UTC): big makers worldwide, batch 4 (after PR #10 merged)
+- PR #10 merged at 14:52 UTC and published; `data-expansion` fast-forwarded to master, new PR opened.
+- Borealis (9, locations page): Schwechat PP and PE; Porvoo ethylene, phenol, PP, PE (Borstar);
+  Burghausen PP about 560,000 t/yr; Monza PP compounds; Stenungsund PE.
+- Braskem (20, around-the-world page, non-US units only; US plants already come from EPA): Maceió
+  DCE; Marechal Deodoro PVC; Camaçari PP, PE, EVA, UTEC UHMWPE, PVC, chlorine, caustic; Duque de
+  Caxias and Triunfo PP and PE (Triunfo includes sugarcane PE); Cubatão PE; Paulínia and Mauá PP;
+  Wesseling PP 225,000 t/yr and Schkopau PP 320,000 t/yr in Germany; Braskem Idesa Nanchital MX
+  ethylene and PE.
+- Solvay (4): soda ash and sodium bicarbonate at Rosignano IT and Dombasle FR.
+- Lotte Chemical (3): Yeosu advanced materials ABS, polystyrene, polycarbonate. Daesan left out: it
+  was spun off in 2026 to merge into a joint company with HD Hyundai (hydrocarbonprocessing.com).
+- Skipped: Mitsubishi Chemical's plant page lists sites with no products; Sinopec's pages would not
+  load. Both stay on the list for a later try (annual reports).
+- `CDR_PARENTS` gets Borealis, Braskem, Solvay, Lotte Chemical. Master table 105,685 rows.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

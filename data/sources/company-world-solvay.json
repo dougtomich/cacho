@@ -1,0 +1,99 @@
+{
+ "source": {
+  "id": "company-world-solvay",
+  "name": "Solvay Rosignano page and Dombasle release (solvay.com)",
+  "url": "https://www.solvay.com/en/rosignano",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Soda ash and sodium bicarbonate plants in Italy and France; no capacities stated."
+ },
+ "records": [
+  {
+   "cas": "497-19-8",
+   "name": "Sodium carbonate",
+   "synonyms": [
+    "Soda ash"
+   ],
+   "co": "Solvay",
+   "site": "Solvay Rosignano",
+   "city": "Rosignano Solvay",
+   "region": "",
+   "cc": "IT",
+   "act": "Manufacture",
+   "plant": "Solvay Rosignano, Rosignano Solvay, Italy",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Made from salt and limestone; used mainly to make glass.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.solvay.com/en/rosignano"
+  },
+  {
+   "cas": "144-55-8",
+   "name": "Sodium hydrogen carbonate",
+   "synonyms": [
+    "Sodium bicarbonate",
+    "Baking soda"
+   ],
+   "co": "Solvay",
+   "site": "Solvay Rosignano",
+   "city": "Rosignano Solvay",
+   "region": "",
+   "cc": "IT",
+   "act": "Manufacture",
+   "plant": "Solvay Rosignano, Rosignano Solvay, Italy",
+   "trade": "",
+   "cat": "Food and feed; Pharmaceuticals",
+   "desc": "Used in flue gas cleaning, food and hemodialysis.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.solvay.com/en/rosignano"
+  },
+  {
+   "cas": "497-19-8",
+   "name": "Sodium carbonate",
+   "synonyms": [
+    "Soda ash"
+   ],
+   "co": "Solvay",
+   "site": "Solvay Dombasle",
+   "city": "Dombasle-sur-Meurthe",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Solvay Dombasle, Dombasle-sur-Meurthe, France",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Made from salt and limestone; used mainly to make glass.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.solvay.com/en/press-release/solvay-reduces-scope-3-emissions-soda-ash-and-bicarbonate-production-france"
+  },
+  {
+   "cas": "144-55-8",
+   "name": "Sodium hydrogen carbonate",
+   "synonyms": [
+    "Sodium bicarbonate",
+    "Baking soda"
+   ],
+   "co": "Solvay",
+   "site": "Solvay Dombasle",
+   "city": "Dombasle-sur-Meurthe",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Solvay Dombasle, Dombasle-sur-Meurthe, France",
+   "trade": "",
+   "cat": "Food and feed; Pharmaceuticals",
+   "desc": "Used in flue gas cleaning, food and hemodialysis.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.solvay.com/en/press-release/solvay-reduces-scope-3-emissions-soda-ash-and-bicarbonate-production-france"
+  }
+ ]
+}

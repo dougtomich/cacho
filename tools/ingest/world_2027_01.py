@@ -9,7 +9,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md"
 CN = {"DE": "Germany", "NL": "Netherlands", "PT": "Portugal", "BE": "Belgium", "FR": "France", "CN": "China", "JP": "Japan",
       "KR": "South Korea", "TW": "Taiwan", "SA": "Saudi Arabia", "IN": "India", "SG": "Singapore", "MY": "Malaysia", "GB": "United Kingdom",
-      "IT": "Italy", "ES": "Spain", "AT": "Austria", "BR": "Brazil", "CA": "Canada"}
+      "IT": "Italy", "ES": "Spain", "AT": "Austria", "BR": "Brazil", "CA": "Canada",
+      "FI": "Finland", "SE": "Sweden", "MX": "Mexico", "BG": "Bulgaria"}
 PL, CO, CI, WT, CN_, AU, PP, RU = ("Plastics and polymers", "Coatings, inks and adhesives", "Chemical intermediates", "Water treatment",
                                    "Construction", "Plastics and polymers", "Pulp and paper", "Rubber")
 
@@ -126,4 +127,63 @@ write("company-world-reliance", "Reliance Industries petrochemicals pages (ril.c
  rl("Reliance Hazira", "Hazira", RA, "71-43-2", "Benzene", [], "Feedstock for styrene, cumene and nylon intermediates.", CI, vol=BZ),
  rl("Reliance Vadodara", "Vadodara", RA, "71-43-2", "Benzene", [], "Feedstock for styrene, cumene and nylon intermediates.", CI, vol=BZ),
  rl("Reliance Jamnagar", "Jamnagar", RA, "95-47-6", "1,2-Dimethylbenzene", ["Ortho-xylene", "OX"], "Feedstock for phthalic anhydride, used in plasticizers and resins.", CI, vol="525,000 t/yr"),
+])
+# Batch 4. Borealis locations page.
+BU = "https://www.borealisgroup.com/locations"; B = "Borealis"
+PPc, PEc, PVC = "9003-07-0", "9002-88-4", "9002-86-2"
+def bo(site, city, cc, cas, name, syn, desc, cat, vol="", trade="", note=""):
+    return rec(B, site, city, cc, BU, cas, name, syn, desc, cat, vol=vol, trade=trade, note=note)
+write("company-world-borealis", "Borealis locations page (borealisgroup.com)", BU, "European production sites; only Burghausen has a stated capacity.", [
+ bo("Borealis Schwechat", "Schwechat", "AT", PPc, "Polypropylene", ["PP"], "Plastic for packaging, car parts and fibers.", PL),
+ bo("Borealis Schwechat", "Schwechat", "AT", PEc, "Polyethylene", ["PE"], "Packaging film, pipe and cable plastic.", PL),
+ bo("Borealis Porvoo", "Porvoo", "FI", "74-85-1", "Ethene", ["Ethylene"], "Cracker olefin feeding the site's polyethylene plants.", CI + "; " + PL, note="The page says the Porvoo complex makes olefins; ethylene is the olefin its PE plants use."),
+ bo("Borealis Porvoo", "Porvoo", "FI", "108-95-2", "Phenol", [], "Raw material for bisphenol A, resins and nylon intermediates.", CI),
+ bo("Borealis Porvoo", "Porvoo", "FI", PPc, "Polypropylene", ["PP"], "Plastic for packaging, car parts and fibers.", PL),
+ bo("Borealis Porvoo", "Porvoo", "FI", PEc, "Polyethylene", ["PE"], "Packaging film, pipe and cable plastic; one plant uses the Borstar process.", PL, trade="Borstar"),
+ bo("Borealis Burghausen", "Burghausen", "DE", PPc, "Polypropylene", ["PP"], "Plastic for packaging, car parts and fibers.", PL, vol="about 560,000 t/yr (two plants)"),
+ bo("Borealis Monza", "Monza", "IT", PPc, "Polypropylene", ["PP", "PP compounds"], "Compounded polypropylene for car and appliance parts.", PL, note="The page says Monza makes polypropylene compounds."),
+ bo("Borealis Stenungsund", "Stenungsund", "SE", PEc, "Polyethylene", ["PE"], "Polyethylene for wire and cable and special plastics.", PL),
+])
+# Braskem around-the-world page (industrial units outside the US).
+KU = "https://www.braskem.com/around-the-world"; K = "Braskem"
+def bk(site, city, cc, cas, name, syn, desc, cat, vol="", trade="", note=""):
+    return rec(K, site, city, cc, KU, cas, name, syn, desc, cat, vol=vol, trade=trade, note=note)
+PPd = "Plastic for packaging, car parts and fibers."; PEd = "Packaging film, bottles and pipe."
+write("company-world-braskem", "Braskem around the world page (braskem.com)", KU, "Brazil, Germany and Mexico units; US plants are already in the table from EPA data.", [
+ bk("Braskem Maceió (DCE 1)", "Maceió", "BR", "107-06-2", "1,2-Dichloroethane", ["Ethylene dichloride", "DCE", "EDC"], "Intermediate for vinyl chloride and PVC.", CI),
+ bk("Braskem Marechal Deodoro", "Marechal Deodoro", "BR", PVC, "Poly(vinyl chloride)", ["PVC"], "Plastic for pipes, window frames and cable.", PL + "; " + CN_),
+ bk("Braskem Camaçari", "Camaçari", "BR", PPc, "Polypropylene", ["PP"], PPd, PL),
+ bk("Braskem Camaçari", "Camaçari", "BR", PEc, "Polyethylene", ["PE", "LDPE", "LLDPE", "HDPE"], PEd, PL),
+ bk("Braskem Camaçari", "Camaçari", "BR", "24937-78-8", "Ethylene-vinyl acetate copolymer", ["EVA"], "Soft, flexible polymer for shoe soles, film and solar panel sheets.", PL),
+ bk("Braskem Camaçari", "Camaçari", "BR", PEc, "Ultra-high molecular weight polyethylene", ["UHMWPE"], "Very tough polyethylene for wear parts and liners.", PL, trade="UTEC"),
+ bk("Braskem Camaçari", "Camaçari", "BR", PVC, "Poly(vinyl chloride)", ["PVC"], "Plastic for pipes, window frames and cable.", PL + "; " + CN_),
+ bk("Braskem Camaçari", "Camaçari", "BR", "7782-50-5", "Chlorine", [], "Chlor-alkali product used for vinyl chloride and PVC.", CI, note="The page lists chlor-alkali for the Camaçari site."),
+ bk("Braskem Camaçari", "Camaçari", "BR", "1310-73-2", "Sodium hydroxide", ["Caustic soda"], "Co-product of chlorine electrolysis.", CI, note="The page lists chlor-alkali for the Camaçari site."),
+ bk("Braskem Duque de Caxias", "Duque de Caxias", "BR", PPc, "Polypropylene", ["PP"], PPd, PL),
+ bk("Braskem Duque de Caxias", "Duque de Caxias", "BR", PEc, "Polyethylene", ["PE", "HDPE", "LDPE"], PEd, PL),
+ bk("Braskem Triunfo", "Triunfo", "BR", PPc, "Polypropylene", ["PP"], PPd, PL),
+ bk("Braskem Triunfo", "Triunfo", "BR", PEc, "Polyethylene", ["PE", "LDPE", "LLDPE", "HDPE", "Renewable PE", "Green PE"], PEd + " Includes polyethylene made from sugarcane ethanol.", PL),
+ bk("Braskem Cubatão (PE8)", "Cubatão", "BR", PEc, "Polyethylene", ["PE", "LDPE"], PEd, PL),
+ bk("Braskem Paulínia (PP3)", "Paulínia", "BR", PPc, "Polypropylene", ["PP"], PPd, PL),
+ bk("Braskem Mauá (PP4)", "Mauá", "BR", PPc, "Polypropylene", ["PP"], PPd, PL),
+ bk("Braskem Wesseling (PP 11)", "Wesseling", "DE", PPc, "Polypropylene", ["PP"], PPd, PL, vol="225,000 t/yr"),
+ bk("Braskem Schkopau", "Schkopau", "DE", PPc, "Polypropylene", ["PP"], PPd, PL, vol="320,000 t/yr"),
+ bk("Braskem Idesa Petrochemical Complex", "Nanchital", "MX", "74-85-1", "Ethene", ["Ethylene"], "Made in the site's cracker for its polyethylene plants.", CI + "; " + PL),
+ bk("Braskem Idesa Petrochemical Complex", "Nanchital", "MX", PEc, "Polyethylene", ["PE"], PEd + " Three plants on the site.", PL),
+])
+# Solvay soda ash and bicarbonate (Rosignano page, Dombasle release Jul 2025).
+SR = "https://www.solvay.com/en/rosignano"; SD = "https://www.solvay.com/en/press-release/solvay-reduces-scope-3-emissions-soda-ash-and-bicarbonate-production-france"
+SA_, BI = ("497-19-8", "Sodium carbonate", ["Soda ash"], "Made from salt and limestone; used mainly to make glass.", CI), ("144-55-8", "Sodium hydrogen carbonate", ["Sodium bicarbonate", "Baking soda"], "Used in flue gas cleaning, food and hemodialysis.", "Food and feed; Pharmaceuticals")
+write("company-world-solvay", "Solvay Rosignano page and Dombasle release (solvay.com)", SR, "Soda ash and sodium bicarbonate plants in Italy and France; no capacities stated.", [
+ rec("Solvay", "Solvay Rosignano", "Rosignano Solvay", "IT", SR, *SA_),
+ rec("Solvay", "Solvay Rosignano", "Rosignano Solvay", "IT", SR, *BI),
+ rec("Solvay", "Solvay Dombasle", "Dombasle-sur-Meurthe", "FR", SD, *SA_),
+ rec("Solvay", "Solvay Dombasle", "Dombasle-sur-Meurthe", "FR", SD, *BI),
+])
+# Lotte Chemical network page: Yeosu advanced materials plant products. Daesan left out (spun off to merge with HD Hyundai Chemical in 2026).
+LO = "https://www.lottechem.com/en/company/network2.do"; LT = "Lotte Chemical"
+write("company-world-lotte", "Lotte Chemical business network page (lottechem.com)", LO, "Yeosu advanced materials plant; Daesan moved to a joint company with HD Hyundai in 2026, so it is not listed here.", [
+ rec(LT, "Lotte Chemical Yeosu Plant (Advanced Materials)", "Yeosu", "KR", LO, "9003-56-9", "Acrylonitrile-butadiene-styrene copolymer", ["ABS"], "Tough plastic for appliances, electronics and car interiors.", PL),
+ rec(LT, "Lotte Chemical Yeosu Plant (Advanced Materials)", "Yeosu", "KR", LO, "9003-53-6", "Polystyrene", ["PS"], "Plastic for packaging, appliance parts and insulation.", PL),
+ rec(LT, "Lotte Chemical Yeosu Plant (Advanced Materials)", "Yeosu", "KR", LO, "25037-45-0", "Poly(bisphenol A carbonate)", ["Polycarbonate", "PC"], "Clear, tough plastic for electronics, cars and glazing.", PL),
 ])
