@@ -812,7 +812,8 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Left out on purpose: silane rows (page names silanes as a group only), guessed trade names, Ichihara phenol (closing), Asahi Kasei sites the report lists unclearly, Nouryon location pages (products only in page keywords, not stated).
 - Could not read: SABIC, Lotte, Yara plant pages; Huntsman 10-K properties table (SEC blocked here; PDF cut short).
 - Known gaps unchanged: Nouryon 78 rows, Dow glycol ethers 18, BASF acrylates 27 have no public plant.
-- Master 105,861 rows; build 12,689 pages; check_search 89/89.
+- Batch 3 (13 rows): INEOS Oxide Köln, Antwerp, Lavera (EO, PO, glycols, ENB, ethanolamines); Reliance Jamnagar polyethylene; Wanhua Yantai PO.
+- Master 105,874 rows; build 12,689 pages; check_search 89/89.
 
 ## Blockers
 

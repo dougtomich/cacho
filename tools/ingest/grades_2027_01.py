@@ -206,3 +206,33 @@ write("company-grades-huntsman", "Huntsman JEFFAMINE brand page (products.huntsm
  rec(HU, "", "", "", HJ, "9046-10-0", "Poly(propylene glycol) bis(2-aminopropyl ether)", ["Polyoxypropylenediamine", "Polyetheramine", "JEFFAMINE D series"],
      "Polyetheramine curing agent and modifier for epoxy, polyurea and adhesives; grades differ by chain length.", CO + "; " + CNS, trade="JEFFAMINE D-230; D-400; D-2000; D-4000"),
 ])
+
+# ---------- Batch 4: INEOS Oxide European sites (sites page lists products per site) ----------
+IN = "INEOS"; IO = "https://www.ineos.com/businesses/ineos-oxide/sites/"
+EO = ("75-21-8", "Oxirane", ["Ethylene oxide", "EO"], "Raw material for glycols, surfactants, glycol ethers and ethanolamines.", CI)
+MEG = ("107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Raw material for polyester fiber and PET, and antifreeze.", PL + "; " + TX)
+ETA = "Ethanolamines made at Lavera; the page names ethanolamines as a group."
+write("company-grades-ineos-oxide", "INEOS Oxide sites page (ineos.com)", IO,
+      "Cologne, Antwerp and Lavera; US sites Plaquemine and Bayport were already in the table.", [
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, *EO),
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, "75-56-9", "Methyloxirane", ["Propylene oxide", "PO"], "Raw material for polyols and propylene glycol.", CI + "; " + PL),
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, *MEG),
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, "57-55-6", "Propane-1,2-diol", ["Propylene glycol", "MPG"], "Used in de-icers, resins, food and personal care.", CI + "; " + FF),
+ rec(IN, "INEOS Oxide Antwerp", "Antwerp", "BE", IO, *EO),
+ rec(IN, "INEOS Oxide Antwerp", "Antwerp", "BE", IO, *MEG),
+ rec(IN, "INEOS Oxide Antwerp", "Antwerp", "BE", IO, "16219-75-3", "5-Ethylidenebicyclo[2.2.1]hept-2-ene", ["Ethylidene norbornene", "ENB"], "Diene monomer for EPDM rubber.", RU),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, *EO),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, "141-43-5", "2-Aminoethanol", ["Monoethanolamine", "MEA"], "Used in gas treating, detergents and personal care.", OG + "; " + CL, note=ETA),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, "111-42-2", "2,2'-Iminodiethanol", ["Diethanolamine", "DEA"], "Used in gas treating, surfactants and cement additives.", OG + "; " + CL, note=ETA),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, "102-71-6", "2,2',2''-Nitrilotriethanol", ["Triethanolamine", "TEA"], "Used in cement grinding aids, cosmetics and metalworking fluids.", CNS + "; " + PC, note=ETA),
+])
+
+# ---------- Batch 4: Reliance Jamnagar polyethylene; Wanhua Yantai propylene oxide ----------
+write("company-grades-reliance", "Reliance Integrated Annual Report 2022-23, manufactured capital (ril.com)", "https://www.ril.com/ar2022-23/manufactured-capital.html",
+      "Jamnagar off-gas cracker complex with LLDPE, LDPE and MEG plants (MEG was already in the table).", [
+ rec("Reliance Industries", "Reliance Jamnagar", "Jamnagar", "IN", "https://www.ril.com/ar2022-23/manufactured-capital.html", "9002-88-4", "Polyethylene", ["LLDPE", "LDPE", "Linear low density polyethylene"], "Film and packaging plastic made from refinery off-gas ethylene.", PL),
+])
+write("company-grades-wanhua", "Wanhua profile page (whchem.com)", "https://en.whchem.com/column/79/",
+      "Yantai PO/AE integration started 2015; MDI rows were already in the table.", [
+ rec("Wanhua Chemical", "Wanhua Yantai Industrial Park", "Yantai", "CN", "https://en.whchem.com/column/79/", "75-56-9", "Methyloxirane", ["Propylene oxide", "PO"], "Raw material for polyether polyols and propylene glycol.", CI + "; " + PL),
+])

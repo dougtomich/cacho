@@ -1,0 +1,36 @@
+{
+ "source": {
+  "id": "company-grades-reliance",
+  "name": "Reliance Integrated Annual Report 2022-23, manufactured capital (ril.com)",
+  "url": "https://www.ril.com/ar2022-23/manufactured-capital.html",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Jamnagar off-gas cracker complex with LLDPE, LDPE and MEG plants (MEG was already in the table)."
+ },
+ "records": [
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "LLDPE",
+    "LDPE",
+    "Linear low density polyethylene"
+   ],
+   "co": "Reliance Industries",
+   "site": "Reliance Jamnagar",
+   "city": "Jamnagar",
+   "region": "",
+   "cc": "IN",
+   "act": "Manufacture",
+   "plant": "Reliance Jamnagar, Jamnagar, India",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Film and packaging plastic made from refinery off-gas ethylene.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ril.com/ar2022-23/manufactured-capital.html"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "source": {
+  "id": "company-grades-wanhua",
+  "name": "Wanhua profile page (whchem.com)",
+  "url": "https://en.whchem.com/column/79/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Yantai PO/AE integration started 2015; MDI rows were already in the table."
+ },
+ "records": [
+  {
+   "cas": "75-56-9",
+   "name": "Methyloxirane",
+   "synonyms": [
+    "Propylene oxide",
+    "PO"
+   ],
+   "co": "Wanhua Chemical",
+   "site": "Wanhua Yantai Industrial Park",
+   "city": "Yantai",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Wanhua Yantai Industrial Park, Yantai, China",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Raw material for polyether polyols and propylene glycol.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://en.whchem.com/column/79/"
+  }
+ ]
+}
