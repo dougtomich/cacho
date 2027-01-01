@@ -4,6 +4,129 @@
  "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; posted is the date on the notice page itself, or null when the page states none. Open the link for the facts.",
  "notices": [
   {
+   "co": "Sasol",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.sasol.com/media-centre/media-releases/sasol-close-vcm-and-pvc-facilities",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2026-11-20"
+  },
+  {
+   "co": "Westlake",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Cologne, Germany"
+   ],
+   "url": "https://www.westlake.com/westlake-optimize-european-chlorovinyls-footprint-closure-cologne-pvc-plant",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2026-09-29"
+  },
+  {
+   "co": "INEOS",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Channahon, IL"
+   ],
+   "url": "https://www.ineos.com/businesses/ineos-styrolution/news/ineos-styrolution-announces-closure-of-polystyrene-site-in-channahon-illinois/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2026-06-18"
+  },
+  {
+   "co": "Indorama Ventures",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Longlaville, France"
+   ],
+   "url": "https://beta.indoramaventures.com/news/press-releases/indorama-ventures-in-longlaville-considers-closing-its-longlaville-plant",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2026-03-02"
+  },
+  {
+   "co": "Westlake",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "North America"
+   ],
+   "url": "https://www.westlake.com/westlake-rationalize-certain-north-american-chlorovinyl-and-styrene-assets",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-12-15"
+  },
+  {
+   "co": "Asahi Kasei",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://asahi-kasei.com/news/2025/e251205.html",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-12-05",
+   "urlDate": true
+  },
+  {
+   "co": "INEOS",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Rheinberg, Germany"
+   ],
+   "url": "https://www.ineos.com/news/shared-news/ineos-to-close-two-rheinberg-plants-as-europes-chemical-industry-hits-breaking-point/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-10-06"
+  },
+  {
+   "co": "BASF",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Ludwigshafen, Germany"
+   ],
+   "url": "https://www.basf.com/global/en/media/news-releases/2025/09/p-25-181",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-09-24"
+  },
+  {
+   "co": "Dow",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Three sites in Europe"
+   ],
+   "url": "https://corporate.dow.com/en-us/news/press-releases/dow-will-shut-down-three-upstream-european-assets-in-response-to.html",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-07-07"
+  },
+  {
    "co": "Methanex",
    "kind": "Restart",
    "firstSeen": "2027-01-01",
@@ -17,6 +140,106 @@
    "posted": "2025-05-01"
   },
   {
+   "co": "LyondellBasell",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Maasvlakte, Netherlands"
+   ],
+   "url": "https://www.lyondellbasell.com/en/news-events/corporate--financial-news/lyondellbasell-and-covestro-announce-permanent-closure-of-po11-unit-at-maasvlakte/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-03-18"
+  },
+  {
+   "co": "Covestro",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Maasvlakte, Netherlands"
+   ],
+   "url": "https://www.covestro.com/press/lyondellbasell-and-covestro-announce-permanent-closure-of-po11-unit-at-maasvlakte-netherlands/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-03-18"
+  },
+  {
+   "co": "Evonik",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Two sites in North America"
+   ],
+   "url": "https://www.evonik.com/en/news/press-releases/2025/01/evonik-to-close-two-silica-plants-in-north-america.html",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2025-01-17"
+  },
+  {
+   "co": "Sumitomo Chemical",
+   "kind": "Outage or shutdown",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Chiba, Japan"
+   ],
+   "url": "https://www.sumitomo-chem.co.jp/english/news/detail/20241029e.html",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-10-29",
+   "urlDate": true
+  },
+  {
+   "co": "INEOS",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Sarnia, Ontario, Canada"
+   ],
+   "url": "https://www.ineos.com/businesses/ineos-styrolution/news/ineos-styrolution-confirms-decision-to-not-restart-sarnia-site/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-10-24"
+  },
+  {
+   "co": "Sumitomo Chemical",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Singapore"
+   ],
+   "url": "https://www.sumitomo-chem.co.jp/english/news/detail/20240911e.html",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-09-11",
+   "urlDate": true
+  },
+  {
+   "co": "BASF",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Ludwigshafen, Germany"
+   ],
+   "url": "https://www.basf.com/global/en/media/news-releases/2024/08/p-24-269",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-08-29"
+  },
+  {
    "co": "Methanex",
    "kind": "Outage or shutdown",
    "firstSeen": "2027-01-01",
@@ -26,6 +249,46 @@
    "source": "https://www.methanex.com/news/",
    "baseline": true,
    "posted": "2024-08-12"
+  },
+  {
+   "co": "Indorama Ventures",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Montréal-Est, Quebec, Canada"
+   ],
+   "url": "https://www.indoramaventures.com/en/updates/other-release/2171/indorama-ventures-to-shut-down-pta-plant-in-montreal-est-part-of-asset-optimisation",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-08-07"
+  },
+  {
+   "co": "BASF",
+   "kind": "Force majeure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://www.basf.com/global/en/media/news-releases/2024/08/p-24-263",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-08-07"
+  },
+  {
+   "co": "INEOS",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Sarnia, Ontario, Canada"
+   ],
+   "url": "https://www.ineos.com/businesses/ineos-styrolution/news/ineos-styrolution-announces-decision-to-permanently-close-sarnia-site-by-june-2026/",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": "2024-06-11"
   },
   {
    "co": "Methanex",
@@ -94,6 +357,172 @@
    "source": "https://www.methanex.com/news/",
    "baseline": true,
    "posted": "2010-09-08"
+  },
+  {
+   "co": "Westlake",
+   "kind": "Outage or shutdown",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Lake Charles, LA"
+   ],
+   "url": "https://www.westlake.com/news/westlake-chemical-encounters-unscheduled-shutdown-petro-ii-ethylene-unit-lake-charles",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Wacker Chemie",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Japan"
+   ],
+   "url": "https://wacker.com/cms/en-us/about-wacker/investor-relations/ad-hoc-disclosures/detail-101685.html",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Trinseo",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Stade, Germany"
+   ],
+   "url": "https://investor.trinseo.com/home/news/news-details/2024/Trinseo-Announces-Potential-Closure-of-Stade-Germany-Virgin-Polycarbonate-Manufacturing-Facility/default.aspx",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Solvay",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Salindres, France"
+   ],
+   "url": "https://www.solvay.com/en/press-release/solvay-opens-consultation-cease-production-salindres-site",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Mitsui Chemicals",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [],
+   "url": "https://jp.mitsuichemicals.com/en/release/2025/2025_0526_1/index.htm",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Celanese",
+   "kind": "Force majeure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Western Hemisphere"
+   ],
+   "url": "https://investors.celanese.com/websites/celanese/English/301020/news-detail.html?airportNewsID=268b3825-b899-4eca-a044-6ae6b7822772",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Celanese",
+   "kind": "Force majeure lifted",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Western Hemisphere"
+   ],
+   "url": "https://www.celanese.com/news-and-media/2024/august/celanese-corporation-lifts-force-majeure-on-western-hemisphere-acetic-acid-and-vam",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Celanese",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Ocotlán, Mexico"
+   ],
+   "url": "https://investors.celanese.com/websites/celanese/English/301020/news-detail.html?airportNewsID=6489674c-7f00-4fb3-93e9-997a446fac63",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Celanese",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Lanaken, Belgium"
+   ],
+   "url": "https://www.celanese.com/news-and-media/2025/october/celanese-announces-intent-to-cease-manufacturing-operations-lanaken-acetate-tow-facility",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Borealis",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Linz, Austria"
+   ],
+   "url": "https://www.borealisgroup.com/news/borealis-to-close-two-melamine-low-pressure-plants-in-linz-availability-and-quality-are-secured",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Borealis",
+   "kind": "Plant closure",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Norway"
+   ],
+   "url": "https://www.borealisgroup.com/news/borealis-to-close-hdpe-plant-in-norway",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
+  },
+  {
+   "co": "Arkema",
+   "kind": "Plant incident",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01",
+   "plants": [
+    "Lavera, France"
+   ],
+   "url": "https://www.arkema.com/en/media/news/news-details/Fire-on-our-Lavera-plant",
+   "source": "backfill",
+   "baseline": false,
+   "backfill": true,
+   "posted": null
   }
  ]
 }

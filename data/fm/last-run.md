@@ -1,16 +1,17 @@
 # Force majeure watch, last run 2027-01-01
 
-23 of 29 company news pages read; 0 new notices; 8 kept.
+43 of 48 company news pages read; 0 new notices; 39 kept.
 
+- look back: added 45 notices from company press releases
 - Dow: read 13 headlines on https://corporate.dow.com/en-us/news.html; 0 flagged
-- BASF: read 4 headlines on https://www.basf.com/us/en/media; 0 flagged
+- BASF: read 2 headlines on https://www.basf.com/global/en/media/news-releases; 0 flagged
 - LyondellBasell: read 2 headlines on https://www.lyondellbasell.com/en/news-events/corporate--financial-news/; 0 flagged
-- Shell: no news page found on https://www.shell.us/
+- Shell: read 0 headlines on https://www.shell.com/news-and-insights/newsroom/news-and-media-releases.html; 0 flagged
 - ExxonMobil: read 22 headlines on https://corporate.exxonmobil.com/news; 0 flagged
-- Marathon: could not read (HTTPError: HTTP Error 403: Forbidden)
+- Marathon: read 9 headlines on https://ir.marathonpetroleum.com/investor/news-releases/default.aspx; 0 flagged
 - Chevron Phillips Chemical: read 17 headlines on https://www.cpchem.com/media-events; 0 flagged
 - Sasol: read 31 headlines on https://www.sasol.com/investor-centre/announcements; 0 flagged
-- Indorama Ventures: no news page found on https://indoramaventures.com/
+- Indorama Ventures: read 15 headlines on https://www.indoramaventures.com/en/updates/other-release; 0 flagged
 - INEOS: read 13 headlines on https://www.ineos.com/news/; 0 flagged
 - Huntsman: read 8 headlines on https://www.huntsman.com/news; 0 flagged
 - TotalEnergies: could not read (HTTPError: HTTP Error 403: Forbidden)
@@ -19,7 +20,7 @@
 - INVISTA: read 1 headlines on https://www.invista.com/news; 0 flagged
 - Nouryon: read 42 headlines on https://www.nouryon.com/newsroom/; 0 flagged
 - Olin: read 5 headlines on https://olin.com/investors/press-releases/; 0 flagged
-- Westlake: could not read (HTTPError: HTTP Error 403: Forbidden)
+- Westlake: read 2 headlines on https://www.westlake.com/news; 0 flagged
 - Shintech: read 0 headlines on https://www.shintech.com/news; 0 flagged
 - Formosa Plastics: read 12 headlines on https://www.fpcusa.com/news/; 0 flagged
 - W. R. Grace: read 55 headlines on https://www.grace.com/newsroom/; 0 flagged
@@ -31,3 +32,27 @@
 - Halliburton: read 41 headlines on https://www.halliburton.com/en/about-us/press-release; 0 flagged
 - Baker Hughes: read 102 headlines on https://www.bakerhughes.com/company/news; 0 flagged
 - MacDermid: could not read (HTTPError: HTTP Error 403: Forbidden)
+- Evonik: read 142 headlines on https://www.evonik.com/en/news/press-releases.html; 0 flagged
+- Wanhua Chemical: read 0 headlines on https://en.whchem.com/column/100/; 0 flagged
+- LG Chem: read 3 headlines on https://www.lgchem.com/company/information-center/press-release; 0 flagged
+- SABIC: could not read (URLError: <urlopen error _ssl.c:994: The handshake operation timed out>)
+- Reliance Industries: read 20 headlines on https://www.ril.com/news-media/press-releases; 0 flagged
+- Braskem: read 32 headlines on https://www.braskem.com/news; 0 flagged
+- Borealis: read 3 headlines on https://www.borealisgroup.com/news; 0 flagged
+- Solvay: could not read (HTTPError: HTTP Error 403: Forbidden)
+- Lotte Chemical: no news page found on https://www.lottechem.com/
+- Sumitomo Chemical: read 35 headlines on https://www.sumitomo-chem.co.jp/english/news/; 0 flagged
+- Wacker Chemie: read 18 headlines on https://www.wacker.com/cms/en-us/press-and-media/press-photos/overview.html; 0 flagged
+- Lanxess: read 3 headlines on https://lanxess.com/en/media/press-releases; 0 flagged
+- Mitsui Chemicals: read 118 headlines on https://jp.mitsuichemicals.com/en/release/index.htm; 0 flagged
+- Toray: read 1 headlines on https://www.toray.com/global/news/; 0 flagged
+- Shin-Etsu Chemical: read 16 headlines on https://www.shinetsu.co.jp/en/news/; 0 flagged
+- Asahi Kasei: read 1 headlines on https://www.asahi-kasei.com/news/; 0 flagged
+- Yara: read 13 headlines on https://www.yara.com/news-and-media/news/; 0 flagged
+- Celanese: read 0 headlines on https://www.celanese.com/news-and-media; 0 flagged
+- Trinseo: read 5 headlines on https://investor.trinseo.com/home/news/default.aspx; 0 flagged
+- date not read for https://www.arkema.com/en/media/news/news-details/Fire-on-our-Lavera-plant (HTTPError)
+- date not read for https://www.westlake.com/news/westlake-chemical-encounters-unscheduled-shutdown-petro-ii-ethylene-unit-lake-charles (HTTPError)
+- date not read for https://www.solvay.com/en/press-release/solvay-opens-consultation-cease-production-salindres-site (HTTPError)
+- date not read for https://asahi-kasei.com/news/2025/e251205.html (URLError)
+- look back: left out 14 notices posted before 2024-01-01
