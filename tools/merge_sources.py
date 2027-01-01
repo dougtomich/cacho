@@ -128,6 +128,7 @@ CDR_PARENTS = {
     "Evonik": ["EVONIK"],
     "Wanhua Chemical": ["WANHUA"],
     "LG Chem": ["LG CHEM"],
+    "Reliance Industries": ["RELIANCE INDUSTRIES"],
     "Nippon Chemical Texas": ["NIPPON CHEMICAL TEXAS", "ENEOS"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"

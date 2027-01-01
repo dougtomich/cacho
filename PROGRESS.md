@@ -692,6 +692,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   volume per plant); SABIC (1: Jubail United MEG plant 3, 700,000 t/yr, 2021 release).
 - `CDR_PARENTS` gets Evonik, Wanhua Chemical, LG Chem. Wanhua's locations page and SABIC's
   corporate overview could not be read.
+
+### Run 50 (2027-01-01, 15:20 UTC): big makers worldwide, batch 3
+- Reliance Industries (7, from ril.com aromatics and fibre intermediates pages): Jamnagar MEG
+  1.0 Mt/yr; paraxylene at Jamnagar and Patalganga (4.6 Mt/yr combined); benzene at Jamnagar,
+  Hazira, Vadodara (1.4 Mt/yr combined); ortho-xylene at Jamnagar 525 kt/yr.
+- Formosa Chemicals & Fibre's locations page names Taiwan branches but no products; skipped.
+- Totals for the worldwide pass so far: 11 companies, 57 rows in Germany, Netherlands, Portugal,
+  China, South Korea, Saudi Arabia and India.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

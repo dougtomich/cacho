@@ -113,3 +113,17 @@ write("company-world-sabic", "SABIC news release, Nov 2021 (sabic.com)", SU, "Ju
      "Raw material for polyester fiber and PET bottles, and antifreeze.", "Textiles; " + PL, vol="700,000 t/yr (Ethylene Glycol Plant 3, 2021)",
      note="SABIC's release names the affiliate Jubail United Petrochemical; the city is taken from its name."),
 ])
+# Batch 3. Reliance Industries: aromatics and fibre intermediates pages (ril.com).
+RA = "https://www.ril.com/businesses/petrochemicals/aromatics"; RF = "https://www.ril.com/businesses/petrochemicals/fibre-intermediates"; R = "Reliance Industries"
+PX = "4.6 million t/yr combined (Jamnagar and Patalganga)"; BZ = "1.4 million t/yr combined (Jamnagar, Hazira, Vadodara)"
+def rl(site, city, url, cas, name, syn, desc, cat, vol=""):
+    return rec(R, site, city, "IN", url, cas, name, syn, desc, cat, vol=vol)
+write("company-world-reliance", "Reliance Industries petrochemicals pages (ril.com)", RA, "Western India sites; PX and benzene capacities are combined across sites.", [
+ rl("Reliance Jamnagar", "Jamnagar", RF, "107-21-1", "Ethane-1,2-diol", ["Monoethylene glycol", "MEG"], "Raw material for polyester fiber and PET, and antifreeze.", "Textiles; " + PL, vol="1.0 million t/yr (2017 plant)"),
+ rl("Reliance Jamnagar", "Jamnagar", RA, "106-42-3", "1,4-Dimethylbenzene", ["Paraxylene", "PX"], "Feedstock for PTA and polyester.", "Textiles; " + PL, vol=PX),
+ rl("Reliance Patalganga", "Patalganga", RA, "106-42-3", "1,4-Dimethylbenzene", ["Paraxylene", "PX"], "Feedstock for PTA and polyester.", "Textiles; " + PL, vol=PX),
+ rl("Reliance Jamnagar", "Jamnagar", RA, "71-43-2", "Benzene", [], "Feedstock for styrene, cumene and nylon intermediates.", CI, vol=BZ),
+ rl("Reliance Hazira", "Hazira", RA, "71-43-2", "Benzene", [], "Feedstock for styrene, cumene and nylon intermediates.", CI, vol=BZ),
+ rl("Reliance Vadodara", "Vadodara", RA, "71-43-2", "Benzene", [], "Feedstock for styrene, cumene and nylon intermediates.", CI, vol=BZ),
+ rl("Reliance Jamnagar", "Jamnagar", RA, "95-47-6", "1,2-Dimethylbenzene", ["Ortho-xylene", "OX"], "Feedstock for phthalic anhydride, used in plasticizers and resins.", CI, vol="525,000 t/yr"),
+])
