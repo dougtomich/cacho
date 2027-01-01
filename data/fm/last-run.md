@@ -1,8 +1,7 @@
 # Force majeure watch, last run 2027-01-01
 
-43 of 48 company news pages read; 0 new notices; 39 kept.
+43 of 48 company news pages read; 0 new notices; 38 kept.
 
-- look back: added 45 notices from company press releases
 - Dow: read 13 headlines on https://corporate.dow.com/en-us/news.html; 0 flagged
 - BASF: read 2 headlines on https://www.basf.com/global/en/media/news-releases; 0 flagged
 - LyondellBasell: read 2 headlines on https://www.lyondellbasell.com/en/news-events/corporate--financial-news/; 0 flagged
@@ -35,7 +34,7 @@
 - Evonik: read 142 headlines on https://www.evonik.com/en/news/press-releases.html; 0 flagged
 - Wanhua Chemical: read 0 headlines on https://en.whchem.com/column/100/; 0 flagged
 - LG Chem: read 3 headlines on https://www.lgchem.com/company/information-center/press-release; 0 flagged
-- SABIC: could not read (URLError: <urlopen error _ssl.c:994: The handshake operation timed out>)
+- SABIC: could not read (HTTPError: HTTP Error 307: The HTTP server returned a redirect error that would lead to an )
 - Reliance Industries: read 20 headlines on https://www.ril.com/news-media/press-releases; 0 flagged
 - Braskem: read 32 headlines on https://www.braskem.com/news; 0 flagged
 - Borealis: read 3 headlines on https://www.borealisgroup.com/news; 0 flagged
@@ -51,8 +50,3 @@
 - Yara: read 13 headlines on https://www.yara.com/news-and-media/news/; 0 flagged
 - Celanese: read 0 headlines on https://www.celanese.com/news-and-media; 0 flagged
 - Trinseo: read 5 headlines on https://investor.trinseo.com/home/news/default.aspx; 0 flagged
-- date not read for https://www.arkema.com/en/media/news/news-details/Fire-on-our-Lavera-plant (HTTPError)
-- date not read for https://www.westlake.com/news/westlake-chemical-encounters-unscheduled-shutdown-petro-ii-ethylene-unit-lake-charles (HTTPError)
-- date not read for https://www.solvay.com/en/press-release/solvay-opens-consultation-cease-production-salindres-site (HTTPError)
-- date not read for https://asahi-kasei.com/news/2025/e251205.html (URLError)
-- look back: left out 14 notices posted before 2024-01-01
