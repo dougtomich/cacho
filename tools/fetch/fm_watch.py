@@ -20,7 +20,7 @@ KINDS = [  # order matters: the first match names the kind shown on the page
     ("Restart", re.compile(r"\b(restart\w*|resum(e|es|ed|ption)|back online|return(s|ed)? to (service|operation))\b", re.I)),
     ("Plant incident", re.compile(r"\b(fire|explosion|blast|leak|evacuat\w*|shelter[- ]in[- ]place)\b", re.I)),
 ]
-NEWSY = re.compile(r"news|press|media|newsroom|release", re.I)
+NOT_EVENT = re.compile(r"\b(construction|expansion|brownfield|project|acquisition|acquires|results|earnings|dividend|webcast|conference call)\b", re.I)
 
 class Links(HTMLParser):
     def __init__(self):
@@ -82,6 +82,7 @@ def main():
     nf = ROOT / "lookup/data/fm/notices.json"
     prev = json.loads(nf.read_text()) if nf.exists() else {"notices": []}
     known = {n["url"]: n for n in prev.get("notices", [])}
+    baseline = not prev.get("updated")  # first run: what is already on the pages is the starting point, not news
     try: plants = plants_by_company()
     except Exception as e: print("master table not read:", e); plants = {}
     today = dt.date.today().isoformat()
@@ -98,13 +99,13 @@ def main():
             hits = 0
             for u, t in ls:
                 kind = next((k for k, rx in KINDS if rx.search(t)), None)
-                if not kind: continue
+                if not kind or (kind in ("Restart", "Outage or shutdown", "Plant closure") and NOT_EVENT.search(t)): continue
                 hits += 1
                 pl = sorted({f"{nm.title()}, {city}, {st}" for nm, city, st in plants.get(co, ()) if len(city) > 3 and re.search(r"\b" + re.escape(city) + r"\b", t, re.I)})
                 if u in known:
                     known[u]["lastSeen"] = today
                 else:
-                    known[u] = {"co": co, "kind": kind, "firstSeen": today, "lastSeen": today, "plants": pl[:5], "url": u, "source": news}
+                    known[u] = {"co": co, "kind": kind, "firstSeen": today, "lastSeen": today, "plants": pl[:5], "url": u, "source": news, "baseline": baseline}
                     new += 1
             log.append(f"- {co}: read {len(ls)} headlines on {news}; {hits} flagged")
         except Exception as e:
@@ -112,7 +113,7 @@ def main():
         time.sleep(2)
     notices = sorted(known.values(), key=lambda n: (n["firstSeen"], n["co"]), reverse=True)
     nf.parent.mkdir(parents=True, exist_ok=True)
-    nf.write_text(json.dumps({"updated": today, "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; open the link for the facts.", "notices": notices}, indent=1, ensure_ascii=False) + "\n")
+    nf.write_text(json.dumps({"updated": today, "started": prev.get("started") or today, "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; open the link for the facts.", "notices": notices}, indent=1, ensure_ascii=False) + "\n")
     ok = sum(1 for l in log if "headlines" in l)
     (ROOT / "data/fm/last-run.md").write_text(f"# Force majeure watch, last run {today}\n\n{ok} of {len(src)} company news pages read; {new} new notices; {len(notices)} kept.\n\n" + "\n".join(log) + "\n")
     print(f"{ok}/{len(src)} sources read, {new} new, {len(notices)} total")

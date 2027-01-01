@@ -11,6 +11,7 @@ on:
     paths:
       - .github/workflows/fetch-open-data.yml
       - tools/fetch/**
+      - '!tools/fetch/fm_watch.py'
       - data/fetch-request.txt
   workflow_dispatch:
 
