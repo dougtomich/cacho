@@ -797,6 +797,14 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Map text cut to one line; the figures are four stat boxes per dataset (sites, states,
   chemicals or overseas plants, top state), switched with the dataset toggle. The sentence listing
   the top five states is gone, since the map colors and the table show it.
+### Run 59 (2027-01-01, 22:30 UTC): Watch page beyond Methanex (Doug: "It's all Methonex")
+- Weekly check now reads 48 company news pages (was 29): added Evonik, Wanhua, LG Chem, SABIC, Reliance, Braskem, Borealis, Solvay, Lotte, Sumitomo, Wacker, Lanxess, Mitsui, Toray, Shin-Etsu, Asahi Kasei, Yara, Celanese, Trinseo. BASF now reads the global news page.
+- Fixed the 6 missed pages: Shell (shell.com newsroom), Indorama (other releases), Marathon (IR news releases) and Westlake (westlake.com/news) now read. TotalEnergies and MacDermid (tried Element Solutions) still refuse the job (403); SABIC timed out; Solvay 403; Lotte has no news page the job can find.
+- One-time look back: data/fm/seed.json lists 30 notices from 20 companies' own press releases, posted 2024 to 2026, each with kind, place named and link. fm_watch.py merges it, reads each page's posted date, falls back to a full date in the address, and drops anything posted before 2024. Dates the job could not read were read by hand (5). 20 candidates left out: posted before 2024 (16) or date unreadable (4).
+- Watch page: beta note now says earlier notices come from the look back. Recent (last 90 days) holds 1 notice (Sasol, Sasolburg VCM and PVC closure, Nov 20 2026); Earlier holds 37.
+- Most notices are closures (27 of 30); force majeures are often sent to customers privately and never posted.
+- Build 12,679 pages; check_search 89/89.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
