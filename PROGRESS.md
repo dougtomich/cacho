@@ -671,6 +671,17 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   workflow is on master (GitHub only runs schedules from the default branch). Commits to
   data-expansion only.
 - New page `/watch/` (nav: Watch) lists the notices with kind and company filters.
+
+### Run 48 (2027-01-01, 14:55 UTC): big makers worldwide, batch 1 (Doug: "Big makers worldwide")
+- `tools/ingest/world_2027_01.py` -> `company-world-*.json`, each from the company's own pages:
+  Covestro Germany (9: Leverkusen HDI; Dormagen TDI 300,000 t/yr, TDA, nitric acid; Krefeld-Uerdingen
+  MDA, polycarbonate, chlorine, caustic; Brunsbüttel MDI); Dow (8: Stade chlorine, caustic,
+  hydrogen, propylene oxide, propylene glycol, crude MDI; Delfzijl NL MDI distillation; Estarreja PT
+  crude MDI); INEOS Köln (3: ethylene, polyethylene, acrylonitrile site 320,000 t/yr nitriles); BASF
+  Ludwigshafen (5: ethylene, propylene, acrylic acid, acetylene 90,000 t/yr, butanediol).
+- Country names added for PT, IT, ES, AT, TW, MY, TH, AE, QA, AU, ZA, ID, VN, PL, CH, FI, NO.
+- BASF's Verbund sites page names no products for Antwerp, Kuantan, Nanjing or Zhanjiang, so those
+  wait for site pages that do.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

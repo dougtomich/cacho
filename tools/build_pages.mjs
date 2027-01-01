@@ -169,7 +169,7 @@ function factsList(f, d, biocide) {
 }
 
 // Producer records from other sources (tools/merge_sources.py), each linked to its page.
-const CC_NAME = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', TT: 'Trinidad and Tobago', NZ: 'New Zealand', EG: 'Egypt', BR: 'Brazil', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', FR: 'France', GB: 'United Kingdom', SE: 'Sweden', CN: 'China', JP: 'Japan', KR: 'South Korea', IN: 'India', SA: 'Saudi Arabia', SG: 'Singapore', ZZ: '' };
+const CC_NAME = { US: 'United States', CA: 'Canada', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', TT: 'Trinidad and Tobago', NZ: 'New Zealand', EG: 'Egypt', BR: 'Brazil', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', FR: 'France', GB: 'United Kingdom', SE: 'Sweden', CN: 'China', JP: 'Japan', KR: 'South Korea', IN: 'India', SA: 'Saudi Arabia', SG: 'Singapore', PT: 'Portugal', IT: 'Italy', ES: 'Spain', AT: 'Austria', TW: 'Taiwan', MY: 'Malaysia', TH: 'Thailand', AE: 'United Arab Emirates', QA: 'Qatar', AU: 'Australia', ZA: 'South Africa', ID: 'Indonesia', VN: 'Vietnam', PL: 'Poland', CH: 'Switzerland', FI: 'Finland', NO: 'Norway', ZZ: '' };
 function globalSection(d) {
   const g = d.global || [];
   if (!g.length) return '';
