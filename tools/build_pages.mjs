@@ -330,7 +330,7 @@ azIndex('companies', [...coPages].map(([s, co]) => [coName(co.name), `/company/$
 
 // ---------- sitemap, robots, llms.txt ----------
 const today = new Date().toISOString().slice(0, 10);
-const top = [[`${SITE}/`, '1.0'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9']];
+const top = [[`${SITE}/`, '1.0'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9'], [`${SITE}/about/`, '0.5']];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${top.concat(urls).map(([u, p]) => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}
@@ -428,11 +428,12 @@ const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         </div>
         <p class="cl-small">Source: US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle. Counts are of reports to EPA, not of current capacity.</p>
       </section>`;
-for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch']]) {
+for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about']]) {
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
-  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--CHARTS-->', CHARTS)
+  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS);
+  if (rel === 'about/index.html') html = html.replace('<!--CHARTS-->', CHARTS)
     .replace('<p id="vintage">Data vintage loads with the lookup.</p>', `<p id="vintage">This lookup uses the <strong>${esc(META.cycle)} CDR</strong> cycle, which EPA published on ${esc(fmtDate(META.published))}. It covers production years ${esc(META.years[0])} to ${esc(META.latestYear)} and ${nf(META.chemicals)} chemicals. Last rebuilt from EPA's files on ${esc(fmtDate(META.built))}.</p>`);
   fs.writeFileSync(f, html);
 }

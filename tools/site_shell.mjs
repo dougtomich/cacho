@@ -10,7 +10,7 @@ const MARK = '<svg class="cl-mark" viewBox="0 0 22 22" aria-hidden="true"><rect 
   '<rect x="5" y="11" width="3" height="6" fill="#6fa8e6"/><rect x="9.5" y="7" width="3" height="10" fill="#9cc3ef"/><rect x="14" y="4.5" width="3" height="12.5" fill="#fff"/></svg>';
 
 const NAV = [['/', 'Lookup', 'lookup'], ['/explore/', 'Explore', 'explore'], ['/watch/', 'Watch', 'watch'], ['/map/', 'Map', 'map'], ['/report/', 'Supply report', 'report'], ['/chemicals/', 'Chemicals A to Z', 'chemicals'],
-  ['/companies/', 'Companies A to Z', 'companies'], ['/#method', 'Methodology', 'method'], ['/demo/', 'Live demo', 'demo']];
+  ['/companies/', 'Companies A to Z', 'companies'], ['/about/', 'FAQ and sources', 'about'], ['/demo/', 'Live demo', 'demo']];
 
 export function shellHeader({ current = '', source = '' } = {}) {
   return `<header class="cl-top"><div class="cl-top-in">
@@ -22,7 +22,7 @@ export function shellHeader({ current = '', source = '' } = {}) {
 
 export function shellFooter() {
   return `<footer class="cl-foot"><div class="cl-foot-in">
-    <nav class="cl-foot-nav" aria-label="Footer"><a href="/">Lookup</a> <a href="/explore/">Explore</a> <a href="/watch/">Watch</a> <a href="/map/">Map</a> <a href="/report/">Supply report</a> <a href="/chemicals/">Chemicals A to Z</a> <a href="/companies/">Companies A to Z</a> <a href="/#method">Methodology</a> <a href="/demo/">Live demo</a> <a href="mailto:doug@tomich.co">Contact</a></nav>
+    <nav class="cl-foot-nav" aria-label="Footer"><a href="/">Lookup</a> <a href="/explore/">Explore</a> <a href="/watch/">Watch</a> <a href="/map/">Map</a> <a href="/report/">Supply report</a> <a href="/chemicals/">Chemicals A to Z</a> <a href="/companies/">Companies A to Z</a> <a href="/about/">FAQ and sources</a> <a href="/demo/">Live demo</a> <a href="mailto:doug@tomich.co">Contact</a></nav>
     <p class="cl-fineprint">&copy; 2026 cacho55. cacho55 is not affiliated with the US EPA, and does not recommend any supplier.</p>
   </div></footer>`;
 }

@@ -245,7 +245,7 @@
     if (f.importShare != null) rows.push('Import-only sites: ' + pct(f.importShare) + ' of sites that reported their activity.');
     if (f.mfg) rows.push('Kept confidential: ' + f.withheld + ' of ' + f.mfg + ' manufacturing sites withheld their volume or identity.');
     return '<div class="cl-supply">' + (f.sole ? '<p class="cl-sole">' + FLAG + ' <b>Sole US source</b></p>' : '') +
-      '<p class="cl-supply-head">US supply at a glance <a href="#method">How we count</a></p>' +
+      '<p class="cl-supply-head">US supply at a glance <a href="/about/#method">How we count</a></p>' +
       '<ul>' + rows.map(r => '<li>' + r + '</li>').join('') + '</ul></div>';
   }
 

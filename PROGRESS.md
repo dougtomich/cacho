@@ -772,6 +772,15 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - FAQ gains the force majeure watch; data sources and methodology mention makers' pages and point
   plant news to Watch. Header brand on every page now reads cacho55; page title suffixes on other
   pages still say Made in America Chemicals (left for search continuity).
+
+### Run 56 (2027-01-01, 16:10 UTC): lighter homepage (Doug: homepage "kind of clunky")
+- FAQ, data sources, methodology and the US charts moved to a new page, /about/ ("FAQ and
+  sources" in the nav and footer, replacing the old /#method link); FAQ JSON-LD moved with them;
+  /about/ added to the sitemap. The lookup's "How we count" link points there.
+- The embedded Tally form (it sizes itself to the form, about 620 px) is replaced by one button,
+  "Get my free report", that opens the same form as a popup, plus a new-tab link.
+- Homepage is now hero, three tool cards, lookup, key figures, a one-line link to FAQ and sources,
+  and the short sign-up: about 9 KB of HTML, down from about 25 KB.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
