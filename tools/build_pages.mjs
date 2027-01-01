@@ -336,7 +336,7 @@ azIndex('companies', [...coPages].map(([s, co]) => [coName(co.name), `/company/$
 const REP = JSON.parse(fs.readFileSync(path.resolve('data/reports.json'), 'utf8'));
 const ENDUSE = fs.existsSync(path.resolve('data/enduse.json')) ? JSON.parse(fs.readFileSync(path.resolve('data/enduse.json'), 'utf8')) : { industries: [], cas: {} };
 const fmt = n => Number(n).toLocaleString('en-US');
-const buyBtn = (r, label) => `<a href="https://payhip.com/b/${esc(r.code)}" class="payhip-buy-button cl-buy" data-theme="none" data-method="overlay" data-product="${esc(r.code)}">${label}</a>`;
+const buyBtn = (r, label) => `<a href="https://payhip.com/b/${esc(r.code)}" class="payhip-buy-button cl-buy" data-theme="none" data-method="overlay" data-product="${esc(r.code)}" data-success-url="${SITE}/thanks/">${label}</a>`;
 const reportCard = r => `<article class="cl-rep" id="r-${esc(r.code)}"><p class="cl-rep-kind">Supply risk report &middot; ${esc(REP.edition)}</p><h3>${esc(r.title)}</h3><p class="cl-rep-price">${esc(r.price)}</p>${buyBtn(r, 'Buy &middot; instant PDF')}</article>`;
 const freeCard = big => `<article class="cl-rep cl-rep-free${big ? ' cl-rep-big' : ''}"><p class="cl-rep-kind">Start here &middot; free</p><h3>${esc(REP.free.title)}</h3><p>${esc(REP.free.blurb)}</p>${buyBtn(REP.free, 'Get it free')}</article>`;
 const repsFor = ind => REP.reports.filter(r => r.industries.includes(ind));
@@ -511,7 +511,7 @@ const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         </div>
         <p class="cl-small">Source: US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle. Counts are of reports to EPA, not of current capacity.</p>
       </section>`;
-for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['map/index.html', 'map'], ['404.html', '']]) {
+for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['map/index.html', 'map'], ['thanks/index.html', ''], ['404.html', '']]) {
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
