@@ -298,3 +298,42 @@ write("company-world-nouryon-europe", "Nouryon AB ISO 9001 certificate, 2022 (no
  nu("Nouryon Delfzijl (Farmsum)", "Delfzijl", "NL", "79-11-8", "Chloroacetic acid", ["Monochloroacetic acid", "MCA"], "Raw material for CMC, herbicides and surfactants.", CI + "; Agriculture"),
  nu("Nouryon Rotterdam (Rozenburg-Europoort)", "Rotterdam", "NL", "115-10-6", "Methoxymethane", ["Dimethyl ether", "DME"], "Aerosol propellant and fuel.", "Personal care; Other"),
 ])
+# Batch 7. Asahi Kasei Mizushima (May 2026 reconfiguration release): still running, set to stop or shrink by fiscal 2030.
+AU2 = "https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/initiative/pdf/260512.pdf"; AK2 = "Asahi Kasei"
+STOP = "Asahi Kasei plans to stop this production by fiscal 2030 (May 2026 release)."
+write("company-world-asahikasei", "Asahi Kasei Mizushima reconfiguration release, May 2026 (asahi-kasei.com)", AU2, "Mizushima Works, Kurashiki, Japan.", [
+ rec(AK2, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AU2, "100-42-5", "Ethenylbenzene", ["Styrene", "Styrene monomer", "SM"], "Monomer for polystyrene, ABS and SBR.", CI + "; " + PL, vol="370,000 t/yr", note=STOP),
+ rec(AK2, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AU2, "9002-88-4", "Polyethylene", ["PE", "LDPE", "HDPE"], "Packaging film, bottles and pipe.", PL, vol="120,000 t/yr LDPE plus 120,000 t/yr HDPE", note=STOP),
+ rec(AK2, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AU2, "107-13-1", "Prop-2-enenitrile", ["Acrylonitrile", "AN"], "Monomer for acrylic fiber, ABS and nitrile rubber.", CI + "; " + PL, note="Asahi Kasei plans to shrink this line by fiscal 2030 (May 2026 release)."),
+])
+# Shin-Etsu plants page.
+SE_ = "https://www.shinetsu.co.jp/en/company/network/plant/"; SH = "Shin-Etsu Chemical"
+SIL = ("63148-62-9", "Poly(dimethylsiloxane)", ["Silicone", "Silicones", "PDMS"], "Silicone fluids, rubbers and resins for sealants, electronics and personal care.", CO + "; Electronics; Personal care")
+SSI = ("7440-21-3", "Silicon", ["Semiconductor silicon", "Silicon wafers"], "Single-crystal silicon for chips, made by Shin-Etsu Handotai.", "Electronics")
+QTZ = ("60676-86-0", "Silicon dioxide, vitreous", ["Synthetic quartz", "Fused silica"], "High-purity quartz for photomasks, optical fiber and lenses.", "Electronics")
+def sh(site, city, t): return rec(SH, site, city, "JP", SE_, *t)
+write("company-world-shinetsu", "Shin-Etsu Chemical plants page (shinetsu.co.jp)", SE_, "Japan plants; no capacities stated.", [
+ sh("Shin-Etsu Naoetsu Plant", "Joetsu", SIL), sh("Shin-Etsu Naoetsu Plant", "Joetsu", QTZ),
+ sh("Shin-Etsu Naoetsu Plant", "Joetsu", ("1310-73-2", "Sodium hydroxide", ["Caustic soda"], "Chlor-alkali product for chemical making and water treatment.", CI)),
+ sh("Shin-Etsu Takefu Plant", "Echizen", SIL), sh("Shin-Etsu Takefu Plant", "Echizen", SSI),
+ sh("Shin-Etsu Gunma Complex Isobe Plant", "Annaka", SIL), sh("Shin-Etsu Gunma Complex Isobe Plant", "Annaka", SSI),
+ sh("Shin-Etsu Gunma Complex Isobe Plant", "Annaka", ("10043-11-5", "Boron nitride", ["PBN", "Pyrolytic boron nitride"], "Heat-resistant ceramic for crucibles and semiconductor equipment.", "Electronics")),
+ sh("Shin-Etsu Gunma Complex Matsuida Plant", "Annaka", SIL),
+ sh("Shin-Etsu Kashima Plant", "Kamisu", ("9002-86-2", "Poly(vinyl chloride)", ["PVC"], "Plastic for pipes, window frames and cable.", PL + "; " + CN_)),
+ sh("Shin-Etsu Kashima Plant", "Kamisu", QTZ),
+])
+# Celanese Frankfurt IPH polyacetal (Oct 2018 release: +20 kt debottleneck).
+CU = "https://www.celanese.com/-/media/Corporate/Files/News%20Releases/2018/POM-Expansion-Frankfurt---News-Release---FINAL-BW---10-18-2018.pdf"
+write("company-world-celanese", "Celanese news release, Oct 2018 (celanese.com)", CU, "Frankfurt Industriepark Höchst, Germany.", [
+ rec("Celanese", "Celanese Frankfurt (Industriepark Höchst)", "Frankfurt am Main", "DE", CU, "9002-81-7", "Polyoxymethylene", ["Polyacetal", "POM", "Acetal"], "Stiff, low-friction plastic for gears, clips and fuel system parts.", PL, note="The 2018 release planned a 20,000 t/yr expansion and gives no total capacity."),
+])
+# Yara: Sluiskil release (Sep 2026) and Porsgrunn release (Oct 2014).
+YS = "https://www.yara.com/corporate-releases/europes-largest-carbon-capture-facility-officially-inaugurated-at-yara-sluiskil-in-the-netherlands/"
+YP = "https://www.yara.com/news-and-media/news/archive/2014/boosting-fertilizer-capacity-in-porsgrunn/"; Y = "Yara"
+AMM = ("7664-41-7", "Ammonia", [], "Base for nitrogen fertilizers and many chemicals.", "Agriculture; " + CI)
+write("company-world-yara", "Yara releases on Sluiskil (2026) and Porsgrunn (2014) (yara.com)", YS, "Netherlands and Norway plants.", [
+ rec(Y, "Yara Sluiskil", "Sluiskil", "NL", YS, *AMM),
+ rec(Y, "Yara Porsgrunn", "Porsgrunn", "NO", YP, *AMM),
+ rec(Y, "Yara Porsgrunn", "Porsgrunn", "NO", YP, "7697-37-2", "Nitric acid", [], "Made on site for nitrate fertilizers.", "Agriculture; " + CI),
+ rec(Y, "Yara Porsgrunn", "Porsgrunn", "NO", YP, "10124-37-5", "Calcium nitrate", [], "Fertilizer for fruit and vegetables, and a concrete additive.", "Agriculture; " + CN_, note="The 2014 release added 200,000 t/yr of calcium nitrate capacity; total not stated."),
+])

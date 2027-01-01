@@ -1,0 +1,37 @@
+{
+ "source": {
+  "id": "company-world-celanese",
+  "name": "Celanese news release, Oct 2018 (celanese.com)",
+  "url": "https://www.celanese.com/-/media/Corporate/Files/News%20Releases/2018/POM-Expansion-Frankfurt---News-Release---FINAL-BW---10-18-2018.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Frankfurt Industriepark Höchst, Germany."
+ },
+ "records": [
+  {
+   "cas": "9002-81-7",
+   "name": "Polyoxymethylene",
+   "synonyms": [
+    "Polyacetal",
+    "POM",
+    "Acetal"
+   ],
+   "co": "Celanese",
+   "site": "Celanese Frankfurt (Industriepark Höchst)",
+   "city": "Frankfurt am Main",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Celanese Frankfurt (Industriepark Höchst), Frankfurt am Main, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Stiff, low-friction plastic for gears, clips and fuel system parts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.celanese.com/-/media/Corporate/Files/News%20Releases/2018/POM-Expansion-Frankfurt---News-Release---FINAL-BW---10-18-2018.pdf",
+   "plantNote": "The 2018 release planned a 20,000 t/yr expansion and gives no total capacity."
+  }
+ ]
+}

@@ -746,6 +746,19 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Skipped: Mitsubishi Chemical (no product-per-plant page; the only capacity found is a 2016 joint
   cracker release); Air Liquide Normand'Hy (200 MW electrolyzer, still under construction).
 - `CDR_PARENTS` gets Toray, Sinopec. Master 105,744 rows.
+
+### Run 54 (2027-01-01, 15:50 UTC): big makers worldwide, batch 7
+- Shin-Etsu Chemical (11, plants page): silicones at Naoetsu, Takefu, Isobe, Matsuida; synthetic
+  quartz at Naoetsu and Kashima; semiconductor silicon at Takefu and Isobe; caustic soda Naoetsu;
+  PBN Isobe; PVC Kashima (Kamisu).
+- Asahi Kasei Mizushima (3, May 2026 release): styrene 370,000 t/yr, LDPE and HDPE 120,000 t/yr
+  each, acrylonitrile; each row notes the plan to stop or shrink by fiscal 2030.
+- Yara (4): ammonia at Sluiskil (Sep 2026 release); ammonia, nitric acid, calcium nitrate at
+  Porsgrunn (Oct 2014 release). Yara's 2020 capacity table could not be read column by column.
+- Celanese (1): polyacetal at Frankfurt Höchst (Oct 2018 release, +20 kt debottleneck).
+- Skipped: Tosoh (its site and PDFs refused the fetch); Hanwha Solutions (company deck names no
+  plants or products).
+- `CDR_PARENTS` gets Asahi Kasei, Shin-Etsu Chemical, Celanese, Yara. Master 105,762 rows.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
