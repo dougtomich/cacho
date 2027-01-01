@@ -1,0 +1,36 @@
+{
+ "source": {
+  "id": "company-grades-huntsman",
+  "name": "Huntsman JEFFAMINE brand page (products.huntsman.com)",
+  "url": "https://products.huntsman.com/brands/jeffamine-21c28c69-401f-481c-9f8f-fde640d4bef2",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Polyetheramine grades as the brand page lists them; no plant per grade."
+ },
+ "records": [
+  {
+   "cas": "9046-10-0",
+   "name": "Poly(propylene glycol) bis(2-aminopropyl ether)",
+   "synonyms": [
+    "Polyoxypropylenediamine",
+    "Polyetheramine",
+    "JEFFAMINE D series"
+   ],
+   "co": "Huntsman",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "JEFFAMINE D-230; D-400; D-2000; D-4000",
+   "cat": "Coatings, inks and adhesives; Construction",
+   "desc": "Polyetheramine curing agent and modifier for epoxy, polyurea and adhesives; grades differ by chain length.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://products.huntsman.com/brands/jeffamine-21c28c69-401f-481c-9f8f-fde640d4bef2"
+  }
+ ]
+}

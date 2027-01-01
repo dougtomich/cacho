@@ -805,6 +805,15 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Most notices are closures (27 of 30); force majeures are often sent to customers privately and never posted.
 - Build 12,679 pages; check_search 89/89.
 
+### Run 60 (2027-01-01, 23:50 UTC): grades and products (Doug: "keep building out the grades and the products")
+- On data-expansion / PR #12 (Doug's one-branch, one-PR rule), in tools/ingest/grades_2027_01.py, sources company-grades-<co>.json.
+- Batch 1 (69 rows): Mitsui Chemicals 27 (Works page, 7 plants), Arkema 12 (France production-center pages: Rilsan, Rilsamid, Pebax, Orgasol, Graphistrength, bio ethyl acrylate), Wacker 10 (sites overview: VINNAPAS VAE at Köln, Calvert City, Nanjing, Ulsan; polysilicon Charleston), Evonik 7 (crosslinkers network: VESTASOL IP, VESTAMIN IPD; Antwerp butene-1 and MTBE), Asahi Kasei 7 (Mizushima and Nobeoka only; Ceolus), Celanese 3 (technical acetic acid at Clear Lake, Nanjing, Singapore), Solvay 3 (Torrelavega soda ash 420 kt from Q3 2026; BICAR Food grades).
+- Batch 2 (37 rows): Eastman Chemical 36 solvent grades (Eastman MIBK, MAK, EEP, EB, DB, Texanol and more; plant not stated, EPA cross-reference fills some; added Eastman to CDR_PARENTS), Huntsman JEFFAMINE D-230/D-400/D-2000/D-4000.
+- Left out on purpose: silane rows (page names silanes as a group only), guessed trade names, Ichihara phenol (closing), Asahi Kasei sites the report lists unclearly, Nouryon location pages (products only in page keywords, not stated).
+- Could not read: SABIC, Lotte, Yara plant pages; Huntsman 10-K properties table (SEC blocked here; PDF cut short).
+- Known gaps unchanged: Nouryon 78 rows, Dow glycol ethers 18, BASF acrylates 27 have no public plant.
+- Master 105,861 rows; build 12,689 pages; check_search 89/89.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

@@ -150,3 +150,59 @@ write("company-grades-solvay", "Solvay Torrelavega release (Feb 2026) and BICAR 
  rec(SO, "Solvay Torrelavega", "Torrelavega", "ES", ST, *BIC),
  rec(SO, "", "", "", SB, *BIC, trade="BICAR Food 0/13; 0/13FF; 0/50; 13/27; 27/50; USP 1; USP 2; USP 5"),
 ])
+
+# ---------- Batch 3: Eastman solvents (US regulatory information sheet names each solvent grade) ----------
+EC = "Eastman Chemical"; ES = "https://www.eastman.com/content/dam/eastman/corporate/en/literature/s/sol033.pdf"
+ET = "https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71000148"
+def es(cas, name, syn, desc, trade, cat=CO, url=ES):
+    return rec(EC, "", "", "", url, cas, name, syn, desc, cat, trade=trade)
+KET = "Ketone solvent for coatings, inks and adhesives"
+EST = "Ester solvent for coatings, inks and adhesives"
+GE = "Glycol ether solvent for coatings and cleaners"
+write("company-grades-eastman", "Eastman solvents US regulatory information and Texanol data sheet (eastman.com)", ES,
+      "Product grades as Eastman names them; no plant per product, so the EPA cross-reference fills it where it can.", [
+ es("563-80-4", "3-Methylbutan-2-one", ["Methyl isopropyl ketone", "MIPK"], KET + ".", "Eastman MIPK"),
+ es("107-87-9", "Pentan-2-one", ["Methyl n-propyl ketone", "MPK"], KET + ".", "Eastman MPK"),
+ es("108-10-1", "4-Methylpentan-2-one", ["Methyl isobutyl ketone", "MIBK"], KET + " and an extraction solvent.", "Eastman MIBK"),
+ es("110-12-3", "5-Methylhexan-2-one", ["Methyl isoamyl ketone", "MIAK"], "Slow ketone solvent for high-solids coatings.", "Eastman MIAK"),
+ es("110-43-0", "Heptan-2-one", ["Methyl n-amyl ketone", "MAK"], "Slow ketone solvent for high-solids coatings.", "Eastman MAK"),
+ es("108-83-8", "2,6-Dimethylheptan-4-one", ["Diisobutyl ketone", "DIBK"], "Slow ketone solvent for coatings and vinyl resins.", "Eastman DIBK"),
+ es("79-20-9", "Methyl acetate", ["Methyl ethanoate"], "Fast ester solvent for coatings, adhesives and cleaners.", "Methyl acetate; Methyl acetate, high purity"),
+ es("141-78-6", "Ethyl acetate", ["Ethyl ethanoate"], EST + "; a urethane grade is sold.", "Ethyl acetate, urethane grade"),
+ es("108-21-4", "Propan-2-yl acetate", ["Isopropyl acetate"], EST + ".", "Isopropyl acetate"),
+ es("109-60-4", "Propyl acetate", ["n-Propyl acetate"], EST + ", common in printing inks.", "n-Propyl acetate"),
+ es("110-19-0", "2-Methylpropyl acetate", ["Isobutyl acetate"], EST + ".", "Isobutyl acetate"),
+ es("106-36-5", "Propyl propanoate", ["n-Propyl propionate"], EST + ".", "n-Propyl propionate"),
+ es("123-86-4", "Butyl acetate", ["n-Butyl acetate"], EST + ".", "n-Butyl acetate"),
+ es("97-85-8", "2-Methylpropyl 2-methylpropanoate", ["Isobutyl isobutyrate", "IBIB"], "Slow ester solvent for coatings.", "IBIB"),
+ es("590-01-2", "Butyl propanoate", ["n-Butyl propionate"], EST + ".", "n-Butyl propionate"),
+ es("763-69-9", "Ethyl 3-ethoxypropanoate", ["EEP", "Ethyl 3-ethoxypropionate"], "Slow ether-ester solvent for coatings and electronics.", "Eastman EEP"),
+ es("103-09-3", "2-Ethylhexyl acetate", ["2-EH acetate"], "Slow ester solvent for baking enamels.", "2-EH acetate"),
+ es("111-55-7", "Ethane-1,2-diyl diacetate", ["Ethylene glycol diacetate", "EG diacetate"], "Slow solvent for coatings and a foundry resin hardener.", "EG diacetate"),
+ es("108-65-6", "1-Methoxypropan-2-yl acetate", ["Propylene glycol methyl ether acetate", "PM acetate", "PGMEA"], "Glycol ether ester solvent for coatings and electronics.", "PM acetate"),
+ es("112-07-2", "2-Butoxyethyl acetate", ["Ethylene glycol butyl ether acetate", "EB acetate"], "Slow solvent for coatings and inks.", "EB acetate"),
+ es("112-15-2", "2-(2-Ethoxyethoxy)ethyl acetate", ["Diethylene glycol ethyl ether acetate", "DE acetate"], "Slow solvent for coatings and inks.", "DE acetate"),
+ es("124-17-4", "2-(2-Butoxyethoxy)ethyl acetate", ["Diethylene glycol butyl ether acetate", "DB acetate"], "Very slow solvent and coalescent for coatings.", "DB acetate"),
+ es("107-98-2", "1-Methoxypropan-2-ol", ["Propylene glycol methyl ether", "PGME"], GE + ".", "Eastman PM"),
+ es("2807-30-9", "2-Propoxyethanol", ["Ethylene glycol propyl ether", "EP solvent"], GE + ".", "Eastman EP"),
+ es("111-76-2", "2-Butoxyethanol", ["Ethylene glycol butyl ether", "EB solvent"], GE + ".", "Eastman EB", cat=CO + "; " + CL),
+ es("111-90-0", "2-(2-Ethoxyethoxy)ethanol", ["Diethylene glycol ethyl ether", "DE solvent"], GE + ".", "Eastman DE"),
+ es("6881-94-3", "2-(2-Propoxyethoxy)ethanol", ["Diethylene glycol propyl ether", "DP solvent"], GE + ".", "Eastman DP"),
+ es("112-34-5", "2-(2-Butoxyethoxy)ethanol", ["Diethylene glycol butyl ether", "DB solvent"], GE + ".", "Eastman DB", cat=CO + "; " + CL),
+ es("1559-35-9", "2-(2-Ethylhexyloxy)ethanol", ["Ethylene glycol 2-ethylhexyl ether", "EEH solvent"], "Slow glycol ether and coalescent for water-based paints.", "Eastman EEH"),
+ es("71-23-8", "Propan-1-ol", ["n-Propyl alcohol", "n-Propanol"], "Alcohol solvent for inks and coatings.", "n-Propyl alcohol"),
+ es("78-83-1", "2-Methylpropan-1-ol", ["Isobutyl alcohol", "Isobutanol"], "Alcohol solvent and ester raw material.", "Isobutyl alcohol"),
+ es("71-36-3", "Butan-1-ol", ["n-Butyl alcohol", "n-Butanol"], "Alcohol solvent and raw material for butyl acrylate and acetate.", "n-Butyl alcohol"),
+ es("104-76-7", "2-Ethylhexan-1-ol", ["2-Ethylhexanol", "2-EH alcohol", "Octanol"], "Raw material for plasticizers and acrylates.", "2-EH alcohol", cat=CO + "; " + PL),
+ es("68-12-2", "N,N-Dimethylformamide", ["DMF"], "Polar solvent for fibers, films and pharmaceuticals.", "Dimethylformamide", cat=CI + "; " + TX),
+ es("872-50-4", "1-Methylpyrrolidin-2-one", ["N-Methyl-2-pyrrolidone", "NMP"], "Polar solvent for coatings, electronics and battery making.", "N-methyl-2-pyrrolidone", cat=CI + "; " + EL),
+ es("25265-77-4", "2,2,4-Trimethyl-1,3-pentanediol monoisobutyrate", ["Texanol", "Ester alcohol"], "Coalescent that helps latex paints form a film.", "Eastman Texanol", url=ET),
+])
+
+# ---------- Batch 3: Huntsman JEFFAMINE D series (brand page lists the grades) ----------
+HU = "Huntsman"; HJ = "https://products.huntsman.com/brands/jeffamine-21c28c69-401f-481c-9f8f-fde640d4bef2"
+write("company-grades-huntsman", "Huntsman JEFFAMINE brand page (products.huntsman.com)", HJ,
+      "Polyetheramine grades as the brand page lists them; no plant per grade.", [
+ rec(HU, "", "", "", HJ, "9046-10-0", "Poly(propylene glycol) bis(2-aminopropyl ether)", ["Polyoxypropylenediamine", "Polyetheramine", "JEFFAMINE D series"],
+     "Polyetheramine curing agent and modifier for epoxy, polyurea and adhesives; grades differ by chain length.", CO + "; " + CNS, trade="JEFFAMINE D-230; D-400; D-2000; D-4000"),
+])
