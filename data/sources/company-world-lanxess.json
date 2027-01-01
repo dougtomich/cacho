@@ -1,0 +1,35 @@
+{
+ "source": {
+  "id": "company-world-lanxess",
+  "name": "LANXESS press release, Jun 2026 (lanxess.com)",
+  "url": "https://lanxess.com/en/media/press-releases/2026/06/100-years-as-a-pigment-pioneer-lanxess-celebrates-anniversary-of-iron-oxide-production",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Krefeld-Uerdingen DE; the 300,000 t/yr figure is group-wide, so it is not given per plant."
+ },
+ "records": [
+  {
+   "cas": "1309-37-1",
+   "name": "Iron(III) oxide",
+   "synonyms": [
+    "Iron oxide pigment",
+    "Red iron oxide"
+   ],
+   "co": "Lanxess",
+   "site": "LANXESS Krefeld-Uerdingen",
+   "city": "Krefeld",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "LANXESS Krefeld-Uerdingen, Krefeld, Germany",
+   "trade": "",
+   "cat": "Construction; Coatings, inks and adhesives",
+   "desc": "Pigment that colors concrete, paving stones, paints and plastics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://lanxess.com/en/media/press-releases/2026/06/100-years-as-a-pigment-pioneer-lanxess-celebrates-anniversary-of-iron-oxide-production"
+  }
+ ]
+}

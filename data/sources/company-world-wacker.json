@@ -1,0 +1,80 @@
+{
+ "source": {
+  "id": "company-world-wacker",
+  "name": "Wacker Nünchritz site page (wacker.com)",
+  "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/nuenchritz.html",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Nünchritz DE; Burghausen's page names no products, so it is left out."
+ },
+ "records": [
+  {
+   "cas": "63148-62-9",
+   "name": "Poly(dimethylsiloxane)",
+   "synonyms": [
+    "Silicone",
+    "Silicones",
+    "PDMS"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Nünchritz",
+   "city": "Nünchritz",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Wacker Nünchritz, Nünchritz, Germany",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Construction; Personal care",
+   "desc": "Silicone fluids, rubbers and resins for sealants, coatings and personal care; the site makes about 200 silicones.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/nuenchritz.html"
+  },
+  {
+   "cas": "112945-52-5",
+   "name": "Silicon dioxide, fumed",
+   "synonyms": [
+    "Pyrogenic silica",
+    "Fumed silica"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Nünchritz",
+   "city": "Nünchritz",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Wacker Nünchritz, Nünchritz, Germany",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Thickener and reinforcing filler in sealants, coatings and silicone rubber.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/nuenchritz.html"
+  },
+  {
+   "cas": "7440-21-3",
+   "name": "Silicon",
+   "synonyms": [
+    "Polysilicon",
+    "Polycrystalline silicon"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Nünchritz",
+   "city": "Nünchritz",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Wacker Nünchritz, Nünchritz, Germany",
+   "trade": "",
+   "cat": "Electronics",
+   "desc": "Hyperpure silicon for solar cells.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/nuenchritz.html"
+  }
+ ]
+}

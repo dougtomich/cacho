@@ -133,6 +133,10 @@ CDR_PARENTS = {
     "Braskem": ["BRASKEM"],
     "Solvay": ["SOLVAY"],
     "Lotte Chemical": ["LOTTE CHEMICAL"],
+    "Wacker Chemie": ["WACKER"],
+    "Lanxess": ["LANXESS"],
+    "Sumitomo Chemical": ["SUMITOMO CHEMICAL"],
+    "Mitsui Chemicals": ["MITSUI CHEMICALS"],
     "Nippon Chemical Texas": ["NIPPON CHEMICAL TEXAS", "ENEOS"],
 }
 CDR_LABEL = "EPA CDR 2024 (same company, same CAS)"

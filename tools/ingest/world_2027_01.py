@@ -10,7 +10,7 @@ LIC = "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md"
 CN = {"DE": "Germany", "NL": "Netherlands", "PT": "Portugal", "BE": "Belgium", "FR": "France", "CN": "China", "JP": "Japan",
       "KR": "South Korea", "TW": "Taiwan", "SA": "Saudi Arabia", "IN": "India", "SG": "Singapore", "MY": "Malaysia", "GB": "United Kingdom",
       "IT": "Italy", "ES": "Spain", "AT": "Austria", "BR": "Brazil", "CA": "Canada",
-      "FI": "Finland", "SE": "Sweden", "MX": "Mexico", "BG": "Bulgaria"}
+      "FI": "Finland", "SE": "Sweden", "MX": "Mexico", "BG": "Bulgaria", "JP": "Japan"}
 PL, CO, CI, WT, CN_, AU, PP, RU = ("Plastics and polymers", "Coatings, inks and adhesives", "Chemical intermediates", "Water treatment",
                                    "Construction", "Plastics and polymers", "Pulp and paper", "Rubber")
 
@@ -186,4 +186,48 @@ write("company-world-lotte", "Lotte Chemical business network page (lottechem.co
  rec(LT, "Lotte Chemical Yeosu Plant (Advanced Materials)", "Yeosu", "KR", LO, "9003-56-9", "Acrylonitrile-butadiene-styrene copolymer", ["ABS"], "Tough plastic for appliances, electronics and car interiors.", PL),
  rec(LT, "Lotte Chemical Yeosu Plant (Advanced Materials)", "Yeosu", "KR", LO, "9003-53-6", "Polystyrene", ["PS"], "Plastic for packaging, appliance parts and insulation.", PL),
  rec(LT, "Lotte Chemical Yeosu Plant (Advanced Materials)", "Yeosu", "KR", LO, "25037-45-0", "Poly(bisphenol A carbonate)", ["Polycarbonate", "PC"], "Clear, tough plastic for electronics, cars and glazing.", PL),
+])
+# Batch 5. Wacker Nünchritz site page.
+WN = "https://www.wacker.com/cms/en-us/about-wacker/production-sites/nuenchritz.html"; WK = "Wacker Chemie"
+write("company-world-wacker", "Wacker Nünchritz site page (wacker.com)", WN, "Nünchritz DE; Burghausen's page names no products, so it is left out.", [
+ rec(WK, "Wacker Nünchritz", "Nünchritz", "DE", WN, "63148-62-9", "Poly(dimethylsiloxane)", ["Silicone", "Silicones", "PDMS"], "Silicone fluids, rubbers and resins for sealants, coatings and personal care; the site makes about 200 silicones.", CO + "; " + CN_ + "; Personal care"),
+ rec(WK, "Wacker Nünchritz", "Nünchritz", "DE", WN, "112945-52-5", "Silicon dioxide, fumed", ["Pyrogenic silica", "Fumed silica"], "Thickener and reinforcing filler in sealants, coatings and silicone rubber.", CO),
+ rec(WK, "Wacker Nünchritz", "Nünchritz", "DE", WN, "7440-21-3", "Silicon", ["Polysilicon", "Polycrystalline silicon"], "Hyperpure silicon for solar cells.", "Electronics"),
+])
+# Arkema France: Saint-Auban and Pierre-Bénite site pages.
+AS = "https://www.arkema.com/france/en/locations/production-centers/saint-auban/"; AP = "https://www.arkema.com/france/en/locations/production-centers/pierre-benite/"; AK = "Arkema"
+write("company-world-arkema", "Arkema France site pages (arkema.com)", AS, "Saint-Auban and Pierre-Bénite, France.", [
+ rec(AK, "Arkema Saint-Auban", "Saint-Auban", "FR", AS, "71-55-6", "1,1,1-Trichloroethane", ["Methyl chloroform", "T111"], "The plant's main product; used at Pierre-Bénite to make fluorochemicals and PVDF.", CI),
+ rec(AK, "Arkema Pierre-Bénite", "Pierre-Bénite", "FR", AP, "24937-79-9", "Poly(vinylidene fluoride)", ["PVDF"], "Fluoropolymer for batteries, cable, coatings and chemical piping.", PL + "; " + CN_ + "; Electronics", trade="Kynar"),
+])
+# LANXESS iron oxide pigments, Krefeld-Uerdingen (release Jun 2026).
+LX = "https://lanxess.com/en/media/press-releases/2026/06/100-years-as-a-pigment-pioneer-lanxess-celebrates-anniversary-of-iron-oxide-production"
+write("company-world-lanxess", "LANXESS press release, Jun 2026 (lanxess.com)", LX, "Krefeld-Uerdingen DE; the 300,000 t/yr figure is group-wide, so it is not given per plant.", [
+ rec("Lanxess", "LANXESS Krefeld-Uerdingen", "Krefeld", "DE", LX, "1309-37-1", "Iron(III) oxide", ["Iron oxide pigment", "Red iron oxide"], "Pigment that colors concrete, paving stones, paints and plastics.", CN_ + "; " + CO),
+])
+# Sumitomo Chemical virtual plant tour page.
+SU2 = "https://www.sumitomo-chem.co.jp/english/ir/individual/factory/"; SC = "Sumitomo Chemical"
+def sc(site, city, cas, name, syn, desc, cat, trade=""):
+    return rec(SC, site, city, "JP", SU2, cas, name, syn, desc, cat, trade=trade)
+write("company-world-sumitomo", "Sumitomo Chemical virtual plant tour (sumitomo-chem.co.jp)", SU2, "Japan works; no capacities stated.", [
+ sc("Sumitomo Chemical Ehime Works (Niihama)", "Niihama", "59-51-8", "2-Amino-4-(methylsulfanyl)butanoic acid", ["DL-Methionine", "Methionine"], "Amino acid added to poultry and livestock feed.", "Food and feed"),
+ sc("Sumitomo Chemical Ehime Works (Niihama)", "Niihama", "107-13-1", "Prop-2-enenitrile", ["Acrylonitrile"], "Monomer for acrylic fiber, ABS and nitrile rubber.", CI + "; " + PL),
+ sc("Sumitomo Chemical Ehime Works (Niihama)", "Niihama", "7664-93-9", "Sulfuric acid", [], "Includes high-purity grades for semiconductor making.", CI + "; Electronics"),
+ sc("Sumitomo Chemical Ehime Works (Niihama)", "Niihama", "7697-37-2", "Nitric acid", [], "Used for fertilizers, nitration and metal treatment.", CI + "; Agriculture"),
+ sc("Sumitomo Chemical Ehime Works (Niihama)", "Niihama", "80-62-6", "Methyl 2-methylprop-2-enoate", ["Methyl methacrylate", "MMA"], "Monomer for acrylic sheet and coatings.", PL + "; " + CO),
+ sc("Sumitomo Chemical Ehime Works (Niihama)", "Niihama", "62-53-3", "Aniline", [], "Intermediate for MDI, rubber chemicals and dyes.", CI),
+ sc("Sumitomo Chemical Ehime Works (Kikumoto)", "Niihama", "1344-28-1", "Aluminium oxide", ["High-purity alumina", "Alumina"], "Over 99.99% pure alumina for sapphire, battery separators and LEDs.", "Electronics"),
+ sc("Sumitomo Chemical Ehime Works (Kikumoto)", "Niihama", "25667-42-9", "Polyethersulfone", ["PES"], "Heat-resistant plastic for membranes, aircraft and electronics parts.", PL + "; Electronics"),
+ sc("Sumitomo Chemical Chiba Works (Anesaki)", "Ichihara", "9002-88-4", "Polyethylene", ["PE"], "Packaging film, bottles and pipe.", PL),
+ sc("Sumitomo Chemical Chiba Works (Anesaki)", "Ichihara", "75-07-0", "Acetaldehyde", ["Ethanal"], "Intermediate for acetic acid derivatives and pyridines.", CI),
+ sc("Sumitomo Chemical Chiba Works (Sodegaura)", "Sodegaura", "108-46-3", "Benzene-1,3-diol", ["Resorcinol"], "Used in tire rubber adhesives and wood resins.", RU + "; " + CO),
+ sc("Sumitomo Chemical Chiba Works (Sodegaura)", "Sodegaura", "75-56-9", "2-Methyloxirane", ["Propylene oxide", "PO"], "Raw material for polyols and propylene glycol.", CI),
+ sc("Sumitomo Chemical Oita Works", "Oita", "122-14-5", "O,O-Dimethyl O-(3-methyl-4-nitrophenyl) phosphorothioate", ["Fenitrothion"], "Insecticide for crops.", "Agriculture", trade="Sumithion"),
+ sc("Sumitomo Chemical Oita Works", "Oita", "103361-09-7", "Flumioxazin", [], "Herbicide for crops.", "Agriculture"),
+])
+# Mitsui Chemicals phenol (release Apr 2024). Ichihara is left out: it closes by fiscal 2026.
+MU = "https://jp.mitsuichemicals.com/en/release/2024/2024_0404/index.htm"; MC = "Mitsui Chemicals"
+write("company-world-mitsui", "Mitsui Chemicals news release, Apr 2024 (mitsuichemicals.com)", MU, "Phenol at Takaishi JP and Shanghai CN; Ichihara plant closing by fiscal 2026.", [
+ rec(MC, "Mitsui Chemicals Osaka Works", "Takaishi", "JP", MU, "108-95-2", "Phenol", [], "Raw material for bisphenol A, resins and nylon intermediates.", CI),
+ rec(MC, "Mitsui Chemicals Shanghai", "Shanghai", "CN", MU, "108-95-2", "Phenol", [], "Raw material for bisphenol A, resins and nylon intermediates.", CI),
 ])

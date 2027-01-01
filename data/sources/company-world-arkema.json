@@ -1,0 +1,56 @@
+{
+ "source": {
+  "id": "company-world-arkema",
+  "name": "Arkema France site pages (arkema.com)",
+  "url": "https://www.arkema.com/france/en/locations/production-centers/saint-auban/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Saint-Auban and Pierre-Bénite, France."
+ },
+ "records": [
+  {
+   "cas": "71-55-6",
+   "name": "1,1,1-Trichloroethane",
+   "synonyms": [
+    "Methyl chloroform",
+    "T111"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Saint-Auban",
+   "city": "Saint-Auban",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Saint-Auban, Saint-Auban, France",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "The plant's main product; used at Pierre-Bénite to make fluorochemicals and PVDF.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/saint-auban/"
+  },
+  {
+   "cas": "24937-79-9",
+   "name": "Poly(vinylidene fluoride)",
+   "synonyms": [
+    "PVDF"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Pierre-Bénite",
+   "city": "Pierre-Bénite",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Pierre-Bénite, Pierre-Bénite, France",
+   "trade": "Kynar",
+   "cat": "Plastics and polymers; Construction; Electronics",
+   "desc": "Fluoropolymer for batteries, cable, coatings and chemical piping.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/pierre-benite/"
+  }
+ ]
+}

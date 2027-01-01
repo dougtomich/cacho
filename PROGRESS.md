@@ -716,6 +716,19 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Skipped: Mitsubishi Chemical's plant page lists sites with no products; Sinopec's pages would not
   load. Both stay on the list for a later try (annual reports).
 - `CDR_PARENTS` gets Borealis, Braskem, Solvay, Lotte Chemical. Master table 105,685 rows.
+
+### Run 52 (2027-01-01, 15:35 UTC): big makers worldwide, batch 5
+- Sumitomo Chemical (14, virtual plant tour page): Ehime Niihama methionine, acrylonitrile,
+  sulfuric and nitric acid, MMA, aniline; Kikumoto high-purity alumina, PES; Chiba Anesaki PE,
+  acetaldehyde; Sodegaura resorcinol, propylene oxide; Oita fenitrothion (Sumithion), flumioxazin.
+- Wacker Nünchritz (3): silicones, fumed silica, polysilicon. Burghausen's page names no products.
+- Arkema France (2): Saint-Auban 1,1,1-trichloroethane; Pierre-Bénite PVDF (Kynar). The France
+  production-centers page names 16 sites but no products; only these two site pages did.
+- LANXESS Krefeld-Uerdingen (1): iron oxide pigment (Jun 2026 release; its 300,000 t/yr is
+  group-wide, so no plant volume).
+- Mitsui Chemicals (2): phenol at Takaishi JP and Shanghai CN; Ichihara phenol left out (closing
+  by fiscal 2026, per its Apr 2024 release).
+- `CDR_PARENTS` gets Wacker Chemie, Lanxess, Sumitomo Chemical, Mitsui Chemicals. Master 105,700 rows.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
