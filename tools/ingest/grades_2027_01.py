@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Grades and products (Jan 2027, Doug: "keep building out the grades and the products").
+More product lines, trade names and grades per maker, with the plant where the company's own page
+states it. Facts only, in our own words, a link on every record. Writes data/sources/company-grades-<co>.json.
+"""
+import json, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+LIC = "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md"
+CN = {"DE": "Germany", "NL": "Netherlands", "PT": "Portugal", "BE": "Belgium", "FR": "France", "CN": "China", "JP": "Japan",
+      "KR": "South Korea", "TW": "Taiwan", "SA": "Saudi Arabia", "IN": "India", "SG": "Singapore", "MY": "Malaysia", "GB": "United Kingdom",
+      "IT": "Italy", "ES": "Spain", "AT": "Austria", "BR": "Brazil", "CA": "Canada", "FI": "Finland", "SE": "Sweden", "MX": "Mexico",
+      "BG": "Bulgaria", "NO": "Norway", "ID": "Indonesia", "HU": "Hungary", "CZ": "Czech Republic", "TH": "Thailand",
+      "CH": "Switzerland", "ZA": "South Africa", "PL": "Poland", "AR": "Argentina", "AE": "United Arab Emirates", "QA": "Qatar"}
+PL, CO, CI, WT, CNS, PP, RU, EL, PH, PC, FF, CL, AG, TX, OG, MM = (
+    "Plastics and polymers", "Coatings, inks and adhesives", "Chemical intermediates", "Water treatment", "Construction",
+    "Pulp and paper", "Rubber", "Electronics", "Pharmaceuticals", "Personal care", "Food and feed", "Cleaning and home care",
+    "Agriculture", "Textiles", "Oil and gas", "Mining and metals")
+
+def rec(co, site, city, cc, url, cas, name, syn, desc, cat, trade="", st="", vol="", note=""):
+    if cc == "US":
+        plant = f"{site}, {city}, {st}"
+    elif site:
+        plant = f"{site}, {city}, {CN[cc]}" if city else f"{site}, {CN[cc]}"
+    else:
+        plant = "Plant not stated"
+    r = {"cas": cas, "name": name, "synonyms": syn, "co": co, "site": site, "city": city, "region": st, "cc": cc if site else "ZZ",
+         "act": "Manufacture" if site else "Sells (catalog)", "plant": plant, "trade": trade, "cat": cat, "desc": desc,
+         "soldIn": "", "hs": "", "year": "2026", "url": url}
+    if vol: r["vol"] = vol
+    if note: r["plantNote"] = note
+    return r
+
+def write(sid, name, url, note, recs):
+    src = {"source": {"id": sid, "name": name, "url": url, "license": "company-facts", "licenseUrl": LIC, "retrieved": "2027-01-01", "note": note}, "records": recs}
+    (ROOT / f"data/sources/{sid}.json").write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(sid, len(recs))
+
+# ---------- Batch 1: Evonik, Wacker, Arkema, Celanese ----------
+E = "Evonik"; EX = "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html"
+EA = "https://c4-chemicals.evonik.com/en/who-we-are/site-antwerpen/our-plant-208307.html"
+ISO = ("78-59-1", "3,5,5-Trimethylcyclohex-2-en-1-one", ["Isophorone", "IP"], "Solvent and building block for isophorone crosslinkers used in coatings and composites.", CO + "; " + CI)
+write("company-grades-evonik", "Evonik crosslinkers global network and Antwerp C4 plant pages (evonik.com)", EX,
+      "Isophorone sites and brands from the crosslinkers network page; Antwerp C4 products from the C4 Chemicals site page.", [
+ rec(E, "Evonik Herne", "Herne", "DE", EX, *ISO, trade="VESTASOL IP"),
+ rec(E, "Evonik Mobile", "Mobile", "US", EX, *ISO, trade="VESTASOL", st="AL"),
+ rec(E, "Evonik Shanghai", "Shanghai", "CN", EX, *ISO, trade="VESTASOL IP"),
+ rec(E, "Evonik Antwerp", "Antwerp", "BE", EX, *ISO, trade="VESTASOL"),
+ rec(E, "Evonik Shanghai", "Shanghai", "CN", EX, "2855-13-2", "3-(Aminomethyl)-3,5,5-trimethylcyclohexan-1-amine", ["Isophorone diamine", "IPD", "IPDA"], "Diamine hardener for epoxy floors, coatings and composites.", CO + "; " + CNS, trade="VESTAMIN IPD"),
+ rec(E, "Evonik Antwerp", "Antwerp", "BE", EA, "106-98-9", "But-1-ene", ["1-Butene", "Butene-1"], "Comonomer for polyethylene.", PL + "; " + CI),
+ rec(E, "Evonik Antwerp", "Antwerp", "BE", EA, "1634-04-4", "2-Methoxy-2-methylpropane", ["Methyl tert-butyl ether", "MTBE"], "Gasoline blending component and source of high-purity isobutene.", OG + "; " + CI),
+])
+W = "Wacker Chemie"; WO = "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+WN = "https://www.wacker.com/cms/en-us/about-wacker/production-sites/nuenchritz.html"
+VAE = ("24937-78-8", "Ethylene-vinyl acetate copolymer", ["VAE", "Vinyl acetate-ethylene copolymer", "VAE dispersion"], "Water-based binder for adhesives, paints, building products and carpets.", CO + "; " + CNS)
+write("company-grades-wacker", "WACKER production sites overview and Nünchritz page (wacker.com)", WO,
+      "Products per site from the sites overview; Nünchritz silicones are about 200 grades.", [
+ rec(W, "Wacker Charleston", "Charleston", "US", WO, "7440-21-3", "Silicon", ["Polysilicon", "Hyperpure polycrystalline silicon"], "High-purity silicon for solar cells and semiconductors.", EL, st="TN"),
+ rec(W, "Wacker Holla", "Holla", "NO", WO, "7440-21-3", "Silicon", ["Silicon metal"], "Metallurgical silicon, the raw material for silicones and polysilicon.", MM + "; " + CI),
+ rec(W, "Wacker Cologne", "Köln", "DE", WO, *VAE, trade="VINNAPAS"),
+ rec(W, "Wacker Calvert City", "Calvert City", "US", WO, *VAE, trade="VINNAPAS", st="KY"),
+ rec(W, "Wacker Nanjing", "Nanjing", "CN", WO, *VAE, trade="VINNAPAS"),
+ rec(W, "Wacker Ulsan", "Ulsan", "KR", WO, *VAE, trade="VINNAPAS"),
+ rec(W, "Wacker Zhangjiagang", "Zhangjiagang", "CN", WO, "63148-62-9", "Poly(dimethylsiloxane)", ["Silicone", "Silicone fluid", "PDMS"], "Silicones for sealants, coatings, personal care and textiles.", CO + "; " + PC + "; " + CNS),
+ rec(W, "Wacker Eddyville", "Eddyville", "US", WO, "7585-39-9", "Betadex", ["Beta-cyclodextrin", "Cyclodextrins"], "Ring-shaped sugar that carries flavors, drugs and fragrances.", FF + "; " + PH, st="IA", note="The page names cyclodextrins as a group."),
+ rec(W, "Wacker León", "León", "ES", WO, "56-89-3", "L-Cystine", ["Cystine"], "Amino acid for food, pharmaceuticals and cell culture media.", FF + "; " + PH),
+ rec(W, "Wacker Stetten", "Stetten", "DE", WO, "7647-14-5", "Sodium chloride", ["Rock salt", "Salt"], "Salt mined at Stetten, used for chlorine and road salt.", CI),
+])
+A = "Arkema"; AF = "https://www.arkema.com/france/en/locations/production-centers/"
+write("company-grades-arkema", "Arkema France production-center pages (arkema.com)", AF + "carling/",
+      "Carling, Mont, Serquigny, Honfleur and Marseille pages; Carling superabsorbent is made for Sumitomo Seika.", [
+ rec(A, "Arkema Carling", "Saint-Avold", "FR", AF + "carling/", "79-10-7", "Prop-2-enoic acid", ["Acrylic acid"], "Monomer for acrylic paints, adhesives, superabsorbents and water treatment.", CI + "; " + CO),
+ rec(A, "Arkema Carling", "Saint-Avold", "FR", "https://www.arkema.com/global/en/media/newslist/news/global/products/coatex/20241010-biobased-ethyl-acrylate-carling/", "140-88-5", "Ethyl prop-2-enoate", ["Ethyl acrylate", "Bio-based ethyl acrylate"], "Acrylic monomer for paints, adhesives and textiles; a grade made from bioethanol is offered.", CO + "; " + TX),
+ rec(A, "Arkema Carling", "Saint-Avold", "FR", AF + "carling/", "9003-04-7", "Sodium polyacrylate", ["Superabsorbent polymer", "SAP"], "Water-absorbing polymer for diapers and hygiene products; made here for Sumitomo Seika.", PC),
+ rec(A, "Arkema Mont", "Mont", "FR", AF + "mont/", "947-04-6", "Azacyclotridecan-2-one", ["Laurolactam", "Lactame 12", "Lauryl lactam"], "Monomer for polyamide 12.", PL + "; " + CI),
+ rec(A, "Arkema Mont", "Mont", "FR", AF + "mont/", "24937-16-4", "Polyamide 12", ["Nylon 12", "PA12", "Polyamide powder"], "Fine polyamide powders for cosmetics, coatings and 3D printing.", PC + "; " + CO, trade="Orgasol"),
+ rec(A, "Arkema Mont", "Mont", "FR", AF + "mont/", "308068-56-6", "Carbon nanotubes", ["Multi-walled carbon nanotubes", "MWCNT"], "Conductive additive for batteries, plastics and composites.", EL + "; " + PL, trade="Graphistrength"),
+ rec(A, "Arkema Serquigny", "Serquigny", "FR", AF + "serquigny/", "25035-04-5", "Polyamide 11", ["Nylon 11", "PA11"], "Castor oil based polyamide for tubing, sports goods and powders.", PL, trade="Rilsan"),
+ rec(A, "Arkema Serquigny", "Serquigny", "FR", AF + "serquigny/", "24937-16-4", "Polyamide 12", ["Nylon 12", "PA12"], "Tough polyamide for fuel lines, cables and tubing.", PL, trade="Rilsamid"),
+ rec(A, "Arkema Serquigny", "Serquigny", "FR", AF + "serquigny/", "77402-38-1", "Polyether block amide", ["PEBA", "Thermoplastic elastomer"], "Light, springy elastomer for sports shoes and medical tubing; a bio-based grade is offered.", PL, trade="Pebax; Pebax Rnew"),
+ rec(A, "Arkema Honfleur", "Honfleur", "FR", AF + "honfleur/", "1318-02-1", "Zeolites", ["Molecular sieves"], "Adsorbents for drying gases, air separation and insulating glass.", CI + "; " + CNS),
+ rec(A, "Arkema Marseille", "Marseille", "FR", AF + "marseille/", "2432-99-7", "11-Aminoundecanoic acid", ["Amino-11"], "Castor oil based monomer for polyamide 11.", PL + "; " + CI),
+ rec(A, "Arkema Marseille", "Marseille", "FR", AF + "marseille/", "56-81-5", "Propane-1,2,3-triol", ["Glycerol", "Glycerin"], "Co-product of amino-11 production.", CI),
+])
+CE = "Celanese"; CD = "https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf"
+AA = ("64-19-7", "Acetic acid", ["Glacial acetic acid", "Ethanoic acid"], "Technical-grade acid for vinyl acetate, esters, PTA and textiles.", CI)
+write("company-grades-celanese", "Celanese acetic acid product dossier (celanese.com)", CD,
+      "Three plants named for technical-grade glacial acetic acid; not food grade.", [
+ rec(CE, "Celanese Clear Lake", "Pasadena", "US", CD, *AA, trade="Glacial Acetic Acid, technical grade", st="TX"),
+ rec(CE, "Celanese Nanjing", "Nanjing", "CN", CD, *AA, trade="Glacial Acetic Acid, technical grade"),
+ rec(CE, "Celanese Singapore", "Singapore", "SG", CD, *AA, trade="Glacial Acetic Acid, technical grade"),
+])
+
+# ---------- Batch 2: Mitsui Chemicals (Works page lists main products per plant) ----------
+M = "Mitsui Chemicals"; MW = "https://jp.mitsuichemicals.com/en/corporate/ds/works.htm"
+def mw(site, city, cas, name, syn, desc, cat, trade=""):
+    return rec(M, f"Mitsui Chemicals {site}", city, "JP", MW, cas, name, syn, desc, cat, trade=trade)
+PPG = ("25322-69-4", "Poly(propylene glycol)", ["Polypropylene glycol", "PPG", "Polyether polyol"], "Polyol for polyurethane foams, coatings and elastomers.", PL + "; " + CO)
+write("company-grades-mitsui", "Mitsui Chemicals Works page (mitsuichemicals.com)", MW,
+      "Main products per Works as the page lists them. Ichihara phenol left out: closure announced Apr 2024.", [
+ mw("Ichihara Works", "Ichihara", "9002-88-4", "Polyethylene", ["PE"], "Packaging film and molded goods plastic.", PL),
+ mw("Ichihara Works", "Ichihara", "9003-07-0", "Polypropylene", ["PP"], "Plastic for car parts, packaging and fibers.", PL),
+ mw("Ichihara Works", "Ichihara", "75-65-0", "2-Methylpropan-2-ol", ["tert-Butyl alcohol", "TBA"], "Solvent and raw material for high-purity isobutene and MMA.", CI),
+ mw("Mobara Branch Factory", "Mobara", "79-06-1", "Prop-2-enamide", ["Acrylamide", "AAM"], "Monomer for polyacrylamide used in water treatment, paper and oil recovery.", WT + "; " + PP + "; " + OG),
+ mw("Osaka Works", "Takaishi", "79-06-1", "Prop-2-enamide", ["Acrylamide", "AAM"], "Monomer for polyacrylamide used in water treatment, paper and oil recovery.", WT + "; " + PP + "; " + OG),
+ mw("Nagoya Works", "Nagoya", *PPG),
+ mw("Tokuyama Branch Factory", "Shunan", *PPG),
+ mw("Osaka Works", "Takaishi", "7664-41-7", "Ammonia", ["NH3"], "Feedstock for urea, melamine and nitrogen chemicals.", AG + "; " + CI),
+ mw("Osaka Works", "Takaishi", "57-13-6", "Urea", ["Carbamide"], "Fertilizer and raw material for urea and melamine resins.", AG + "; " + CI),
+ mw("Osaka Works", "Takaishi", "50-00-0", "Formaldehyde", ["Formalin", "Formaline"], "Raw material for wood adhesives and resins.", CO + "; " + CI),
+ mw("Osaka Works", "Takaishi", "108-78-1", "1,3,5-Triazine-2,4,6-triamine", ["Melamine"], "Raw material for laminates, tableware and wood adhesives.", CO + "; " + PL),
+ mw("Osaka Works", "Takaishi", "141-43-5", "2-Aminoethanol", ["Ethanolamine", "Monoethanolamine", "MEA"], "Used in gas treating, detergents and personal care.", OG + "; " + CL),
+ mw("Osaka Works", "Takaishi", "67-63-0", "Propan-2-ol", ["Isopropanol", "IPA", "Isopropyl alcohol"], "Solvent for cleaning, coatings and electronics.", CL + "; " + EL + "; " + CO),
+ mw("Osaka Works", "Takaishi", "75-21-8", "Oxirane", ["Ethylene oxide", "EO"], "Raw material for glycols, surfactants and ethanolamines.", CI),
+ mw("Osaka Works", "Takaishi", "107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Raw material for polyester fiber and PET bottles, and antifreeze.", PL + "; " + TX),
+ mw("Osaka Works", "Takaishi", "7803-62-5", "Silane", ["Monosilane", "SiH4"], "Specialty gas for semiconductor and solar cell films.", EL),
+ mw("Osaka Works", "Takaishi", "1590-87-0", "Disilane", ["Si2H6"], "Specialty gas for semiconductor films.", EL),
+ mw("Osaka Works", "Takaishi", "80-05-7", "4,4'-(Propane-2,2-diyl)diphenol", ["Bisphenol A", "BPA"], "Raw material for polycarbonate and epoxy resins.", PL + "; " + CO),
+ mw("Iwakuni-Ohtake Works", "Waki", "25068-26-2", "Poly(4-methylpent-1-ene)", ["Polymethylpentene", "PMP"], "Light, heat-resistant clear plastic for release films and labware.", PL, trade="TPX"),
+ mw("Iwakuni-Ohtake Works", "Waki", "123-31-9", "Benzene-1,4-diol", ["Hydroquinone"], "Antioxidant, polymerization inhibitor and photo chemical.", CI),
+ mw("Iwakuni-Ohtake Works", "Waki", "108-39-4", "3-Methylphenol", ["m-Cresol", "meta-Cresol"], "Intermediate for vitamin E, antioxidants and crop chemicals.", CI + "; " + AG),
+ mw("Iwakuni-Ohtake Works", "Waki", "106-44-5", "4-Methylphenol", ["p-Cresol", "para-Cresol"], "Intermediate for antioxidants such as BHT.", CI),
+ mw("Omuta Works", "Omuta", "1310-73-2", "Sodium hydroxide", ["Caustic soda"], "Strong alkali for chemical making, pulp and water treatment.", CI + "; " + WT),
+ mw("Omuta Works", "Omuta", "50-78-2", "2-Acetoxybenzoic acid", ["Aspirin", "Acetylsalicylic acid"], "Active ingredient for pain relief medicines.", PH),
+ mw("Omuta Works", "Omuta", "123-30-8", "4-Aminophenol", ["para-Aminophenol", "PAP"], "Intermediate for paracetamol.", PH + "; " + CI),
+ mw("Omuta Works", "Omuta", "76-06-2", "Trichloronitromethane", ["Chloropicrin"], "Soil fumigant.", AG),
+ mw("Omuta Works", "Omuta", "52570-16-8", "Naproanilide", [], "Rice paddy herbicide.", AG),
+])
+
+# ---------- Batch 2: Asahi Kasei (Sustainability Report 2025 site list; Ceolus news) ----------
+AK = "Asahi Kasei"; AR = "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf"; AC = "https://www.asahi-kasei.com/news/2023/e230215"
+MCC = ("9004-34-6", "Cellulose, microcrystalline", ["Microcrystalline cellulose", "MCC"], "Binder and filler for tablets and foods.", PH + "; " + FF)
+write("company-grades-asahikasei", "Asahi Kasei Sustainability Report 2025 site list and Ceolus plant news (asahi-kasei.com)", AR,
+      "Only Mizushima and Nobeoka, whose products the list states clearly; HMD left out (phase-out announced Dec 2025).", [
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AR, "108-93-0", "Cyclohexanol", ["Cyclohexanol"], "Intermediate for nylon 66 and nylon 6.", CI + "; " + TX),
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AR, "110-82-7", "Cyclohexane", [], "Intermediate for nylon and a solvent.", CI),
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AR, "9002-81-7", "Polyoxymethylene", ["Polyacetal", "POM", "Acetal resin"], "Stiff, low-friction plastic for gears, clips and fasteners.", PL),
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AC, *MCC, trade="Ceolus"),
+ rec(AK, "Asahi Kasei Nobeoka", "Nobeoka", "JP", AC, *MCC, trade="Ceolus"),
+ rec(AK, "Asahi Kasei Nobeoka", "Nobeoka", "JP", AR, "124-04-9", "Hexanedioic acid", ["Adipic acid"], "Raw material for nylon 66 and polyurethanes.", CI + "; " + TX),
+ rec(AK, "Asahi Kasei Nobeoka", "Nobeoka", "JP", AR, "32131-17-2", "Polyamide 66", ["Nylon 66", "PA66"], "Strong plastic and fiber for car parts, airbags and tire cord.", PL + "; " + TX),
+])
+
+# ---------- Batch 2: Solvay (Torrelavega soda ash release; BICAR Food brochure grades) ----------
+SO = "Solvay"; ST = "https://www.solvay.com/en/press-release/solvay-optimizes-soda-ash-capacity-strengthen-competitiveness"
+SB = "https://www.solvay.com/sites/solvay_solvay/files/2020-08/Solvay%20BicarFood%20Brochure%202020%20EN.pdf"
+BIC = ("144-55-8", "Sodium hydrogen carbonate", ["Sodium bicarbonate", "Baking soda", "BICAR"], "Leavening agent, antacid, animal feed buffer and flue gas cleaner.", FF + "; " + PH)
+write("company-grades-solvay", "Solvay Torrelavega release (Feb 2026) and BICAR Food brochure (solvay.com)", ST,
+      "Torrelavega soda ash capacity falls from 600 to 420 kt/yr from Q3 2026, bicarbonate unchanged. Food grades listed without a plant.", [
+ rec(SO, "Solvay Torrelavega", "Torrelavega", "ES", ST, "497-19-8", "Sodium carbonate", ["Soda ash"], "Raw material for glass, detergents and lithium carbonate.", CI + "; " + CNS, vol="420,000 t/yr from Q3 2026 (was 600,000)"),
+ rec(SO, "Solvay Torrelavega", "Torrelavega", "ES", ST, *BIC),
+ rec(SO, "", "", "", SB, *BIC, trade="BICAR Food 0/13; 0/13FF; 0/50; 13/27; 27/50; USP 1; USP 2; USP 5"),
+])
