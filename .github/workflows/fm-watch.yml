@@ -1,0 +1,50 @@
+# Force majeure watch: reads the headlines on each company's own news page (data/fm/sources.json)
+# and keeps the ones that point to a force majeure, outage, closure, restart or plant incident.
+# Commits results to the data-expansion branch only; never touches master. Runs every Monday once
+# this file is on the default branch (GitHub runs schedules from there), when the watch files change
+# on data-expansion, or by hand.
+name: Force majeure watch (data-expansion)
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  push:
+    branches: [data-expansion]
+    paths:
+      - .github/workflows/fm-watch.yml
+      - tools/fetch/fm_watch.py
+      - data/fm/sources.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fm-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data-expansion
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read company news pages
+        run: python3 -I tools/fetch/fm_watch.py
+
+      - name: Commit to data-expansion
+        run: |
+          git config user.name "cacho55-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lookup/data/fm/notices.json data/fm/last-run.md
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Force majeure watch: $(date -u +%Y-%m-%d)"
+          git pull --rebase origin data-expansion
+          git push origin HEAD:data-expansion

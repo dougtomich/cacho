@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Force majeure and plant outage watch | Made in America Chemicals</title>
+  <meta name="description" content="Weekly check of chemical makers' own news pages for force majeure, outage, closure, restart and plant incident notices, tied to the plants in our table. Free, with a link to every source.">
+  <link rel="canonical" href="https://cacho55.com/watch/">
+  <meta property="og:title" content="Chemical force majeure and outage watch">
+  <meta property="og:description" content="Force majeure, outage and closure notices from chemical makers' own news pages, checked weekly.">
+  <meta property="og:url" content="https://cacho55.com/watch/">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lookup.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLYPCP9PD"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FSLYPCP9PD');</script>
+  <style>
+    .wt-main{max-width:var(--wrap);margin:0 auto}
+    .wt-sec{background:#fff;border:1px solid var(--line);padding:1rem 1.1rem;margin:1rem 0}
+    .wt-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.9rem;margin-bottom:.6rem}
+    .wt-bar select{font:inherit;font-size:.9rem;padding:.35rem .5rem;border:1px solid var(--line2);background:#fff}
+    .wt-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+    .wt-tbl th,.wt-tbl td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+    .wt-tbl th{background:var(--sky);font-weight:600}
+    .wt-kind{font-weight:600;color:var(--navy2)}
+    .wt-note{font-size:.84rem;color:var(--muted)}
+  </style>
+</head>
+<body class="cl-page">
+  <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a></div></header>
+  <main><div class="cl wt-main">
+    <section class="cl-hero">
+      <p class="eyebrow">Supply watch</p>
+      <h1>Force majeure and outage watch</h1>
+      <p class="cl-lede">Every week we read the headlines on each tracked chemical maker's own news page and list the ones that point to a force majeure, an outage or shutdown, a plant closure, a restart or a plant incident.</p>
+    </section>
+    <section class="wt-sec">
+      <div class="wt-bar">
+        <label>Kind <select id="w-kind"><option value="">All kinds</option></select></label>
+        <label>Company <select id="w-co"><option value="">All companies</option></select></label>
+        <span id="w-status" class="wt-note">Loading…</span>
+      </div>
+      <table class="wt-tbl" id="w-tbl"></table>
+      <p class="wt-note">The kind is matched from the words of each headline, so open the source for the facts. Only notices a company posts publicly on its own site show here; many force majeures are sent to customers privately and never posted. Plants are named when the headline mentions a city where that company has a plant in our table.</p>
+    </section>
+  </div></main>
+  <footer class="cl-foot"><div class="cl-foot-in"><p class="cl-fineprint">&copy; 2026 cacho55. Facts from public company websites, with a link to every source. Not affiliated with any company listed.</p></div></footer>
+  <script type="module" src="/watch/watch.js"></script>
+</body>
+</html>

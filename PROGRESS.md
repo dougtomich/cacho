@@ -658,6 +658,19 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   epoxy hardeners, pigments, fragrance materials, surfactants, battery and electronics materials.
 - 1,682 chemicals now carry industries; 66% of the main table's rows (36,409 of 54,905) filter by
   industry (was 61%).
+
+### Run 47 (2027-01-01, 14:30 UTC): force majeure watch (Doug: "Force majeure watch")
+- `tools/fetch/fm_watch.py` + `.github/workflows/fm-watch.yml`: for the 32 companies in
+  `data/fm/sources.json` (each one's own website), finds the news or press page from the home page
+  (or uses the one given), reads the linked headlines and flags force majeure (and lifted), outage
+  or shutdown, plant closure, restart and plant incident. Keeps only company, kind, date first/last
+  seen, plants named (city match against that company's plants in the master table) and the link;
+  no page text copied. Results in `lookup/data/fm/notices.json` (merged run to run, one per link);
+  which sources worked in `data/fm/last-run.md`.
+- Runs when its files change on data-expansion, by hand, and every Monday 12:00 UTC once the
+  workflow is on master (GitHub only runs schedules from the default branch). Commits to
+  data-expansion only.
+- New page `/watch/` (nav: Watch) lists the notices with kind and company filters.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

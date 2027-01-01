@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Force majeure watch (runs in GitHub Actions, fm-watch.yml). For each company in
+data/fm/sources.json it reads the headlines linked from the company's own news or press page and
+flags the ones that point to a force majeure, outage or shutdown, plant closure, restart or plant
+incident. It keeps only facts: company, kind of notice, date first seen, the plant named (matched to
+the company's plants in our master table) and the link. No page text is copied.
+Writes lookup/data/fm/notices.json (merged with earlier runs, one entry per link) and
+data/fm/last-run.md (which sources worked).
+"""
+import datetime as dt, html, json, pathlib, re, sys, time, urllib.parse, urllib.request
+from html.parser import HTMLParser
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+UA = "Mozilla/5.0 (compatible; cacho55-watch; +https://cacho55.com/watch/)"
+KINDS = [  # order matters: the first match names the kind shown on the page
+    ("Force majeure lifted", re.compile(r"\b(lift(s|ed|ing)?|end(s|ed)?|withdr[ae]w\w*)\b.{0,40}force majeure|force majeure.{0,40}\b(lifted|ended|withdrawn)\b", re.I)),
+    ("Force majeure", re.compile(r"force majeure", re.I)),
+    ("Plant closure", re.compile(r"\b(clos(e|es|ing|ure)|permanent(ly)?\s+(shut|clos)\w*|shutter\w*|decommission\w*|exit(s|ing)?)\b.{0,40}\b(plants?|sites?|facility|facilities|units?|operations|complex|assets?|refinery|cracker|mill|lines?)\b|\b(plant|site|facility|unit|refinery|cracker)\b.{0,30}\b(closure|to close|will close)\b", re.I)),
+    ("Outage or shutdown", re.compile(r"\b(outage|shut\s?-?down|shut-in|unplanned|curtail\w*|idl(e|ed|ing)|halt(s|ed)?|suspend\w*)\b", re.I)),
+    ("Restart", re.compile(r"\b(restart\w*|resum(e|es|ed|ption)|back online|return(s|ed)? to (service|operation))\b", re.I)),
+    ("Plant incident", re.compile(r"\b(fire|explosion|blast|leak|evacuat\w*|shelter[- ]in[- ]place)\b", re.I)),
+]
+NEWSY = re.compile(r"news|press|media|newsroom|release", re.I)
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.out, self._href, self._txt = [], None, []
+    def handle_starttag(self, tag, a):
+        if tag == "a":
+            self._href = dict(a).get("href"); self._txt = []
+    def handle_data(self, d):
+        if self._href is not None: self._txt.append(d)
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href is not None:
+            self.out.append((self._href, re.sub(r"\s+", " ", "".join(self._txt)).strip())); self._href = None
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return r.geturl(), r.read(3_000_000).decode("utf-8", "replace")
+
+def links(base, page):
+    p = Links()
+    try: p.feed(page)
+    except Exception: pass
+    seen, out = set(), []
+    for href, txt in p.out:
+        if not href or href.startswith(("#", "mailto:", "javascript:", "tel:")): continue
+        u = urllib.parse.urljoin(base, html.unescape(href)).split("#")[0]
+        if u in seen or not u.startswith("https://"): continue
+        seen.add(u); out.append((u, txt))
+    return out
+
+def site(u):
+    h = urllib.parse.urlsplit(u).netloc.lower().split(":")[0]
+    parts = h.split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else h
+
+def find_news(home, page):
+    best = None
+    for u, t in links(home, page):
+        if site(u) != site(home): continue
+        path = urllib.parse.urlsplit(u).path.lower()
+        score = (3 if re.search(r"news|press", t, re.I) else 0) + (2 if re.search(r"/(news|press|newsroom|media)", path) else 0)
+        if score and (best is None or score > best[0] or (score == best[0] and len(path) < len(urllib.parse.urlsplit(best[1]).path))):
+            best = (score, u)
+    return best[1] if best else None
+
+def plants_by_company():
+    core = json.loads((ROOT / "lookup/data/master/core.json").read_text())
+    cos, pls = core["co"], core["pl"]
+    out = {}
+    for r in core["rows"]:
+        name = cos[r[1]]
+        nm, city, st = (pls[r[2]] + ["", "", ""])[:3]
+        if city:
+            out.setdefault(name, set()).add((nm, city, st))
+    return out
+
+def main():
+    src = json.loads((ROOT / "data/fm/sources.json").read_text())["companies"]
+    nf = ROOT / "lookup/data/fm/notices.json"
+    prev = json.loads(nf.read_text()) if nf.exists() else {"notices": []}
+    known = {n["url"]: n for n in prev.get("notices", [])}
+    try: plants = plants_by_company()
+    except Exception as e: print("master table not read:", e); plants = {}
+    today = dt.date.today().isoformat()
+    log, new = [], 0
+    for c in src:
+        co = c["co"]
+        try:
+            news = c.get("news")
+            if not news:
+                base, page = fetch(c["home"]); news = find_news(base, page)
+                if not news: log.append(f"- {co}: no news page found on {c['home']}"); continue
+            base, page = fetch(news)
+            ls = [(u, t) for u, t in links(base, page) if site(u) == site(c["home"]) and len(t) > 25]
+            hits = 0
+            for u, t in ls:
+                kind = next((k for k, rx in KINDS if rx.search(t)), None)
+                if not kind: continue
+                hits += 1
+                pl = sorted({f"{nm.title()}, {city}, {st}" for nm, city, st in plants.get(co, ()) if len(city) > 3 and re.search(r"\b" + re.escape(city) + r"\b", t, re.I)})
+                if u in known:
+                    known[u]["lastSeen"] = today
+                else:
+                    known[u] = {"co": co, "kind": kind, "firstSeen": today, "lastSeen": today, "plants": pl[:5], "url": u, "source": news}
+                    new += 1
+            log.append(f"- {co}: read {len(ls)} headlines on {news}; {hits} flagged")
+        except Exception as e:
+            log.append(f"- {co}: could not read ({type(e).__name__}: {str(e)[:80]})")
+        time.sleep(2)
+    notices = sorted(known.values(), key=lambda n: (n["firstSeen"], n["co"]), reverse=True)
+    nf.parent.mkdir(parents=True, exist_ok=True)
+    nf.write_text(json.dumps({"updated": today, "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; open the link for the facts.", "notices": notices}, indent=1, ensure_ascii=False) + "\n")
+    ok = sum(1 for l in log if "headlines" in l)
+    (ROOT / "data/fm/last-run.md").write_text(f"# Force majeure watch, last run {today}\n\n{ok} of {len(src)} company news pages read; {new} new notices; {len(notices)} kept.\n\n" + "\n".join(log) + "\n")
+    print(f"{ok}/{len(src)} sources read, {new} new, {len(notices)} total")
+
+if __name__ == "__main__":
+    sys.exit(main())
