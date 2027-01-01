@@ -790,6 +790,13 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Watch page: a beta note at the top (began January 2027, weekly, public notices only, can miss
   some); each row shows the posted date or "Date not stated"; two tables, "Recent (last 90 days)"
   and "Earlier notices", the second marked as history.
+
+### Run 58 (2027-01-01, 16:20 UTC): Map page on the shared shell (Doug: it looked different)
+- Map and 404 pages now get the shared cacho55 header, nav and footer at build time like the
+  other pages; no page in dist still shows the old "Made in America Chemicals" header.
+- Map text cut to one line; the figures are four stat boxes per dataset (sites, states,
+  chemicals or overseas plants, top state), switched with the dataset toggle. The sentence listing
+  the top five states is gone, since the map colors and the table show it.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

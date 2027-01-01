@@ -428,7 +428,7 @@ const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         </div>
         <p class="cl-small">Source: US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle. Counts are of reports to EPA, not of current capacity.</p>
       </section>`;
-for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about']]) {
+for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['map/index.html', 'map'], ['404.html', '']]) {
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });

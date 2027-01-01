@@ -195,11 +195,18 @@ TIP = {"cdr": tip_map(cdr_by_state, cdr_comp_state), "pest": tip_map(pest_by_sta
 
 cdr_top5 = ", ".join(f"{STATE_NAME[c]} ({n:,})" for c, n in cdr_by_state.most_common(5))
 pest_top5 = ", ".join(f"{STATE_NAME[c]} ({n:,})" for c, n in pest_by_state.most_common(5))
-cdr_lede = (f"{cdr_total:,} US chemical manufacturing and import sites on record with EPA across {cdr_states} states, "
-            f"from the {cdr_cycle} Chemical Data Reporting cycle ({cdr_chems:,} chemicals). "
-            f"Most are in {cdr_top5} \u2014 the Gulf Coast and Ohio Valley.")
-pest_lede = (f"{pest_us:,} active EPA-registered pesticide-producing establishments across {pest_states} US states and territories, "
-             f"plus {pest_foreign:,} overseas. Most US sites are in {pest_top5}.")
+cdr_top_code, cdr_top_n = cdr_by_state.most_common(1)[0]
+pest_top_code, pest_top_n = pest_by_state.most_common(1)[0]
+def stat(n, label):
+    return f'<div><b>{n}</b><span>{label}</span></div>'
+cdr_stats = "".join([stat(f"{cdr_total:,}", "US chemical manufacturing and import sites on record with EPA"),
+                     stat(f"{cdr_states}", "states and territories with a site"),
+                     stat(f"{cdr_chems:,}", f"chemicals in the {cdr_cycle} CDR cycle" if cdr_cycle else "chemicals in EPA's CDR"),
+                     stat(f"{cdr_top_n:,}", f"sites in {STATE_NAME[cdr_top_code]}, the most of any state")])
+pest_stats = "".join([stat(f"{pest_us:,}", "EPA-registered pesticide-producing plants in the US"),
+                      stat(f"{pest_states}", "states and territories with a plant"),
+                      stat(f"{pest_foreign:,}", "registered plants overseas"),
+                      stat(f"{pest_top_n:,}", f"plants in {STATE_NAME[pest_top_code]}, the most of any state")])
 
 CDR_CSS_NOTE = f"EPA CDR {cdr_cycle} cycle" if cdr_cycle else "EPA CDR"
 PEST_CSS_NOTE = f"EPA data {epa_date}" if epa_date else "EPA establishment list"
@@ -249,20 +256,19 @@ HTML = f"""<!DOCTYPE html>
   table.mp td{{padding:.4rem .5rem;border-bottom:1px solid var(--line)}}
   table.mp td.num{{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono,monospace)}}
   table.mp td.comp{{color:var(--muted);font-size:.84rem}}
+  .cl .mp-stats{{margin:0 0 1rem}}
   .mp-cols{{display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem}}
   @media(max-width:760px){{.mp-cols{{grid-template-columns:1fr}}}}
 </style>
 </head>
 <body class="cl-page">
 <div class="cl"><a class="skip-link" href="#map">Skip to the map</a></div>
-<header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand">Made in America <strong>Chemicals</strong></a><a href="/" class="cl-top-demo" style="margin-left:auto">Lookup</a><a href="/map/" class="cl-top-demo" style="margin-left:1rem">Map</a><a href="/demo/" class="cl-top-demo" style="margin-left:1rem">Live demo &rarr;</a></div></header>
+<header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand"><strong>cacho55</strong></a></div></header>
 <main><div class="cl map-wrap">
   <section class="cl-hero">
     <p class="eyebrow">US chemical supply data</p>
     <h1>US chemical &amp; pesticide plant map</h1>
-    <p class="cl-lede" data-view="cdr">{cdr_lede}</p>
-    <p class="cl-lede" data-view="pest" hidden>{pest_lede}</p>
-    <p class="cl-for">Two public EPA datasets. Switch between chemical manufacturing sites and pesticide-producing plants.</p>
+    <p class="cl-lede">Where US chemical and pesticide plants are, by state, from public EPA data.</p>
   </section>
 
   <section id="map">
@@ -270,6 +276,8 @@ HTML = f"""<!DOCTYPE html>
       <button type="button" data-set="cdr" aria-pressed="true">Chemical sites &middot; EPA CDR</button>
       <button type="button" data-set="pest" aria-pressed="false">Pesticide plants &middot; EPA</button>
     </div>
+    <section class="cl-stats mp-stats" data-view="cdr" aria-label="Chemical site figures">{cdr_stats}</section>
+    <section class="cl-stats mp-stats" data-view="pest" aria-label="Pesticide plant figures" hidden>{pest_stats}</section>
     <svg class="usmap" viewBox="0 0 {VBW} {VBH}" role="group" aria-label="Choropleth map of US production sites by state">
       {''.join(paths)}
     </svg>
@@ -368,6 +376,6 @@ document.querySelectorAll('.usmap path').forEach(p=>{{
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(HTML)
 print(f"wrote {OUT}")
-print(f"CDR chemical sites: {cdr_total:,} across {cdr_states} states | top: {cdr_top5}")
-print(f"Pesticide plants (US): {pest_us:,} across {pest_states} states | foreign: {pest_foreign:,}")
+print(f"CDR chemical sites: {cdr_total:,} across {cdr_states} states | top: {STATE_NAME[cdr_top_code]} ({cdr_top_n:,})")
+print(f"Pesticide plants (US): {pest_us:,} across {pest_states} states | foreign: {pest_foreign:,} | top: {STATE_NAME[pest_top_code]}")
 print(f"paths drawn: {len(paths)}")
