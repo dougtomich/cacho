@@ -1,0 +1,38 @@
+{
+ "source": {
+  "id": "company-world-sabic",
+  "name": "SABIC news release, Nov 2021 (sabic.com)",
+  "url": "https://www.sabic.com/en/news/31184-sabic-affiliate-united-begins-startup-activities-at-its-new-ethylene-glycol-plant",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Jubail United Petrochemical (United), a SABIC affiliate."
+ },
+ "records": [
+  {
+   "cas": "107-21-1",
+   "name": "Ethane-1,2-diol",
+   "synonyms": [
+    "Monoethylene glycol",
+    "MEG",
+    "Ethylene glycol"
+   ],
+   "co": "SABIC",
+   "site": "Jubail United Petrochemical",
+   "city": "Jubail",
+   "region": "",
+   "cc": "SA",
+   "act": "Manufacture",
+   "plant": "Jubail United Petrochemical, Jubail, Saudi Arabia",
+   "trade": "",
+   "cat": "Textiles; Plastics and polymers",
+   "desc": "Raw material for polyester fiber and PET bottles, and antifreeze.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sabic.com/en/news/31184-sabic-affiliate-united-begins-startup-activities-at-its-new-ethylene-glycol-plant",
+   "vol": "700,000 t/yr (Ethylene Glycol Plant 3, 2021)",
+   "plantNote": "SABIC's release names the affiliate Jubail United Petrochemical; the city is taken from its name."
+  }
+ ]
+}

@@ -682,6 +682,16 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Country names added for PT, IT, ES, AT, TW, MY, TH, AE, QA, AU, ZA, ID, VN, PL, CH, FI, NO.
 - BASF's Verbund sites page names no products for Antwerp, Kuantan, Nanjing or Zhanjiang, so those
   wait for site pages that do.
+
+### Run 49 (2027-01-01, 15:10 UTC): big makers worldwide, batch 2
+- Evonik Marl DE (4: isotridecanol, acrylic acid, butyl acrylate, superabsorbent; the Marl park's
+  PVC is not Evonik's, left out); Wanhua Chemical (4: Ningbo MDI 160,000 + 300,000 t/yr, Yantai MDI
+  600,000 t/yr, Yantai ethylene 1 Mt/yr project and polycarbonate, from its profile page); LG Chem
+  (16: Daesan, Yeosu, Naju in Korea; Tianjin, Ningbo, Huizhou in China; ethylene, SSBR, PVC, ABS,
+  SAP, PE, acrylic acid, 2-ethylhexanol, butanol, VCM, EDC; only company-wide capacities, so no
+  volume per plant); SABIC (1: Jubail United MEG plant 3, 700,000 t/yr, 2021 release).
+- `CDR_PARENTS` gets Evonik, Wanhua Chemical, LG Chem. Wanhua's locations page and SABIC's
+  corporate overview could not be read.
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

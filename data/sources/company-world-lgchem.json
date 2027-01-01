@@ -1,0 +1,357 @@
+{
+ "source": {
+  "id": "company-world-lgchem",
+  "name": "LG Chem 2025 company introduction (lgchem.com)",
+  "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Korea and China plants; company-wide capacities only, so no volume per plant."
+ },
+ "records": [
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Daesan Complex",
+   "city": "Daesan",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Daesan Complex, Daesan, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Made in the naphtha cracker for the site's polymers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9003-55-8",
+   "name": "Styrene-butadiene rubber",
+   "synonyms": [
+    "SSBR",
+    "Solution SBR"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Daesan Complex",
+   "city": "Daesan",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Daesan Complex, Daesan, South Korea",
+   "trade": "",
+   "cat": "Rubber",
+   "desc": "Tire tread rubber for grip and fuel economy.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9002-86-2",
+   "name": "Poly(vinyl chloride)",
+   "synonyms": [
+    "PVC"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Daesan Complex",
+   "city": "Daesan",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Daesan Complex, Daesan, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Plastic for pipes, window frames and cable.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "74-85-1",
+   "name": "Ethene",
+   "synonyms": [
+    "Ethylene"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Yeosu Complex",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Yeosu Complex, Yeosu, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Made in the naphtha cracker for the site's polymers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9002-86-2",
+   "name": "Poly(vinyl chloride)",
+   "synonyms": [
+    "PVC"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Yeosu Complex",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Yeosu Complex, Yeosu, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Plastic for pipes, window frames and cable.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9003-56-9",
+   "name": "Acrylonitrile-butadiene-styrene copolymer",
+   "synonyms": [
+    "ABS"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Yeosu Complex",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Yeosu Complex, Yeosu, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Tough plastic for appliances, electronics and car interiors.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9003-04-7",
+   "name": "Sodium polyacrylate",
+   "synonyms": [
+    "Superabsorbent polymer",
+    "SAP"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Yeosu Complex",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Yeosu Complex, Yeosu, South Korea",
+   "trade": "",
+   "cat": "Personal care; Plastics and polymers",
+   "desc": "Absorbs water in diapers and hygiene products.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "PE"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Yeosu Complex",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Yeosu Complex, Yeosu, South Korea",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Packaging film, bottles and pipe.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "79-10-7",
+   "name": "Prop-2-enoic acid",
+   "synonyms": [
+    "Acrylic acid",
+    "AA"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Yeosu Complex",
+   "city": "Yeosu",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Yeosu Complex, Yeosu, South Korea",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Feedstock for superabsorbents and acrylates.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "104-76-7",
+   "name": "2-Ethylhexan-1-ol",
+   "synonyms": [
+    "Octanol",
+    "2-Ethylhexanol",
+    "2-EH"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Naju Plant",
+   "city": "Naju",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Naju Plant, Naju, South Korea",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Alcohol used to make plasticizers and acrylates.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "71-36-3",
+   "name": "Butan-1-ol",
+   "synonyms": [
+    "n-Butanol",
+    "Butanol"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Naju Plant",
+   "city": "Naju",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "LG Chem Naju Plant, Naju, South Korea",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Solvent and feedstock for butyl acrylate and acetate.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9002-86-2",
+   "name": "Poly(vinyl chloride)",
+   "synonyms": [
+    "PVC"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Tianjin",
+   "city": "Tianjin",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "LG Chem Tianjin, Tianjin, China",
+   "trade": "",
+   "cat": "Plastics and polymers; Construction",
+   "desc": "Plastic for pipes, window frames and cable.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "75-01-4",
+   "name": "Chloroethene",
+   "synonyms": [
+    "Vinyl chloride",
+    "VCM"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Tianjin",
+   "city": "Tianjin",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "LG Chem Tianjin, Tianjin, China",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Monomer made on site for PVC.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "107-06-2",
+   "name": "1,2-Dichloroethane",
+   "synonyms": [
+    "Ethylene dichloride",
+    "EDC"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Tianjin",
+   "city": "Tianjin",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "LG Chem Tianjin, Tianjin, China",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate made on site for vinyl chloride.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9003-56-9",
+   "name": "Acrylonitrile-butadiene-styrene copolymer",
+   "synonyms": [
+    "ABS"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Ningbo",
+   "city": "Ningbo",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "LG Chem Ningbo, Ningbo, China",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Tough plastic for appliances, electronics and car interiors.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  },
+  {
+   "cas": "9003-56-9",
+   "name": "Acrylonitrile-butadiene-styrene copolymer",
+   "synonyms": [
+    "ABS"
+   ],
+   "co": "LG Chem",
+   "site": "LG Chem Huizhou",
+   "city": "Huizhou",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "LG Chem Huizhou, Huizhou, China",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Tough plastic for appliances, electronics and car interiors.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.lgchem.com/upload/file/introduce/2025_Introduction_of_LGChem_EN.pdf"
+  }
+ ]
+}
