@@ -698,7 +698,7 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
   1.0 Mt/yr; paraxylene at Jamnagar and Patalganga (4.6 Mt/yr combined); benzene at Jamnagar,
   Hazira, Vadodara (1.4 Mt/yr combined); ortho-xylene at Jamnagar 525 kt/yr.
 - Formosa Chemicals & Fibre's locations page names Taiwan branches but no products; skipped.
-- Totals for the worldwide pass so far: 11 companies, 57 rows in Germany, Netherlands, Portugal,
+- Totals for the worldwide pass so far: 9 companies, 57 rows in Germany, Netherlands, Portugal,
   China, South Korea, Saudi Arabia and India.
 ## Blockers
 
