@@ -93,8 +93,8 @@ function page({ title, desc, canonical, h1, eyebrow, body, jsonld, crumbs = [], 
       </section>
       ${body}
       <section class="cl-cta">
-        <h2>Supply report and change alerts</h2>
-        <p>Get the free US supply report for the raw materials you buy, plus a monthly note when a producer, plant or EPA registration changes (beta). <a href="/#alerts">Sign up</a> or <a href="/report/">read this month's report</a>.</p>
+        <h2>Free monthly supply brief</h2>
+        <p>US chemical supply signals once a month &mdash; force majeure, plant outages, and producers added or dropped. <a href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">Subscribe free</a> or <a href="/report/">read this month's report</a>.</p>
       </section>
     </div>
   </main>
