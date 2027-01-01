@@ -9,8 +9,8 @@ const FONTS = '<link rel="icon" type="image/svg+xml" href="/favicon.svg">' +
 const MARK = '<svg class="cl-mark" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="21" rx="2" fill="none" stroke="#6fa8e6"/>' +
   '<rect x="5" y="11" width="3" height="6" fill="#6fa8e6"/><rect x="9.5" y="7" width="3" height="10" fill="#9cc3ef"/><rect x="14" y="4.5" width="3" height="12.5" fill="#fff"/></svg>';
 
-const NAV = [['/', 'Lookup', 'lookup'], ['/explore/', 'Explore', 'explore'], ['/watch/', 'Watch', 'watch'], ['/map/', 'Map', 'map'], ['/report/', 'Supply report', 'report'], ['/chemicals/', 'Chemicals A to Z', 'chemicals'],
-  ['/companies/', 'Companies A to Z', 'companies'], ['/about/', 'FAQ and sources', 'about'], ['/demo/', 'Live demo', 'demo']];
+const NAV = [['/', 'Lookup', 'lookup'], ['/industries/', 'Industries', 'industries'], ['/reports/', 'Risk reports', 'reports'],
+  ['/watch/', 'Watch', 'watch'], ['/explore/', 'Explore', 'explore'], ['/map/', 'Map', 'map']];
 
 export function shellHeader({ current = '', source = '' } = {}) {
   return `<header class="cl-top"><div class="cl-top-in">
@@ -22,7 +22,12 @@ export function shellHeader({ current = '', source = '' } = {}) {
 
 export function shellFooter() {
   return `<footer class="cl-foot"><div class="cl-foot-in">
-    <nav class="cl-foot-nav" aria-label="Footer"><a href="/">Lookup</a> <a href="/explore/">Explore</a> <a href="/watch/">Watch</a> <a href="/map/">Map</a> <a href="/report/">Supply report</a> <a href="/chemicals/">Chemicals A to Z</a> <a href="/companies/">Companies A to Z</a> <a href="/about/">FAQ and sources</a> <a href="/demo/">Live demo</a> <a href="mailto:doug@tomich.co">Contact</a></nav>
+    <div class="cl-foot-cols">
+      <nav aria-label="Tools"><b>Tools</b><a href="/">Lookup</a><a href="/industries/">Industries</a><a href="/watch/">Force majeure watch</a><a href="/explore/">Explore</a><a href="/map/">Plant map</a></nav>
+      <nav aria-label="Reports"><b>Reports</b><a href="/reports/">Supply risk reports</a><a href="/report/">This month's brief</a><a href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">Monthly newsletter</a></nav>
+      <nav aria-label="Browse"><b>Browse</b><a href="/chemicals/">Chemicals A to Z</a><a href="/companies/">Companies A to Z</a><a href="/demo/">Live demo</a></nav>
+      <nav aria-label="About"><b>About</b><a href="/about/">FAQ and data sources</a><a href="/about/#method">Methodology</a><a href="mailto:doug@tomich.co">Contact</a></nav>
+    </div>
     <p class="cl-fineprint">&copy; 2026 cacho55. cacho55 is not affiliated with the US EPA, and does not recommend any supplier.</p>
   </div></footer>`;
 }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>cacho55: Find and Vet Chemical Suppliers by CAS Number or Name</title>
-  <meta name="description" content="Free lookup of chemical makers and their plants by CAS number or name: every US site on record with EPA, plus plants worldwide from makers' own pages. Slice by chemical, company, country and end use, and watch for force majeure notices.">
+  <title>cacho55: Who Makes Your Raw Materials? Chemical Makers by CAS Number</title>
+  <meta name="description" content="Free, neutral lookup of who makes each chemical and where: every US plant on record with EPA, plus makers' plants worldwide. Browse by industry, watch force majeure notices, and get supply risk reports for coatings and adhesives.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cacho55.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="cacho55: find and vet chemical suppliers">
+  <meta property="og:title" content="cacho55: who makes your raw materials?">
   <meta property="og:description" content="Who makes your raw material, and where? Search by CAS number or name, compare plants, and watch makers' force majeure notices. Free.">
   <meta property="og:url" content="https://cacho55.com/">
   <meta property="og:image" content="https://cacho55.com/og.png">
@@ -29,57 +29,71 @@
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "cacho55 chemical supplier lookup", "url": "https://cacho55.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Look up chemical makers and their plants by CAS number or name, from US EPA filings and makers' own published facts.", "publisher": {"@type": "Organization", "name": "cacho55"}}</script>
 </head>
-<body class="cl-page">
+<body class="cl-page cl-home">
 <script>if(location.hash==="#method")location.replace("/about/#method");</script>
-<div class="cl"><a class="skip-link" href="#lookup">Skip to the lookup</a></div>
+<div class="cl"><a class="skip-link" href="#q">Skip to the lookup</a></div>
 
   <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand"><strong>cacho55</strong></a></div></header>
 
   <main>
     <div class="cl">
 
-      <section class="cl-hero">
-        <p class="eyebrow">Chemical supplier data</p>
-        <h1>Find and vet chemical suppliers</h1>
-        <p class="cl-lede">See who makes a raw material and at which plants: every US site on record with EPA, plus plants worldwide from makers' own published facts. Then watch those makers for force majeure and plant news.</p>
-        <p class="cl-for">For purchasing and supply-chain teams at coatings, adhesives and personal care makers who need a second source or a check on a current one. Free to use, no sign-up.</p>
-      </section>
-
-      <section class="cl-tools" aria-label="Main tools">
-        <a class="cl-tool" href="/explore/"><b>Explore</b><span>Slice the whole table by chemical, company, country, plant and end-use industry, then download it as CSV.</span></a>
-        <a class="cl-tool" href="/watch/"><b>Force majeure watch</b><span>New force majeure, outage, closure and restart notices from large makers' news pages, checked every week.</span></a>
-        <a class="cl-tool" href="#lookup"><b>Lookup</b><span>Type a CAS number or chemical name, with * for the parts you're unsure of, and see every maker on record.</span></a>
-      </section>
-
-      <section id="lookup" class="cl-search" aria-label="Chemical lookup">
-        <form id="search-form" role="search" autocomplete="off">
+      <section id="lookup" class="cl-hero cl-hero-home" aria-labelledby="home-h">
+        <p class="eyebrow">Independent chemical supply data</p>
+        <h1 id="home-h">Who makes your raw materials?</h1>
+        <p class="cl-lede">Search any chemical by CAS number or name. See every maker and plant on record: each US site reported to EPA, plus plants worldwide that makers list on their own pages.</p>
+        <form id="search-form" class="cl-search" role="search" autocomplete="off">
           <fieldset class="cl-mode"><legend class="sr-only">Search by</legend>
             <label><input type="radio" name="mode" id="mode-chem" value="chem" checked> Chemical</label>
             <label><input type="radio" name="mode" id="mode-co" value="co"> Company</label>
           </fieldset>
-          <label for="q" id="q-label">CAS number or chemical name</label>
+          <label for="q" id="q-label" class="sr-only">CAS number or chemical name</label>
           <div class="cl-searchrow">
             <input id="q" name="q" type="search" placeholder="e.g. 108-88-3 or toluene" spellcheck="false" aria-describedby="q-help">
             <button type="submit">Look up</button>
           </div>
-          <p id="q-help" class="cl-help"><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> Sole US source: one company reported making it in the US.</span></p>
-          <details class="cl-tips"><summary>Search tips</summary>
-            <p>Dashes in a CAS number are optional. Use * for characters you're not sure of, such as 2682-* or isothiaz*. Common names work for about 120 everyday raw materials (toluene, TiO2, DBNPA, ISO for the isothiazolinones), and so do EPA pesticide names and trade names such as PHMB or Vantocil. For anything else, use the CAS number or EPA's inventory name.</p>
-          </details>
+          <div id="q-help" class="cl-help"><span class="cl-legend"><svg class="cl-flag" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1.5v13" stroke="#444" stroke-width="1.4" stroke-linecap="round"/><path d="M3.7 2h9.1l-2.3 3.2 2.3 3.2H3.7z" fill="#d62828"/></svg> marks a sole US source: one company reported making it in the US.</span>
+            <details class="cl-tips"><summary>Search tips</summary>
+              <p>Dashes in a CAS number are optional. Use * for characters you're not sure of, such as 2682-* or isothiaz*. Common names work for about 120 everyday raw materials (toluene, TiO2, DBNPA, ISO for the isothiazolinones), and so do EPA pesticide names and trade names such as PHMB or Vantocil. For anything else, use the CAS number or EPA's inventory name.</p>
+            </details></div>
+          <p id="status" class="cl-status" role="status" aria-live="polite"></p>
+          <ul id="matches" class="cl-matches" hidden></ul>
         </form>
-        <p id="status" class="cl-status" role="status" aria-live="polite"></p>
-        <ul id="matches" class="cl-matches" hidden></ul>
+        <p class="cl-freeline">Lookup is free, forever. No sign-up, no paid placement. <a href="/reports/">Risk reports go deeper &rarr;</a></p>
       </section>
 
       <section id="result" class="cl-result" hidden aria-live="polite"></section>
 
       <!--STATS-->
-      <p class="cl-small cl-morelink">Where the data comes from, how we count and common questions: <a href="/about/">FAQ and data sources</a>.</p>
+
+      <section class="cl-block" aria-labelledby="ind-h">
+        <div class="cl-blockhead"><h2 id="ind-h">Start with your industry</h2><a href="/industries/">All industries &rarr;</a></div>
+        <p class="cl-blocksub">Each industry page puts its single-source raw materials first, then every chemical we have tagged for it, with how many US makers stand behind each one.</p>
+        <!--INDUSTRIES-->
+      </section>
+
+      <section class="cl-block" aria-labelledby="rep-h">
+        <div class="cl-blockhead"><h2 id="rep-h">Supply risk reports</h2><a href="/reports/">What's inside &rarr;</a></div>
+        <p class="cl-blocksub">Quarterly reports for coatings and adhesives makers: where each input in your segment is made, who makes it, how concentrated production is, and what is likely to move in the next 90 days. Instant PDF.</p>
+        <!--REPORTS-->
+      </section>
+
+      <section class="cl-block" aria-label="Who uses cacho55">
+        <div class="cl-roles">
+          <div class="cl-role"><b>Purchasing and category managers</b><p>Find a second source, see how many makers stand behind a raw material, and know where their plants are before you need them.</p><a href="/industries/">Browse by industry &rarr;</a></div>
+          <div class="cl-role"><b>Formulators</b><p>Check whether an ingredient you specify has one US maker or twenty, and which plants outside the US also make it.</p><a href="#q">Search an ingredient &rarr;</a></div>
+          <div class="cl-role"><b>Anyone watching supply</b><p>Force majeure, outage, closure and restart notices from large makers' news pages, checked every week.</p><a href="/watch/">Open the watch &rarr;</a></div>
+        </div>
+      </section>
+
+      <section class="cl-trust" aria-label="How the data works">
+        <p><b>Neutral by design.</b> No supplier pays to be listed, and we don't sell chemicals or take ads. Every fact comes from a public filing or a maker's own page, with the source linked. <a href="/about/">FAQ and data sources</a></p>
+      </section>
 
       <section id="alerts" class="cl-cta" aria-labelledby="cta-h">
         <p class="eyebrow">Free monthly newsletter</p>
         <h2 id="cta-h">The monthly cacho55 supply brief</h2>
-        <p>Once a month: US chemical supply signals worth knowing &mdash; force majeure and plant outages, producers added or dropped, and sole-source risks in the materials you buy. Plain facts from public filings. No vendors, no ads.</p>
+        <p>Once a month: US chemical supply signals worth knowing &mdash; force majeure and plant outages, producers added or dropped, and sole-source risks in the materials you buy. No vendors, no ads.</p>
         <p class="cl-cta-go"><a class="cl-demo-btn" href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">Subscribe free &rarr;</a></p>
       </section>
 
@@ -88,6 +102,7 @@
 
   <footer class="cl-foot"><div class="cl-foot-in"><p>&copy; 2026 cacho55</p></div></footer>
 
+  <script src="https://payhip.com/payhip.js" async></script>
   <script src="/app.js" defer></script>
 </body>
 </html>

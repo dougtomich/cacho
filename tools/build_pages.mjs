@@ -62,7 +62,7 @@ function writePage(rel, html, priority) {
   urls.push([`${SITE}/${rel}/`, priority]);
 }
 
-function page({ title, desc, canonical, h1, eyebrow, body, jsonld, crumbs = [], current = '', sub = '' }) {
+function page({ title, desc, canonical, h1, eyebrow, body, jsonld, crumbs = [], current = '', sub = '', payhip = false }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,10 +95,12 @@ function page({ title, desc, canonical, h1, eyebrow, body, jsonld, crumbs = [], 
       <section class="cl-cta">
         <h2>Free monthly supply brief</h2>
         <p>US chemical supply signals once a month &mdash; force majeure, plant outages, and producers added or dropped. <a href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">Subscribe free</a> or <a href="/report/">read this month's report</a>.</p>
+        <p class="cl-small">Coatings or adhesives maker? <a href="/reports/">Segment supply risk reports</a>, $129 each, instant PDF.</p>
       </section>
     </div>
   </main>
   ${shellFooter()}
+  ${payhip ? '<script src="https://payhip.com/payhip.js" async></script>' : ''}
 </body>
 </html>
 `;
@@ -203,7 +205,7 @@ for (const c of chems) {
   };
   const otherNames = c.aliases.slice(1).concat(pnames[c.id] || [], c.syn).filter((n, i, a) => n && a.indexOf(n) === i && n !== shown && n !== d.name).slice(0, 12);
   const descr = d.biocide
-    ? `${shown} (${idLabel}): US sites reported to EPA's Chemical Data Reporting, and EPA-registered biocide products and registrants. Free from Made in America Chemicals.`
+    ? `${shown} (${idLabel}): US sites reported to EPA's Chemical Data Reporting, and EPA-registered biocide products and registrants. Free from cacho55.`
     : f.mfg
       ? `${shown} (${idLabel}): ${f.producers} US producer${f.producers === 1 ? '' : 's'} at ${f.mfg} manufacturing site${f.mfg === 1 ? '' : 's'} reported to EPA${f.sole ? ', a sole US source' : ''}. Plant city, state and reported volume band, free.`
       : `${shown} (${idLabel}): no US manufacturing site on record with EPA's Chemical Data Reporting. Importers and EPA's national volume, free.`;
@@ -298,7 +300,7 @@ ${pl.length ? `<h3>Registered pesticide plants</h3><p>Plants this company has re
 </section>`);
   }
   const nm = coName(co.name);
-  const descr = `${nm}: ${co.cdr.length ? `${co.cdr.length} US site${co.cdr.length === 1 ? '' : 's'} and the chemicals reported to EPA's Chemical Data Reporting` : ''}${co.cdr.length && co.epa != null ? ', and ' : ''}${co.epa != null ? 'EPA pesticide product registrations' : ''}. Free from Made in America Chemicals.`;
+  const descr = `${nm}: ${co.cdr.length ? `${co.cdr.length} US site${co.cdr.length === 1 ? '' : 's'} and the chemicals reported to EPA's Chemical Data Reporting` : ''}${co.cdr.length && co.epa != null ? ', and ' : ''}${co.epa != null ? 'EPA pesticide product registrations' : ''}. Free from cacho55.`;
   writePage(`company/${s}`, page({
     title: `${nm}: US chemical sites and EPA registrations`, desc: descr, canonical: `${SITE}/company/${s}/`,
     eyebrow: 'Company profile', h1: esc(nm), crumbs: [['/companies/', 'Companies'], [null, nm]], current: 'companies',
@@ -314,12 +316,12 @@ function azIndex(kind, items, title) {   // items: [label, url, note]
   for (const it of items) (groups[letterOf(it[0])] = groups[letterOf(it[0])] || []).push(it);
   const letters = Object.keys(groups).sort((a, b) => (a === '0-9') - (b === '0-9') || a.localeCompare(b));
   const nav = `<nav class="cl-rnav" aria-label="Letters">${letters.map(l => `<a href="/${kind}/${l.toLowerCase()}/">${l}</a>`).join(' · ')}</nav>`;
-  writePage(kind, page({ title: `${title} A to Z | Made in America Chemicals`, desc: `${title} in EPA's Chemical Data Reporting and pesticide registrations, A to Z.`,
+  writePage(kind, page({ title: `${title} A to Z | cacho55`, desc: `${title} in EPA's Chemical Data Reporting and pesticide registrations, A to Z.`,
     canonical: `${SITE}/${kind}/`, eyebrow: 'Index', h1: `${title}, A to Z`, current: kind, crumbs: [[null, title]],
     body: `<section class="cl-rsec"><p>${items.length.toLocaleString('en-US')} ${kind}. Pick a letter.</p>${nav}</section>` }), '0.6');
   for (const l of letters) {
     const list = groups[l].sort((a, b) => a[0].localeCompare(b[0]));
-    writePage(`${kind}/${l.toLowerCase()}`, page({ title: `${title}: ${l} | Made in America Chemicals`, desc: `${title} starting with ${l}, from EPA data.`,
+    writePage(`${kind}/${l.toLowerCase()}`, page({ title: `${title}: ${l} | cacho55`, desc: `${title} starting with ${l}, from EPA data.`,
       canonical: `${SITE}/${kind}/${l.toLowerCase()}/`, eyebrow: 'Index', h1: `${title}: ${l}`, current: kind, crumbs: [[`/${kind}/`, title], [null, l]],
       body: `<section class="cl-rsec">${nav}<ul class="cl-prods">${list.map(([lab, url, note]) => `<li><a href="${url}">${esc(lab)}</a>${note ? ` <span class="cl-muted">${note}</span>` : ''}</li>`).join('')}</ul></section>` }), '0.5');
   }
@@ -327,6 +329,88 @@ function azIndex(kind, items, title) {   // items: [label, url, note]
 azIndex('chemicals', chems.map(c => [display(c), chemUrl(c.id), esc(c.id) + (c.sole ? ' ' + FLAG : '')])
   .concat(pestOnly.map(cas => [pestTitle(pnames[cas] || []) || `CAS ${cas}`, chemUrl(cas), esc(cas) + ' · EPA pesticide registrations'])), 'Chemicals');
 azIndex('companies', [...coPages].map(([s, co]) => [coName(co.name), `/company/${s}/`, '']), 'Companies');
+
+// ---------- industries and supply risk reports ----------
+// Industry hubs come from data/enduse.json (cacho55's own end-use tags); report cards from data/reports.json
+// (the Payhip catalog). Both feed the home page too, so counts and products stay in step with the data.
+const REP = JSON.parse(fs.readFileSync(path.resolve('data/reports.json'), 'utf8'));
+const ENDUSE = fs.existsSync(path.resolve('data/enduse.json')) ? JSON.parse(fs.readFileSync(path.resolve('data/enduse.json'), 'utf8')) : { industries: [], cas: {} };
+const fmt = n => Number(n).toLocaleString('en-US');
+const buyBtn = (r, label) => `<a href="https://payhip.com/b/${esc(r.code)}" class="payhip-buy-button cl-buy" data-theme="none" data-method="overlay" data-product="${esc(r.code)}">${label}</a>`;
+const reportCard = r => `<article class="cl-rep" id="r-${esc(r.code)}"><p class="cl-rep-kind">Supply risk report &middot; ${esc(REP.edition)}</p><h3>${esc(r.title)}</h3><p class="cl-rep-price">${esc(r.price)}</p>${buyBtn(r, 'Buy &middot; instant PDF')}</article>`;
+const freeCard = big => `<article class="cl-rep cl-rep-free${big ? ' cl-rep-big' : ''}"><p class="cl-rep-kind">Start here &middot; free</p><h3>${esc(REP.free.title)}</h3><p>${esc(REP.free.blurb)}</p>${buyBtn(REP.free, 'Get it free')}</article>`;
+const repsFor = ind => REP.reports.filter(r => r.industries.includes(ind));
+const REPORT_CARDS = `<div class="cl-repgrid">${freeCard(false)}${REP.reports.map(reportCard).join('')}</div>
+        <p class="cl-small cl-repnote">Checkout runs on Payhip under our report store's name, ${esc(REP.storeName)}. The PDF is yours to download right after payment.</p>`;
+
+const chemById = new Map(chems.map(c => [c.id, c]));
+const indRows = Object.fromEntries((ENDUSE.industries || []).map(i => [i, []]));
+for (const [cas, inds] of Object.entries(ENDUSE.cas || {})) {
+  const c = chemById.get(cas); if (!c) continue;
+  const d = chemData(cas) || {}; const f = d.facts || {};
+  const row = { c, producers: f.producers ?? null, mfg: f.mfg || 0, sole: !!f.sole && !d.biocide, biocide: !!d.biocide };
+  for (const ind of inds) if (indRows[ind]) indRows[ind].push(row);
+}
+const indInfo = ind => { const rows = indRows[ind] || []; return { ind, slug: slug(ind), n: rows.length, sole: rows.filter(r => r.sole).length, reps: repsFor(ind).length }; };
+const FEATURED = ['Coatings, inks and adhesives', 'Personal care', 'Construction'].filter(i => (indRows[i] || []).length);
+const allInd = (ENDUSE.industries || []).filter(i => (indRows[i] || []).length).map(indInfo);
+const tile = (i, big) => `<a class="cl-ind${big ? ' cl-ind-big' : ''}" href="/industries/${i.slug}/"><b>${esc(i.ind)}</b><span>${fmt(i.n)} chemicals${i.sole ? ` &middot; <em>${fmt(i.sole)} single-source</em>` : ''}${i.reps ? ` &middot; ${i.reps} report${i.reps === 1 ? '' : 's'}` : ''}</span></a>`;
+const INDUSTRY_TILES = `<div class="cl-indgrid">${FEATURED.map(i => tile(indInfo(i), true)).join('')}</div>
+        <p class="cl-indmore"><span>More industries:</span> ${allInd.filter(i => !FEATURED.includes(i.ind)).map(i => `<a href="/industries/${i.slug}/">${esc(i.ind)}</a>`).join(' ')}</p>`;
+
+const indTable = rows => `<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Chemical</th><th scope="col">CAS or EPA no.</th><th scope="col">US makers on record</th><th scope="col">US manufacturing sites</th></tr></thead><tbody>
+${rows.map(r => `<tr><td><a href="${chemUrl(r.c.id)}">${esc(display(r.c))}</a>${r.sole ? ' ' + FLAG : ''}${r.biocide ? ' <span class="cl-tag">biocide</span>' : ''}</td><td class="m-cas">${esc(r.c.id)}</td><td>${r.producers == null ? '&mdash;' : fmt(r.producers)}</td><td>${fmt(r.mfg)}</td></tr>`).join('\n')}
+</tbody></table></div>`;
+for (const i of allInd) {
+  const rows = indRows[i.ind];
+  const byName = (a, b) => display(a.c).localeCompare(display(b.c));
+  const sole = rows.filter(r => r.sole).sort(byName);
+  const none = rows.filter(r => !r.sole && !r.mfg).sort(byName);
+  const rest = rows.filter(r => !r.sole && r.mfg).sort((a, b) => ((a.producers ?? 1e9) - (b.producers ?? 1e9)) || byName(a, b));
+  const reps = repsFor(i.ind);
+  const body = `<section class="cl-rsec cl-indintro"><p class="cl-lede">The raw materials cacho55 has tagged for ${esc(i.ind.toLowerCase())}, with how many US makers reported each one to EPA. Single-source materials come first.</p></section>
+      <section class="cl-stats" aria-label="Key figures">
+        <div><b>${fmt(rows.length)}</b><span>chemicals tagged for this industry</span></div>
+        <div><b>${fmt(sole.length)}</b><span>with one US maker on record ${FLAG}</span></div>
+        <div><b>${fmt(none.length)}</b><span>with no US manufacturing site on record</span></div>
+        <div><b>${reps.length || '&mdash;'}</b><span>${reps.length ? 'supply risk reports for this industry' : 'no supply risk report for it yet'}</span></div>
+      </section>
+      ${reps.length ? `<section class="cl-block"><div class="cl-blockhead"><h2>Supply risk reports for this industry</h2><a href="/reports/">What's inside &rarr;</a></div><div class="cl-repgrid">${freeCard(false)}${reps.map(reportCard).join('')}</div></section>` : ''}
+      ${sole.length ? `<section class="cl-rsec"><h2>Single US source</h2><p>Only one company reported making these in the US. If that maker stops, there is no second US plant on record.</p>${indTable(sole)}</section>` : ''}
+      ${rest.length ? `<section class="cl-rsec"><h2>Other chemicals made in the US</h2><p>From fewest US makers to most.</p>${indTable(rest)}</section>` : ''}
+      ${none.length ? `<section class="cl-rsec"><h2>No US manufacturing site on record</h2><p>Reported only as imports, or the activity was withheld, or US output is below EPA's reporting threshold.</p>${indTable(none)}</section>` : ''}
+      <section class="cl-rsec"><p class="cl-small">Industry tags are cacho55's own, from general industry knowledge and makers' published facts, and are still being filled in. A chemical missing here may still be used in this industry: <a href="/">search it in the lookup</a> or slice everything in <a href="/explore/">Explore</a>. US makers and sites come from EPA Chemical Data Reporting, ${esc(META.cycle)} cycle.</p></section>`;
+  writePage(`industries/${i.slug}`, page({
+    title: `${i.ind}: who makes the raw materials | cacho55`,
+    desc: `${fmt(rows.length)} chemicals used in ${i.ind.toLowerCase()}, with how many US makers reported each one to EPA. ${fmt(sole.length)} have a single US source.`,
+    canonical: `${SITE}/industries/${i.slug}/`, eyebrow: 'Industry', h1: esc(i.ind),
+    crumbs: [['/industries/', 'Industries'], [null, i.ind]], current: 'industries', body, payhip: reps.length > 0,
+  }), '0.8');
+}
+writePage('industries', page({
+  title: 'Chemical supply by industry | cacho55',
+  desc: 'Pick your industry to see its raw materials, single-source ones first, with the number of US makers behind each.',
+  canonical: `${SITE}/industries/`, eyebrow: 'Industries', h1: 'Chemical supply by industry', current: 'industries',
+  body: `<section class="cl-rsec cl-indintro"><p class="cl-lede">Pick the industry you buy for. Each page lists the raw materials we have tagged for it, single-source ones first, with the number of US makers behind each.</p></section>
+      <section class="cl-block"><div class="cl-indgrid">${FEATURED.map(i => tile(indInfo(i), true)).join('')}</div></section>
+      <section class="cl-block"><h2>All industries</h2><div class="cl-indgrid cl-indgrid-sm">${allInd.filter(i => !FEATURED.includes(i.ind)).map(i => tile(i, false)).join('')}</div></section>`,
+}), '0.8');
+writePage('reports', page({
+  title: 'Supply risk reports for coatings and adhesives makers | cacho55',
+  desc: `Quarterly supply risk reports for ${REP.reports.length} coatings and adhesives segments: where each input is made, how concentrated supply is, and what may move in the next 90 days. Instant PDF.`,
+  canonical: `${SITE}/reports/`, eyebrow: `Supply risk reports &middot; ${esc(REP.edition)}`, h1: 'Know your supply risk before it finds you', current: 'reports', payhip: true,
+  jsonld: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'cacho55 supply risk reports', itemListElement: REP.reports.map((r, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': 'Product', name: `${r.title} Supply Risk Report, ${REP.edition}`, url: `https://payhip.com/b/${r.code}`, offers: { '@type': 'Offer', price: r.price.replace(/[^0-9.]/g, ''), priceCurrency: 'USD', availability: 'https://schema.org/InStock' } } })) },
+  body: `<section class="cl-rsec cl-indintro"><p class="cl-lede">The lookup is free, forever. Reports go deeper: for each coatings and adhesives segment, where every input is made, who makes it, how concentrated production is, and what is likely to move in the next 90 days.</p></section>
+      <section class="cl-block"><div class="cl-blockhead"><h2>1. Start free</h2></div><div class="cl-repgrid cl-repgrid-one">${freeCard(true)}</div></section>
+      <section class="cl-block"><div class="cl-blockhead"><h2>2. Get the report for your segment</h2></div><div class="cl-repgrid">${REP.reports.map(reportCard).join('')}</div></section>
+      <section class="cl-rsec"><h2>What's in every report</h2><ul class="cl-why">${REP.contents.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <dl class="cl-facts"><div><dt>Format</dt><dd>PDF, instant download</dd></div><div><dt>Edition</dt><dd>${esc(REP.edition)}</dd></div><div><dt>Price</dt><dd>${esc(REP.reports[0].price)} per segment</dd></div><div><dt>Sources</dt><dd>Public producer filings, trade-remedy dockets, regulatory registers</dd></div></dl></section>
+      <section class="cl-rsec"><h2>Questions</h2>
+        <h3>Which report do I need?</h3><p>Take the free diagnostic first. It points at the segment where your supply is most exposed.</p>
+        <h3>How do I get it?</h3><p>Checkout runs on Payhip under our report store's name, ${esc(REP.storeName)}. The PDF is yours to download right after payment.</p>
+        <h3>Is this procurement advice?</h3><p>No. It is market intelligence from public sources, with a confidence grade on each claim. Confirm current supply with a producer before you act on it.</p>
+        <h3>Don't see your segment?</h3><p>Tell us at <a href="mailto:doug@tomich.co">doug@tomich.co</a>, and <a href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">subscribe to the monthly brief</a> to hear when new reports go up.</p></section>`,
+}), '0.9');
 
 // ---------- sitemap, robots, llms.txt ----------
 const today = new Date().toISOString().slice(0, 10);
@@ -364,7 +448,7 @@ Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `);
 const soleCount = chems.filter(c => c.sole).length;
-fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Made in America Chemicals
+fs.writeFileSync(path.join(OUT, 'llms.txt'), `# cacho55
 
 > Free lookup of who makes a chemical in the United States: every US site that reported it to EPA's Chemical Data Reporting (CDR), the plant's city and state, its reported production volume band, and EPA-registered pesticide and biocide products and registrants. Run by cacho55. Plain facts from public EPA data; no risk ratings. A US plant map (/map/) shows chemical manufacturing sites and pesticide-producing plants by state.
 
@@ -384,7 +468,7 @@ How to read it: "Sole US source" means only one company reported making the chem
 
 ## Cite as
 
-Made in America Chemicals (cacho55), from US EPA Chemical Data Reporting ${META.cycle} and EPA pesticide registrations. ${SITE}/
+cacho55, from US EPA Chemical Data Reporting ${META.cycle} and EPA pesticide registrations. ${SITE}/
 `);
 // ---------- home page key figures and charts, and the shared shell on the copied pages ----------
 const nf = n => n.toLocaleString('en-US');
@@ -417,7 +501,6 @@ const STATS = `<section class="cl-stats" aria-label="Key figures">
         <div><b>${nf(mfgSiteIdx.size)}</b><span>US sites that reported manufacturing</span></div>
         <div><b>${nf(soleTotal)}</b><span>chemicals with one US producer on record ${FLAG}</span></div>
         ${worldPl.length ? `<div><b>${nf(worldPl.length)}</b><span>plants in ${nf(worldCc.size)} other countries, from makers' own pages</span></div>` : ''}
-        <div><b>${pest ? nf(pest.products.length) : '0'}</b><span>active EPA pesticide products with a listed active ingredient${pest ? `, from ${nf(pest.registrants.length)} registrants` : ''}</span></div>
       </section>`;
 const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         <h2 id="charts-h">US supply at a glance</h2>
@@ -432,7 +515,7 @@ for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'r
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
-  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS);
+  if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--INDUSTRIES-->', INDUSTRY_TILES).replace('<!--REPORTS-->', REPORT_CARDS);
   if (rel === 'about/index.html') html = html.replace('<!--CHARTS-->', CHARTS)
     .replace('<p id="vintage">Data vintage loads with the lookup.</p>', `<p id="vintage">This lookup uses the <strong>${esc(META.cycle)} CDR</strong> cycle, which EPA published on ${esc(fmtDate(META.published))}. It covers production years ${esc(META.years[0])} to ${esc(META.latestYear)} and ${nf(META.chemicals)} chemicals. Last rebuilt from EPA's files on ${esc(fmtDate(META.built))}.</p>`);
   fs.writeFileSync(f, html);

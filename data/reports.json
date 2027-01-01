@@ -1,0 +1,26 @@
+{
+  "_note": "cacho55 Supply Risk Reports, sold through the Risky Raw Radar store on Payhip (https://payhip.com/Cacho55). One entry per Payhip product; 'code' is the Payhip product key used by the buy button. 'industries' uses the end-use names in data/enduse.json so industry hubs can show the matching reports. Update this file when a new edition or product goes up.",
+  "store": "https://payhip.com/Cacho55",
+  "storeName": "Risky Raw Radar",
+  "edition": "Q1 2027",
+  "free": {
+    "code": "varZA",
+    "title": "Supply Risk Diagnostic",
+    "blurb": "Seven questions that show where your raw-material supply is most exposed, so you know which report to pull first.",
+    "price": "Free"
+  },
+  "reports": [
+    {"code": "NEX3l", "title": "Architectural & Trade Paint", "price": "$129", "industries": ["Coatings, inks and adhesives", "Construction"]},
+    {"code": "U5cvt", "title": "Industrial & Protective Coatings", "price": "$129", "industries": ["Coatings, inks and adhesives"]},
+    {"code": "gAUcq", "title": "Roof Coatings", "price": "$129", "industries": ["Coatings, inks and adhesives", "Construction"]},
+    {"code": "9GjzH", "title": "Wood Finishes & Stains", "price": "$129", "industries": ["Coatings, inks and adhesives"]},
+    {"code": "zr8HN", "title": "Polyurethane, Polyurea & Polyaspartic", "price": "$129", "industries": ["Coatings, inks and adhesives"]},
+    {"code": "LWrgx", "title": "Construction Adhesives & Sealants", "price": "$129", "industries": ["Coatings, inks and adhesives", "Construction"]}
+  ],
+  "contents": [
+    "Five findings to act on this quarter",
+    "A risk register scoring each input by likelihood, consequence and how hard it is to switch",
+    "Deep dives on the highest-exposure materials",
+    "A confidence grade and a named public source for every claim"
+  ]
+}
