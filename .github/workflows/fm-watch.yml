@@ -14,6 +14,7 @@ on:
       - .github/workflows/fm-watch.yml
       - tools/fetch/fm_watch.py
       - data/fm/sources.json
+      - data/fm/seed.json
   workflow_dispatch:
 
 permissions:

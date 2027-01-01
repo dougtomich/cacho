@@ -56,6 +56,32 @@ def posted_date(page):
             return _ok(y, MONTHS[(mo1 or mo2).lower()], d1 or d2)
     return None
 
+URL_DATE = [re.compile(r"(20\d\d)[_/-]?(\d\d)(\d\d)(?!\d)"), re.compile(r"/e(\d\d)(\d\d)(\d\d)(?:\.html)?$")]
+BACKFILL_FROM = "2024-01-01"  # the one-time look back covers notices posted from this date on
+
+def url_date(u):
+    """A full date written into the notice's own address (like 2024_0404 or 20241029), used only when the page states none."""
+    path = urllib.parse.urlsplit(u).path
+    m = URL_DATE[0].search(path)
+    if m: return _ok(*m.groups())
+    m = URL_DATE[1].search(path)
+    return _ok("20" + m.group(1), m.group(2), m.group(3)) if m else None
+
+def merge_seed(known, today):
+    """Adds the one-time look back (data/fm/seed.json): links to each company's own notice pages."""
+    f = ROOT / "data/fm/seed.json"
+    if not f.exists(): return 0
+    added = 0
+    for s in json.loads(f.read_text())["notices"]:
+        u = s["url"]
+        if not u.startswith("https://"): continue
+        if u in known:
+            known[u]["backfill"] = True
+            continue
+        known[u] = {"co": s["co"], "kind": s["kind"], "firstSeen": today, "lastSeen": today, "plants": [s["place"]] if s.get("place") else [], "url": u, "source": "backfill", "baseline": False, "backfill": True}
+        added += 1
+    return added
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(); self.out, self._href, self._txt = [], None, []
@@ -112,6 +138,7 @@ def plants_by_company():
     return out
 
 def main():
+    seed_only = "--seed-only" in sys.argv  # local run: add the look back, fetch nothing
     src = json.loads((ROOT / "data/fm/sources.json").read_text())["companies"]
     nf = ROOT / "lookup/data/fm/notices.json"
     prev = json.loads(nf.read_text()) if nf.exists() else {"notices": []}
@@ -121,7 +148,9 @@ def main():
     except Exception as e: print("master table not read:", e); plants = {}
     today = dt.date.today().isoformat()
     log, new = [], 0
-    for c in src:
+    seeded = merge_seed(known, today)
+    if seeded: log.append(f"- look back: added {seeded} notices from company press releases")
+    for c in ([] if seed_only else src):
         co = c["co"]
         try:
             news = c.get("news")
@@ -146,14 +175,20 @@ def main():
             log.append(f"- {co}: could not read ({type(e).__name__}: {str(e)[:80]})")
         time.sleep(2)
     dated = 0
-    for n in known.values():  # read each notice's own page once for the date it was posted
-        if "posted" in n: continue
+    for n in ([] if seed_only else known.values()):  # read each notice's own page once for the date it was posted
+        if "posted" in n and not (n.get("backfill") and n["posted"] is None and not n.get("urlDate")): continue
         try:
             _, pg = fetch(n["url"]); n["posted"] = posted_date(pg)
         except Exception as e:
             n["posted"] = None; log.append(f"- date not read for {n['url']} ({type(e).__name__})")
         dated += 1 if n["posted"] else 0
         time.sleep(1)
+    for n in known.values():
+        if n.get("backfill") and not n.get("posted") and "posted" in n and url_date(n["url"]):
+            n["posted"] = url_date(n["url"]); n["urlDate"] = True  # page states no date; the address does
+    dropped = [u for u, n in known.items() if n.get("backfill") and n.get("posted") and n["posted"] < BACKFILL_FROM]
+    for u in dropped: del known[u]
+    if dropped: log.append(f"- look back: left out {len(dropped)} notices posted before {BACKFILL_FROM}")
     notices = sorted(known.values(), key=lambda n: (n.get("posted") or "0000", n["firstSeen"], n["co"]), reverse=True)
     nf.parent.mkdir(parents=True, exist_ok=True)
     nf.write_text(json.dumps({"updated": today, "started": prev.get("started") or today, "note": "Headlines on each company's own news page that point to a force majeure, outage, closure, restart or incident. Kind is matched from the headline words; posted is the date on the notice page itself, or null when the page states none. Open the link for the facts.", "notices": notices}, indent=1, ensure_ascii=False) + "\n")
