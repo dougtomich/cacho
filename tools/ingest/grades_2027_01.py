@@ -434,3 +434,24 @@ write("company-grades-braskem-pp", "Braskem polypropylene products and propertie
  rec(BR, "", "", "", BP, "9003-07-0", "Polypropylene", ["PP homopolymer", "Polypropylene homopolymer"], "Homopolymer grades for film, fiber, injection molding and thermoforming.", PL + "; " + TX, trade=PPH),
  rec(BR, "", "", "", BP, "9010-79-1", "Propylene-ethylene copolymer", ["Polypropylene impact copolymer", "Polypropylene random copolymer", "PP copolymer"], "Impact and random copolymer grades for car parts, containers, caps and clear packaging.", PL, trade=PPC),
 ])
+OX = "OxyChem"; OE = "https://www.oxychem.com/other-essentials/"
+def ox(site, city, st, cas, name, syn, desc, cat, trade):
+    return rec(OX, site, city, "US" if site else "", OE, cas, name, syn, desc, cat, trade=trade, st=st)
+NAOH = ("1310-73-2", "Sodium hydroxide", ["Caustic soda"], "Strong alkali for chemical making, pulp, water treatment and food processing.", CI + "; " + WT + "; " + FF)
+write("company-grades-oxychem", "OxyChem other essentials page (oxychem.com)", OE,
+      "Grades and food-grade products as OxyChem lists them; plants only where the page names them.", [
+ ox("OxyChem Ludington Plant", "Ludington", "MI", "10043-52-4", "Calcium chloride", ["CaCl2"], "Deicer, dust control, concrete accelerator and food-grade firming agent.", CNS + "; " + FF + "; " + OG,
+    "BRINERS CHOICE; Food Grade Anhydrous 94-97% Calcium Chloride Pellets; LIQUIDOW; PELADOW; DOWFLAKE Xtra; COMBOTHERM; WellCal clear brine fluids"),
+ ox("OxyChem Taft Plant", "Hahnville", "LA", *NAOH, "Food Grade Caustic Soda 50% Liquid Diaphragm"),
+ ox("OxyChem Wichita Plant", "Wichita", "KS", *NAOH, "Food Grade Caustic Soda 50% Liquid Diaphragm; Food Grade Caustic Soda 50% Liquid Membrane"),
+ ox("OxyChem New Johnsonville Plant", "New Johnsonville", "TN", *NAOH, "Food Grade Caustic Soda 50% Liquid Membrane"),
+ ox("OxyChem Wichita Plant", "Wichita", "KS", "7647-01-0", "Hydrochloric acid", ["Muriatic acid", "HCl"], "Acid for steel pickling, oil well work and food processing.", CI + "; " + OG + "; " + FF, "Food Grade 20 Be Muriatic Acid; Food Grade 22 Be Muriatic Acid"),
+ ox("OxyChem Taft Plant", "Hahnville", "LA", "1310-58-3", "Potassium hydroxide", ["Caustic potash", "KOH"], "Alkali for potassium salts, soaps, fertilizers and food processing.", CI + "; " + AG + "; " + FF, "Food Grade 45% Liquid Caustic Potash; Food Grade 50% Liquid Caustic Potash"),
+ ox("OxyChem Wichita Plant", "Wichita", "KS", "7758-19-2", "Sodium chlorite", [], "Raw material for chlorine dioxide used in water treatment and pulp bleaching.", WT + "; " + PP, "Textone L; Textone XL; Textone 20; AktaKlor 25; AktaKlor 7.5"),
+ ox("", "", "", "87-90-1", "Trichloroisocyanuric acid", ["TCCA", "Trichloro-s-triazinetrione"], "Chlorine source for pools, cooling towers and disinfecting tablets.", WT + "; " + CL, "ACL 90 PLUS; ACL 90T; Towerchlor 90"),
+ ox("", "", "", "2893-78-9", "Sodium dichloroisocyanurate", ["Dichlor", "SDIC"], "Chlorine source for pools and disinfecting granules.", WT + "; " + CL, "ACL 60"),
+ ox("", "", "", "51580-86-0", "Sodium dichloroisocyanurate dihydrate", ["Dichlor dihydrate"], "Chlorine source for pools and disinfecting granules.", WT + "; " + CL, "ACL 56; Towerchlor 56"),
+ ox("", "", "", "1344-09-8", "Sodium silicate", ["Water glass", "Liquid sodium silicate"], "Binder and raw material for detergents, silica, cements and water treatment.", CL + "; " + CNS + "; " + WT, "20 Clear; 30 Clear; 40; 40 Clear; 40 Light; 42; 42 Heavy; 47; 49FG; 50; 52; JW-25; JW Clear; WD-43"),
+ ox("", "", "", "6834-92-0", "Sodium metasilicate", ["Anhydrous sodium metasilicate"], "Alkaline builder for detergents and metal cleaners.", CL, "Sodium Metasilicate Anhydrous Special Grade S-25"),
+ ox("", "", "", "10213-79-3", "Sodium metasilicate pentahydrate", [], "Alkaline builder for detergents and metal cleaners.", CL, "Uniflo 26"),
+])
