@@ -80,6 +80,12 @@ def main():
             for k in ("trade", "cat", "desc", "url", "soldIn", "note", "vol", "plantName", "srcName", "hs"):
                 if row.get(k) and not r.get(k):
                     r[k] = row[k]
+            if row.get("trade") and r.get("trade") and row["trade"] != r["trade"]:  # keep every grade name from every source
+                have = [t.strip() for t in r["trade"].split(";") if t.strip()]
+                for t in (t.strip() for t in row["trade"].split(";")):
+                    if t and t.lower() not in {h.lower() for h in have}:
+                        have.append(t)
+                r["trade"] = "; ".join(have)
             if row["role"] in (ROLE_COMP,) and r["role"] in (ROLE_TRI, "Reported, activity not stated", "Reported, activity withheld"):
                 r["role"] = ROLE_COMP
             return r

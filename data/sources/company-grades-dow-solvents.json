@@ -1,0 +1,34 @@
+{
+ "source": {
+  "id": "company-grades-dow-solvents",
+  "name": "Dow oxygenated solvents selection guide (dow.com)",
+  "url": "https://www.dow.com/documents/327/327-00001-01-dow-oxygenated-solvents-selection-guide.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Only the one product not already in the table from earlier Dow passes."
+ },
+ "records": [
+  {
+   "cas": "9004-78-8",
+   "name": "Polyethylene glycol phenyl ether",
+   "synonyms": [
+    "Phenoxy polyethoxyethanol"
+   ],
+   "co": "Dow",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "DOWANOL EPh6-M",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Slow-evaporating solvent and coalescent for coatings and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.dow.com/documents/327/327-00001-01-dow-oxygenated-solvents-selection-guide.pdf"
+  }
+ ]
+}

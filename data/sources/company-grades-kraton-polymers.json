@@ -1,0 +1,77 @@
+{
+ "source": {
+  "id": "company-grades-kraton-polymers",
+  "name": "Kraton polymers product guide (kraton.com)",
+  "url": "https://kraton.com/wp-content/uploads/2024/10/polymer-product-guide-kraton-24-09-al-web.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Grade names per polymer type as the guide groups them; the CAS is the one for that block copolymer, since Kraton prints none. SIBS, SEPS, enhanced-rubber and functionalized grades are left out. The guide names plants (Belpre, Wesseling, Berre, Paulinia, Kashima) without tying grades to them."
+ },
+ "records": [
+  {
+   "cas": "9003-55-8",
+   "name": "Styrene-butadiene block copolymer",
+   "synonyms": [
+    "SBS"
+   ],
+   "co": "Kraton",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Kraton D1101; D1102; D1152; D1155; MD1156; D1157; D1192; MD1195; D4150; D4153; D1116; D1184; D1191; D1194; D4270; D0243; D1118",
+   "cat": "Coatings, inks and adhesives; Construction; Rubber",
+   "desc": "Rubber for adhesives, asphalt roofing and road modification, and footwear.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://kraton.com/wp-content/uploads/2024/10/polymer-product-guide-kraton-24-09-al-web.pdf"
+  },
+  {
+   "cas": "25038-32-8",
+   "name": "Styrene-isoprene block copolymer",
+   "synonyms": [
+    "SIS"
+   ],
+   "co": "Kraton",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Kraton D1111; D1113; D1114; D1117; D1119; D1161; D1162; D1163; D1164; D1165; D1193; D1124",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Rubber for hot-melt and pressure-sensitive adhesives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://kraton.com/wp-content/uploads/2024/10/polymer-product-guide-kraton-24-09-al-web.pdf"
+  },
+  {
+   "cas": "66070-58-4",
+   "name": "Styrene-ethylene/butylene-styrene block copolymer",
+   "synonyms": [
+    "SEBS",
+    "Hydrogenated SBS"
+   ],
+   "co": "Kraton",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Kraton G1633; G1650; G1651; G1652; G1653; G1654; G1657",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Weather-resistant rubber for compounds, oil gels, adhesives and cable.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://kraton.com/wp-content/uploads/2024/10/polymer-product-guide-kraton-24-09-al-web.pdf"
+  }
+ ]
+}

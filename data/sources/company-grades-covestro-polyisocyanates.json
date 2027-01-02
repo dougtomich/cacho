@@ -1,0 +1,57 @@
+{
+ "source": {
+  "id": "company-grades-covestro-polyisocyanates",
+  "name": "Covestro raw materials for corrosion protection brochure (covestro.com)",
+  "url": "https://solutions.covestro.com/-/media/covestro/solution-center/brochures/pdf/corrosion_protection_brochure_a4_en_digital.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Grades whose chemistry the brochure states as HDI trimer or HDI biuret; the CAS is the one for that chemical, since Covestro prints none. Desmodur ultra N 3390 is left out because the brochure calls it a trimer in one table and a biuret in another. Prepolymers and blends are left out. No plant named."
+ },
+ "records": [
+  {
+   "cas": "28182-81-2",
+   "name": "Hexamethylene diisocyanate trimer",
+   "synonyms": [
+    "HDI trimer",
+    "HDI isocyanurate",
+    "HDI homopolymer"
+   ],
+   "co": "Covestro",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Desmodur ultra N 3300; Desmodur N 3300; Desmodur ultra N 3600; Desmodur N 3800",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Aliphatic hardener for light-stable polyurethane topcoats.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://solutions.covestro.com/-/media/covestro/solution-center/brochures/pdf/corrosion_protection_brochure_a4_en_digital.pdf"
+  },
+  {
+   "cas": "4035-89-6",
+   "name": "Hexamethylene diisocyanate biuret",
+   "synonyms": [
+    "HDI biuret"
+   ],
+   "co": "Covestro",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Desmodur N 75 MPA/X",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Aliphatic hardener for weather-resistant polyurethane coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://solutions.covestro.com/-/media/covestro/solution-center/brochures/pdf/corrosion_protection_brochure_a4_en_digital.pdf"
+  }
+ ]
+}

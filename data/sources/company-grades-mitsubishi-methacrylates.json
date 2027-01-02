@@ -1,0 +1,475 @@
+{
+ "source": {
+  "id": "company-grades-mitsubishi-methacrylates",
+  "name": "Mitsubishi Chemical methacrylic esters page (m-chemical.co.jp)",
+  "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Mitsubishi Chemical names each ester but prints no CAS, so the CAS is the one for that chemical. The alkyl mixture (SL) and the glycerol dimethacrylate prototype are left out. No plant named."
+ },
+ "records": [
+  {
+   "cas": "80-62-6",
+   "name": "Methyl methacrylate",
+   "synonyms": [
+    "MMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester M",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "97-63-2",
+   "name": "Ethyl methacrylate",
+   "synonyms": [
+    "EMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester E",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "97-88-1",
+   "name": "n-Butyl methacrylate",
+   "synonyms": [
+    "BMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester B",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "97-86-9",
+   "name": "Isobutyl methacrylate",
+   "synonyms": [
+    "IBMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester IB",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "585-07-9",
+   "name": "tert-Butyl methacrylate",
+   "synonyms": [
+    "TBMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester TB",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "688-84-6",
+   "name": "2-Ethylhexyl methacrylate",
+   "synonyms": [
+    "EHMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester EH",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "142-90-5",
+   "name": "Lauryl methacrylate",
+   "synonyms": [
+    "LMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester L",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "2495-37-6",
+   "name": "Benzyl methacrylate",
+   "synonyms": [
+    "BZMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester BZ",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "3683-12-3",
+   "name": "2-Phenylethyl methacrylate",
+   "synonyms": [
+    "PEMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester PE",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "7534-94-3",
+   "name": "Isobornyl methacrylate",
+   "synonyms": [
+    "IBOMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester IBX",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "106-91-2",
+   "name": "Glycidyl methacrylate",
+   "synonyms": [
+    "GMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester G",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "2455-24-5",
+   "name": "Tetrahydrofurfuryl methacrylate",
+   "synonyms": [
+    "THFMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester THF",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "96-05-9",
+   "name": "Allyl methacrylate",
+   "synonyms": [
+    "AMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester A",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "868-77-9",
+   "name": "2-Hydroxyethyl methacrylate",
+   "synonyms": [
+    "HEMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester HO; Methacrylic Ester HISS",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "27813-02-1",
+   "name": "Hydroxypropyl methacrylate",
+   "synonyms": [
+    "HPMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester HP",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "6976-93-8",
+   "name": "2-Methoxyethyl methacrylate",
+   "synonyms": [
+    "MEMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester MT",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "2370-63-0",
+   "name": "2-Ethoxyethyl methacrylate",
+   "synonyms": [
+    "EEMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester ET",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "97-90-5",
+   "name": "Ethylene glycol dimethacrylate",
+   "synonyms": [
+    "EGDMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester ED",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "1189-08-8",
+   "name": "1,3-Butylene glycol dimethacrylate",
+   "synonyms": [
+    "1,3-BDMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester BD",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "3290-92-4",
+   "name": "Trimethylolpropane trimethacrylate",
+   "synonyms": [
+    "TMPTMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester TMP",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "352-87-4",
+   "name": "2,2,2-Trifluoroethyl methacrylate",
+   "synonyms": [
+    "3FEMA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Methacrylic Ester 3FE",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic resins, coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  },
+  {
+   "cas": "79-41-4",
+   "name": "Methacrylic acid",
+   "synonyms": [
+    "MAA"
+   ],
+   "co": "Mitsubishi Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "MAA",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic polymers, coatings and water-treatment polymers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+  }
+ ]
+}

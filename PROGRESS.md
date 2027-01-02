@@ -817,6 +817,26 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Batch 5, catalog grades (23 rows): Chevron Phillips 14 AlphaPlus alpha olefins (1-butene to C30+ HA), Sasol 9 NACOL linear alcohols (C6 to C22). NAFOL blends and mixture-only olefins left out. EPA CDR filled 19 more plants; most of these grades land on rows already in the table, so they add trade names and synonyms more than new rows.
 - Master 105,903 rows; build 12,691 pages; check_search 89/89.
 
+### Run 61 (2027-01-02, 02:30 UTC): catalog grades round 2 (Doug sent "Add catalog grades" again after PR #12 merged)
+- New rolling PR off data-expansion. Nouryon: 66 grade records from three brochures (crosslinking peroxides 14, initiators for thermoplastics 36, metal alkyls 16), every CAS already in the table from the Dec 31 Nouryon pass, so they add grade names only.
+- Braskem: 77 North American polypropylene grade names (30 homopolymer, 47 impact and random copolymer) on two rows; the brochure lists 5 US units without tying grades to them.
+- OxyChem: 13 grade records from its other-essentials page (calcium chloride brands at Ludington, food-grade caustic soda at Taft, Wichita and New Johnsonville, muriatic acid and Textone sodium chlorite at Wichita, food-grade caustic potash at Taft, ACL chlorinated isocyanurates, sodium silicate grades).
+- Shell: 5 ShellSol solvent grades (A100, A150, T/TD, D60, D90) from its datasheets, plus NEODOL alcohol and ethoxylate grade names on the 7 Geismar rows already in the table.
+- Dow: every solvent in its oxygenated solvents guide was already in the table except DOWANOL EPh6-M, now added.
+- Olin: D.E.R. epoxy resins, 18 liquid and solid bisphenol A grades plus D.E.R. 332 (Olin names the chemistry but prints no CAS, so the CAS is the one for that chemical; modified and novolac grades left out).
+- Borealis: 60 grade names (Bormed healthcare PP and PE, Queo plastomers, EVA) on 5 rows, CAS by polymer type.
+- Evonik: VESTANAT IPDI and H12MDI and VESTAMIN PACM (CAS for the chemical named; isomer mixtures left out).
+- Could not read: Covestro brochures, Westlake epoxy pages, SABIC product pages, the Olin stewardship manual has no CAS.
+- build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 77 rows now carry more than one grade name. Master table: 105,920 rows (was 105,903).
+- Next: Covestro, Westlake epoxy and SABIC need their pages opened another way (Doug's Chrome or a file he downloads); Huntsman, Celanese and Solvay product pages are JavaScript-only.
+
+### Run 62 (2027-01-02, 03:10 UTC): catalog grades round 3 (Doug: "Can you try again? I want to expand the grade.")
+- Retries: Covestro (corrosion protection brochure opened: HDI trimer and HDI biuret Desmodur grades), SABIC (Americas 2026 polyolefin catalogue: ~125 PE, PP, EVA, EPDM and BR grades), Lotte (datasheet list pages 35 to 41: PE, PP, EVA, PC grades plus glycol ethers, glycols and MMA). Westlake epoxy pages still won't open; LG Chem product pages name no grades.
+- New makers: LANXESS (19 plasticizers, flame retardants and additives by trade name), Kraton (SBS, SIS and SEBS grade lists), Ashland (26: Klucel, Benecel, Natrosol, Aqualon, Plasdone, Cavamax cyclodextrins, pyrrolidone solvents), Mitsubishi Chemical (22 methacrylic esters and MAA).
+- Could not read: Westlake epoxy, Wanhua product pages, Sumitomo (no product list found), LG Chem pages name no grades, Clariant has one page per product (left for a later pass).
+- Master table: 105,993 rows (was 105,920); 103 rows now carry several grade names.
+- Where the maker names the chemical but prints no CAS, the CAS is the one for that chemical and each source note says so; isomer mixtures and blends are left out.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the
