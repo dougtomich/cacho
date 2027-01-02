@@ -1,0 +1,144 @@
+{
+ "source": {
+  "id": "company-grades-sabic-polyolefins",
+  "name": "SABIC polyolefin polymers product catalogue, Americas 2026 (sabic.com)",
+  "url": "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Grade names per polymer type as the catalogue groups them; the CAS is the one for that polymer type. Plastomers and elastomers whose comonomer is not stated are left out. The catalogue names no plant."
+ },
+ "records": [
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "LLDPE",
+    "LDPE",
+    "HDPE",
+    "Metallocene polyethylene"
+   ],
+   "co": "SABIC",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "SUPEER 7115A; SUPEER 7115VA; SUPEER 7115LA; SUPEER 7118A; SUPEER 7118VA; SUPEER 7118LA; SUPEER 7118LVA; SUPEER 7158A; SUPEER 7158LA; SUPEER 7358A; SUPEER 7358TA; SUPEER 7458A; 118NJA; 118WJA; 218NJA; 218WJA; 318BJA; 118NJ; 118WJ; P438J; 218BJ; 218WJ; 318BJ; R50035E; M200024; MG200024; M500026; HP0322NN; HP0323NN; HP2022JN; HP2023JN; HP2023NN; HP4024WN; 2404EC; 2005EC; 7019EC; BM1052J; B5429; FI0750; FJ00952; CC027C; CC027SL; M80064; M80064S; M200056; P6006AD; P6006LS; P6006N; P6006NA",
+   "cat": "Plastics and polymers",
+   "desc": "Film, blow molding, injection molding, pipe and cap grades.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP homopolymer"
+   ],
+   "co": "SABIC",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "528K; 522K; 5271K; 500P; 5001P; 506P; 5061P; 521P; 5231P; 5212P; 5211P; 526P; 5261N; 520L; 520P; 561P; 510P; 511A; 519A; 575P; 5705P; PCGH19; 576S; 5707N; 595A",
+   "cat": "Plastics and polymers; Textiles",
+   "desc": "Fiber, film, thermoforming and injection molding grades.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf"
+  },
+  {
+   "cas": "9010-79-1",
+   "name": "Propylene-ethylene copolymer",
+   "synonyms": [
+    "PP random copolymer",
+    "PP impact copolymer"
+   ],
+   "co": "SABIC",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VESTOLEN P9421; QR6701K; QR6731K; QR6711K; QR6771K; 46MNK45; 36MK10; 37MK10; 57MNK10; 57MNK40; 48MK40; 49MK45; 310MK10; 310MK40; 511MK46; 312MK10; 312MK40; 412MK49; 513MN40; FPC75; FPC105",
+   "cat": "Plastics and polymers",
+   "desc": "Random copolymer for clear parts and impact copolymer for car parts and containers.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf"
+  },
+  {
+   "cas": "24937-78-8",
+   "name": "Ethylene-vinyl acetate copolymer",
+   "synonyms": [
+    "EVA"
+   ],
+   "co": "SABIC",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "2518DF",
+   "cat": "Plastics and polymers",
+   "desc": "Film grade.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf"
+  },
+  {
+   "cas": "25038-36-2",
+   "name": "Ethylene-propylene-diene rubber",
+   "synonyms": [
+    "EPDM"
+   ],
+   "co": "SABIC",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "245; 626; 657; 756; 855",
+   "cat": "Rubber",
+   "desc": "Synthetic rubber for car seals, hoses and roofing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf"
+  },
+  {
+   "cas": "9003-17-2",
+   "name": "Polybutadiene",
+   "synonyms": [
+    "BR",
+    "Butadiene rubber"
+   ],
+   "co": "SABIC",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "4010; 4610; 5510",
+   "cat": "Rubber; Plastics and polymers",
+   "desc": "Synthetic rubber for tires and plastic impact modification.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf"
+  }
+ ]
+}

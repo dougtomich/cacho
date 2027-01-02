@@ -830,6 +830,11 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 77 rows now carry more than one grade name. Master table: 105,920 rows (was 105,903).
 - Next: Covestro, Westlake epoxy and SABIC need their pages opened another way (Doug's Chrome or a file he downloads); Huntsman, Celanese and Solvay product pages are JavaScript-only.
 
+### Run 62 (2027-01-02, 03:10 UTC): catalog grades round 3 (Doug: "Can you try again? I want to expand the grade.")
+- Retries: Covestro (corrosion protection brochure opened: HDI trimer and HDI biuret Desmodur grades), SABIC (Americas 2026 polyolefin catalogue: ~125 PE, PP, EVA, EPDM and BR grades), Lotte (datasheet list pages 35 to 41: PE, PP, EVA, PC grades plus glycol ethers, glycols and MMA). Westlake epoxy pages still won't open; LG Chem product pages name no grades.
+- New makers: LANXESS (19 plasticizers, flame retardants and additives by trade name), Kraton (SBS, SIS and SEBS grade lists).
+- Where the maker names the chemical but prints no CAS, the CAS is the one for that chemical and each source note says so; isomer mixtures and blends are left out.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

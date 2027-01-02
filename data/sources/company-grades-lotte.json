@@ -1,0 +1,230 @@
+{
+ "source": {
+  "id": "company-grades-lotte",
+  "name": "Lotte Chemical product datasheet list (product.lottechem.com)",
+  "url": "https://product.lottechem.com/en/basic_materials/datasheets.do",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Grades from pages 35 to 41 of Lotte's datasheet list, where the list names the product type; the CAS is the one for that product. The list gives no plant. The PP grades are listed by use (film, fiber, injection, blow), not by homopolymer or copolymer."
+ },
+ "records": [
+  {
+   "cas": "9002-88-4",
+   "name": "Polyethylene",
+   "synonyms": [
+    "HDPE",
+    "LLDPE"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "MF6000; MF6000H; MF5000U; BL7300; BL5400; FL7200; UF928",
+   "cat": "Plastics and polymers",
+   "desc": "Blow molding, film and pipe grades.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=38"
+  },
+  {
+   "cas": "9003-07-0",
+   "name": "Polypropylene",
+   "synonyms": [
+    "PP"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "Y-135; SB-540; JM-370UN; FC-335R; FM-1912; J-180T; FM-1915; SFC-760D; BM-320; JSS-175N; JSS-180N; FC-330S; SFC-751M; SF-542H; L-870H; SFC-752M; BS-110; BS-120; FO-135A; FO-130X; FI-155S",
+   "cat": "Plastics and polymers; Textiles",
+   "desc": "Film, fiber, injection molding and blow molding grades.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=39",
+   "plantNote": "Lotte lists these by use, not by homopolymer or copolymer."
+  },
+  {
+   "cas": "24937-78-8",
+   "name": "Ethylene-vinyl acetate copolymer",
+   "synonyms": [
+    "EVA"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VL830; VL730",
+   "cat": "Plastics and polymers",
+   "desc": "Flexible grades for film, foam and solar encapsulants.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=38"
+  },
+  {
+   "cas": "25037-45-0",
+   "name": "Poly(bisphenol A carbonate)",
+   "synonyms": [
+    "Polycarbonate",
+    "PC"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "PC-1220UR; PC-1070UI",
+   "cat": "Plastics and polymers; Electronics",
+   "desc": "Clear, tough plastic for electronics, lighting and car parts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=41"
+  },
+  {
+   "cas": "111-76-2",
+   "name": "2-Butoxyethanol",
+   "synonyms": [
+    "Butyl glycol",
+    "BG",
+    "Ethylene glycol monobutyl ether"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "BG",
+   "cat": "Coatings, inks and adhesives; Cleaning and home care",
+   "desc": "Solvent for coatings and cleaners.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=35"
+  },
+  {
+   "cas": "112-34-5",
+   "name": "2-(2-Butoxyethoxy)ethanol",
+   "synonyms": [
+    "Butyl diglycol",
+    "BDG"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "BDG",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Slow solvent for coatings and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=35"
+  },
+  {
+   "cas": "143-22-6",
+   "name": "Triethylene glycol monobutyl ether",
+   "synonyms": [
+    "Butyl triglycol",
+    "BTG"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "BTG",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Solvent and brake fluid component.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=35"
+  },
+  {
+   "cas": "111-46-6",
+   "name": "Diethylene glycol",
+   "synonyms": [
+    "DEG"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "DEG",
+   "cat": "Chemical intermediates; Oil and gas",
+   "desc": "Raw material for resins, plasticizers and gas drying.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=35"
+  },
+  {
+   "cas": "112-27-6",
+   "name": "Triethylene glycol",
+   "synonyms": [
+    "TEG"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "TEG",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Gas dehydration and resin raw material.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=35"
+  },
+  {
+   "cas": "80-62-6",
+   "name": "Methyl methacrylate",
+   "synonyms": [
+    "MMA"
+   ],
+   "co": "Lotte Chemical",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "MMA",
+   "cat": "Plastics and polymers; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic sheet, resins and coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://product.lottechem.com/en/basic_materials/datasheets.do?page=35"
+  }
+ ]
+}

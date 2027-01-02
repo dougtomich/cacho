@@ -514,3 +514,82 @@ write("company-grades-evonik-crosslinkers", "Evonik VESTANAT building blocks and
  rec("Evonik", "", "", "", EV1, "5124-30-1", "Dicyclohexylmethane-4,4'-diisocyanate", ["H12MDI", "HMDI"], "Aliphatic isocyanate for clear, non-yellowing polyurethanes.", CO + "; " + PL, trade="VESTANAT H12MDI"),
  rec("Evonik", "", "", "", EV2, "1761-71-3", "4,4'-Diaminodicyclohexylmethane", ["PACM"], "Epoxy curing agent and raw material for specialty polyamides and isocyanates.", CO + "; " + CI, trade="VESTAMIN PACM"),
 ])
+# ---------- Round 3 (Doug: "Can you try again? I want to expand the grade.", Jan 2) ----------
+CV = "https://solutions.covestro.com/-/media/covestro/solution-center/brochures/pdf/corrosion_protection_brochure_a4_en_digital.pdf"
+write("company-grades-covestro-polyisocyanates", "Covestro raw materials for corrosion protection brochure (covestro.com)", CV,
+      "Grades whose chemistry the brochure states as HDI trimer or HDI biuret; the CAS is the one for that chemical, since Covestro prints none. Desmodur ultra N 3390 is left out because the brochure calls it a trimer in one table and a biuret in another. Prepolymers and blends are left out. No plant named.", [
+ rec("Covestro", "", "", "", CV, "28182-81-2", "Hexamethylene diisocyanate trimer", ["HDI trimer", "HDI isocyanurate", "HDI homopolymer"], "Aliphatic hardener for light-stable polyurethane topcoats.", CO,
+     trade="Desmodur ultra N 3300; Desmodur N 3300; Desmodur ultra N 3600; Desmodur N 3800"),
+ rec("Covestro", "", "", "", CV, "4035-89-6", "Hexamethylene diisocyanate biuret", ["HDI biuret"], "Aliphatic hardener for weather-resistant polyurethane coatings.", CO, trade="Desmodur N 75 MPA/X"),
+])
+SB = "https://www.sabic.com/en/Images/2026-AMR-Brochure-Polyolefins_tcm1010-35070.pdf"
+SPE = ("SUPEER 7115A; SUPEER 7115VA; SUPEER 7115LA; SUPEER 7118A; SUPEER 7118VA; SUPEER 7118LA; SUPEER 7118LVA; SUPEER 7158A; SUPEER 7158LA; SUPEER 7358A; SUPEER 7358TA; SUPEER 7458A; "
+       "118NJA; 118WJA; 218NJA; 218WJA; 318BJA; 118NJ; 118WJ; P438J; 218BJ; 218WJ; 318BJ; R50035E; M200024; MG200024; M500026; "
+       "HP0322NN; HP0323NN; HP2022JN; HP2023JN; HP2023NN; HP4024WN; 2404EC; 2005EC; 7019EC; "
+       "BM1052J; B5429; FI0750; FJ00952; CC027C; CC027SL; M80064; M80064S; M200056; P6006AD; P6006LS; P6006N; P6006NA")
+SPP = "528K; 522K; 5271K; 500P; 5001P; 506P; 5061P; 521P; 5231P; 5212P; 5211P; 526P; 5261N; 520L; 520P; 561P; 510P; 511A; 519A; 575P; 5705P; PCGH19; 576S; 5707N; 595A"
+SPC = ("VESTOLEN P9421; QR6701K; QR6731K; QR6711K; QR6771K; 46MNK45; 36MK10; 37MK10; 57MNK10; 57MNK40; 48MK40; 49MK45; 310MK10; 310MK40; 511MK46; 312MK10; 312MK40; 412MK49; 513MN40; FPC75; FPC105")
+write("company-grades-sabic-polyolefins", "SABIC polyolefin polymers product catalogue, Americas 2026 (sabic.com)", SB,
+      "Grade names per polymer type as the catalogue groups them; the CAS is the one for that polymer type. Plastomers and elastomers whose comonomer is not stated are left out. The catalogue names no plant.", [
+ rec("SABIC", "", "", "", SB, "9002-88-4", "Polyethylene", ["LLDPE", "LDPE", "HDPE", "Metallocene polyethylene"], "Film, blow molding, injection molding, pipe and cap grades.", PL, trade=SPE),
+ rec("SABIC", "", "", "", SB, "9003-07-0", "Polypropylene", ["PP homopolymer"], "Fiber, film, thermoforming and injection molding grades.", PL + "; " + TX, trade=SPP),
+ rec("SABIC", "", "", "", SB, "9010-79-1", "Propylene-ethylene copolymer", ["PP random copolymer", "PP impact copolymer"], "Random copolymer for clear parts and impact copolymer for car parts and containers.", PL, trade=SPC),
+ rec("SABIC", "", "", "", SB, "24937-78-8", "Ethylene-vinyl acetate copolymer", ["EVA"], "Film grade.", PL, trade="2518DF"),
+ rec("SABIC", "", "", "", SB, "25038-36-2", "Ethylene-propylene-diene rubber", ["EPDM"], "Synthetic rubber for car seals, hoses and roofing.", RU, trade="245; 626; 657; 756; 855"),
+ rec("SABIC", "", "", "", SB, "9003-17-2", "Polybutadiene", ["BR", "Butadiene rubber"], "Synthetic rubber for tires and plastic impact modification.", RU + "; " + PL, trade="4010; 4610; 5510"),
+])
+LT = "https://product.lottechem.com/en/basic_materials/datasheets.do"
+def lt(page, cas, name, syn, desc, cat, trade, note=""):
+    return rec("Lotte Chemical", "", "", "", LT + "?page=" + str(page), cas, name, syn, desc, cat, trade=trade, note=note)
+write("company-grades-lotte", "Lotte Chemical product datasheet list (product.lottechem.com)", LT,
+      "Grades from pages 35 to 41 of Lotte's datasheet list, where the list names the product type; the CAS is the one for that product. The list gives no plant. The PP grades are listed by use (film, fiber, injection, blow), not by homopolymer or copolymer.", [
+ lt(38, "9002-88-4", "Polyethylene", ["HDPE", "LLDPE"], "Blow molding, film and pipe grades.", PL, "MF6000; MF6000H; MF5000U; BL7300; BL5400; FL7200; UF928"),
+ lt(39, "9003-07-0", "Polypropylene", ["PP"], "Film, fiber, injection molding and blow molding grades.", PL + "; " + TX,
+    "Y-135; SB-540; JM-370UN; FC-335R; FM-1912; J-180T; FM-1915; SFC-760D; BM-320; JSS-175N; JSS-180N; FC-330S; SFC-751M; SF-542H; L-870H; SFC-752M; BS-110; BS-120; FO-135A; FO-130X; FI-155S",
+    "Lotte lists these by use, not by homopolymer or copolymer."),
+ lt(38, "24937-78-8", "Ethylene-vinyl acetate copolymer", ["EVA"], "Flexible grades for film, foam and solar encapsulants.", PL, "VL830; VL730"),
+ lt(41, "25037-45-0", "Poly(bisphenol A carbonate)", ["Polycarbonate", "PC"], "Clear, tough plastic for electronics, lighting and car parts.", PL + "; " + EL, "PC-1220UR; PC-1070UI"),
+ lt(35, "111-76-2", "2-Butoxyethanol", ["Butyl glycol", "BG", "Ethylene glycol monobutyl ether"], "Solvent for coatings and cleaners.", CO + "; " + CL, "BG"),
+ lt(35, "112-34-5", "2-(2-Butoxyethoxy)ethanol", ["Butyl diglycol", "BDG"], "Slow solvent for coatings and inks.", CO, "BDG"),
+ lt(35, "143-22-6", "Triethylene glycol monobutyl ether", ["Butyl triglycol", "BTG"], "Solvent and brake fluid component.", CO + "; " + CI, "BTG"),
+ lt(35, "111-46-6", "Diethylene glycol", ["DEG"], "Raw material for resins, plasticizers and gas drying.", CI + "; " + OG, "DEG"),
+ lt(35, "112-27-6", "Triethylene glycol", ["TEG"], "Gas dehydration and resin raw material.", OG + "; " + CI, "TEG"),
+ lt(35, "80-62-6", "Methyl methacrylate", ["MMA"], "Monomer for acrylic sheet, resins and coatings.", PL + "; " + CO, "MMA"),
+])
+LX = "https://lanxess.com/-/media/Project/Lanxess/Corporate-Internet/Products-and-Solutions/Brands/Mesamoll/Downloads/Additives_for_thermoplastics_EN_20190924.pdf"
+FR = "Flame retardant for plastics, foams and electronics."
+PZ = "Plasticizer for plastics, coatings and adhesives."
+def lx(cas, name, syn, desc, cat, trade):
+    return rec("Lanxess", "", "", "", LX, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-lanxess-additives", "LANXESS additives for thermoplastics brochure (lanxess.com)", LX,
+      "Single substances only; LANXESS names the chemical but prints no CAS, so the CAS is the one for that chemical. Isomer mixtures with no single CAS, unnamed carbodiimides, blends and masterbatches are left out. No plant named.", [
+ lx("3622-84-2", "N-Butylbenzenesulfonamide", ["BBSA"], "Plasticizer for polyamides.", PL, "Uniplex 214"),
+ lx("9004-93-7", "Polyethylene glycol di-2-ethylhexanoate", [], PZ, PL + "; " + CO, "Uniplex 809"),
+ lx("9005-02-1", "Polyethylene glycol dilaurate", [], PZ, PL, "Uniplex 810"),
+ lx("102-76-1", "Triacetin", ["Glycerol triacetate"], "Plasticizer for cellulose acetate and a food and tobacco additive.", PL + "; " + FF, "Triacetin"),
+ lx("4196-89-3", "Neopentyl glycol dibenzoate", [], "Plasticizer and flow aid for PVC, adhesives and coatings.", PL + "; " + CO, "Uniplex 512"),
+ lx("77-93-0", "Triethyl citrate", ["TEC"], "Non-phthalate plasticizer for medical, food-contact and pharma coatings.", PL + "; " + PH, "Uniplex 80"),
+ lx("77-94-1", "Tributyl citrate", ["TBC"], "Non-phthalate plasticizer for vinyl and cellulose plastics.", PL, "Uniplex 83"),
+ lx("77-58-7", "Dibutyltin dilaurate", ["DBTL"], "Catalyst for polyurethanes and silicones.", PL + "; " + CO, "Addocat 201"),
+ lx("27955-94-8", "1,1,1-Tris(4-hydroxyphenyl)ethane", ["THPE"], "Branching agent for polycarbonate.", PL, "Addolink THPE"),
+ lx("115-86-6", "Triphenyl phosphate", ["TPP"], FR, PL + "; " + EL, "Disflamoll TP"),
+ lx("26444-49-5", "Cresyl diphenyl phosphate", ["CDP"], FR, PL, "Disflamoll DPK"),
+ lx("1241-94-7", "2-Ethylhexyl diphenyl phosphate", [], FR, PL, "Disflamoll DPO"),
+ lx("78-42-2", "Tris(2-ethylhexyl) phosphate", ["TOF"], "Flame-retardant plasticizer for PVC and rubber.", PL + "; " + RU, "Disflamoll TOF"),
+ lx("68937-41-7", "Isopropylated triphenyl phosphate", ["ITP"], FR, PL, "Reofos 35; Reofos 50; Reofos 65; Reofos 95"),
+ lx("79-94-7", "Tetrabromobisphenol A", ["TBBPA"], "Flame retardant for circuit boards and ABS.", EL + "; " + PL, "BA-59P"),
+ lx("632-79-1", "Tetrabromophthalic anhydride", [], "Reactive flame retardant for polyesters and polyols.", PL, "PHT4"),
+ lx("118-79-6", "2,4,6-Tribromophenol", [], "Reactive flame retardant intermediate.", PL + "; " + CI, "PH-73FF"),
+ lx("26040-51-7", "Bis(2-ethylhexyl) tetrabromophthalate", [], "Flame-retardant plasticizer for PVC and wire coatings.", PL, "Uniplex FRP-45"),
+ lx("84852-53-9", "Decabromodiphenyl ethane", ["DBDPE"], FR, PL + "; " + EL, "Firemaster 2100R"),
+])
+KR = "https://kraton.com/wp-content/uploads/2024/10/polymer-product-guide-kraton-24-09-al-web.pdf"
+write("company-grades-kraton-polymers", "Kraton polymers product guide (kraton.com)", KR,
+      "Grade names per polymer type as the guide groups them; the CAS is the one for that block copolymer, since Kraton prints none. SIBS, SEPS, enhanced-rubber and functionalized grades are left out. The guide names plants (Belpre, Wesseling, Berre, Paulinia, Kashima) without tying grades to them.", [
+ rec("Kraton", "", "", "", KR, "9003-55-8", "Styrene-butadiene block copolymer", ["SBS"], "Rubber for adhesives, asphalt roofing and road modification, and footwear.", CO + "; " + CNS + "; " + RU,
+     trade="Kraton D1101; D1102; D1152; D1155; MD1156; D1157; D1192; MD1195; D4150; D4153; D1116; D1184; D1191; D1194; D4270; D0243; D1118"),
+ rec("Kraton", "", "", "", KR, "25038-32-8", "Styrene-isoprene block copolymer", ["SIS"], "Rubber for hot-melt and pressure-sensitive adhesives.", CO,
+     trade="Kraton D1111; D1113; D1114; D1117; D1119; D1161; D1162; D1163; D1164; D1165; D1193; D1124"),
+ rec("Kraton", "", "", "", KR, "66070-58-4", "Styrene-ethylene/butylene-styrene block copolymer", ["SEBS", "Hydrogenated SBS"], "Weather-resistant rubber for compounds, oil gels, adhesives and cable.", PL + "; " + CO,
+     trade="Kraton G1633; G1650; G1651; G1652; G1653; G1654; G1657"),
+])
