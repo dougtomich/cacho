@@ -101,9 +101,10 @@ def main():
             return None
         return len({pest["products"][p][2] for p, pct in pest["cas"][cas] if pct >= 90})
 
-    total = len(rows)
+    # chemicals in EPA's CDR data only: merge_sources.py appends chemicals from other sources to the index
+    total = sum(1 for cas in rows if not chem(cas).get("globalOnly"))
     with_mfg = sum(1 for r in rows.values() if r[3] > 0)
-    sole_all = sum(1 for r in rows.values() if r[6])
+    sole_all = sum(1 for r in rows.values() if r[6] == 1)
     sections, email_sections, seen_sole, seg_counts = [], [], set(), []
     for slug, title, items in SEGMENTS:
         lines = []
@@ -133,6 +134,8 @@ def main():
             note = ""
             if x["biocide"] and x["tech"] is not None:
                 note = f'<br><span class="cl-muted">EPA pesticide registrants with technical grade: {x["tech"]}</span>'
+            elif not f["sole"] and f["producers"] == 1 and f.get("actWithheld"):
+                note = '<br><span class="cl-muted">One confirmed maker, others undisclosed</span>'
             return (f'<tr><td>{FLAG + " " if f["sole"] else ""}<a href="/chemical/{e(x["cas"])}/">{e(x["label"])}</a>'
                     f'<br><span class="cl-muted">CAS {e(x["cas"])}</span>{note}</td><td>{prod}</td><td>{state}</td>'
                     f'<td>{TREND.get(f.get("trend"), "Not comparable")}</td></tr>')
@@ -219,7 +222,7 @@ def main():
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free US Chemical Supply Report: coatings, adhesives and personal care raw materials</title>
-  <meta name="description" content="Which common coatings, adhesives and personal care raw materials have only one US producer on record with EPA. Free report from Made in America Chemicals.">
+  <meta name="description" content="Which common coatings, adhesives and personal care raw materials have only one US producer on record with EPA. Free report from cacho55.">
   <link rel="canonical" href="{SITE}/report/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -256,9 +259,9 @@ def main():
         </ul>
       </section>
       <section class="cl-cta" id="alerts">
-        <h2>A report for your own raw materials</h2>
-        <p>List the raw materials you buy and we'll send the same view for each one, plus a monthly note when a producer, plant or EPA registration changes (beta).</p>
-        <p><a class="cl-btn" href="/#alerts">Request your report</a></p>
+        <h2>Get this every month</h2>
+        <p>The free monthly cacho55 supply brief: US chemical supply signals worth knowing &mdash; force majeure, plant outages, and producers added or dropped. Plain facts from public filings. No vendors, no ads.</p>
+        <p><a class="cl-btn" href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">Subscribe free</a></p>
       </section>
     </div>
   </main>

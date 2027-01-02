@@ -230,7 +230,10 @@ def supply_facts(ch, sites, years):
     """Plain supply facts from the public CDR data (no risk score):
       producers   - companies with a US manufacturing site on record; every site whose company
                     is withheld counts as its own producer, since it may be a different company
-      sole        - True when exactly one producer is on record (shown as a red flag)
+      sole        - True when exactly one producer is on record AND no site that reported the
+                    chemical has its activity withheld (shown as a red flag). A site whose
+                    activity EPA keeps confidential may be a second maker, so it blocks the flag.
+      actWithheld - sites of any kind whose activity (manufacture or import) is withheld
       sig         - manufacturing sites that reported 1 million lb or more in the latest year or
                     withheld their volume (every site counts for chemicals under 1 million lb)
       topState    - the state with most of those sites, and its share; gulfShare = TX, LA, MS, AL
@@ -255,6 +258,7 @@ def supply_facts(ch, sites, years):
         top_share = cnt[top_state] / len(states)
         gulf_share = sum(1 for st in states if st in GULF) / len(states)
     withheld = sum(1 for s in mfg if s["pv"].get(latest) == WITHHELD or s["site"].startswith("Site withheld"))
+    act_withheld = sum(1 for s in sites if s["act"] == "Withheld")
     trend = None
     b0, b1 = nat_bounds(ch["nat"].get(years[0])), nat_bounds(ch["nat"].get(latest))
     if b0 and b1:
@@ -267,7 +271,7 @@ def supply_facts(ch, sites, years):
     return {
         "mfg": len(mfg),
         "producers": producers,
-        "sole": producers == 1,
+        "sole": producers == 1 and act_withheld == 0,
         "sig": len(sig),
         "topState": top_state,
         "topShare": round(top_share, 2) if top_share is not None else None,
@@ -276,7 +280,24 @@ def supply_facts(ch, sites, years):
         "trend": trend,
         "trendYears": [years[0], latest],
         "withheld": withheld,
+        "actWithheld": act_withheld,
     }
+
+
+# Index row field 6: how the single-producer case reads on the site.
+SOLE_NONE, SOLE_FLAG, SOLE_ONE_CONFIRMED = 0, 1, 2
+
+
+def sole_code(facts, biocide=False):
+    """1 = sole US source (red flag): one producer and no site with its activity withheld.
+    2 = one confirmed maker, others undisclosed: one producer, but at least one site's activity
+        is withheld, so it may make the chemical too. No red flag.
+    0 = anything else. Biocides never get either: CDR leaves out production for pesticide use."""
+    if biocide:
+        return SOLE_NONE
+    if facts.get("producers") == 1:
+        return SOLE_ONE_CONFIRMED if facts.get("actWithheld") else SOLE_FLAG
+    return SOLE_NONE
 
 
 def main():
@@ -402,7 +423,7 @@ def main():
             # about a biocide's supply: no sole-source flag; the page shows EPA registrations instead.
             shards[sh][key]["biocide"] = True
             facts["sole"] = False
-        index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, []), 1 if facts["sole"] else 0])
+        index.append([key, ch["name"], len(sites), mfg, sh, aliases.get(key, []), sole_code(facts, key in biocides)])
     for i, sh in enumerate(shards):
         (OUT / "s" / f"{i:02d}.json").write_text(json.dumps(sh, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     meta = {

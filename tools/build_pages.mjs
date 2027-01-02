@@ -128,7 +128,7 @@ const epaCos = cos.epa ? cos.epa.companies : [];
 
 // ---------- chemical pages ----------
 // syn: extra names and synonyms that tools/merge_sources.py adds from open sources (index field 9).
-const chems = idx.chems.map(([id, name, sites, mfg, shard, aliases, sole, countries, syn]) => ({ id, name, mfg, aliases: aliases || [], syn: syn || [], sole: sole === 1 }));
+const chems = idx.chems.map(([id, name, sites, mfg, shard, aliases, sole, countries, syn]) => ({ id, name, mfg, aliases: aliases || [], syn: syn || [], sole: sole === 1, oneConfirmed: sole === 2 }));
 const display = c => c.aliases[0] || c.name;
 // Group names such as ISO point at several chemicals; keep them off any one chemical's page as a synonym.
 const aliasUse = {};
@@ -207,13 +207,13 @@ for (const c of chems) {
   const descr = d.biocide
     ? `${shown} (${idLabel}): US sites reported to EPA's Chemical Data Reporting, and EPA-registered biocide products and registrants. Free from cacho55.`
     : f.mfg
-      ? `${shown} (${idLabel}): ${f.producers} US producer${f.producers === 1 ? '' : 's'} at ${f.mfg} manufacturing site${f.mfg === 1 ? '' : 's'} reported to EPA${f.sole ? ', a sole US source' : ''}. Plant city, state and reported volume band, free.`
+      ? `${shown} (${idLabel}): ${f.producers} US producer${f.producers === 1 ? '' : 's'} at ${f.mfg} manufacturing site${f.mfg === 1 ? '' : 's'} reported to EPA${f.sole ? ', a sole US source' : c.oneConfirmed ? ', one confirmed and others undisclosed' : ''}. Plant city, state and reported volume band, free.`
       : `${shown} (${idLabel}): no US manufacturing site on record with EPA's Chemical Data Reporting. Importers and EPA's national volume, free.`;
   const body = `
       <section class="cl-rsec">
         ${shown !== d.name ? `<p class="cl-muted">EPA inventory name: ${esc(d.name)}</p>` : ''}
         ${otherNames.length ? `<p class="cl-muted">Also known as: ${otherNames.map(esc).join(', ')}</p>` : ''}
-        ${f.sole ? `<p class="cl-sole">${FLAG} <b>Sole US source</b>: only one company reported making it in the US.</p>` : ''}
+        ${f.sole ? `<p class="cl-sole">${FLAG} <b>Sole US source</b>: only one company reported making it in the US, and no other site kept its activity confidential.</p>` : c.oneConfirmed ? `<p class="cl-undis"><b>One confirmed maker, others undisclosed</b>: one company reported making it in the US, but ${f.actWithheld} other site${f.actWithheld === 1 ? '' : 's'} withheld whether ${f.actWithheld === 1 ? 'it makes' : 'they make'} it, so a second US maker may exist.</p>` : ''}
         ${d.biocide ? '<p class="cl-note">This is a biocide active ingredient. Plants that make it for biocide use register with EPA\'s pesticide office instead of reporting to CDR, so the CDR sites below are only part of the picture.</p>' : ''}
         <h2>US supply at a glance</h2>
         ${factsList(f, d, d.biocide)}
@@ -283,7 +283,7 @@ for (const [s, co] of coPages) {
     parts.push(`<section class="cl-rsec"><h2>US sites reported to EPA's Chemical Data Reporting</h2>
 ${sites.map(x => `<h3>${esc(x.site)} <span class="cl-muted">${esc([x.city, x.st].filter(Boolean).join(', '))}</span></h3>
 <ul class="cl-prods">${x.chems.map(([ci, act]) => { const r = chemByIdx[ci]; const nm = (r[5] && r[5][0]) || r[1];
-      return `<li>${r[6] ? FLAG + ' ' : ''}<a href="${chemUrl(r[0])}">${esc(nm)}</a> <span class="cl-muted">${esc(r[0])} · ${esc(act)}</span></li>`; }).join('')}</ul>`).join('\n')}
+      return `<li>${r[6] === 1 ? FLAG + ' ' : ''}<a href="${chemUrl(r[0])}">${esc(nm)}</a> <span class="cl-muted">${esc(r[0])} · ${esc(act)}</span></li>`; }).join('')}</ul>`).join('\n')}
 </section>`);
   }
   if (co.epa != null && pest) {
@@ -348,7 +348,7 @@ const indRows = Object.fromEntries((ENDUSE.industries || []).map(i => [i, []]));
 for (const [cas, inds] of Object.entries(ENDUSE.cas || {})) {
   const c = chemById.get(cas); if (!c) continue;
   const d = chemData(cas) || {}; const f = d.facts || {};
-  const row = { c, producers: f.producers ?? null, mfg: f.mfg || 0, sole: !!f.sole && !d.biocide, biocide: !!d.biocide };
+  const row = { c, producers: f.producers ?? null, mfg: f.mfg || 0, sole: !!f.sole && !d.biocide, oneConfirmed: c.oneConfirmed, biocide: !!d.biocide };
   for (const ind of inds) if (indRows[ind]) indRows[ind].push(row);
 }
 const indInfo = ind => { const rows = indRows[ind] || []; return { ind, slug: slug(ind), n: rows.length, sole: rows.filter(r => r.sole).length, reps: repsFor(ind).length }; };
@@ -359,7 +359,7 @@ const INDUSTRY_TILES = `<div class="cl-indgrid">${FEATURED.map(i => tile(indInfo
         <p class="cl-indmore"><span>More industries:</span> ${allInd.filter(i => !FEATURED.includes(i.ind)).map(i => `<a href="/industries/${i.slug}/">${esc(i.ind)}</a>`).join(' ')}</p>`;
 
 const indTable = rows => `<div class="cl-tablewrap"><table class="cl-table"><thead><tr><th scope="col">Chemical</th><th scope="col">CAS or EPA no.</th><th scope="col">US makers on record</th><th scope="col">US manufacturing sites</th></tr></thead><tbody>
-${rows.map(r => `<tr><td><a href="${chemUrl(r.c.id)}">${esc(display(r.c))}</a>${r.sole ? ' ' + FLAG : ''}${r.biocide ? ' <span class="cl-tag">biocide</span>' : ''}</td><td class="m-cas">${esc(r.c.id)}</td><td>${r.producers == null ? '&mdash;' : fmt(r.producers)}</td><td>${fmt(r.mfg)}</td></tr>`).join('\n')}
+${rows.map(r => `<tr><td><a href="${chemUrl(r.c.id)}">${esc(display(r.c))}</a>${r.sole ? ' ' + FLAG : ''}${r.oneConfirmed ? ' <span class="cl-tag">others undisclosed</span>' : ''}${r.biocide ? ' <span class="cl-tag">biocide</span>' : ''}</td><td class="m-cas">${esc(r.c.id)}</td><td>${r.producers == null ? '&mdash;' : fmt(r.producers)}</td><td>${fmt(r.mfg)}</td></tr>`).join('\n')}
 </tbody></table></div>`;
 for (const i of allInd) {
   const rows = indRows[i.ind];
@@ -375,6 +375,7 @@ for (const i of allInd) {
         <div><b>${fmt(none.length)}</b><span>with no US manufacturing site on record</span></div>
         <div><b>${reps.length || '&mdash;'}</b><span>${reps.length ? 'supply risk reports for this industry' : 'no supply risk report for it yet'}</span></div>
       </section>
+      ${i.slug === 'coatings-inks-and-adhesives' ? `<section class="cl-rsec"><p><b>Buying for a coatings plant?</b> Paste your whole raw material list into the <a href="/checker/">supply risk checker</a> to see which materials have one US maker, a few, or none. Your list never leaves your browser.</p></section>` : ''}
       ${reps.length ? `<section class="cl-block"><div class="cl-blockhead"><h2>Supply risk reports for this industry</h2><a href="/reports/">What's inside &rarr;</a></div><div class="cl-repgrid">${freeCard(false)}${reps.map(reportCard).join('')}</div></section>` : ''}
       ${sole.length ? `<section class="cl-rsec"><h2>Single US source</h2><p>Only one company reported making these in the US. If that maker stops, there is no second US plant on record.</p>${indTable(sole)}</section>` : ''}
       ${rest.length ? `<section class="cl-rsec"><h2>Other chemicals made in the US</h2><p>From fewest US makers to most.</p>${indTable(rest)}</section>` : ''}
@@ -413,9 +414,37 @@ writePage('reports', page({
         <h3>Don't see your segment?</h3><p>Tell us at <a href="mailto:doug@tomich.co">doug@tomich.co</a>, and <a href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">subscribe to the monthly brief</a> to hear when new reports go up.</p></section>`,
 }), '0.9');
 
+// ---------- supply risk checker data (/data/checker.json) ----------
+// One file, loaded whole by /checker/ so the visitor's list is checked in their browser and never sent.
+// Row: [cas, name, makers, US making sites, large sites, top state, share %, other reporting sites, biocide,
+//       makers' sites (when 3 or fewer makers), aliases, sites with their activity withheld]. CAS-numbered CDR chemicals only.
+{
+  const CAS_RE = /^\d{2,7}-\d{2}-\d$/;
+  const rows = [];
+  for (const r of idx.chems) {
+    const [id, , , , , aliases, , , syn] = r;
+    if (!CAS_RE.test(id)) continue;
+    const d = chemData(id);
+    if (!d || d.globalOnly || !d.facts) continue;
+    const f = d.facts, sites = d.sites || [];
+    const mfg = sites.filter(s => isMfg(s.act));
+    const where = f.producers > 0 && f.producers <= 3
+      ? mfg.map(s => s.site.startsWith('Site withheld') ? 'Maker withheld by EPA' : [s.site, [s.city, s.st].filter(Boolean).join(' ')].filter(Boolean).join(', ')) : [];
+    if (where.length > 4) where.splice(4, where.length, `and ${where.length - 4} more site${where.length - 4 === 1 ? '' : 's'}`);
+    const names = [...new Set([...(aliases || []), ...(syn || [])])];
+    rows.push([id, d.name.length > 100 ? d.name.slice(0, 99) + '…' : d.name, f.producers || 0, f.mfg || 0, f.sig || 0, f.topState || '', f.topShare != null ? Math.round(f.topShare * 100) : 0,
+      sites.length - mfg.length, d.biocide ? 1 : 0, where, names,
+      f.actWithheld != null ? f.actWithheld : sites.filter(s => s.act === 'Withheld').length]);
+  }
+  fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'data', 'checker.json'), JSON.stringify({ meta: { source: META.source, cycle: META.cycle, years: META.years, built: today0() }, rows }));
+  console.log(`checker data: ${rows.length} chemicals`);
+}
+function today0() { return new Date().toISOString().slice(0, 10); }
+
 // ---------- sitemap, robots, llms.txt ----------
 const today = new Date().toISOString().slice(0, 10);
-const top = [[`${SITE}/`, '1.0'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9'], [`${SITE}/about/`, '0.5']];
+const top = [[`${SITE}/`, '1.0'], [`${SITE}/checker/`, '0.9'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9'], [`${SITE}/about/`, '0.5']];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${top.concat(urls).map(([u, p]) => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}
@@ -455,7 +484,7 @@ fs.writeFileSync(path.join(OUT, 'llms.txt'), `# cacho55
 
 Data: US EPA Chemical Data Reporting, ${META.cycle} cycle (published ${META.published}; production years ${META.years[0]} to ${META.latestYear}), ${chems.length.toLocaleString('en-US')} chemicals, ${chems.filter(c => c.mfg > 0).length.toLocaleString('en-US')} with at least one US manufacturing site and ${soleCount.toLocaleString('en-US')} with a single US producer on record ("sole US source"). EPA pesticide product registrations (PPIS)${pest && pest.epaDate ? `, downloaded ${pest.epaDate}` : ''}, refreshed monthly: ${pest ? Object.keys(pest.cas).length.toLocaleString('en-US') : 0} active ingredients and ${pest ? pest.registrants.length.toLocaleString('en-US') : 0} registrants.
 
-How to read it: "Sole US source" means only one company reported making the chemical at a US site; a site whose company EPA keeps confidential counts as its own producer. Biocide active ingredients made for pesticide use are not reported to CDR, so they carry no sole-source flag; their pages list EPA registrants by each one's strongest registration. A registrant is not always the maker. Sites below EPA's 25,000 lb reporting threshold are not listed. These are facts, not a forecast.
+How to read it: "Sole US source" means only one company reported making the chemical at a US site and no site that reported it kept its activity confidential; a site whose company EPA keeps confidential counts as its own producer. Where one company reported making it but another site withheld its activity, the page says "One confirmed maker, others undisclosed" and shows no flag, because that site may make it too (${chems.filter(c => c.oneConfirmed).length.toLocaleString('en-US')} chemicals). Biocide active ingredients made for pesticide use are not reported to CDR, so they carry no sole-source flag; their pages list EPA registrants by each one's strongest registration. A registrant is not always the maker. Sites below EPA's 25,000 lb reporting threshold are not listed. These are facts, not a forecast.
 
 ## Pages
 
@@ -512,10 +541,12 @@ const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         </div>
         <p class="cl-small">Source: US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle. Counts are of reports to EPA, not of current capacity.</p>
       </section>`;
-for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['map/index.html', 'map'], ['thanks/index.html', ''], ['404.html', '']]) {
+for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['checker/index.html', ''], ['map/index.html', 'map'], ['thanks/index.html', ''], ['404.html', '']]) {
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
+  // The checker page carries no personal names: drop the footer's personal contact and newsletter links there.
+  if (rel === 'checker/index.html') html = html.replace(/<a href="mailto:[^"]*">Contact<\/a>/, '').replace(/<a href="https:\/\/dougtomich\.beehiiv\.com[^"]*"[^>]*>Monthly newsletter<\/a>/, '');
   if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--INDUSTRIES-->', INDUSTRY_TILES).replace('<!--REPORTS-->', REPORT_CARDS);
   if (rel === 'about/index.html') html = html.replace('<!--CHARTS-->', CHARTS)
     .replace('<p id="vintage">Data vintage loads with the lookup.</p>', `<p id="vintage">This lookup uses the <strong>${esc(META.cycle)} CDR</strong> cycle, which EPA published on ${esc(fmtDate(META.published))}. It covers production years ${esc(META.years[0])} to ${esc(META.latestYear)} and ${nf(META.chemicals)} chemicals. Last rebuilt from EPA's files on ${esc(fmtDate(META.built))}.</p>`);

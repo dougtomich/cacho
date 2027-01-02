@@ -26,7 +26,7 @@
     IDX = d.chems.map(([id, name, sites, mfg, shard, aliases, sole, countries, syn]) => {
       const names = [name].concat(aliases || [], syn || []);
       return {
-        id, name, sites, mfg, shard, aliases: aliases || [], syn: syn || [], cc: countries || [], sole: sole === 1,
+        id, name, sites, mfg, shard, aliases: aliases || [], syn: syn || [], cc: countries || [], sole: sole === 1, oneConfirmed: sole === 2,
         digits: casDigits(id), key: norm(names.concat(id).join(' | ')),
         names, fields: names.map(norm).concat(norm(id))
       };
@@ -221,7 +221,7 @@
   function showMatches(list) {
     matches.innerHTML = list.map(c => '<li><button type="button" data-id="' + esc(c.id) + '"><span class="m-name">' + esc(c.aliases[0] ? c.aliases[0] + ' (' + c.name + ')' : c.name) +
       (viaName(c) ? ' <span class="m-via">also called ' + esc(viaName(c)) + '</span>' : '') +
-      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + (c.pestOnly ? 'EPA pesticide registrations' + (c.label && c.label !== c.name ? ' · ' + esc(c.label) : '') : c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's')) + (c.sole ? ' ' + FLAG + '<span class="sr-only"> Sole US source</span>' : '') + '</span></button></li>').join('');
+      '</span> <span class="m-cas">' + esc(c.id) + '</span> <span class="m-n">' + (c.pestOnly ? 'EPA pesticide registrations' + (c.label && c.label !== c.name ? ' · ' + esc(c.label) : '') : c.mfg + ' US manufacturing site' + (c.mfg === 1 ? '' : 's')) + (c.sole ? ' ' + FLAG + '<span class="sr-only"> Sole US source</span>' : c.oneConfirmed ? ' · <span class="m-undis">one confirmed maker, others undisclosed</span>' : '') + '</span></button></li>').join('');
     matches.hidden = list.length === 0;
   }
 
@@ -244,7 +244,8 @@
     rows.push('US volume ' + esc(yrs[0]) + ' to ' + esc(yrs[1]) + ': <b>' + (TREND[f.trend] || 'Not comparable') + '</b>' + (d.nat[yrs[0]] && d.nat[yrs[1]] ? ' (' + esc(d.nat[yrs[0]]) + ' to ' + esc(d.nat[yrs[1]]) + ')' : '') + '.');
     if (f.importShare != null) rows.push('Import-only sites: ' + pct(f.importShare) + ' of sites that reported their activity.');
     if (f.mfg) rows.push('Kept confidential: ' + f.withheld + ' of ' + f.mfg + ' manufacturing sites withheld their volume or identity.');
-    return '<div class="cl-supply">' + (f.sole ? '<p class="cl-sole">' + FLAG + ' <b>Sole US source</b></p>' : '') +
+    const one = !f.sole && !d.biocide && f.producers === 1 && f.actWithheld > 0;
+    return '<div class="cl-supply">' + (f.sole ? '<p class="cl-sole">' + FLAG + ' <b>Sole US source</b></p>' : one ? '<p class="cl-undis"><b>One confirmed maker, others undisclosed</b>: ' + f.actWithheld + ' other site' + (f.actWithheld === 1 ? '' : 's') + ' withheld whether ' + (f.actWithheld === 1 ? 'it makes' : 'they make') + ' it, so a second US maker may exist.</p>' : '') +
       '<p class="cl-supply-head">US supply at a glance <a href="/about/#method">How we count</a></p>' +
       '<ul>' + rows.map(r => '<li>' + r + '</li>').join('') + '</ul></div>';
   }

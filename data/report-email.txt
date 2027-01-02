@@ -5,7 +5,7 @@ Hi,
 Thanks for signing up. Here's the short version of this month's report. The full report, with every raw material and its US producers, is here:
 https://cacho55.com/report/
 
-We checked 59 everyday coatings, adhesives and personal care raw materials against EPA's latest Chemical Data Reporting. 4 of them have only one US producer on record.
+We checked 59 everyday coatings, adhesives and personal care raw materials against EPA's latest Chemical Data Reporting. 2 of them have only one US producer on record.
 
 COATINGS
 
@@ -48,15 +48,13 @@ Three or fewer US producers:
 
 PERSONAL CARE
 
-Single US producer on record (2 of 21):
-- Benzoic acid (CAS 65-85-0)
-- Potassium sorbate (CAS 24634-61-5)
-
 Three or fewer US producers:
+- Benzoic acid (CAS 65-85-0)
 - Benzyl alcohol (CAS 100-51-6)
 - Cetyl alcohol (CAS 36653-82-4)
 - Cyclopentasiloxane (D5) (CAS 541-02-6)
 - Phenoxyethanol (CAS 122-99-6)
+- Potassium sorbate (CAS 24634-61-5)
 - Stearic acid (CAS 57-11-4)
 
 No US manufacturing site in CDR (imports only, a confidential site, or a pesticide use):

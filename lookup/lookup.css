@@ -151,6 +151,8 @@ body.cl-page main{padding:0 1.25rem}
 .cl .cl-flag{vertical-align:-2px}
 .cl .cl-legend{white-space:nowrap}
 .cl .cl-supply{border:1px solid var(--line);border-radius:3px;padding:.9rem 1.1rem;margin:0 0 1rem;background:#fafbfd}
+.cl .cl-undis{margin:0 0 .6rem;font-size:.95rem;background:#f4f4f2;border-left:3px solid #999;padding:.5rem .8rem}
+.cl .m-undis{color:#666;font-size:.85em}
 .cl .cl-sole{margin:0 0 .6rem;font-size:.95rem;color:var(--red);background:#fdf1f0;border-left:3px solid var(--red);padding:.5rem .8rem}
 .cl .cl-supply-head{margin:0;font-weight:600;display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap}
 .cl .cl-supply-head a{font-weight:400;font-size:.86rem}

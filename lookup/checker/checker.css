@@ -1,0 +1,46 @@
+/* Supply risk checker (/checker/). Scoped under .ck so it doesn't touch the shared lookup styles. */
+body.cl-page main.ck{padding:0;background:#fff;--mut:#56616f;--ln:#d3dae3;--amb:#9a5b00;--grn:#1f6b45}
+.ck *{box-sizing:border-box;min-width:0}
+.ck{color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+.ck .in{max-width:1080px;margin:0 auto;padding:0 18px}
+.ck h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;max-width:20ch}
+.ck h1.rh{color:var(--navy);margin-top:10px;max-width:26ch}
+.ck h2{font-size:24px;line-height:1.2;font-weight:600;color:var(--navy);margin:0 0 8px}
+.ck p{margin:0 0 12px;max-width:68ch}.ck .sm{font-size:14px;color:var(--mut)}
+.ck a{color:var(--blue)}.ck [hidden]{display:none!important}
+.ck button,.ck .btn{font:inherit;font-weight:600;min-height:44px;padding:9px 18px;border-radius:4px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;display:inline-block;text-decoration:none}
+.ck button[disabled]{opacity:.55;cursor:wait}
+.ck button.alt,.ck .btn.alt{background:#fff;color:var(--blue)}
+.ck button.txt{background:none;border:0;padding:0;min-height:0;text-decoration:underline;color:var(--blue);font-weight:500}
+.ck input,.ck textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid #9aa7b6;border-radius:4px;background:#fff;color:var(--ink)}
+.ck :focus-visible{outline:3px solid #7db0ee;outline-offset:2px}
+.ck .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ck .sec{padding:30px 0}.ck .err{color:var(--red);font-weight:500}
+@media (prefers-reduced-motion:reduce){.ck *{animation:none!important;transition:none!important}}
+
+.ck .hero{background:var(--navy);color:#fff;padding:26px 0 34px}.ck .hero h1{color:#fff}.ck .hero p{color:#d3e0f0;font-size:18px}
+.ck .card{background:#fff;color:var(--ink);border-radius:6px;padding:18px}.ck .card.drag{outline:3px dashed #7db0ee}
+.ck .card textarea{height:150px;resize:vertical;margin:6px 0 10px}.ck .card p{color:var(--mut);font-size:14px;max-width:none}.ck .card .err{color:var(--red)}
+.ck .hero p.priv{margin:14px 0 0;color:#fff;font-size:15px}
+
+.ck .kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--navy);margin:18px 0 8px}
+.ck .kpis div{padding:12px 12px 12px 0}.ck .kpis b{display:block;font-size:44px;line-height:1;font-weight:600;color:var(--navy)}
+.ck .kpis .hot b{color:var(--red)}.ck .kpis span{font-weight:600;display:block;margin-top:6px}.ck .kpis i{font-style:normal;font-size:14px;color:var(--mut)}
+@media(max-width:700px){.ck .kpis{grid-template-columns:1fr 1fr}}
+.ck table{width:100%;border-collapse:collapse;margin:14px 0}
+.ck th{font-size:14px;text-align:left;color:#fff;background:var(--navy);font-weight:500;padding:8px 10px}
+.ck td{padding:10px;border-bottom:1px solid var(--ln);vertical-align:top}.ck td small{display:block;color:var(--mut);font-size:14px}
+.ck .st{font-weight:600}.ck .sole{color:var(--red)}.ck .imp,.ck .thin,.ck .may{color:var(--amb)}.ck .ok{color:var(--grn)}.ck .lim,.ck .none{color:var(--mut)}
+@media(max-width:640px){.ck thead{display:none}.ck tr{display:block;border-bottom:1px solid var(--ln);padding:10px 0}.ck td{display:block;border:0;padding:2px 0}}
+.ck .gate{background:var(--sky);padding:20px;border-radius:6px;margin:18px 0}.ck .gate form{display:grid;gap:12px;max-width:560px}
+.ck #tallybox iframe{width:100%;border:0;min-height:220px;background:transparent}
+.ck .next{background:var(--navy);color:#fff;border-radius:6px;padding:22px;margin:18px 0}.ck .next h2{color:#fff}.ck .next p{color:#d3e0f0}
+.ck .next .btn.alt{background:none;color:#fff;border-color:#fff}
+
+.ck .mat{border-top:2px solid var(--navy);padding:16px 0 22px}
+.ck .flds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}@media(max-width:760px){.ck .flds{grid-template-columns:1fr 1fr}}
+.ck .flds label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
+.ck .bar{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;align-items:center;margin:16px 0 10px;font-size:14px}
+.ck .bar u{display:block;height:22px;background:var(--blue);border-radius:2px;min-width:2px}.ck .bar u.r{background:#b9c5d3}.ck .bar .row{white-space:nowrap;flex-wrap:nowrap}
+.ck .ans{font-size:20px;font-weight:600;max-width:none}
+@media(max-width:420px){.ck .bar{grid-template-columns:110px 1fr}}
