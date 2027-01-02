@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raw material supply risk checker: which have one US maker? | cacho55</title>
+  <meta name="description" content="Paste up to 50 CAS numbers or drop a CSV or Excel file. See which raw materials have one US maker, a few, or none on record with EPA, then work out how long your stock lasts. Free, and your list never leaves your browser.">
+  <link rel="canonical" href="https://cacho55.com/checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raw material supply risk checker">
+  <meta property="og:description" content="Which of your raw materials have only one US maker? Paste your CAS list and get the answer on the page, from EPA's 2024 filings.">
+  <meta property="og:url" content="https://cacho55.com/checker/">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lookup.css">
+  <link rel="stylesheet" href="/checker/checker.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLYPCP9PD"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FSLYPCP9PD');</script>
+</head>
+<body class="cl-page">
+  <header class="cl-top"><div class="cl-top-in"><a href="/" class="cl-brand">cacho55</a></div></header>
+  <main class="ck">
+    <section id="v-check">
+      <div class="hero"><div class="in">
+        <h1>Which of your raw materials have only one US maker?</h1>
+        <p>Paste up to 50 CAS numbers. You get an answer on this page, from EPA's 2024 filings.</p>
+        <div class="card" id="drop">
+          <label for="list"><b>CAS numbers or common names, one per line</b></label>
+          <textarea id="list" spellcheck="false" autocomplete="off" placeholder="124-68-5&#10;822-06-0&#10;Butyl acrylate"></textarea>
+          <div class="row"><button type="button" id="run" disabled>Check my list</button><button type="button" class="alt" id="sample" disabled>Load a sample coatings list (15)</button>
+            <button type="button" class="alt" id="pick">Choose CSV or Excel</button><input type="file" id="file" accept=".csv,.txt,.tsv,.xlsx" hidden></div>
+          <p class="sm" style="margin:10px 0 0">You can also drop a file here. We read only the CAS numbers in it and ignore everything else.</p>
+          <p class="sm" id="loading" role="status" style="margin:8px 0 0">Loading the EPA data&hellip;</p>
+          <p class="err" id="msg" role="alert" style="margin:8px 0 0" hidden></p>
+        </div>
+        <p class="priv"><b>Your list never leaves this browser.</b> The check runs on your device. To test that, turn off your internet after the page loads: it still works. Leave out formula names, quantities and customers; we don't need them.</p>
+      </div></div>
+    </section>
+
+    <section id="v-results" class="sec" hidden><div class="in">
+      <button type="button" class="txt" id="back">Change my list</button>
+      <h1 id="head" tabindex="-1" class="rh"></h1>
+      <p class="sm" id="sampnote" hidden>Sample list. The materials were picked for this demo; the EPA records are real.</p>
+      <div class="kpis" id="kpis"></div>
+      <p class="sm" id="kpinote"></p>
+      <div id="miss"></div>
+      <h2 id="tabh">Your materials, highest risk first</h2>
+      <table><thead><tr><th scope="col">Material</th><th scope="col">US makers on record</th><th scope="col">Where</th><th scope="col">Ask your supplier</th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="next" id="bridge"><h2>How long would you last if that maker stopped?</h2><p>Enter your stock, monthly use and replacement time for your three riskiest materials. The answer appears on the next page and also stays in your browser.</p><button type="button" id="go">Work out my runway</button></div>
+      <div class="gate" id="gate">
+        <h2>Take this to your next supplier review</h2>
+        <p>Get the table as a PDF and CSV, with the question to ask about each material.</p>
+        <div id="tallybox"></div>
+      </div>
+      <div class="gate" id="done" hidden><h2>Your report is ready</h2><p id="donep">Download it below. We received your email and the four counts, not your list.</p><div class="row"><button type="button" id="pdf">Download PDF</button><button type="button" id="csv" class="alt">Download CSV</button></div><p class="sm" id="dmsg" role="status" style="margin-top:10px"></p></div>
+      <div id="pilot" class="sec" hidden><h2 id="piloth"></h2><p>We'll build the first version of a days-on-hand and customer exposure dashboard on your numbers, free. Start with 10 materials and three columns: material, quantity on hand, monthly use. No ERP login and no formulas. Use codes like RM-01 in place of material names if you prefer.</p><div class="row"><a class="btn" href="/demo/" target="_blank" rel="noopener">See the live demo</a></div></div>
+      <h2>What this can and can't tell you</h2>
+      <p class="sm">"US maker" means a company that reported making the chemical in the US to EPA's 2024 Chemical Data Reporting, which covers 2020 to 2023. It is not proof that the company sells it, or still makes it. Polymers, natural minerals and pesticide uses are mostly outside that reporting, and so are small volumes, so we mark those "EPA data can't say" instead of scoring them. Some sites also keep secret whether they make or import a chemical, and we call those "undisclosed". State share counts sites that reported 1 million lb or more or withheld their volume, not tonnage. Confirm supply with your supplier.</p>
+    </div></section>
+
+    <section id="v-runway" class="sec" hidden><div class="in">
+      <button type="button" class="txt" id="back2">Back to my results</button>
+      <h1 id="rhead" tabindex="-1" class="rh">If the US maker stopped today, how long would you last?</h1>
+      <p>Example numbers are filled in. Replace them with yours. Nothing you type here is sent or saved.</p>
+      <div id="mats"></div>
+      <div class="next"><h2>That was three materials. The dashboard does your whole plant.</h2><p>It adds supplier lead times, late deliveries and which customers each shortage would hit.</p><div class="row"><a class="btn alt" href="/demo/" target="_blank" rel="noopener">See the live demo</a></div></div>
+    </div></section>
+  </main>
+  <footer class="cl-foot"><div class="cl-foot-in"><p class="cl-fineprint">&copy; 2026 cacho55. Not affiliated with the US EPA.</p></div></footer>
+  <script src="/checker/checker.js" defer></script>
+</body>
+</html>

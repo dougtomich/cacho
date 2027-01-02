@@ -375,6 +375,7 @@ for (const i of allInd) {
         <div><b>${fmt(none.length)}</b><span>with no US manufacturing site on record</span></div>
         <div><b>${reps.length || '&mdash;'}</b><span>${reps.length ? 'supply risk reports for this industry' : 'no supply risk report for it yet'}</span></div>
       </section>
+      ${i.slug === 'coatings-inks-and-adhesives' ? `<section class="cl-rsec"><p><b>Buying for a coatings plant?</b> Paste your whole raw material list into the <a href="/checker/">supply risk checker</a> to see which materials have one US maker, a few, or none. Your list never leaves your browser.</p></section>` : ''}
       ${reps.length ? `<section class="cl-block"><div class="cl-blockhead"><h2>Supply risk reports for this industry</h2><a href="/reports/">What's inside &rarr;</a></div><div class="cl-repgrid">${freeCard(false)}${reps.map(reportCard).join('')}</div></section>` : ''}
       ${sole.length ? `<section class="cl-rsec"><h2>Single US source</h2><p>Only one company reported making these in the US. If that maker stops, there is no second US plant on record.</p>${indTable(sole)}</section>` : ''}
       ${rest.length ? `<section class="cl-rsec"><h2>Other chemicals made in the US</h2><p>From fewest US makers to most.</p>${indTable(rest)}</section>` : ''}
@@ -413,9 +414,37 @@ writePage('reports', page({
         <h3>Don't see your segment?</h3><p>Tell us at <a href="mailto:doug@tomich.co">doug@tomich.co</a>, and <a href="https://dougtomich.beehiiv.com/?utm_source=cacho55" target="_blank" rel="noopener noreferrer">subscribe to the monthly brief</a> to hear when new reports go up.</p></section>`,
 }), '0.9');
 
+// ---------- supply risk checker data (/data/checker.json) ----------
+// One file, loaded whole by /checker/ so the visitor's list is checked in their browser and never sent.
+// Row: [cas, name, makers, US making sites, large sites, top state, share %, other reporting sites, biocide,
+//       makers' sites (when 3 or fewer makers), aliases, sites with their activity withheld]. CAS-numbered CDR chemicals only.
+{
+  const CAS_RE = /^\d{2,7}-\d{2}-\d$/;
+  const rows = [];
+  for (const r of idx.chems) {
+    const [id, , , , , aliases, , , syn] = r;
+    if (!CAS_RE.test(id)) continue;
+    const d = chemData(id);
+    if (!d || d.globalOnly || !d.facts) continue;
+    const f = d.facts, sites = d.sites || [];
+    const mfg = sites.filter(s => isMfg(s.act));
+    const where = f.producers > 0 && f.producers <= 3
+      ? mfg.map(s => s.site.startsWith('Site withheld') ? 'Maker withheld by EPA' : [s.site, [s.city, s.st].filter(Boolean).join(' ')].filter(Boolean).join(', ')) : [];
+    if (where.length > 4) where.splice(4, where.length, `and ${where.length - 4} more site${where.length - 4 === 1 ? '' : 's'}`);
+    const names = [...new Set([...(aliases || []), ...(syn || [])])];
+    rows.push([id, d.name.length > 100 ? d.name.slice(0, 99) + '…' : d.name, f.producers || 0, f.mfg || 0, f.sig || 0, f.topState || '', f.topShare != null ? Math.round(f.topShare * 100) : 0,
+      sites.length - mfg.length, d.biocide ? 1 : 0, where, names,
+      f.actWithheld != null ? f.actWithheld : sites.filter(s => s.act === 'Withheld').length]);
+  }
+  fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'data', 'checker.json'), JSON.stringify({ meta: { source: META.source, cycle: META.cycle, years: META.years, built: today0() }, rows }));
+  console.log(`checker data: ${rows.length} chemicals`);
+}
+function today0() { return new Date().toISOString().slice(0, 10); }
+
 // ---------- sitemap, robots, llms.txt ----------
 const today = new Date().toISOString().slice(0, 10);
-const top = [[`${SITE}/`, '1.0'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9'], [`${SITE}/about/`, '0.5']];
+const top = [[`${SITE}/`, '1.0'], [`${SITE}/checker/`, '0.9'], [`${SITE}/map/`, '0.8'], [`${SITE}/report/`, '0.9'], [`${SITE}/about/`, '0.5']];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${top.concat(urls).map(([u, p]) => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}
@@ -512,10 +541,12 @@ const CHARTS = `<section class="cl-charts" aria-labelledby="charts-h">
         </div>
         <p class="cl-small">Source: US EPA Chemical Data Reporting, ${esc(META.cycle)} cycle. Counts are of reports to EPA, not of current capacity.</p>
       </section>`;
-for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['map/index.html', 'map'], ['thanks/index.html', ''], ['404.html', '']]) {
+for (const [rel, current] of [['index.html', 'lookup'], ['report/index.html', 'report'], ['explore/index.html', 'explore'], ['watch/index.html', 'watch'], ['about/index.html', 'about'], ['checker/index.html', ''], ['map/index.html', 'map'], ['thanks/index.html', ''], ['404.html', '']]) {
   const f = path.join(OUT, rel);
   if (!fs.existsSync(f)) continue;
   let html = reshell(fs.readFileSync(f, 'utf8'), { current, source: SOURCE });
+  // The checker page carries no personal names: drop the footer's personal contact and newsletter links there.
+  if (rel === 'checker/index.html') html = html.replace(/<a href="mailto:[^"]*">Contact<\/a>/, '').replace(/<a href="https:\/\/dougtomich\.beehiiv\.com[^"]*"[^>]*>Monthly newsletter<\/a>/, '');
   if (rel === 'index.html') html = html.replace('<!--STATS-->', STATS).replace('<!--INDUSTRIES-->', INDUSTRY_TILES).replace('<!--REPORTS-->', REPORT_CARDS);
   if (rel === 'about/index.html') html = html.replace('<!--CHARTS-->', CHARTS)
     .replace('<p id="vintage">Data vintage loads with the lookup.</p>', `<p id="vintage">This lookup uses the <strong>${esc(META.cycle)} CDR</strong> cycle, which EPA published on ${esc(fmtDate(META.published))}. It covers production years ${esc(META.years[0])} to ${esc(META.latestYear)} and ${nf(META.chemicals)} chemicals. Last rebuilt from EPA's files on ${esc(fmtDate(META.built))}.</p>`);
