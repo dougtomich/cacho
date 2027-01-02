@@ -1,0 +1,120 @@
+{
+ "source": {
+  "id": "company-grades-shell-solvents",
+  "name": "Shell Chemicals ShellSol technical datasheets (shell.com)",
+  "url": "https://www.shell.com/content/dam/shell/assets/en/business-functions/business-customer/chemicals/documents/shellsol-a100-q7391-eu-18042016.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "One record per datasheet; the datasheets name no plant."
+ },
+ "records": [
+  {
+   "cas": "64741-95-6",
+   "name": "Solvent naphtha (petroleum), light aromatic",
+   "synonyms": [
+    "C9-C10 aromatic hydrocarbon solvent"
+   ],
+   "co": "Shell",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ShellSol A100",
+   "cat": "Coatings, inks and adhesives; Agriculture",
+   "desc": "Fast-drying aromatic solvent for paints, inks and pesticide formulations.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shell.com/content/dam/shell/assets/en/business-functions/business-customer/chemicals/documents/shellsol-a100-q7391-eu-18042016.pdf"
+  },
+  {
+   "cas": "64742-94-5",
+   "name": "Solvent naphtha (petroleum), heavy aromatic",
+   "synonyms": [
+    "Heavy aromatic hydrocarbon solvent"
+   ],
+   "co": "Shell",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ShellSol A150",
+   "cat": "Coatings, inks and adhesives; Agriculture",
+   "desc": "Slower aromatic solvent for coatings, pesticide formulations and cleaners.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shell.com/content/dam/shell/assets/en/business-functions/product/chemical-product/documents/datasheet-aromaticsolventsshellsola150africa.pdf"
+  },
+  {
+   "cas": "64741-65-7",
+   "name": "Naphtha (petroleum), heavy alkylate",
+   "synonyms": [
+    "Isoparaffinic hydrocarbon solvent"
+   ],
+   "co": "Shell",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ShellSol T; ShellSol TD",
+   "cat": "Coatings, inks and adhesives; Cleaning and home care",
+   "desc": "Low-odour isoparaffin solvent for paints, cleaners and printing inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shell.com/content/dam/shell/assets/en/business-functions/product/chemical-product/documents/shellsol-t-q7412.pdf"
+  },
+  {
+   "cas": "64742-48-9",
+   "name": "Naphtha (petroleum), hydrotreated heavy",
+   "synonyms": [
+    "Dearomatized hydrocarbon solvent",
+    "C10-C12 paraffins and naphthenes"
+   ],
+   "co": "Shell",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ShellSol D60",
+   "cat": "Coatings, inks and adhesives; Cleaning and home care; Oil and gas",
+   "desc": "Low-aromatic mineral spirit for paints, metal cleaning and drilling fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shell.com/content/dam/shell/assets/en/business-functions/product/chemical-product/documents/shellsol-d60-q3522-eu.pdf"
+  },
+  {
+   "cas": "64742-47-8",
+   "name": "Distillates (petroleum), hydrotreated light",
+   "synonyms": [
+    "Dearomatized hydrocarbon solvent",
+    "C12-C16 paraffins and naphthenes"
+   ],
+   "co": "Shell",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ShellSol D90",
+   "cat": "Oil and gas; Cleaning and home care; Mining and metals",
+   "desc": "Very low-aromatic solvent for drilling fluids, metalworking and cleaners.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.shell.com/content/dam/shell/assets/en/business-functions/product/chemical-product/documents/shellsol-d90-q7726-eu.pdf"
+  }
+ ]
+}

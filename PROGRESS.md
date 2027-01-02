@@ -821,6 +821,8 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - New rolling PR off data-expansion. Nouryon: 66 grade records from three brochures (crosslinking peroxides 14, initiators for thermoplastics 36, metal alkyls 16), every CAS already in the table from the Dec 31 Nouryon pass, so they add grade names only.
 - Braskem: 77 North American polypropylene grade names (30 homopolymer, 47 impact and random copolymer) on two rows; the brochure lists 5 US units without tying grades to them.
 - OxyChem: 13 grade records from its other-essentials page (calcium chloride brands at Ludington, food-grade caustic soda at Taft, Wichita and New Johnsonville, muriatic acid and Textone sodium chlorite at Wichita, food-grade caustic potash at Taft, ACL chlorinated isocyanurates, sodium silicate grades).
+- Shell: 5 ShellSol solvent grades (A100, A150, T/TD, D60, D90) from its datasheets, plus NEODOL alcohol and ethoxylate grade names on the 7 Geismar rows already in the table.
+- Dow: every solvent in its oxygenated solvents guide was already in the table except DOWANOL EPh6-M, now added.
 - build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 53 rows now carry more than one grade name.
 
 ## Blockers

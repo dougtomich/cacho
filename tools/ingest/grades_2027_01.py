@@ -455,3 +455,32 @@ write("company-grades-oxychem", "OxyChem other essentials page (oxychem.com)", O
  ox("", "", "", "6834-92-0", "Sodium metasilicate", ["Anhydrous sodium metasilicate"], "Alkaline builder for detergents and metal cleaners.", CL, "Sodium Metasilicate Anhydrous Special Grade S-25"),
  ox("", "", "", "10213-79-3", "Sodium metasilicate pentahydrate", [], "Alkaline builder for detergents and metal cleaners.", CL, "Uniflo 26"),
 ])
+DG = "https://www.dow.com/documents/327/327-00001-01-dow-oxygenated-solvents-selection-guide.pdf"
+write("company-grades-dow-solvents", "Dow oxygenated solvents selection guide (dow.com)", DG,
+      "Only the one product not already in the table from earlier Dow passes.", [
+ rec("Dow", "", "", "", DG, "9004-78-8", "Polyethylene glycol phenyl ether", ["Phenoxy polyethoxyethanol"], "Slow-evaporating solvent and coalescent for coatings and inks.", CO, trade="DOWANOL EPh6-M"),
+])
+SD = "https://www.shell.com/content/dam/shell/assets/en/business-functions/"
+def sh(url, cas, name, syn, desc, cat, trade):
+    return rec("Shell", "", "", "", SD + url, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-shell-solvents", "Shell Chemicals ShellSol technical datasheets (shell.com)", SD + "business-customer/chemicals/documents/shellsol-a100-q7391-eu-18042016.pdf",
+      "One record per datasheet; the datasheets name no plant.", [
+ sh("business-customer/chemicals/documents/shellsol-a100-q7391-eu-18042016.pdf", "64741-95-6", "Solvent naphtha (petroleum), light aromatic", ["C9-C10 aromatic hydrocarbon solvent"], "Fast-drying aromatic solvent for paints, inks and pesticide formulations.", CO + "; " + AG, "ShellSol A100"),
+ sh("product/chemical-product/documents/datasheet-aromaticsolventsshellsola150africa.pdf", "64742-94-5", "Solvent naphtha (petroleum), heavy aromatic", ["Heavy aromatic hydrocarbon solvent"], "Slower aromatic solvent for coatings, pesticide formulations and cleaners.", CO + "; " + AG, "ShellSol A150"),
+ sh("product/chemical-product/documents/shellsol-t-q7412.pdf", "64741-65-7", "Naphtha (petroleum), heavy alkylate", ["Isoparaffinic hydrocarbon solvent"], "Low-odour isoparaffin solvent for paints, cleaners and printing inks.", CO + "; " + CL, "ShellSol T; ShellSol TD"),
+ sh("product/chemical-product/documents/shellsol-d60-q3522-eu.pdf", "64742-48-9", "Naphtha (petroleum), hydrotreated heavy", ["Dearomatized hydrocarbon solvent", "C10-C12 paraffins and naphthenes"], "Low-aromatic mineral spirit for paints, metal cleaning and drilling fluids.", CO + "; " + CL + "; " + OG, "ShellSol D60"),
+ sh("product/chemical-product/documents/shellsol-d90-q7726-eu.pdf", "64742-47-8", "Distillates (petroleum), hydrotreated light", ["Dearomatized hydrocarbon solvent", "C12-C16 paraffins and naphthenes"], "Very low-aromatic solvent for drilling fluids, metalworking and cleaners.", OG + "; " + CL + "; " + MM, "ShellSol D90"),
+])
+NB = "https://image.chemical.shell.com/lib/fe2d11737364047e731176/m/1/Shell-NEODOL-Brochure.pdf"
+def nd(cas, name, desc, cat, trade):
+    return rec("Shell", "Shell Geismar Chemical Plant", "Geismar", "US", NB, cas, name, [], desc, cat, trade=trade, st="LA")
+write("company-grades-shell-neodol", "Shell NEODOL alcohols and ethoxylates brochure (shell.com)", NB,
+      "Grade names attached to the Geismar rows already in the table from Shell's plant list; the brochure names Geismar as the world-scale NEODOL plant and Singapore as an ethoxylation unit.", [
+ nd("66455-17-2", "Alcohols, C9-11", "Detergent alcohol for surfactants.", CL + "; " + CI, "NEODOL 91"),
+ nd("75782-86-4", "Alcohols, C12-13", "Detergent alcohol for surfactants.", CL + "; " + CI, "NEODOL 23"),
+ nd("63393-82-8", "Alcohols, C12-15", "Detergent alcohol for surfactants.", CL + "; " + CI, "NEODOL 25"),
+ nd("75782-87-5", "Alcohols, C14-15", "Detergent alcohol for surfactants.", CL + "; " + CI, "NEODOL 45"),
+ nd("68439-46-3", "Alcohols, C9-11, ethoxylated", "Nonionic surfactant for laundry and hard-surface cleaners.", CL, "NEODOL 91-5; NEODOL 91-6; NEODOL 91-8"),
+ nd("66455-14-9", "Alcohols, C12-13, ethoxylated", "Nonionic surfactant for detergents.", CL, "NEODOL 23-2"),
+ nd("68131-39-5", "Alcohols, C12-15, ethoxylated", "Nonionic surfactant for laundry and cleaning products.", CL + "; " + PC, "NEODOL 25-3; NEODOL 25-7"),
+])
