@@ -10,7 +10,7 @@ const MARK = '<svg class="cl-mark" viewBox="0 0 22 22" aria-hidden="true"><rect 
   '<rect x="5" y="11" width="3" height="6" fill="#6fa8e6"/><rect x="9.5" y="7" width="3" height="10" fill="#9cc3ef"/><rect x="14" y="4.5" width="3" height="12.5" fill="#fff"/></svg>';
 
 const NAV = [['/', 'Lookup', 'lookup'], ['/industries/', 'Industries', 'industries'], ['/reports/', 'Risk reports', 'reports'],
-  ['/watch/', 'Watch', 'watch'], ['/explore/', 'Explore', 'explore'], ['/map/', 'Map', 'map']];
+  ['/watch/', 'Watch', 'watch'], ['/explore/', 'Explore', 'explore'], ['/map/', 'Map', 'map'], ['/demo/', 'Live demo', 'demo']];
 
 export function shellHeader({ current = '', source = '' } = {}) {
   return `<header class="cl-top"><div class="cl-top-in">
