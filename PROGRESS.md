@@ -817,6 +817,10 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Batch 5, catalog grades (23 rows): Chevron Phillips 14 AlphaPlus alpha olefins (1-butene to C30+ HA), Sasol 9 NACOL linear alcohols (C6 to C22). NAFOL blends and mixture-only olefins left out. EPA CDR filled 19 more plants; most of these grades land on rows already in the table, so they add trade names and synonyms more than new rows.
 - Master 105,903 rows; build 12,691 pages; check_search 89/89.
 
+### Run 61 (2027-01-02, 02:30 UTC): catalog grades round 2 (Doug sent "Add catalog grades" again after PR #12 merged)
+- New rolling PR off data-expansion. Nouryon: 66 grade records from three brochures (crosslinking peroxides 14, initiators for thermoplastics 36, metal alkyls 16), every CAS already in the table from the Dec 31 Nouryon pass, so they add grade names only.
+- build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 53 rows now carry more than one grade name.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

@@ -332,3 +332,95 @@ write("company-grades-sasol-nacol", "Sasol NACOL and NAFOL linear alcohols broch
  na("629-96-9", "Icosan-1-ol", ["1-Eicosanol", "Arachidyl alcohol"], "Long-chain alcohol for cosmetics and lubricants.", "NACOL 20-95"),
  na("661-19-8", "Docosan-1-ol", ["1-Docosanol", "Behenyl alcohol"], "Long-chain alcohol for cosmetics and hair care.", "NACOL 22-98", cat=PC + "; " + PH),
 ])
+
+# ---------- Round 2 (Doug sent "Add catalog grades" again, Jan 2) ----------
+NO = "Nouryon"; NP = "https://www.nouryon.com/globalassets/inriver/resources/brochure-crosslinking-peroxides-emeia-en_us.pdf"
+NM = "https://www.nouryon.com/globalassets/inriver/resources/brochure-metal-alkyls-en_us.pdf"
+PX = "Organic peroxide for crosslinking rubber and plastics"
+def npx(cas, name, syn, desc, trade, cat=RU + "; " + PL):
+    return rec(NO, "", "", "", NP, cas, name, syn, desc, cat, trade=trade)
+def nma(cas, name, syn, desc, trade, cat=PL + "; " + CI):
+    return rec(NO, "", "", "", NM, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-nouryon-peroxides", "Nouryon crosslinking peroxides brochure (nouryon.com)", NP,
+      "Perkadox and Trigonox grades with the CAS numbers Nouryon prints; grades of one peroxide share a row. No plant per grade.", [
+ npx("215877-64-8", "3,3,5,7,7-Pentamethyl-1,2,4-trioxepane", [], PX + ".", "Trigonox 311"),
+ npx("1068-27-5", "2,5-Dimethyl-2,5-di(tert-butylperoxy)hex-3-yne", [], PX + " at high temperature.", "Trigonox 145-E85"),
+ npx("110-05-4", "Di-tert-butyl peroxide", ["DTBP"], PX + " and a polymerization initiator.", "Trigonox B"),
+ npx("78-63-7", "2,5-Dimethyl-2,5-di(tert-butylperoxy)hexane", ["DBPH"], PX + " and for polypropylene melt flow control.", "Trigonox 101; 101-50D-PD; 101-45B-GR; 101-45D-PD; 101-45S-PS"),
+ npx("3457-61-2", "tert-Butyl cumyl peroxide", [], PX + ".", "Trigonox T"),
+ npx("25155-25-3", "Di(tert-butylperoxyisopropyl)benzene", ["BIPB"], "Low-odor peroxide for crosslinking rubber and cable compounds.", "Perkadox 14S-FL; 14-40B-PD/GR-S; 14-40K-PD-S; 14-EP40"),
+ npx("80-43-3", "Dicumyl peroxide", ["DCP"], PX + " and cable insulation.", "Perkadox BC-FF; BC-40B-PD/GR; BC-40K-PD; BC-40S-PS; BC-EP40"),
+ npx("995-33-5", "Butyl 4,4-di(tert-butylperoxy)valerate", [], PX + " at lower temperature.", "Trigonox 17-40B-PD/GR; 17-40MB-GR"),
+ npx("34443-12-4", "tert-Butylperoxy 2-ethylhexyl carbonate", ["TBEC"], PX + " and a curing agent for composites.", "Trigonox 117"),
+ npx("6731-36-8", "1,1-Di(tert-butylperoxy)-3,3,5-trimethylcyclohexane", [], PX + " at lower temperature.", "Trigonox 29-40B-PD/GR-E; 29-40MB-GR-E"),
+ npx("70833-40-8", "tert-Amylperoxy 2-ethylhexyl carbonate", ["TAEC"], PX + ".", "Trigonox 131"),
+ npx("895-85-2", "Di(4-methylbenzoyl) peroxide", [], "Peroxide for curing silicone rubber.", "Perkadox PM-50S-PS"),
+ npx("94-36-0", "Dibenzoyl peroxide", ["Benzoyl peroxide", "BPO"], "Peroxide for curing silicone rubber and resins, and a polymerization initiator.", "Perkadox L-50S-PS"),
+ npx("133-14-2", "Di(2,4-dichlorobenzoyl) peroxide", [], "Peroxide for curing silicone rubber.", "Perkadox PD-50S-PS"),
+])
+MA = "Metal alkyl used as a co-catalyst for polyolefin production"
+write("company-grades-nouryon-metalalkyls", "Nouryon metal alkyls brochure (nouryon.com)", NM,
+      "Metal alkyls with the CAS numbers Nouryon prints; aluminoxanes left out. The brochure map does not tie products to sites.", [
+ nma("75-24-1", "Trimethylaluminum", ["TMA"], "Metal alkyl for semiconductor and LED films and catalyst making.", "TMAL", cat=EL + "; " + CI),
+ nma("97-93-8", "Triethylaluminum", ["TEA", "TEAL"], MA + ".", "TEAL"),
+ nma("100-99-2", "Triisobutylaluminum", ["TIBA"], MA + ".", "TIBAL"),
+ nma("1116-73-0", "Tri-n-hexylaluminum", [], MA + ".", "TNHAL"),
+ nma("1070-00-4", "Tri-n-octylaluminum", [], MA + ".", "TNOAL"),
+ nma("1586-92-1", "Diethylaluminum ethoxide", [], MA + ".", "DEAL-E"),
+ nma("1191-15-7", "Diisobutylaluminum hydride", ["DIBAH"], "Reducing agent for pharmaceuticals and fine chemicals, and a co-catalyst.", "DIBAL-H", cat=PH + "; " + CI),
+ nma("70024-64-5", "Isoprenylaluminum", [], MA + ".", "ISOPRENYL"),
+ nma("96-10-6", "Diethylaluminum chloride", ["DEAC"], MA + ".", "DEAC"),
+ nma("12075-68-2", "Ethylaluminum sesquichloride", ["EASC"], MA + " and for synthetic rubber.", "EASC", cat=PL + "; " + RU),
+ nma("563-43-9", "Ethylaluminum dichloride", ["EADC"], "Lewis acid catalyst for chemicals and resins.", "EADC", cat=CI),
+ nma("1779-25-5", "Diisobutylaluminum chloride", ["DIBAC"], MA + ".", "DIBAC"),
+ nma("1888-87-5", "Isobutylaluminum dichloride", [], "Lewis acid catalyst for chemicals and resins.", "MONIBAC", cat=CI),
+ nma("62202-86-2", "Butylethylmagnesium", ["BEM"], "Raw material for polyolefin catalysts.", "MAGALA BEM"),
+ nma("97-94-9", "Triethylborane", ["TEB"], "Radical initiator and co-catalyst.", "TEB", cat=CI),
+ nma("557-20-0", "Diethylzinc", ["DEZ"], "Chain transfer agent for polymers and a reagent for fine chemicals.", "DEZ", cat=PL + "; " + PH),
+])
+NI = "https://www.nouryon.com/globalassets/inriver/resources/brochure-initiators-for-thermoplastics-en_us.pdf"
+INIT = """TRIGONOX 187-C30; 187-W40|Diisobutyryl peroxide|3437-84-1
+TRIGONOX 99-C75; 99-W50|Cumyl peroxyneodecanoate|26748-47-0
+TRIGONOX 423-C70; 423-W50|1,1,3,3-Tetramethylbutyl peroxyneodecanoate|51240-95-0
+TRIGONOX 123-C75|tert-Amyl peroxyneodecanoate|68299-16-1
+TRIGONOX SBP; SBPS|Di-sec-butyl peroxydicarbonate|19910-65-7
+PERKADOX 16; 16S; 16-W75; 16-W40|Di(4-tert-butylcyclohexyl) peroxydicarbonate|15520-11-3
+TRIGONOX EHP-C75; EHP-W60; EHP-W40S; EHPS; EHPS-C75|Di(2-ethylhexyl) peroxydicarbonate|16111-62-9
+TRIGONOX 23; 23-C50; 23-W50|tert-Butyl peroxyneodecanoate|26748-41-4
+PERKADOX 24-FL; 24L; 24-W35|Dicetyl peroxydicarbonate|26322-14-5
+PERKADOX 26|Dimyristyl peroxydicarbonate|53220-22-7
+TRIGONOX 425-C75|1,1,3,3-Tetramethylbutyl peroxypivalate|22288-41-1
+TRIGONOX 125-C75|tert-Amyl peroxypivalate|29240-17-3
+TRIGONOX 25-C75; 25-C40; 25-C25|tert-Butyl peroxypivalate|927-07-1
+TRIGONOX 36-C75; 36-C50; 36-C37.5; 36-W50|Di(3,5,5-trimethylhexanoyl) peroxide|3851-87-4
+LAUROX; LAUROX S; LAUROX W-40|Dilauroyl peroxide|105-74-8
+PERKADOX AIBN|2,2'-Azodi(isobutyronitrile)|78-67-1
+PERKADOX AMBN; AMBN-GR|2,2'-Azodi(2-methylbutyronitrile)|13472-08-7
+TRIGONOX 141|2,5-Dimethyl-2,5-di(2-ethylhexanoylperoxy)hexane|13052-09-0
+TRIGONOX 421|1,1,3,3-Tetramethylbutyl peroxy-2-ethylhexanoate|22288-43-3
+TRIGONOX 121|tert-Amyl peroxy-2-ethylhexanoate|686-31-7
+TRIGONOX 21S; 21-C50; 21-C30|tert-Butyl peroxy-2-ethylhexanoate|3006-82-4
+TRIGONOX 41-C50|tert-Butyl peroxyisobutyrate|109-13-7
+PERKADOX ACCN|1,1'-Azodi(hexahydrobenzonitrile)|2094-98-6
+TRIGONOX 122-C80|1,1-Di(tert-amylperoxy)cyclohexane|15667-10-4
+TRIGONOX 22-C80; 22-E50|1,1-Di(tert-butylperoxy)cyclohexane|3006-86-8
+TRIGONOX 42S; 42-C60; 42-C30|tert-Butyl peroxy-3,5,5-trimethylhexanoate|13122-18-4
+TRIGONOX D-C50|2,2-Di(tert-butylperoxy)butane|2167-23-9
+TRIGONOX BPIC-C75|tert-Butylperoxy isopropyl carbonate|2372-21-6
+TRIGONOX 127|tert-Amyl peroxybenzoate|4511-39-1
+TRIGONOX F-C50|tert-Butyl peroxyacetate|107-71-1
+TRIGONOX C; C-C75|tert-Butyl peroxybenzoate|614-45-9
+TRIGONOX 301; 301-20PP|3,6,9-Triethyl-3,6,9-trimethyl-1,4,7-triperoxonane|24748-23-0
+TRIGONOX TMBH-L|1,1,3,3-Tetramethylbutyl hydroperoxide|5809-08-5
+TRIGONOX K-90; K-80|Cumyl hydroperoxide|80-15-9
+TRIGONOX A-80; A-W70|tert-Butyl hydroperoxide|75-91-2
+TRIGONOX TAHP-W85|tert-Amyl hydroperoxide|3425-61-4"""
+def _idesc(n):
+    if "Azo" in n: return "Azo initiator for polymerizing acrylics, PVC and other plastics."
+    if "hydroperoxide" in n: return "Hydroperoxide initiator for emulsion polymers and resin curing."
+    return "Organic peroxide initiator for making PVC, polyethylene, polystyrene and acrylics."
+write("company-grades-nouryon-initiators", "Nouryon initiators for thermoplastics brochure (nouryon.com)", NI,
+      "Trigonox, Perkadox and Laurox grades with printed CAS numbers; peroxides already in the crosslinking file are not repeated.", [
+ rec(NO, "", "", "", NI, cas, name, [], _idesc(name), PL, trade=tr)
+ for tr, name, cas in (l.split("|") for l in INIT.splitlines())
+])
