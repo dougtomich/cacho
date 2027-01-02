@@ -91,7 +91,8 @@ CATEGORIES = ["Agriculture", "Cleaning and home care", "Coatings, inks and adhes
 # same CAS to a named site of the same company, the record gets "cdrSites"; if the source didn't
 # state the plant, "plant" is filled from CDR and "plantSource" says so. Add companies as they come.
 CDR_PARENTS = {
-    "Nouryon": ["NOURYON"],  # not AkzoNobel: those CDR rows are AkzoNobel coatings, a separate company now
+    "Nouryon": ["NOURYON"],
+    "Eastman Chemical": ["EASTMAN CHEMICAL"],  # not AkzoNobel: those CDR rows are AkzoNobel coatings, a separate company now
     "Dow": ["DOW INC", "DOW CHEMICAL"],
     "Olin": ["OLIN CORP"],
     "BASF": ["BASF"],

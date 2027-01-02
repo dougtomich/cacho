@@ -1,0 +1,163 @@
+{
+ "source": {
+  "id": "company-grades-asahikasei",
+  "name": "Asahi Kasei Sustainability Report 2025 site list and Ceolus plant news (asahi-kasei.com)",
+  "url": "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Only Mizushima and Nobeoka, whose products the list states clearly; HMD left out (phase-out announced Dec 2025)."
+ },
+ "records": [
+  {
+   "cas": "108-93-0",
+   "name": "Cyclohexanol",
+   "synonyms": [
+    "Cyclohexanol"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Mizushima Works",
+   "city": "Kurashiki",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Mizushima Works, Kurashiki, Japan",
+   "trade": "",
+   "cat": "Chemical intermediates; Textiles",
+   "desc": "Intermediate for nylon 66 and nylon 6.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf"
+  },
+  {
+   "cas": "110-82-7",
+   "name": "Cyclohexane",
+   "synonyms": [],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Mizushima Works",
+   "city": "Kurashiki",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Mizushima Works, Kurashiki, Japan",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Intermediate for nylon and a solvent.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf"
+  },
+  {
+   "cas": "9002-81-7",
+   "name": "Polyoxymethylene",
+   "synonyms": [
+    "Polyacetal",
+    "POM",
+    "Acetal resin"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Mizushima Works",
+   "city": "Kurashiki",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Mizushima Works, Kurashiki, Japan",
+   "trade": "",
+   "cat": "Plastics and polymers",
+   "desc": "Stiff, low-friction plastic for gears, clips and fasteners.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf"
+  },
+  {
+   "cas": "9004-34-6",
+   "name": "Cellulose, microcrystalline",
+   "synonyms": [
+    "Microcrystalline cellulose",
+    "MCC"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Mizushima Works",
+   "city": "Kurashiki",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Mizushima Works, Kurashiki, Japan",
+   "trade": "Ceolus",
+   "cat": "Pharmaceuticals; Food and feed",
+   "desc": "Binder and filler for tablets and foods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/news/2023/e230215"
+  },
+  {
+   "cas": "9004-34-6",
+   "name": "Cellulose, microcrystalline",
+   "synonyms": [
+    "Microcrystalline cellulose",
+    "MCC"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Nobeoka",
+   "city": "Nobeoka",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Nobeoka, Nobeoka, Japan",
+   "trade": "Ceolus",
+   "cat": "Pharmaceuticals; Food and feed",
+   "desc": "Binder and filler for tablets and foods.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/news/2023/e230215"
+  },
+  {
+   "cas": "124-04-9",
+   "name": "Hexanedioic acid",
+   "synonyms": [
+    "Adipic acid"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Nobeoka",
+   "city": "Nobeoka",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Nobeoka, Nobeoka, Japan",
+   "trade": "",
+   "cat": "Chemical intermediates; Textiles",
+   "desc": "Raw material for nylon 66 and polyurethanes.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf"
+  },
+  {
+   "cas": "32131-17-2",
+   "name": "Polyamide 66",
+   "synonyms": [
+    "Nylon 66",
+    "PA66"
+   ],
+   "co": "Asahi Kasei",
+   "site": "Asahi Kasei Nobeoka",
+   "city": "Nobeoka",
+   "region": "",
+   "cc": "JP",
+   "act": "Manufacture",
+   "plant": "Asahi Kasei Nobeoka, Nobeoka, Japan",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles",
+   "desc": "Strong plastic and fiber for car parts, airbags and tire cord.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "source": {
+  "id": "company-grades-celanese",
+  "name": "Celanese acetic acid product dossier (celanese.com)",
+  "url": "https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Three plants named for technical-grade glacial acetic acid; not food grade."
+ },
+ "records": [
+  {
+   "cas": "64-19-7",
+   "name": "Acetic acid",
+   "synonyms": [
+    "Glacial acetic acid",
+    "Ethanoic acid"
+   ],
+   "co": "Celanese",
+   "site": "Celanese Clear Lake",
+   "city": "Pasadena",
+   "region": "TX",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Celanese Clear Lake, Pasadena, TX",
+   "trade": "Glacial Acetic Acid, technical grade",
+   "cat": "Chemical intermediates",
+   "desc": "Technical-grade acid for vinyl acetate, esters, PTA and textiles.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf"
+  },
+  {
+   "cas": "64-19-7",
+   "name": "Acetic acid",
+   "synonyms": [
+    "Glacial acetic acid",
+    "Ethanoic acid"
+   ],
+   "co": "Celanese",
+   "site": "Celanese Nanjing",
+   "city": "Nanjing",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Celanese Nanjing, Nanjing, China",
+   "trade": "Glacial Acetic Acid, technical grade",
+   "cat": "Chemical intermediates",
+   "desc": "Technical-grade acid for vinyl acetate, esters, PTA and textiles.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf"
+  },
+  {
+   "cas": "64-19-7",
+   "name": "Acetic acid",
+   "synonyms": [
+    "Glacial acetic acid",
+    "Ethanoic acid"
+   ],
+   "co": "Celanese",
+   "site": "Celanese Singapore",
+   "city": "Singapore",
+   "region": "",
+   "cc": "SG",
+   "act": "Manufacture",
+   "plant": "Celanese Singapore, Singapore, Singapore",
+   "trade": "Glacial Acetic Acid, technical grade",
+   "cat": "Chemical intermediates",
+   "desc": "Technical-grade acid for vinyl acetate, esters, PTA and textiles.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf"
+  }
+ ]
+}

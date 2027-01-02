@@ -1,0 +1,258 @@
+{
+ "source": {
+  "id": "company-grades-ineos-oxide",
+  "name": "INEOS Oxide sites page (ineos.com)",
+  "url": "https://www.ineos.com/businesses/ineos-oxide/sites/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Cologne, Antwerp and Lavera; US sites Plaquemine and Bayport were already in the table."
+ },
+ "records": [
+  {
+   "cas": "75-21-8",
+   "name": "Oxirane",
+   "synonyms": [
+    "Ethylene oxide",
+    "EO"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Köln",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Köln, Köln, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material for glycols, surfactants, glycol ethers and ethanolamines.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "75-56-9",
+   "name": "Methyloxirane",
+   "synonyms": [
+    "Propylene oxide",
+    "PO"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Köln",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Köln, Köln, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates; Plastics and polymers",
+   "desc": "Raw material for polyols and propylene glycol.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "107-21-1",
+   "name": "Ethane-1,2-diol",
+   "synonyms": [
+    "Ethylene glycol",
+    "MEG"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Köln",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Köln, Köln, Germany",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles",
+   "desc": "Raw material for polyester fiber and PET, and antifreeze.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "57-55-6",
+   "name": "Propane-1,2-diol",
+   "synonyms": [
+    "Propylene glycol",
+    "MPG"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Köln",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Köln, Köln, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates; Food and feed",
+   "desc": "Used in de-icers, resins, food and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "75-21-8",
+   "name": "Oxirane",
+   "synonyms": [
+    "Ethylene oxide",
+    "EO"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Antwerp",
+   "city": "Antwerp",
+   "region": "",
+   "cc": "BE",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Antwerp, Antwerp, Belgium",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material for glycols, surfactants, glycol ethers and ethanolamines.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "107-21-1",
+   "name": "Ethane-1,2-diol",
+   "synonyms": [
+    "Ethylene glycol",
+    "MEG"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Antwerp",
+   "city": "Antwerp",
+   "region": "",
+   "cc": "BE",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Antwerp, Antwerp, Belgium",
+   "trade": "",
+   "cat": "Plastics and polymers; Textiles",
+   "desc": "Raw material for polyester fiber and PET, and antifreeze.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "16219-75-3",
+   "name": "5-Ethylidenebicyclo[2.2.1]hept-2-ene",
+   "synonyms": [
+    "Ethylidene norbornene",
+    "ENB"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Antwerp",
+   "city": "Antwerp",
+   "region": "",
+   "cc": "BE",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Antwerp, Antwerp, Belgium",
+   "trade": "",
+   "cat": "Rubber",
+   "desc": "Diene monomer for EPDM rubber.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "75-21-8",
+   "name": "Oxirane",
+   "synonyms": [
+    "Ethylene oxide",
+    "EO"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Lavera",
+   "city": "Lavéra",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Lavera, Lavéra, France",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Raw material for glycols, surfactants, glycol ethers and ethanolamines.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/"
+  },
+  {
+   "cas": "141-43-5",
+   "name": "2-Aminoethanol",
+   "synonyms": [
+    "Monoethanolamine",
+    "MEA"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Lavera",
+   "city": "Lavéra",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Lavera, Lavéra, France",
+   "trade": "",
+   "cat": "Oil and gas; Cleaning and home care",
+   "desc": "Used in gas treating, detergents and personal care.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/",
+   "plantNote": "Ethanolamines made at Lavera; the page names ethanolamines as a group."
+  },
+  {
+   "cas": "111-42-2",
+   "name": "2,2'-Iminodiethanol",
+   "synonyms": [
+    "Diethanolamine",
+    "DEA"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Lavera",
+   "city": "Lavéra",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Lavera, Lavéra, France",
+   "trade": "",
+   "cat": "Oil and gas; Cleaning and home care",
+   "desc": "Used in gas treating, surfactants and cement additives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/",
+   "plantNote": "Ethanolamines made at Lavera; the page names ethanolamines as a group."
+  },
+  {
+   "cas": "102-71-6",
+   "name": "2,2',2''-Nitrilotriethanol",
+   "synonyms": [
+    "Triethanolamine",
+    "TEA"
+   ],
+   "co": "INEOS",
+   "site": "INEOS Oxide Lavera",
+   "city": "Lavéra",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "INEOS Oxide Lavera, Lavéra, France",
+   "trade": "",
+   "cat": "Construction; Personal care",
+   "desc": "Used in cement grinding aids, cosmetics and metalworking fluids.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.ineos.com/businesses/ineos-oxide/sites/",
+   "plantNote": "Ethanolamines made at Lavera; the page names ethanolamines as a group."
+  }
+ ]
+}

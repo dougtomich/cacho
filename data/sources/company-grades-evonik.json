@@ -1,0 +1,168 @@
+{
+ "source": {
+  "id": "company-grades-evonik",
+  "name": "Evonik crosslinkers global network and Antwerp C4 plant pages (evonik.com)",
+  "url": "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Isophorone sites and brands from the crosslinkers network page; Antwerp C4 products from the C4 Chemicals site page."
+ },
+ "records": [
+  {
+   "cas": "78-59-1",
+   "name": "3,5,5-Trimethylcyclohex-2-en-1-one",
+   "synonyms": [
+    "Isophorone",
+    "IP"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Herne",
+   "city": "Herne",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Evonik Herne, Herne, Germany",
+   "trade": "VESTASOL IP",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Solvent and building block for isophorone crosslinkers used in coatings and composites.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html"
+  },
+  {
+   "cas": "78-59-1",
+   "name": "3,5,5-Trimethylcyclohex-2-en-1-one",
+   "synonyms": [
+    "Isophorone",
+    "IP"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Mobile",
+   "city": "Mobile",
+   "region": "AL",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Evonik Mobile, Mobile, AL",
+   "trade": "VESTASOL",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Solvent and building block for isophorone crosslinkers used in coatings and composites.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html"
+  },
+  {
+   "cas": "78-59-1",
+   "name": "3,5,5-Trimethylcyclohex-2-en-1-one",
+   "synonyms": [
+    "Isophorone",
+    "IP"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Shanghai",
+   "city": "Shanghai",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Evonik Shanghai, Shanghai, China",
+   "trade": "VESTASOL IP",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Solvent and building block for isophorone crosslinkers used in coatings and composites.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html"
+  },
+  {
+   "cas": "78-59-1",
+   "name": "3,5,5-Trimethylcyclohex-2-en-1-one",
+   "synonyms": [
+    "Isophorone",
+    "IP"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Antwerp",
+   "city": "Antwerp",
+   "region": "",
+   "cc": "BE",
+   "act": "Manufacture",
+   "plant": "Evonik Antwerp, Antwerp, Belgium",
+   "trade": "VESTASOL",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Solvent and building block for isophorone crosslinkers used in coatings and composites.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html"
+  },
+  {
+   "cas": "2855-13-2",
+   "name": "3-(Aminomethyl)-3,5,5-trimethylcyclohexan-1-amine",
+   "synonyms": [
+    "Isophorone diamine",
+    "IPD",
+    "IPDA"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Shanghai",
+   "city": "Shanghai",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Evonik Shanghai, Shanghai, China",
+   "trade": "VESTAMIN IPD",
+   "cat": "Coatings, inks and adhesives; Construction",
+   "desc": "Diamine hardener for epoxy floors, coatings and composites.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html"
+  },
+  {
+   "cas": "106-98-9",
+   "name": "But-1-ene",
+   "synonyms": [
+    "1-Butene",
+    "Butene-1"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Antwerp",
+   "city": "Antwerp",
+   "region": "",
+   "cc": "BE",
+   "act": "Manufacture",
+   "plant": "Evonik Antwerp, Antwerp, Belgium",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Comonomer for polyethylene.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://c4-chemicals.evonik.com/en/who-we-are/site-antwerpen/our-plant-208307.html"
+  },
+  {
+   "cas": "1634-04-4",
+   "name": "2-Methoxy-2-methylpropane",
+   "synonyms": [
+    "Methyl tert-butyl ether",
+    "MTBE"
+   ],
+   "co": "Evonik",
+   "site": "Evonik Antwerp",
+   "city": "Antwerp",
+   "region": "",
+   "cc": "BE",
+   "act": "Manufacture",
+   "plant": "Evonik Antwerp, Antwerp, Belgium",
+   "trade": "",
+   "cat": "Oil and gas; Chemical intermediates",
+   "desc": "Gasoline blending component and source of high-purity isobutene.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://c4-chemicals.evonik.com/en/who-we-are/site-antwerpen/our-plant-208307.html"
+  }
+ ]
+}

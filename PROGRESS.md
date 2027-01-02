@@ -797,6 +797,26 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Map text cut to one line; the figures are four stat boxes per dataset (sites, states,
   chemicals or overseas plants, top state), switched with the dataset toggle. The sentence listing
   the top five states is gone, since the map colors and the table show it.
+### Run 59 (2027-01-01, 22:30 UTC): Watch page beyond Methanex (Doug: "It's all Methonex")
+- Weekly check now reads 48 company news pages (was 29): added Evonik, Wanhua, LG Chem, SABIC, Reliance, Braskem, Borealis, Solvay, Lotte, Sumitomo, Wacker, Lanxess, Mitsui, Toray, Shin-Etsu, Asahi Kasei, Yara, Celanese, Trinseo. BASF now reads the global news page.
+- Fixed the 6 missed pages: Shell (shell.com newsroom), Indorama (other releases), Marathon (IR news releases) and Westlake (westlake.com/news) now read. TotalEnergies and MacDermid (tried Element Solutions) still refuse the job (403); SABIC timed out; Solvay 403; Lotte has no news page the job can find.
+- One-time look back: data/fm/seed.json lists 30 notices from 20 companies' own press releases, posted 2024 to 2026, each with kind, place named and link. fm_watch.py merges it, reads each page's posted date, falls back to a full date in the address, and drops anything posted before 2024. Dates the job could not read, or read wrong, were read by hand (10). 20 candidates left out: posted before 2024 (17) or no readable date (3).
+- Watch page: beta note now says earlier notices come from the look back. Recent (last 90 days) holds 1 notice (Sasol, Sasolburg VCM and PVC closure, Nov 20 2026); Earlier holds 37.
+- Most notices are closures (27 of 30); force majeures are often sent to customers privately and never posted.
+- Build 12,679 pages; check_search 89/89.
+
+### Run 60 (2027-01-01, 23:50 UTC): grades and products (Doug: "keep building out the grades and the products")
+- On data-expansion / PR #12 (Doug's one-branch, one-PR rule), in tools/ingest/grades_2027_01.py, sources company-grades-<co>.json.
+- Batch 1 (69 rows): Mitsui Chemicals 27 (Works page, 7 plants), Arkema 12 (France production-center pages: Rilsan, Rilsamid, Pebax, Orgasol, Graphistrength, bio ethyl acrylate), Wacker 10 (sites overview: VINNAPAS VAE at Köln, Calvert City, Nanjing, Ulsan; polysilicon Charleston), Evonik 7 (crosslinkers network: VESTASOL IP, VESTAMIN IPD; Antwerp butene-1 and MTBE), Asahi Kasei 7 (Mizushima and Nobeoka only; Ceolus), Celanese 3 (technical acetic acid at Clear Lake, Nanjing, Singapore), Solvay 3 (Torrelavega soda ash 420 kt from Q3 2026; BICAR Food grades).
+- Batch 2 (37 rows): Eastman Chemical 36 solvent grades (Eastman MIBK, MAK, EEP, EB, DB, Texanol and more; plant not stated, EPA cross-reference fills some; added Eastman to CDR_PARENTS), Huntsman JEFFAMINE D-230/D-400/D-2000/D-4000.
+- Left out on purpose: silane rows (page names silanes as a group only), guessed trade names, Ichihara phenol (closing), Asahi Kasei sites the report lists unclearly, Nouryon location pages (products only in page keywords, not stated).
+- Could not read: SABIC, Lotte, Yara plant pages; Huntsman 10-K properties table (SEC blocked here; PDF cut short).
+- Known gaps unchanged: Nouryon 78 rows, Dow glycol ethers 18, BASF acrylates 27 have no public plant.
+- Batch 3 (13 rows): INEOS Oxide Köln, Antwerp, Lavera (EO, PO, glycols, ENB, ethanolamines); Reliance Jamnagar polyethylene; Wanhua Yantai PO.
+- Batch 4, catalog grades (Doug: "Add catalog grades"; 41 rows, plant not stated): BASF 15 metalworking-fluid amines, LyondellBasell 22 solvent grades (Glycol Ether PM, DPM, PNB, Tebol 99 TBA, TBAc and more), ExxonMobil 4 oxygenated solvents. EPA CDR filled 16 more plants. ExxonMobil hydrocarbon fluids (Isopar, Exxsol, Varsol, Aromatic) left out: mixtures with no CAS on the page.
+- Batch 5, catalog grades (23 rows): Chevron Phillips 14 AlphaPlus alpha olefins (1-butene to C30+ HA), Sasol 9 NACOL linear alcohols (C6 to C22). NAFOL blends and mixture-only olefins left out. EPA CDR filled 19 more plants; most of these grades land on rows already in the table, so they add trade names and synonyms more than new rows.
+- Master 105,903 rows; build 12,691 pages; check_search 89/89.
+
 ## Blockers
 
 **Network (now worked around by `fetch-open-data.yml` for TRI and BACI):** the cloud workspace's network settings refuse these hosts (HTTP 403 from the

@@ -7,7 +7,8 @@
   },
   {
    "co": "BASF",
-   "home": "https://www.basf.com/us/en.html"
+   "home": "https://www.basf.com/global/en.html",
+   "news": "https://www.basf.com/global/en/media/news-releases"
   },
   {
    "co": "LyondellBasell",
@@ -16,7 +17,8 @@
   },
   {
    "co": "Shell",
-   "home": "https://www.shell.us/"
+   "home": "https://www.shell.com/",
+   "news": "https://www.shell.com/news-and-insights/newsroom/news-and-media-releases.html"
   },
   {
    "co": "ExxonMobil",
@@ -24,7 +26,8 @@
   },
   {
    "co": "Marathon",
-   "home": "https://www.marathonpetroleum.com/"
+   "home": "https://www.marathonpetroleum.com/",
+   "news": "https://ir.marathonpetroleum.com/investor/news-releases/default.aspx"
   },
   {
    "co": "Chevron Phillips Chemical",
@@ -36,7 +39,8 @@
   },
   {
    "co": "Indorama Ventures",
-   "home": "https://indoramaventures.com/"
+   "home": "https://www.indoramaventures.com/",
+   "news": "https://www.indoramaventures.com/en/updates/other-release"
   },
   {
    "co": "INEOS",
@@ -48,7 +52,8 @@
   },
   {
    "co": "TotalEnergies",
-   "home": "https://totalenergies.com/"
+   "home": "https://totalenergies.com/",
+   "news": "https://totalenergies.com/news/press-releases"
   },
   {
    "co": "OxyChem",
@@ -72,7 +77,8 @@
   },
   {
    "co": "Westlake",
-   "home": "https://investors.westlake.com/"
+   "home": "https://www.westlake.com/",
+   "news": "https://www.westlake.com/news"
   },
   {
    "co": "Shintech",
@@ -119,7 +125,100 @@
   },
   {
    "co": "MacDermid",
-   "home": "https://www.macdermidoffshore.com/"
+   "home": "https://www.elementsolutionsinc.com/",
+   "news": "https://www.elementsolutionsinc.com/news"
+  },
+  {
+   "co": "Evonik",
+   "home": "https://www.evonik.com/",
+   "news": "https://www.evonik.com/en/news/press-releases.html"
+  },
+  {
+   "co": "Wanhua Chemical",
+   "home": "https://en.whchem.com/"
+  },
+  {
+   "co": "LG Chem",
+   "home": "https://www.lgchem.com/",
+   "news": "https://www.lgchem.com/company/information-center/press-release"
+  },
+  {
+   "co": "SABIC",
+   "home": "https://www.sabic.com/",
+   "news": "https://www.sabic.com/en/news"
+  },
+  {
+   "co": "Reliance Industries",
+   "home": "https://www.ril.com/",
+   "news": "https://www.ril.com/news-media/press-releases"
+  },
+  {
+   "co": "Braskem",
+   "home": "https://www.braskem.com/",
+   "news": "https://www.braskem.com/news"
+  },
+  {
+   "co": "Borealis",
+   "home": "https://www.borealisgroup.com/",
+   "news": "https://www.borealisgroup.com/news"
+  },
+  {
+   "co": "Solvay",
+   "home": "https://www.solvay.com/",
+   "news": "https://www.solvay.com/en/media/press-releases"
+  },
+  {
+   "co": "Lotte Chemical",
+   "home": "https://www.lottechem.com/"
+  },
+  {
+   "co": "Sumitomo Chemical",
+   "home": "https://www.sumitomo-chem.co.jp/english/",
+   "news": "https://www.sumitomo-chem.co.jp/english/news/"
+  },
+  {
+   "co": "Wacker Chemie",
+   "home": "https://www.wacker.com/"
+  },
+  {
+   "co": "Lanxess",
+   "home": "https://lanxess.com/",
+   "news": "https://lanxess.com/en/media/press-releases"
+  },
+  {
+   "co": "Mitsui Chemicals",
+   "home": "https://jp.mitsuichemicals.com/en/",
+   "news": "https://jp.mitsuichemicals.com/en/release/index.htm"
+  },
+  {
+   "co": "Toray",
+   "home": "https://www.toray.com/global/",
+   "news": "https://www.toray.com/global/news/"
+  },
+  {
+   "co": "Shin-Etsu Chemical",
+   "home": "https://www.shinetsu.co.jp/en/",
+   "news": "https://www.shinetsu.co.jp/en/news/"
+  },
+  {
+   "co": "Asahi Kasei",
+   "home": "https://www.asahi-kasei.com/",
+   "news": "https://www.asahi-kasei.com/news/"
+  },
+  {
+   "co": "Yara",
+   "home": "https://www.yara.com/",
+   "news": "https://www.yara.com/news-and-media/news/"
+  },
+  {
+   "co": "Celanese",
+   "home": "https://www.celanese.com/",
+   "news": "https://www.celanese.com/news-and-media"
+  },
+  {
+   "co": "Trinseo",
+   "home": "https://www.trinseo.com/",
+   "news": "https://investor.trinseo.com/home/news/default.aspx"
   }
  ]
 }

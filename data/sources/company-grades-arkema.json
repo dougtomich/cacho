@@ -1,0 +1,276 @@
+{
+ "source": {
+  "id": "company-grades-arkema",
+  "name": "Arkema France production-center pages (arkema.com)",
+  "url": "https://www.arkema.com/france/en/locations/production-centers/carling/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Carling, Mont, Serquigny, Honfleur and Marseille pages; Carling superabsorbent is made for Sumitomo Seika."
+ },
+ "records": [
+  {
+   "cas": "79-10-7",
+   "name": "Prop-2-enoic acid",
+   "synonyms": [
+    "Acrylic acid"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Carling",
+   "city": "Saint-Avold",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Carling, Saint-Avold, France",
+   "trade": "",
+   "cat": "Chemical intermediates; Coatings, inks and adhesives",
+   "desc": "Monomer for acrylic paints, adhesives, superabsorbents and water treatment.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/carling/"
+  },
+  {
+   "cas": "140-88-5",
+   "name": "Ethyl prop-2-enoate",
+   "synonyms": [
+    "Ethyl acrylate",
+    "Bio-based ethyl acrylate"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Carling",
+   "city": "Saint-Avold",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Carling, Saint-Avold, France",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Textiles",
+   "desc": "Acrylic monomer for paints, adhesives and textiles; a grade made from bioethanol is offered.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/global/en/media/newslist/news/global/products/coatex/20241010-biobased-ethyl-acrylate-carling/"
+  },
+  {
+   "cas": "9003-04-7",
+   "name": "Sodium polyacrylate",
+   "synonyms": [
+    "Superabsorbent polymer",
+    "SAP"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Carling",
+   "city": "Saint-Avold",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Carling, Saint-Avold, France",
+   "trade": "",
+   "cat": "Personal care",
+   "desc": "Water-absorbing polymer for diapers and hygiene products; made here for Sumitomo Seika.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/carling/"
+  },
+  {
+   "cas": "947-04-6",
+   "name": "Azacyclotridecan-2-one",
+   "synonyms": [
+    "Laurolactam",
+    "Lactame 12",
+    "Lauryl lactam"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Mont",
+   "city": "Mont",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Mont, Mont, France",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Monomer for polyamide 12.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/mont/"
+  },
+  {
+   "cas": "24937-16-4",
+   "name": "Polyamide 12",
+   "synonyms": [
+    "Nylon 12",
+    "PA12",
+    "Polyamide powder"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Mont",
+   "city": "Mont",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Mont, Mont, France",
+   "trade": "Orgasol",
+   "cat": "Personal care; Coatings, inks and adhesives",
+   "desc": "Fine polyamide powders for cosmetics, coatings and 3D printing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/mont/"
+  },
+  {
+   "cas": "308068-56-6",
+   "name": "Carbon nanotubes",
+   "synonyms": [
+    "Multi-walled carbon nanotubes",
+    "MWCNT"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Mont",
+   "city": "Mont",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Mont, Mont, France",
+   "trade": "Graphistrength",
+   "cat": "Electronics; Plastics and polymers",
+   "desc": "Conductive additive for batteries, plastics and composites.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/mont/"
+  },
+  {
+   "cas": "25035-04-5",
+   "name": "Polyamide 11",
+   "synonyms": [
+    "Nylon 11",
+    "PA11"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Serquigny",
+   "city": "Serquigny",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Serquigny, Serquigny, France",
+   "trade": "Rilsan",
+   "cat": "Plastics and polymers",
+   "desc": "Castor oil based polyamide for tubing, sports goods and powders.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/serquigny/"
+  },
+  {
+   "cas": "24937-16-4",
+   "name": "Polyamide 12",
+   "synonyms": [
+    "Nylon 12",
+    "PA12"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Serquigny",
+   "city": "Serquigny",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Serquigny, Serquigny, France",
+   "trade": "Rilsamid",
+   "cat": "Plastics and polymers",
+   "desc": "Tough polyamide for fuel lines, cables and tubing.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/serquigny/"
+  },
+  {
+   "cas": "77402-38-1",
+   "name": "Polyether block amide",
+   "synonyms": [
+    "PEBA",
+    "Thermoplastic elastomer"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Serquigny",
+   "city": "Serquigny",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Serquigny, Serquigny, France",
+   "trade": "Pebax; Pebax Rnew",
+   "cat": "Plastics and polymers",
+   "desc": "Light, springy elastomer for sports shoes and medical tubing; a bio-based grade is offered.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/serquigny/"
+  },
+  {
+   "cas": "1318-02-1",
+   "name": "Zeolites",
+   "synonyms": [
+    "Molecular sieves"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Honfleur",
+   "city": "Honfleur",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Honfleur, Honfleur, France",
+   "trade": "",
+   "cat": "Chemical intermediates; Construction",
+   "desc": "Adsorbents for drying gases, air separation and insulating glass.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/honfleur/"
+  },
+  {
+   "cas": "2432-99-7",
+   "name": "11-Aminoundecanoic acid",
+   "synonyms": [
+    "Amino-11"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Marseille",
+   "city": "Marseille",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Marseille, Marseille, France",
+   "trade": "",
+   "cat": "Plastics and polymers; Chemical intermediates",
+   "desc": "Castor oil based monomer for polyamide 11.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/marseille/"
+  },
+  {
+   "cas": "56-81-5",
+   "name": "Propane-1,2,3-triol",
+   "synonyms": [
+    "Glycerol",
+    "Glycerin"
+   ],
+   "co": "Arkema",
+   "site": "Arkema Marseille",
+   "city": "Marseille",
+   "region": "",
+   "cc": "FR",
+   "act": "Manufacture",
+   "plant": "Arkema Marseille, Marseille, France",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Co-product of amino-11 production.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.arkema.com/france/en/locations/production-centers/marseille/"
+  }
+ ]
+}

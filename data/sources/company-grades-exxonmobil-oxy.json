@@ -1,0 +1,103 @@
+{
+ "source": {
+  "id": "company-grades-exxonmobil-oxy",
+  "name": "ExxonMobil Fluids at a glance, Americas 2023 (exxonmobilchemical.com)",
+  "url": "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/1/americas_faag_brochure_fluids_at_a_glance_en.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Only the single-substance oxygenated solvents; Isopar, Exxsol, Varsol and Aromatic grades are mixtures with no CAS on the page."
+ },
+ "records": [
+  {
+   "cas": "67-63-0",
+   "name": "Propan-2-ol",
+   "synonyms": [
+    "Isopropanol",
+    "IPA",
+    "Isopropyl alcohol"
+   ],
+   "co": "ExxonMobil",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ExxonMobil IPA",
+   "cat": "Cleaning and home care; Coatings, inks and adhesives; Electronics",
+   "desc": "Solvent for coatings, cleaners and electronics.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/1/americas_faag_brochure_fluids_at_a_glance_en.pdf"
+  },
+  {
+   "cas": "108-20-3",
+   "name": "2-Isopropoxypropane",
+   "synonyms": [
+    "Diisopropyl ether",
+    "IPE"
+   ],
+   "co": "ExxonMobil",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ExxonMobil IPE",
+   "cat": "Chemical intermediates",
+   "desc": "Extraction solvent and gasoline component.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/1/americas_faag_brochure_fluids_at_a_glance_en.pdf"
+  },
+  {
+   "cas": "78-93-3",
+   "name": "Butan-2-one",
+   "synonyms": [
+    "Methyl ethyl ketone",
+    "MEK"
+   ],
+   "co": "ExxonMobil",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ExxonMobil MEK",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Fast ketone solvent for coatings, adhesives and inks.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/1/americas_faag_brochure_fluids_at_a_glance_en.pdf"
+  },
+  {
+   "cas": "78-92-2",
+   "name": "Butan-2-ol",
+   "synonyms": [
+    "sec-Butyl alcohol",
+    "SBA",
+    "2-Butanol"
+   ],
+   "co": "ExxonMobil",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "ExxonMobil SBA",
+   "cat": "Chemical intermediates; Coatings, inks and adhesives",
+   "desc": "Solvent and raw material for MEK.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/1/americas_faag_brochure_fluids_at_a_glance_en.pdf"
+  }
+ ]
+}

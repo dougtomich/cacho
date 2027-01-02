@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Grades and products (Jan 2027, Doug: "keep building out the grades and the products").
+More product lines, trade names and grades per maker, with the plant where the company's own page
+states it. Facts only, in our own words, a link on every record. Writes data/sources/company-grades-<co>.json.
+"""
+import json, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+LIC = "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md"
+CN = {"DE": "Germany", "NL": "Netherlands", "PT": "Portugal", "BE": "Belgium", "FR": "France", "CN": "China", "JP": "Japan",
+      "KR": "South Korea", "TW": "Taiwan", "SA": "Saudi Arabia", "IN": "India", "SG": "Singapore", "MY": "Malaysia", "GB": "United Kingdom",
+      "IT": "Italy", "ES": "Spain", "AT": "Austria", "BR": "Brazil", "CA": "Canada", "FI": "Finland", "SE": "Sweden", "MX": "Mexico",
+      "BG": "Bulgaria", "NO": "Norway", "ID": "Indonesia", "HU": "Hungary", "CZ": "Czech Republic", "TH": "Thailand",
+      "CH": "Switzerland", "ZA": "South Africa", "PL": "Poland", "AR": "Argentina", "AE": "United Arab Emirates", "QA": "Qatar"}
+PL, CO, CI, WT, CNS, PP, RU, EL, PH, PC, FF, CL, AG, TX, OG, MM = (
+    "Plastics and polymers", "Coatings, inks and adhesives", "Chemical intermediates", "Water treatment", "Construction",
+    "Pulp and paper", "Rubber", "Electronics", "Pharmaceuticals", "Personal care", "Food and feed", "Cleaning and home care",
+    "Agriculture", "Textiles", "Oil and gas", "Mining and metals")
+
+def rec(co, site, city, cc, url, cas, name, syn, desc, cat, trade="", st="", vol="", note=""):
+    if cc == "US":
+        plant = f"{site}, {city}, {st}"
+    elif site:
+        plant = f"{site}, {city}, {CN[cc]}" if city else f"{site}, {CN[cc]}"
+    else:
+        plant = "Plant not stated"
+    r = {"cas": cas, "name": name, "synonyms": syn, "co": co, "site": site, "city": city, "region": st, "cc": cc if site else "ZZ",
+         "act": "Manufacture" if site else "Sells (catalog)", "plant": plant, "trade": trade, "cat": cat, "desc": desc,
+         "soldIn": "", "hs": "", "year": "2026", "url": url}
+    if vol: r["vol"] = vol
+    if note: r["plantNote"] = note
+    return r
+
+def write(sid, name, url, note, recs):
+    src = {"source": {"id": sid, "name": name, "url": url, "license": "company-facts", "licenseUrl": LIC, "retrieved": "2027-01-01", "note": note}, "records": recs}
+    (ROOT / f"data/sources/{sid}.json").write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(sid, len(recs))
+
+# ---------- Batch 1: Evonik, Wacker, Arkema, Celanese ----------
+E = "Evonik"; EX = "https://www.evonik.com/en/company/businesslines/cl/about-crosslinkers/global-network.html"
+EA = "https://c4-chemicals.evonik.com/en/who-we-are/site-antwerpen/our-plant-208307.html"
+ISO = ("78-59-1", "3,5,5-Trimethylcyclohex-2-en-1-one", ["Isophorone", "IP"], "Solvent and building block for isophorone crosslinkers used in coatings and composites.", CO + "; " + CI)
+write("company-grades-evonik", "Evonik crosslinkers global network and Antwerp C4 plant pages (evonik.com)", EX,
+      "Isophorone sites and brands from the crosslinkers network page; Antwerp C4 products from the C4 Chemicals site page.", [
+ rec(E, "Evonik Herne", "Herne", "DE", EX, *ISO, trade="VESTASOL IP"),
+ rec(E, "Evonik Mobile", "Mobile", "US", EX, *ISO, trade="VESTASOL", st="AL"),
+ rec(E, "Evonik Shanghai", "Shanghai", "CN", EX, *ISO, trade="VESTASOL IP"),
+ rec(E, "Evonik Antwerp", "Antwerp", "BE", EX, *ISO, trade="VESTASOL"),
+ rec(E, "Evonik Shanghai", "Shanghai", "CN", EX, "2855-13-2", "3-(Aminomethyl)-3,5,5-trimethylcyclohexan-1-amine", ["Isophorone diamine", "IPD", "IPDA"], "Diamine hardener for epoxy floors, coatings and composites.", CO + "; " + CNS, trade="VESTAMIN IPD"),
+ rec(E, "Evonik Antwerp", "Antwerp", "BE", EA, "106-98-9", "But-1-ene", ["1-Butene", "Butene-1"], "Comonomer for polyethylene.", PL + "; " + CI),
+ rec(E, "Evonik Antwerp", "Antwerp", "BE", EA, "1634-04-4", "2-Methoxy-2-methylpropane", ["Methyl tert-butyl ether", "MTBE"], "Gasoline blending component and source of high-purity isobutene.", OG + "; " + CI),
+])
+W = "Wacker Chemie"; WO = "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+WN = "https://www.wacker.com/cms/en-us/about-wacker/production-sites/nuenchritz.html"
+VAE = ("24937-78-8", "Ethylene-vinyl acetate copolymer", ["VAE", "Vinyl acetate-ethylene copolymer", "VAE dispersion"], "Water-based binder for adhesives, paints, building products and carpets.", CO + "; " + CNS)
+write("company-grades-wacker", "WACKER production sites overview and Nünchritz page (wacker.com)", WO,
+      "Products per site from the sites overview; Nünchritz silicones are about 200 grades.", [
+ rec(W, "Wacker Charleston", "Charleston", "US", WO, "7440-21-3", "Silicon", ["Polysilicon", "Hyperpure polycrystalline silicon"], "High-purity silicon for solar cells and semiconductors.", EL, st="TN"),
+ rec(W, "Wacker Holla", "Holla", "NO", WO, "7440-21-3", "Silicon", ["Silicon metal"], "Metallurgical silicon, the raw material for silicones and polysilicon.", MM + "; " + CI),
+ rec(W, "Wacker Cologne", "Köln", "DE", WO, *VAE, trade="VINNAPAS"),
+ rec(W, "Wacker Calvert City", "Calvert City", "US", WO, *VAE, trade="VINNAPAS", st="KY"),
+ rec(W, "Wacker Nanjing", "Nanjing", "CN", WO, *VAE, trade="VINNAPAS"),
+ rec(W, "Wacker Ulsan", "Ulsan", "KR", WO, *VAE, trade="VINNAPAS"),
+ rec(W, "Wacker Zhangjiagang", "Zhangjiagang", "CN", WO, "63148-62-9", "Poly(dimethylsiloxane)", ["Silicone", "Silicone fluid", "PDMS"], "Silicones for sealants, coatings, personal care and textiles.", CO + "; " + PC + "; " + CNS),
+ rec(W, "Wacker Eddyville", "Eddyville", "US", WO, "7585-39-9", "Betadex", ["Beta-cyclodextrin", "Cyclodextrins"], "Ring-shaped sugar that carries flavors, drugs and fragrances.", FF + "; " + PH, st="IA", note="The page names cyclodextrins as a group."),
+ rec(W, "Wacker León", "León", "ES", WO, "56-89-3", "L-Cystine", ["Cystine"], "Amino acid for food, pharmaceuticals and cell culture media.", FF + "; " + PH),
+ rec(W, "Wacker Stetten", "Stetten", "DE", WO, "7647-14-5", "Sodium chloride", ["Rock salt", "Salt"], "Salt mined at Stetten, used for chlorine and road salt.", CI),
+])
+A = "Arkema"; AF = "https://www.arkema.com/france/en/locations/production-centers/"
+write("company-grades-arkema", "Arkema France production-center pages (arkema.com)", AF + "carling/",
+      "Carling, Mont, Serquigny, Honfleur and Marseille pages; Carling superabsorbent is made for Sumitomo Seika.", [
+ rec(A, "Arkema Carling", "Saint-Avold", "FR", AF + "carling/", "79-10-7", "Prop-2-enoic acid", ["Acrylic acid"], "Monomer for acrylic paints, adhesives, superabsorbents and water treatment.", CI + "; " + CO),
+ rec(A, "Arkema Carling", "Saint-Avold", "FR", "https://www.arkema.com/global/en/media/newslist/news/global/products/coatex/20241010-biobased-ethyl-acrylate-carling/", "140-88-5", "Ethyl prop-2-enoate", ["Ethyl acrylate", "Bio-based ethyl acrylate"], "Acrylic monomer for paints, adhesives and textiles; a grade made from bioethanol is offered.", CO + "; " + TX),
+ rec(A, "Arkema Carling", "Saint-Avold", "FR", AF + "carling/", "9003-04-7", "Sodium polyacrylate", ["Superabsorbent polymer", "SAP"], "Water-absorbing polymer for diapers and hygiene products; made here for Sumitomo Seika.", PC),
+ rec(A, "Arkema Mont", "Mont", "FR", AF + "mont/", "947-04-6", "Azacyclotridecan-2-one", ["Laurolactam", "Lactame 12", "Lauryl lactam"], "Monomer for polyamide 12.", PL + "; " + CI),
+ rec(A, "Arkema Mont", "Mont", "FR", AF + "mont/", "24937-16-4", "Polyamide 12", ["Nylon 12", "PA12", "Polyamide powder"], "Fine polyamide powders for cosmetics, coatings and 3D printing.", PC + "; " + CO, trade="Orgasol"),
+ rec(A, "Arkema Mont", "Mont", "FR", AF + "mont/", "308068-56-6", "Carbon nanotubes", ["Multi-walled carbon nanotubes", "MWCNT"], "Conductive additive for batteries, plastics and composites.", EL + "; " + PL, trade="Graphistrength"),
+ rec(A, "Arkema Serquigny", "Serquigny", "FR", AF + "serquigny/", "25035-04-5", "Polyamide 11", ["Nylon 11", "PA11"], "Castor oil based polyamide for tubing, sports goods and powders.", PL, trade="Rilsan"),
+ rec(A, "Arkema Serquigny", "Serquigny", "FR", AF + "serquigny/", "24937-16-4", "Polyamide 12", ["Nylon 12", "PA12"], "Tough polyamide for fuel lines, cables and tubing.", PL, trade="Rilsamid"),
+ rec(A, "Arkema Serquigny", "Serquigny", "FR", AF + "serquigny/", "77402-38-1", "Polyether block amide", ["PEBA", "Thermoplastic elastomer"], "Light, springy elastomer for sports shoes and medical tubing; a bio-based grade is offered.", PL, trade="Pebax; Pebax Rnew"),
+ rec(A, "Arkema Honfleur", "Honfleur", "FR", AF + "honfleur/", "1318-02-1", "Zeolites", ["Molecular sieves"], "Adsorbents for drying gases, air separation and insulating glass.", CI + "; " + CNS),
+ rec(A, "Arkema Marseille", "Marseille", "FR", AF + "marseille/", "2432-99-7", "11-Aminoundecanoic acid", ["Amino-11"], "Castor oil based monomer for polyamide 11.", PL + "; " + CI),
+ rec(A, "Arkema Marseille", "Marseille", "FR", AF + "marseille/", "56-81-5", "Propane-1,2,3-triol", ["Glycerol", "Glycerin"], "Co-product of amino-11 production.", CI),
+])
+CE = "Celanese"; CD = "https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf"
+AA = ("64-19-7", "Acetic acid", ["Glacial acetic acid", "Ethanoic acid"], "Technical-grade acid for vinyl acetate, esters, PTA and textiles.", CI)
+write("company-grades-celanese", "Celanese acetic acid product dossier (celanese.com)", CD,
+      "Three plants named for technical-grade glacial acetic acid; not food grade.", [
+ rec(CE, "Celanese Clear Lake", "Pasadena", "US", CD, *AA, trade="Glacial Acetic Acid, technical grade", st="TX"),
+ rec(CE, "Celanese Nanjing", "Nanjing", "CN", CD, *AA, trade="Glacial Acetic Acid, technical grade"),
+ rec(CE, "Celanese Singapore", "Singapore", "SG", CD, *AA, trade="Glacial Acetic Acid, technical grade"),
+])
+
+# ---------- Batch 2: Mitsui Chemicals (Works page lists main products per plant) ----------
+M = "Mitsui Chemicals"; MW = "https://jp.mitsuichemicals.com/en/corporate/ds/works.htm"
+def mw(site, city, cas, name, syn, desc, cat, trade=""):
+    return rec(M, f"Mitsui Chemicals {site}", city, "JP", MW, cas, name, syn, desc, cat, trade=trade)
+PPG = ("25322-69-4", "Poly(propylene glycol)", ["Polypropylene glycol", "PPG", "Polyether polyol"], "Polyol for polyurethane foams, coatings and elastomers.", PL + "; " + CO)
+write("company-grades-mitsui", "Mitsui Chemicals Works page (mitsuichemicals.com)", MW,
+      "Main products per Works as the page lists them. Ichihara phenol left out: closure announced Apr 2024.", [
+ mw("Ichihara Works", "Ichihara", "9002-88-4", "Polyethylene", ["PE"], "Packaging film and molded goods plastic.", PL),
+ mw("Ichihara Works", "Ichihara", "9003-07-0", "Polypropylene", ["PP"], "Plastic for car parts, packaging and fibers.", PL),
+ mw("Ichihara Works", "Ichihara", "75-65-0", "2-Methylpropan-2-ol", ["tert-Butyl alcohol", "TBA"], "Solvent and raw material for high-purity isobutene and MMA.", CI),
+ mw("Mobara Branch Factory", "Mobara", "79-06-1", "Prop-2-enamide", ["Acrylamide", "AAM"], "Monomer for polyacrylamide used in water treatment, paper and oil recovery.", WT + "; " + PP + "; " + OG),
+ mw("Osaka Works", "Takaishi", "79-06-1", "Prop-2-enamide", ["Acrylamide", "AAM"], "Monomer for polyacrylamide used in water treatment, paper and oil recovery.", WT + "; " + PP + "; " + OG),
+ mw("Nagoya Works", "Nagoya", *PPG),
+ mw("Tokuyama Branch Factory", "Shunan", *PPG),
+ mw("Osaka Works", "Takaishi", "7664-41-7", "Ammonia", ["NH3"], "Feedstock for urea, melamine and nitrogen chemicals.", AG + "; " + CI),
+ mw("Osaka Works", "Takaishi", "57-13-6", "Urea", ["Carbamide"], "Fertilizer and raw material for urea and melamine resins.", AG + "; " + CI),
+ mw("Osaka Works", "Takaishi", "50-00-0", "Formaldehyde", ["Formalin", "Formaline"], "Raw material for wood adhesives and resins.", CO + "; " + CI),
+ mw("Osaka Works", "Takaishi", "108-78-1", "1,3,5-Triazine-2,4,6-triamine", ["Melamine"], "Raw material for laminates, tableware and wood adhesives.", CO + "; " + PL),
+ mw("Osaka Works", "Takaishi", "141-43-5", "2-Aminoethanol", ["Ethanolamine", "Monoethanolamine", "MEA"], "Used in gas treating, detergents and personal care.", OG + "; " + CL),
+ mw("Osaka Works", "Takaishi", "67-63-0", "Propan-2-ol", ["Isopropanol", "IPA", "Isopropyl alcohol"], "Solvent for cleaning, coatings and electronics.", CL + "; " + EL + "; " + CO),
+ mw("Osaka Works", "Takaishi", "75-21-8", "Oxirane", ["Ethylene oxide", "EO"], "Raw material for glycols, surfactants and ethanolamines.", CI),
+ mw("Osaka Works", "Takaishi", "107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Raw material for polyester fiber and PET bottles, and antifreeze.", PL + "; " + TX),
+ mw("Osaka Works", "Takaishi", "7803-62-5", "Silane", ["Monosilane", "SiH4"], "Specialty gas for semiconductor and solar cell films.", EL),
+ mw("Osaka Works", "Takaishi", "1590-87-0", "Disilane", ["Si2H6"], "Specialty gas for semiconductor films.", EL),
+ mw("Osaka Works", "Takaishi", "80-05-7", "4,4'-(Propane-2,2-diyl)diphenol", ["Bisphenol A", "BPA"], "Raw material for polycarbonate and epoxy resins.", PL + "; " + CO),
+ mw("Iwakuni-Ohtake Works", "Waki", "25068-26-2", "Poly(4-methylpent-1-ene)", ["Polymethylpentene", "PMP"], "Light, heat-resistant clear plastic for release films and labware.", PL, trade="TPX"),
+ mw("Iwakuni-Ohtake Works", "Waki", "123-31-9", "Benzene-1,4-diol", ["Hydroquinone"], "Antioxidant, polymerization inhibitor and photo chemical.", CI),
+ mw("Iwakuni-Ohtake Works", "Waki", "108-39-4", "3-Methylphenol", ["m-Cresol", "meta-Cresol"], "Intermediate for vitamin E, antioxidants and crop chemicals.", CI + "; " + AG),
+ mw("Iwakuni-Ohtake Works", "Waki", "106-44-5", "4-Methylphenol", ["p-Cresol", "para-Cresol"], "Intermediate for antioxidants such as BHT.", CI),
+ mw("Omuta Works", "Omuta", "1310-73-2", "Sodium hydroxide", ["Caustic soda"], "Strong alkali for chemical making, pulp and water treatment.", CI + "; " + WT),
+ mw("Omuta Works", "Omuta", "50-78-2", "2-Acetoxybenzoic acid", ["Aspirin", "Acetylsalicylic acid"], "Active ingredient for pain relief medicines.", PH),
+ mw("Omuta Works", "Omuta", "123-30-8", "4-Aminophenol", ["para-Aminophenol", "PAP"], "Intermediate for paracetamol.", PH + "; " + CI),
+ mw("Omuta Works", "Omuta", "76-06-2", "Trichloronitromethane", ["Chloropicrin"], "Soil fumigant.", AG),
+ mw("Omuta Works", "Omuta", "52570-16-8", "Naproanilide", [], "Rice paddy herbicide.", AG),
+])
+
+# ---------- Batch 2: Asahi Kasei (Sustainability Report 2025 site list; Ceolus news) ----------
+AK = "Asahi Kasei"; AR = "https://www.asahi-kasei.com/sustainability/rc/pdf/rc_2025.pdf"; AC = "https://www.asahi-kasei.com/news/2023/e230215"
+MCC = ("9004-34-6", "Cellulose, microcrystalline", ["Microcrystalline cellulose", "MCC"], "Binder and filler for tablets and foods.", PH + "; " + FF)
+write("company-grades-asahikasei", "Asahi Kasei Sustainability Report 2025 site list and Ceolus plant news (asahi-kasei.com)", AR,
+      "Only Mizushima and Nobeoka, whose products the list states clearly; HMD left out (phase-out announced Dec 2025).", [
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AR, "108-93-0", "Cyclohexanol", ["Cyclohexanol"], "Intermediate for nylon 66 and nylon 6.", CI + "; " + TX),
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AR, "110-82-7", "Cyclohexane", [], "Intermediate for nylon and a solvent.", CI),
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AR, "9002-81-7", "Polyoxymethylene", ["Polyacetal", "POM", "Acetal resin"], "Stiff, low-friction plastic for gears, clips and fasteners.", PL),
+ rec(AK, "Asahi Kasei Mizushima Works", "Kurashiki", "JP", AC, *MCC, trade="Ceolus"),
+ rec(AK, "Asahi Kasei Nobeoka", "Nobeoka", "JP", AC, *MCC, trade="Ceolus"),
+ rec(AK, "Asahi Kasei Nobeoka", "Nobeoka", "JP", AR, "124-04-9", "Hexanedioic acid", ["Adipic acid"], "Raw material for nylon 66 and polyurethanes.", CI + "; " + TX),
+ rec(AK, "Asahi Kasei Nobeoka", "Nobeoka", "JP", AR, "32131-17-2", "Polyamide 66", ["Nylon 66", "PA66"], "Strong plastic and fiber for car parts, airbags and tire cord.", PL + "; " + TX),
+])
+
+# ---------- Batch 2: Solvay (Torrelavega soda ash release; BICAR Food brochure grades) ----------
+SO = "Solvay"; ST = "https://www.solvay.com/en/press-release/solvay-optimizes-soda-ash-capacity-strengthen-competitiveness"
+SB = "https://www.solvay.com/sites/solvay_solvay/files/2020-08/Solvay%20BicarFood%20Brochure%202020%20EN.pdf"
+BIC = ("144-55-8", "Sodium hydrogen carbonate", ["Sodium bicarbonate", "Baking soda", "BICAR"], "Leavening agent, antacid, animal feed buffer and flue gas cleaner.", FF + "; " + PH)
+write("company-grades-solvay", "Solvay Torrelavega release (Feb 2026) and BICAR Food brochure (solvay.com)", ST,
+      "Torrelavega soda ash capacity falls from 600 to 420 kt/yr from Q3 2026, bicarbonate unchanged. Food grades listed without a plant.", [
+ rec(SO, "Solvay Torrelavega", "Torrelavega", "ES", ST, "497-19-8", "Sodium carbonate", ["Soda ash"], "Raw material for glass, detergents and lithium carbonate.", CI + "; " + CNS, vol="420,000 t/yr from Q3 2026 (was 600,000)"),
+ rec(SO, "Solvay Torrelavega", "Torrelavega", "ES", ST, *BIC),
+ rec(SO, "", "", "", SB, *BIC, trade="BICAR Food 0/13; 0/13FF; 0/50; 13/27; 27/50; USP 1; USP 2; USP 5"),
+])
+
+# ---------- Batch 3: Eastman solvents (US regulatory information sheet names each solvent grade) ----------
+EC = "Eastman Chemical"; ES = "https://www.eastman.com/content/dam/eastman/corporate/en/literature/s/sol033.pdf"
+ET = "https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71000148"
+def es(cas, name, syn, desc, trade, cat=CO, url=ES):
+    return rec(EC, "", "", "", url, cas, name, syn, desc, cat, trade=trade)
+KET = "Ketone solvent for coatings, inks and adhesives"
+EST = "Ester solvent for coatings, inks and adhesives"
+GE = "Glycol ether solvent for coatings and cleaners"
+write("company-grades-eastman", "Eastman solvents US regulatory information and Texanol data sheet (eastman.com)", ES,
+      "Product grades as Eastman names them; no plant per product, so the EPA cross-reference fills it where it can.", [
+ es("563-80-4", "3-Methylbutan-2-one", ["Methyl isopropyl ketone", "MIPK"], KET + ".", "Eastman MIPK"),
+ es("107-87-9", "Pentan-2-one", ["Methyl n-propyl ketone", "MPK"], KET + ".", "Eastman MPK"),
+ es("108-10-1", "4-Methylpentan-2-one", ["Methyl isobutyl ketone", "MIBK"], KET + " and an extraction solvent.", "Eastman MIBK"),
+ es("110-12-3", "5-Methylhexan-2-one", ["Methyl isoamyl ketone", "MIAK"], "Slow ketone solvent for high-solids coatings.", "Eastman MIAK"),
+ es("110-43-0", "Heptan-2-one", ["Methyl n-amyl ketone", "MAK"], "Slow ketone solvent for high-solids coatings.", "Eastman MAK"),
+ es("108-83-8", "2,6-Dimethylheptan-4-one", ["Diisobutyl ketone", "DIBK"], "Slow ketone solvent for coatings and vinyl resins.", "Eastman DIBK"),
+ es("79-20-9", "Methyl acetate", ["Methyl ethanoate"], "Fast ester solvent for coatings, adhesives and cleaners.", "Methyl acetate; Methyl acetate, high purity"),
+ es("141-78-6", "Ethyl acetate", ["Ethyl ethanoate"], EST + "; a urethane grade is sold.", "Ethyl acetate, urethane grade"),
+ es("108-21-4", "Propan-2-yl acetate", ["Isopropyl acetate"], EST + ".", "Isopropyl acetate"),
+ es("109-60-4", "Propyl acetate", ["n-Propyl acetate"], EST + ", common in printing inks.", "n-Propyl acetate"),
+ es("110-19-0", "2-Methylpropyl acetate", ["Isobutyl acetate"], EST + ".", "Isobutyl acetate"),
+ es("106-36-5", "Propyl propanoate", ["n-Propyl propionate"], EST + ".", "n-Propyl propionate"),
+ es("123-86-4", "Butyl acetate", ["n-Butyl acetate"], EST + ".", "n-Butyl acetate"),
+ es("97-85-8", "2-Methylpropyl 2-methylpropanoate", ["Isobutyl isobutyrate", "IBIB"], "Slow ester solvent for coatings.", "IBIB"),
+ es("590-01-2", "Butyl propanoate", ["n-Butyl propionate"], EST + ".", "n-Butyl propionate"),
+ es("763-69-9", "Ethyl 3-ethoxypropanoate", ["EEP", "Ethyl 3-ethoxypropionate"], "Slow ether-ester solvent for coatings and electronics.", "Eastman EEP"),
+ es("103-09-3", "2-Ethylhexyl acetate", ["2-EH acetate"], "Slow ester solvent for baking enamels.", "2-EH acetate"),
+ es("111-55-7", "Ethane-1,2-diyl diacetate", ["Ethylene glycol diacetate", "EG diacetate"], "Slow solvent for coatings and a foundry resin hardener.", "EG diacetate"),
+ es("108-65-6", "1-Methoxypropan-2-yl acetate", ["Propylene glycol methyl ether acetate", "PM acetate", "PGMEA"], "Glycol ether ester solvent for coatings and electronics.", "PM acetate"),
+ es("112-07-2", "2-Butoxyethyl acetate", ["Ethylene glycol butyl ether acetate", "EB acetate"], "Slow solvent for coatings and inks.", "EB acetate"),
+ es("112-15-2", "2-(2-Ethoxyethoxy)ethyl acetate", ["Diethylene glycol ethyl ether acetate", "DE acetate"], "Slow solvent for coatings and inks.", "DE acetate"),
+ es("124-17-4", "2-(2-Butoxyethoxy)ethyl acetate", ["Diethylene glycol butyl ether acetate", "DB acetate"], "Very slow solvent and coalescent for coatings.", "DB acetate"),
+ es("107-98-2", "1-Methoxypropan-2-ol", ["Propylene glycol methyl ether", "PGME"], GE + ".", "Eastman PM"),
+ es("2807-30-9", "2-Propoxyethanol", ["Ethylene glycol propyl ether", "EP solvent"], GE + ".", "Eastman EP"),
+ es("111-76-2", "2-Butoxyethanol", ["Ethylene glycol butyl ether", "EB solvent"], GE + ".", "Eastman EB", cat=CO + "; " + CL),
+ es("111-90-0", "2-(2-Ethoxyethoxy)ethanol", ["Diethylene glycol ethyl ether", "DE solvent"], GE + ".", "Eastman DE"),
+ es("6881-94-3", "2-(2-Propoxyethoxy)ethanol", ["Diethylene glycol propyl ether", "DP solvent"], GE + ".", "Eastman DP"),
+ es("112-34-5", "2-(2-Butoxyethoxy)ethanol", ["Diethylene glycol butyl ether", "DB solvent"], GE + ".", "Eastman DB", cat=CO + "; " + CL),
+ es("1559-35-9", "2-(2-Ethylhexyloxy)ethanol", ["Ethylene glycol 2-ethylhexyl ether", "EEH solvent"], "Slow glycol ether and coalescent for water-based paints.", "Eastman EEH"),
+ es("71-23-8", "Propan-1-ol", ["n-Propyl alcohol", "n-Propanol"], "Alcohol solvent for inks and coatings.", "n-Propyl alcohol"),
+ es("78-83-1", "2-Methylpropan-1-ol", ["Isobutyl alcohol", "Isobutanol"], "Alcohol solvent and ester raw material.", "Isobutyl alcohol"),
+ es("71-36-3", "Butan-1-ol", ["n-Butyl alcohol", "n-Butanol"], "Alcohol solvent and raw material for butyl acrylate and acetate.", "n-Butyl alcohol"),
+ es("104-76-7", "2-Ethylhexan-1-ol", ["2-Ethylhexanol", "2-EH alcohol", "Octanol"], "Raw material for plasticizers and acrylates.", "2-EH alcohol", cat=CO + "; " + PL),
+ es("68-12-2", "N,N-Dimethylformamide", ["DMF"], "Polar solvent for fibers, films and pharmaceuticals.", "Dimethylformamide", cat=CI + "; " + TX),
+ es("872-50-4", "1-Methylpyrrolidin-2-one", ["N-Methyl-2-pyrrolidone", "NMP"], "Polar solvent for coatings, electronics and battery making.", "N-methyl-2-pyrrolidone", cat=CI + "; " + EL),
+ es("25265-77-4", "2,2,4-Trimethyl-1,3-pentanediol monoisobutyrate", ["Texanol", "Ester alcohol"], "Coalescent that helps latex paints form a film.", "Eastman Texanol", url=ET),
+])
+
+# ---------- Batch 3: Huntsman JEFFAMINE D series (brand page lists the grades) ----------
+HU = "Huntsman"; HJ = "https://products.huntsman.com/brands/jeffamine-21c28c69-401f-481c-9f8f-fde640d4bef2"
+write("company-grades-huntsman", "Huntsman JEFFAMINE brand page (products.huntsman.com)", HJ,
+      "Polyetheramine grades as the brand page lists them; no plant per grade.", [
+ rec(HU, "", "", "", HJ, "9046-10-0", "Poly(propylene glycol) bis(2-aminopropyl ether)", ["Polyoxypropylenediamine", "Polyetheramine", "JEFFAMINE D series"],
+     "Polyetheramine curing agent and modifier for epoxy, polyurea and adhesives; grades differ by chain length.", CO + "; " + CNS, trade="JEFFAMINE D-230; D-400; D-2000; D-4000"),
+])
+
+# ---------- Batch 4: INEOS Oxide European sites (sites page lists products per site) ----------
+IN = "INEOS"; IO = "https://www.ineos.com/businesses/ineos-oxide/sites/"
+EO = ("75-21-8", "Oxirane", ["Ethylene oxide", "EO"], "Raw material for glycols, surfactants, glycol ethers and ethanolamines.", CI)
+MEG = ("107-21-1", "Ethane-1,2-diol", ["Ethylene glycol", "MEG"], "Raw material for polyester fiber and PET, and antifreeze.", PL + "; " + TX)
+ETA = "Ethanolamines made at Lavera; the page names ethanolamines as a group."
+write("company-grades-ineos-oxide", "INEOS Oxide sites page (ineos.com)", IO,
+      "Cologne, Antwerp and Lavera; US sites Plaquemine and Bayport were already in the table.", [
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, *EO),
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, "75-56-9", "Methyloxirane", ["Propylene oxide", "PO"], "Raw material for polyols and propylene glycol.", CI + "; " + PL),
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, *MEG),
+ rec(IN, "INEOS Oxide Köln", "Köln", "DE", IO, "57-55-6", "Propane-1,2-diol", ["Propylene glycol", "MPG"], "Used in de-icers, resins, food and personal care.", CI + "; " + FF),
+ rec(IN, "INEOS Oxide Antwerp", "Antwerp", "BE", IO, *EO),
+ rec(IN, "INEOS Oxide Antwerp", "Antwerp", "BE", IO, *MEG),
+ rec(IN, "INEOS Oxide Antwerp", "Antwerp", "BE", IO, "16219-75-3", "5-Ethylidenebicyclo[2.2.1]hept-2-ene", ["Ethylidene norbornene", "ENB"], "Diene monomer for EPDM rubber.", RU),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, *EO),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, "141-43-5", "2-Aminoethanol", ["Monoethanolamine", "MEA"], "Used in gas treating, detergents and personal care.", OG + "; " + CL, note=ETA),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, "111-42-2", "2,2'-Iminodiethanol", ["Diethanolamine", "DEA"], "Used in gas treating, surfactants and cement additives.", OG + "; " + CL, note=ETA),
+ rec(IN, "INEOS Oxide Lavera", "Lavéra", "FR", IO, "102-71-6", "2,2',2''-Nitrilotriethanol", ["Triethanolamine", "TEA"], "Used in cement grinding aids, cosmetics and metalworking fluids.", CNS + "; " + PC, note=ETA),
+])
+
+# ---------- Batch 4: Reliance Jamnagar polyethylene; Wanhua Yantai propylene oxide ----------
+write("company-grades-reliance", "Reliance Integrated Annual Report 2022-23, manufactured capital (ril.com)", "https://www.ril.com/ar2022-23/manufactured-capital.html",
+      "Jamnagar off-gas cracker complex with LLDPE, LDPE and MEG plants (MEG was already in the table).", [
+ rec("Reliance Industries", "Reliance Jamnagar", "Jamnagar", "IN", "https://www.ril.com/ar2022-23/manufactured-capital.html", "9002-88-4", "Polyethylene", ["LLDPE", "LDPE", "Linear low density polyethylene"], "Film and packaging plastic made from refinery off-gas ethylene.", PL),
+])
+write("company-grades-wanhua", "Wanhua profile page (whchem.com)", "https://en.whchem.com/column/79/",
+      "Yantai PO/AE integration started 2015; MDI rows were already in the table.", [
+ rec("Wanhua Chemical", "Wanhua Yantai Industrial Park", "Yantai", "CN", "https://en.whchem.com/column/79/", "75-56-9", "Methyloxirane", ["Propylene oxide", "PO"], "Raw material for polyether polyols and propylene glycol.", CI + "; " + PL),
+])
+
+# ---------- Batch 5 (catalog grades, Doug: "Add catalog grades"; plant not stated) ----------
+B = "BASF"; BA = "https://chemicals.basf.com/dam/jcr:b44e1b90-c374-3fd3-9184-28c0bc8b4a16/basf/chemicals/global/intermediates/brochues-for-special-applications/BASF_Amines_for_Metalworking_Fluids.pdf"
+MWF = "Metalworking fluids"
+def ba(cas, name, syn, desc, cat=CO + "; " + CL):
+    return rec(B, "", "", "", BA, cas, name, syn, desc, cat)
+write("company-grades-basf-amines", "BASF Amines for Metalworking Fluids selection guide (basf.com)", BA,
+      "Amines BASF lists with CAS numbers; no plant per amine, so the EPA cross-reference fills it where it can.", [
+ ba("102-71-6", "2,2',2''-Nitrilotriethanol", ["Triethanolamine", "TEA"], "Neutralizing amine for metalworking fluids, cement aids and cosmetics."),
+ ba("122-20-3", "1,1',1''-Nitrilotripropan-2-ol", ["Triisopropanolamine", "TIPA"], "Amine for cement grinding aids and metalworking fluids.", CNS + "; " + CL),
+ ba("105-59-9", "2,2'-(Methylimino)diethanol", ["Methyldiethanolamine", "MDEA"], "Amine for gas treating and metalworking fluids.", OG + "; " + CL),
+ ba("4402-30-6", "1,1'-(Methylimino)dipropan-2-ol", ["Methyldiisopropanolamine", "MDIPA"], "Amine for metalworking fluids and coatings."),
+ ba("102-79-4", "2,2'-(Butylimino)diethanol", ["Butyldiethanolamine", "BDEA"], "Corrosion-inhibiting amine for metalworking fluids."),
+ ba("1704-62-7", "2-[2-(Dimethylamino)ethoxy]ethanol", ["Dimethylaminoethoxyethanol", "DMAEE"], "Amine catalyst for polyurethane foam and a metalworking fluid amine.", PL + "; " + CL),
+ ba("108-01-0", "2-(Dimethylamino)ethanol", ["Dimethylethanolamine", "DMEA", "DMAE"], "Neutralizing amine for water-based paints and metalworking fluids."),
+ ba("141-43-5", "2-Aminoethanol", ["Monoethanolamine", "MEA"], "Amine for gas treating, detergents and metalworking fluids.", OG + "; " + CL),
+ ba("929-06-6", "2-(2-Aminoethoxy)ethanol", ["Diglycolamine", "DGA", "Aminoethoxyethanol"], "Amine for gas treating and metalworking fluids.", OG + "; " + CL),
+ ba("78-96-6", "1-Aminopropan-2-ol", ["Monoisopropanolamine", "MIPA"], "Amine for metalworking fluids and surfactants.", CL),
+ ba("108-16-7", "1-(Dimethylamino)propan-2-ol", ["N,N-Dimethylisopropanolamine", "DMIPA"], "Amine for coatings and metalworking fluids."),
+ ba("100-37-8", "2-(Diethylamino)ethanol", ["Diethylethanolamine", "DEEA"], "Amine for corrosion inhibitors and metalworking fluids.", CL + "; " + WT),
+ ba("15520-05-5", "2,2'-(Octylimino)diethanol", ["Octyldiethanolamine"], "Amine for metalworking fluids.", CL),
+ ba("102-81-8", "2-(Dibutylamino)ethanol", ["N,N-Dibutylethanolamine", "DBAE"], "Amine for corrosion inhibitors and metalworking fluids.", CL),
+ ba("101-83-7", "N-Cyclohexylcyclohexanamine", ["Dicyclohexylamine", "DCHA"], "Corrosion inhibitor and rubber chemical intermediate.", CL + "; " + RU),
+])
+X = "ExxonMobil"; XF = "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/1/americas_faag_brochure_fluids_at_a_glance_en.pdf"
+write("company-grades-exxonmobil-oxy", "ExxonMobil Fluids at a glance, Americas 2023 (exxonmobilchemical.com)", XF,
+      "Only the single-substance oxygenated solvents; Isopar, Exxsol, Varsol and Aromatic grades are mixtures with no CAS on the page.", [
+ rec(X, "", "", "", XF, "67-63-0", "Propan-2-ol", ["Isopropanol", "IPA", "Isopropyl alcohol"], "Solvent for coatings, cleaners and electronics.", CL + "; " + CO + "; " + EL, trade="ExxonMobil IPA"),
+ rec(X, "", "", "", XF, "108-20-3", "2-Isopropoxypropane", ["Diisopropyl ether", "IPE"], "Extraction solvent and gasoline component.", CI, trade="ExxonMobil IPE"),
+ rec(X, "", "", "", XF, "78-93-3", "Butan-2-one", ["Methyl ethyl ketone", "MEK"], "Fast ketone solvent for coatings, adhesives and inks.", CO, trade="ExxonMobil MEK"),
+ rec(X, "", "", "", XF, "78-92-2", "Butan-2-ol", ["sec-Butyl alcohol", "SBA", "2-Butanol"], "Solvent and raw material for MEK.", CI + "; " + CO, trade="ExxonMobil SBA"),
+])
+L = "LyondellBasell"; LS = "https://www.lyondellbasell.com/globalassets/lyb/our-solutions/products/documents/chemicals-technical-literature/lyondellbasell-chemicals-technicalliterature-solvent-selector-chart---printer-friendly-3061.pdf"
+def ly(cas, name, syn, desc, trade, cat=CO + "; " + CL):
+    return rec(L, "", "", "", LS, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-lyondellbasell-solvents", "LyondellBasell solvent selector chart (lyondellbasell.com)", LS,
+      "Solvent grades with the CAS numbers LyondellBasell prints; no plant per grade.", [
+ ly("107-98-2", "1-Methoxypropan-2-ol", ["Propylene glycol methyl ether", "PGME"], GE + ".", "Glycol Ether PM"),
+ ly("34590-94-8", "(2-Methoxymethylethoxy)propanol", ["Dipropylene glycol methyl ether", "DPGME"], GE + " and a coalescent.", "Glycol Ether DPM"),
+ ly("25498-49-1", "Tripropylene glycol methyl ether", ["TPGME"], "Slow glycol ether for coatings, cleaners and inks.", "Glycol Ether TPM"),
+ ly("52125-53-8", "1-Ethoxypropan-2-ol", ["Propylene glycol ethyl ether", "PGEE"], GE + ".", "Glycol Ether PE"),
+ ly("1569-01-3", "1-Propoxypropan-2-ol", ["Propylene glycol n-propyl ether", "PnP"], GE + ".", "Glycol Ether PNP"),
+ ly("29911-27-1", "Dipropylene glycol n-propyl ether", ["DPnP"], GE + ".", "Glycol Ether DPNP"),
+ ly("5131-66-8", "1-Butoxypropan-2-ol", ["Propylene glycol n-butyl ether", "PnB"], GE + ".", "Glycol Ether PNB"),
+ ly("29911-28-2", "Dipropylene glycol n-butyl ether", ["DPnB"], "Slow glycol ether and coalescent for coatings and cleaners.", "Glycol Ether DPNB"),
+ ly("55934-93-5", "Tripropylene glycol n-butyl ether", ["TPnB"], "Very slow glycol ether for cleaners and coatings.", "Glycol Ether TPNB"),
+ ly("111-77-3", "2-(2-Methoxyethoxy)ethanol", ["Diethylene glycol methyl ether", "DM solvent"], "Glycol ether for jet fuel de-icing additives and cleaners.", "Glycol Ether DM", cat=OG + "; " + CL),
+ ly("111-90-0", "2-(2-Ethoxyethoxy)ethanol", ["Diethylene glycol ethyl ether", "DE solvent"], GE + ".", "Glycol Ether DE"),
+ ly("111-76-2", "2-Butoxyethanol", ["Ethylene glycol butyl ether", "EB solvent"], GE + ".", "Glycol Ether EB"),
+ ly("112-34-5", "2-(2-Butoxyethoxy)ethanol", ["Diethylene glycol butyl ether", "DB solvent"], GE + ".", "Glycol Ether DB"),
+ ly("112-50-5", "2-[2-(2-Ethoxyethoxy)ethoxy]ethanol", ["Triethylene glycol ethyl ether", "TE solvent"], "Slow glycol ether for brake fluids and cleaners.", "Glycol Ether TE", cat=CL),
+ ly("108-65-6", "1-Methoxypropan-2-yl acetate", ["Propylene glycol methyl ether acetate", "PGMEA"], "Glycol ether ester solvent for coatings and electronics.", "Glycol Ether PMA", cat=CO + "; " + EL),
+ ly("112-07-2", "2-Butoxyethyl acetate", ["Ethylene glycol butyl ether acetate", "EBA"], "Slow ester solvent for coatings and inks.", "Glycol Ether EBA", cat=CO),
+ ly("124-17-4", "2-(2-Butoxyethoxy)ethyl acetate", ["Diethylene glycol butyl ether acetate", "DBA"], "Very slow solvent and coalescent for coatings.", "Glycol Ether DBA", cat=CO),
+ ly("64-17-5", "Ethanol", ["Ethyl alcohol", "200 proof ethanol"], "Solvent for personal care, coatings and pharmaceuticals.", "Ethanol, 200 Proof", cat=PC + "; " + PH + "; " + CO),
+ ly("872-50-4", "1-Methylpyrrolidin-2-one", ["N-Methyl-2-pyrrolidone", "NMP"], "Polar solvent for coatings, electronics and battery making.", "NMP", cat=CI + "; " + EL),
+ ly("540-88-5", "tert-Butyl acetate", ["TBAc"], "VOC-exempt ester solvent for coatings and inks in the US.", "TBAc Solvent", cat=CO),
+ ly("75-65-0", "2-Methylpropan-2-ol", ["tert-Butyl alcohol", "TBA"], "High-purity solvent and raw material for pharmaceuticals and chemicals.", "Tebol 99 High Purity TBA", cat=CI + "; " + PH),
+ ly("109-99-9", "Oxolane", ["Tetrahydrofuran", "THF"], "Solvent for PVC cements, coatings and pharmaceuticals; raw material for spandex.", "THF", cat=CI + "; " + CO + "; " + TX),
+])
+CP = "Chevron Phillips Chemical"; CPS = "https://www.cpchem.com/sites/default/files/2020-05/NAO%20PSS.pdf"
+NAO = "Normal alpha olefin"
+def cp(cas, name, syn, desc, trade, cat=PL + "; " + CI):
+    return rec(CP, "", "", "", CPS, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-cpchem-nao", "Chevron Phillips normal alpha olefins product stewardship summary (cpchem.com)", CPS,
+      "AlphaPlus products with the CAS numbers CPChem prints; blends listed only as mixtures are left out. No plant per product.", [
+ cp("106-98-9", "But-1-ene", ["1-Butene"], NAO + "; comonomer for polyethylene.", "AlphaPlus 1-Butene"),
+ cp("592-41-6", "Hex-1-ene", ["1-Hexene"], NAO + "; comonomer for polyethylene.", "AlphaPlus 1-Hexene"),
+ cp("111-66-0", "Oct-1-ene", ["1-Octene"], NAO + "; comonomer for polyethylene and elastomers, and a plasticizer alcohol feed.", "AlphaPlus 1-Octene"),
+ cp("872-05-9", "Dec-1-ene", ["1-Decene"], NAO + "; main feed for synthetic PAO lubricants.", "AlphaPlus 1-Decene", cat=OG + "; " + CI),
+ cp("112-41-4", "Dodec-1-ene", ["1-Dodecene"], NAO + "; feed for surfactants and PAO lubricants.", "AlphaPlus 1-Dodecene", cat=CL + "; " + CI),
+ cp("1120-36-1", "Tetradec-1-ene", ["1-Tetradecene"], NAO + "; feed for surfactants and drilling fluids.", "AlphaPlus 1-Tetradecene", cat=CL + "; " + OG),
+ cp("629-73-2", "Hexadec-1-ene", ["1-Hexadecene"], NAO + "; feed for drilling fluids, paper sizing and surfactants.", "AlphaPlus 1-Hexadecene", cat=OG + "; " + PP),
+ cp("112-88-9", "Octadec-1-ene", ["1-Octadecene"], NAO + "; feed for paper sizing, lubricant additives and surfactants.", "AlphaPlus 1-Octadecene", cat=PP + "; " + OG),
+ cp("26952-14-7", "Hexadecene", ["Isomerized alpha olefin C16", "IAO C16"], "Internal olefin used as a synthetic drilling fluid base.", "Isomerized Alpha Olefin C16", cat=OG),
+ cp("148617-59-8", "Alkenes, C18 isomerized", ["AlphaPlus C18 ISA"], "Isomerized olefin for drilling fluids and paper sizing.", "AlphaPlus C18 ISA", cat=OG + "; " + PP),
+ cp("93924-10-8", "Alkenes, C20-24 alpha-", ["Alpha olefin C20-24"], "Heavy alpha olefin for lubricant additives, waxes and oilfield chemicals.", "AlphaPlus C20-24", cat=OG + "; " + CI),
+ cp("93924-11-9", "Alkenes, C24-28 alpha-", ["Alpha olefin C24-28"], "Heavy alpha olefin for waxes and lubricant additives.", "AlphaPlus C24-28", cat=OG + "; " + CI),
+ cp("131459-42-2", "Alkenes, C30+ alpha-", ["Alpha olefin C30+"], "Waxy alpha olefin for candles, polishes and additives.", "AlphaPlus C30+", cat=CI),
+ cp("260255-62-7", "Alkenes, C30+ alpha-, high-aromatic free", ["Alpha olefin C30+ HA"], "Waxy alpha olefin grade for coatings and additives.", "AlphaPlus C30+ HA; Alpha Olefin C30+ High Solids", cat=CI),
+])
+SA = "Sasol"; SN = "https://chemicals.sasol.com/wp-content/uploads/2026/05/0280_sas-br-nacol-nafol_web.pdf"
+def na(cas, name, syn, desc, trade, cat=PC + "; " + CL + "; " + CI):
+    return rec(SA, "", "", "", SN, cas, name, syn, desc, cat, trade=trade)
+write("company-grades-sasol-nacol", "Sasol NACOL and NAFOL linear alcohols brochure (sasol.com)", SN,
+      "Single-carbon NACOL grades; NAFOL blends left out (no single substance). No plant per grade.", [
+ na("111-27-3", "Hexan-1-ol", ["1-Hexanol", "Hexyl alcohol"], "Linear alcohol for plasticizers, flavors and solvents.", "NACOL 6-98", cat=CI),
+ na("111-87-5", "Octan-1-ol", ["1-Octanol", "Octyl alcohol"], "Linear alcohol for esters, fragrances and surfactants.", "NACOL 8-98; NACOL 8-99"),
+ na("112-30-1", "Decan-1-ol", ["1-Decanol", "Decyl alcohol"], "Linear alcohol for plasticizers, surfactants and crop chemicals.", "NACOL 10-97; NACOL 10-99"),
+ na("112-53-8", "Dodecan-1-ol", ["1-Dodecanol", "Lauryl alcohol"], "Fatty alcohol for surfactants such as lauryl sulfate.", "NACOL 12-96; NACOL 12-99"),
+ na("112-72-1", "Tetradecan-1-ol", ["1-Tetradecanol", "Myristyl alcohol"], "Fatty alcohol for cosmetics and surfactants.", "NACOL 14-95; NACOL 14-98"),
+ na("36653-82-4", "Hexadecan-1-ol", ["1-Hexadecanol", "Cetyl alcohol"], "Fatty alcohol that thickens creams and lotions.", "NACOL 16-95; NACOL 16-98"),
+ na("112-92-5", "Octadecan-1-ol", ["1-Octadecanol", "Stearyl alcohol"], "Fatty alcohol for cosmetics, lubricants and plastics.", "NACOL 18-98; NACOL 18-99"),
+ na("629-96-9", "Icosan-1-ol", ["1-Eicosanol", "Arachidyl alcohol"], "Long-chain alcohol for cosmetics and lubricants.", "NACOL 20-95"),
+ na("661-19-8", "Docosan-1-ol", ["1-Docosanol", "Behenyl alcohol"], "Long-chain alcohol for cosmetics and hair care.", "NACOL 22-98", cat=PC + "; " + PH),
+])

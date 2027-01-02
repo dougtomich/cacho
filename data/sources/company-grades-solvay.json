@@ -1,0 +1,81 @@
+{
+ "source": {
+  "id": "company-grades-solvay",
+  "name": "Solvay Torrelavega release (Feb 2026) and BICAR Food brochure (solvay.com)",
+  "url": "https://www.solvay.com/en/press-release/solvay-optimizes-soda-ash-capacity-strengthen-competitiveness",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Torrelavega soda ash capacity falls from 600 to 420 kt/yr from Q3 2026, bicarbonate unchanged. Food grades listed without a plant."
+ },
+ "records": [
+  {
+   "cas": "497-19-8",
+   "name": "Sodium carbonate",
+   "synonyms": [
+    "Soda ash"
+   ],
+   "co": "Solvay",
+   "site": "Solvay Torrelavega",
+   "city": "Torrelavega",
+   "region": "",
+   "cc": "ES",
+   "act": "Manufacture",
+   "plant": "Solvay Torrelavega, Torrelavega, Spain",
+   "trade": "",
+   "cat": "Chemical intermediates; Construction",
+   "desc": "Raw material for glass, detergents and lithium carbonate.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.solvay.com/en/press-release/solvay-optimizes-soda-ash-capacity-strengthen-competitiveness",
+   "vol": "420,000 t/yr from Q3 2026 (was 600,000)"
+  },
+  {
+   "cas": "144-55-8",
+   "name": "Sodium hydrogen carbonate",
+   "synonyms": [
+    "Sodium bicarbonate",
+    "Baking soda",
+    "BICAR"
+   ],
+   "co": "Solvay",
+   "site": "Solvay Torrelavega",
+   "city": "Torrelavega",
+   "region": "",
+   "cc": "ES",
+   "act": "Manufacture",
+   "plant": "Solvay Torrelavega, Torrelavega, Spain",
+   "trade": "",
+   "cat": "Food and feed; Pharmaceuticals",
+   "desc": "Leavening agent, antacid, animal feed buffer and flue gas cleaner.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.solvay.com/en/press-release/solvay-optimizes-soda-ash-capacity-strengthen-competitiveness"
+  },
+  {
+   "cas": "144-55-8",
+   "name": "Sodium hydrogen carbonate",
+   "synonyms": [
+    "Sodium bicarbonate",
+    "Baking soda",
+    "BICAR"
+   ],
+   "co": "Solvay",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "BICAR Food 0/13; 0/13FF; 0/50; 13/27; 27/50; USP 1; USP 2; USP 5",
+   "cat": "Food and feed; Pharmaceuticals",
+   "desc": "Leavening agent, antacid, animal feed buffer and flue gas cleaner.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.solvay.com/sites/solvay_solvay/files/2020-08/Solvay%20BicarFood%20Brochure%202020%20EN.pdf"
+  }
+ ]
+}

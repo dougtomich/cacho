@@ -1,0 +1,237 @@
+{
+ "source": {
+  "id": "company-grades-wacker",
+  "name": "WACKER production sites overview and Nünchritz page (wacker.com)",
+  "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Products per site from the sites overview; Nünchritz silicones are about 200 grades."
+ },
+ "records": [
+  {
+   "cas": "7440-21-3",
+   "name": "Silicon",
+   "synonyms": [
+    "Polysilicon",
+    "Hyperpure polycrystalline silicon"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Charleston",
+   "city": "Charleston",
+   "region": "TN",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Wacker Charleston, Charleston, TN",
+   "trade": "",
+   "cat": "Electronics",
+   "desc": "High-purity silicon for solar cells and semiconductors.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "7440-21-3",
+   "name": "Silicon",
+   "synonyms": [
+    "Silicon metal"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Holla",
+   "city": "Holla",
+   "region": "",
+   "cc": "NO",
+   "act": "Manufacture",
+   "plant": "Wacker Holla, Holla, Norway",
+   "trade": "",
+   "cat": "Mining and metals; Chemical intermediates",
+   "desc": "Metallurgical silicon, the raw material for silicones and polysilicon.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "24937-78-8",
+   "name": "Ethylene-vinyl acetate copolymer",
+   "synonyms": [
+    "VAE",
+    "Vinyl acetate-ethylene copolymer",
+    "VAE dispersion"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Cologne",
+   "city": "Köln",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Wacker Cologne, Köln, Germany",
+   "trade": "VINNAPAS",
+   "cat": "Coatings, inks and adhesives; Construction",
+   "desc": "Water-based binder for adhesives, paints, building products and carpets.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "24937-78-8",
+   "name": "Ethylene-vinyl acetate copolymer",
+   "synonyms": [
+    "VAE",
+    "Vinyl acetate-ethylene copolymer",
+    "VAE dispersion"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Calvert City",
+   "city": "Calvert City",
+   "region": "KY",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Wacker Calvert City, Calvert City, KY",
+   "trade": "VINNAPAS",
+   "cat": "Coatings, inks and adhesives; Construction",
+   "desc": "Water-based binder for adhesives, paints, building products and carpets.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "24937-78-8",
+   "name": "Ethylene-vinyl acetate copolymer",
+   "synonyms": [
+    "VAE",
+    "Vinyl acetate-ethylene copolymer",
+    "VAE dispersion"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Nanjing",
+   "city": "Nanjing",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Wacker Nanjing, Nanjing, China",
+   "trade": "VINNAPAS",
+   "cat": "Coatings, inks and adhesives; Construction",
+   "desc": "Water-based binder for adhesives, paints, building products and carpets.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "24937-78-8",
+   "name": "Ethylene-vinyl acetate copolymer",
+   "synonyms": [
+    "VAE",
+    "Vinyl acetate-ethylene copolymer",
+    "VAE dispersion"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Ulsan",
+   "city": "Ulsan",
+   "region": "",
+   "cc": "KR",
+   "act": "Manufacture",
+   "plant": "Wacker Ulsan, Ulsan, South Korea",
+   "trade": "VINNAPAS",
+   "cat": "Coatings, inks and adhesives; Construction",
+   "desc": "Water-based binder for adhesives, paints, building products and carpets.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "63148-62-9",
+   "name": "Poly(dimethylsiloxane)",
+   "synonyms": [
+    "Silicone",
+    "Silicone fluid",
+    "PDMS"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Zhangjiagang",
+   "city": "Zhangjiagang",
+   "region": "",
+   "cc": "CN",
+   "act": "Manufacture",
+   "plant": "Wacker Zhangjiagang, Zhangjiagang, China",
+   "trade": "",
+   "cat": "Coatings, inks and adhesives; Personal care; Construction",
+   "desc": "Silicones for sealants, coatings, personal care and textiles.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "7585-39-9",
+   "name": "Betadex",
+   "synonyms": [
+    "Beta-cyclodextrin",
+    "Cyclodextrins"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Eddyville",
+   "city": "Eddyville",
+   "region": "IA",
+   "cc": "US",
+   "act": "Manufacture",
+   "plant": "Wacker Eddyville, Eddyville, IA",
+   "trade": "",
+   "cat": "Food and feed; Pharmaceuticals",
+   "desc": "Ring-shaped sugar that carries flavors, drugs and fragrances.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html",
+   "plantNote": "The page names cyclodextrins as a group."
+  },
+  {
+   "cas": "56-89-3",
+   "name": "L-Cystine",
+   "synonyms": [
+    "Cystine"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker León",
+   "city": "León",
+   "region": "",
+   "cc": "ES",
+   "act": "Manufacture",
+   "plant": "Wacker León, León, Spain",
+   "trade": "",
+   "cat": "Food and feed; Pharmaceuticals",
+   "desc": "Amino acid for food, pharmaceuticals and cell culture media.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  },
+  {
+   "cas": "7647-14-5",
+   "name": "Sodium chloride",
+   "synonyms": [
+    "Rock salt",
+    "Salt"
+   ],
+   "co": "Wacker Chemie",
+   "site": "Wacker Stetten",
+   "city": "Stetten",
+   "region": "",
+   "cc": "DE",
+   "act": "Manufacture",
+   "plant": "Wacker Stetten, Stetten, Germany",
+   "trade": "",
+   "cat": "Chemical intermediates",
+   "desc": "Salt mined at Stetten, used for chlorine and road salt.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://www.wacker.com/cms/en-us/about-wacker/production-sites/overview.html"
+  }
+ ]
+}
