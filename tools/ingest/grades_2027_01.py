@@ -506,3 +506,11 @@ write("company-grades-borealis", "Borealis Bormed healthcare summary sheet and p
  rec("Borealis", "", "", "", BM, "24937-78-8", "Ethylene-vinyl acetate copolymer", ["EVA"], "Flexible grades for film, foam, hot melts and cable.", PL + "; " + CO,
      trade="OE5309; OE5312I; OE5315I; OE5515; OE5118I; OE5318I; OE5518; OE5918; OE5325I; OE5328I; OE5528I; OE5828; OE5928"),
 ])
+EV1 = "https://products.evonik.com/assets/90/49/VESTANAT_Building_blocks_for_polyurethane_resins_and_elastomers_EN_Asset_819049.pdf"
+EV2 = "https://products.evonik.com/assets/34/20/VESTAMIN_product_range_EN_EN_243420.pdf"
+write("company-grades-evonik-crosslinkers", "Evonik VESTANAT building blocks and VESTAMIN product range (evonik.com)", EV1,
+      "Evonik prints the chemical but no CAS; the CAS is the one for that chemical. Isomer mixtures with no single CAS (TMDI, TMD) are left out. No plant named.", [
+ rec("Evonik", "", "", "", EV1, "4098-71-9", "Isophorone diisocyanate", ["IPDI"], "Light-stable isocyanate for polyurethane coatings, elastomers and adhesives.", CO + "; " + PL, trade="VESTANAT IPDI; VESTANAT IPDI eCO"),
+ rec("Evonik", "", "", "", EV1, "5124-30-1", "Dicyclohexylmethane-4,4'-diisocyanate", ["H12MDI", "HMDI"], "Aliphatic isocyanate for clear, non-yellowing polyurethanes.", CO + "; " + PL, trade="VESTANAT H12MDI"),
+ rec("Evonik", "", "", "", EV2, "1761-71-3", "4,4'-Diaminodicyclohexylmethane", ["PACM"], "Epoxy curing agent and raw material for specialty polyamides and isocyanates.", CO + "; " + CI, trade="VESTAMIN PACM"),
+])

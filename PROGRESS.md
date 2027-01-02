@@ -825,8 +825,10 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - Dow: every solvent in its oxygenated solvents guide was already in the table except DOWANOL EPh6-M, now added.
 - Olin: D.E.R. epoxy resins, 18 liquid and solid bisphenol A grades plus D.E.R. 332 (Olin names the chemistry but prints no CAS, so the CAS is the one for that chemical; modified and novolac grades left out).
 - Borealis: 60 grade names (Bormed healthcare PP and PE, Queo plastomers, EVA) on 5 rows, CAS by polymer type.
-- Could not read: Covestro brochures, Westlake epoxy pages, the Olin stewardship manual has no CAS.
-- build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 53 rows now carry more than one grade name.
+- Evonik: VESTANAT IPDI and H12MDI and VESTAMIN PACM (CAS for the chemical named; isomer mixtures left out).
+- Could not read: Covestro brochures, Westlake epoxy pages, SABIC product pages, the Olin stewardship manual has no CAS.
+- build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 77 rows now carry more than one grade name. Master table: 105,920 rows (was 105,903).
+- Next: Covestro, Westlake epoxy and SABIC need their pages opened another way (Doug's Chrome or a file he downloads); Huntsman, Celanese and Solvay product pages are JavaScript-only.
 
 ## Blockers
 

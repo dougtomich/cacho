@@ -1,0 +1,77 @@
+{
+ "source": {
+  "id": "company-grades-evonik-crosslinkers",
+  "name": "Evonik VESTANAT building blocks and VESTAMIN product range (evonik.com)",
+  "url": "https://products.evonik.com/assets/90/49/VESTANAT_Building_blocks_for_polyurethane_resins_and_elastomers_EN_Asset_819049.pdf",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Evonik prints the chemical but no CAS; the CAS is the one for that chemical. Isomer mixtures with no single CAS (TMDI, TMD) are left out. No plant named."
+ },
+ "records": [
+  {
+   "cas": "4098-71-9",
+   "name": "Isophorone diisocyanate",
+   "synonyms": [
+    "IPDI"
+   ],
+   "co": "Evonik",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VESTANAT IPDI; VESTANAT IPDI eCO",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Light-stable isocyanate for polyurethane coatings, elastomers and adhesives.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://products.evonik.com/assets/90/49/VESTANAT_Building_blocks_for_polyurethane_resins_and_elastomers_EN_Asset_819049.pdf"
+  },
+  {
+   "cas": "5124-30-1",
+   "name": "Dicyclohexylmethane-4,4'-diisocyanate",
+   "synonyms": [
+    "H12MDI",
+    "HMDI"
+   ],
+   "co": "Evonik",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VESTANAT H12MDI",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers",
+   "desc": "Aliphatic isocyanate for clear, non-yellowing polyurethanes.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://products.evonik.com/assets/90/49/VESTANAT_Building_blocks_for_polyurethane_resins_and_elastomers_EN_Asset_819049.pdf"
+  },
+  {
+   "cas": "1761-71-3",
+   "name": "4,4'-Diaminodicyclohexylmethane",
+   "synonyms": [
+    "PACM"
+   ],
+   "co": "Evonik",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "VESTAMIN PACM",
+   "cat": "Coatings, inks and adhesives; Chemical intermediates",
+   "desc": "Epoxy curing agent and raw material for specialty polyamides and isocyanates.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://products.evonik.com/assets/34/20/VESTAMIN_product_range_EN_EN_243420.pdf"
+  }
+ ]
+}
