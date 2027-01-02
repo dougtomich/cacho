@@ -832,7 +832,9 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 
 ### Run 62 (2027-01-02, 03:10 UTC): catalog grades round 3 (Doug: "Can you try again? I want to expand the grade.")
 - Retries: Covestro (corrosion protection brochure opened: HDI trimer and HDI biuret Desmodur grades), SABIC (Americas 2026 polyolefin catalogue: ~125 PE, PP, EVA, EPDM and BR grades), Lotte (datasheet list pages 35 to 41: PE, PP, EVA, PC grades plus glycol ethers, glycols and MMA). Westlake epoxy pages still won't open; LG Chem product pages name no grades.
-- New makers: LANXESS (19 plasticizers, flame retardants and additives by trade name), Kraton (SBS, SIS and SEBS grade lists).
+- New makers: LANXESS (19 plasticizers, flame retardants and additives by trade name), Kraton (SBS, SIS and SEBS grade lists), Ashland (26: Klucel, Benecel, Natrosol, Aqualon, Plasdone, Cavamax cyclodextrins, pyrrolidone solvents), Mitsubishi Chemical (22 methacrylic esters and MAA).
+- Could not read: Westlake epoxy, Wanhua product pages, Sumitomo (no product list found), LG Chem pages name no grades, Clariant has one page per product (left for a later pass).
+- Master table: 105,993 rows (was 105,920); 103 rows now carry several grade names.
 - Where the maker names the chemical but prints no CAS, the CAS is the one for that chemical and each source note says so; isomer mixtures and blends are left out.
 
 ## Blockers

@@ -593,3 +593,51 @@ write("company-grades-kraton-polymers", "Kraton polymers product guide (kraton.c
  rec("Kraton", "", "", "", KR, "66070-58-4", "Styrene-ethylene/butylene-styrene block copolymer", ["SEBS", "Hydrogenated SBS"], "Weather-resistant rubber for compounds, oil gels, adhesives and cable.", PL + "; " + CO,
      trade="Kraton G1633; G1650; G1651; G1652; G1653; G1654; G1657"),
 ])
+AP = "https://www.ashland.com/file_source/Ashland/Industries/Pharmaceutical/Links/PC-13673.1_Pharma_Overview.pdf"
+AR = "https://www.ashland.com/file_source/Ashland/Documents/Performance%20Specialties%20Reference%20Guide%20(IND17-1002.2-US).pdf"
+def ash(u, cas, name, syn, desc, cat, trade):
+    return rec("Ashland", "", "", "", u, cas, name, syn, desc, cat, trade=trade)
+EXC = "Pharma excipient (binder, thickener or film former) also used in food and personal care."
+write("company-grades-ashland", "Ashland pharmaceutical product guide and performance specialties reference guide (ashland.com)", AP,
+      "Ashland names the chemical for each brand but prints no CAS, so the CAS is the one for that chemical. Copolymers without a single named identity, blends and coating systems are left out. No plant named.", [
+ ash(AP, "9004-64-2", "Hydroxypropyl cellulose", ["HPC"], EXC, PH + "; " + FF + "; " + PC, "Klucel HF; MF; GF; JF; LF; EF; ELF; HXF; MXF; GXF; JXF; LXF; EXF"),
+ ash(AP, "9004-65-3", "Hypromellose", ["HPMC", "Hydroxypropyl methylcellulose"], EXC, PH + "; " + CNS, "Benecel E4M; E10M; K100 LV; K250; K750; K1500; K4M; K15M; K35M; K100M; K200M; K4M PH DC; K15M PH DC; K100M PH DC"),
+ ash(AP, "9004-67-5", "Methyl cellulose", ["MC"], EXC, PH + "; " + CNS, "Benecel A15 LV; A4C; A15C; A4M; Culminal"),
+ ash(AP, "9032-42-2", "Methyl hydroxyethyl cellulose", ["MHEC"], "Thickener for pharma, dry-mix mortars and paints.", PH + "; " + CNS, "Benecel ME 233 P"),
+ ash(AP, "9004-62-0", "Hydroxyethyl cellulose", ["HEC"], "Thickener for paints, personal care, pharma and oilfield fluids.", CO + "; " + PC + "; " + PH + "; " + OG, "Natrosol 250 HHX; HHW; HX; H; M; G; L"),
+ ash(AP, "71138-97-1", "Hypromellose acetate succinate", ["HPMCAS"], "Polymer for enteric coatings and spray-dried drug dispersions.", PH, "AquaSolve L; M; H"),
+ ash(AP, "9004-57-3", "Ethyl cellulose", ["EC"], "Film former for controlled-release coatings and inks.", PH + "; " + CO, "Aqualon EC T10; N7; N10; N14; N22; N50; N100"),
+ ash(AP, "9004-32-4", "Sodium carboxymethyl cellulose", ["CMC", "Cellulose gum"], "Thickener for food, pharma, personal care, drilling fluids and paper.", FF + "; " + PH + "; " + OG + "; " + PP,
+     "Aqualon 7HF; 7H3SF; 7HOF; 9M31F; 12M31P; 7MF; 7M8SF; 9M8F; 7LF; 7L2P; Blanose 7H4XF; 9H4XF; 7M31F; 9M20F; 12M8P; 7M1F; 7LP; Bondwell; Aquasorb A200; A380; A500; A800"),
+ ash(AP, "10016-20-3", "alpha-Cyclodextrin", [], "Carrier that improves solubility and stability of drugs and flavors.", PH + "; " + FF, "Cavamax W6"),
+ ash(AP, "7585-39-9", "beta-Cyclodextrin", [], "Carrier that improves solubility and stability of drugs and flavors.", PH + "; " + FF, "Cavamax W7"),
+ ash(AP, "17465-86-0", "gamma-Cyclodextrin", [], "Carrier that improves solubility and stability of drugs and flavors.", PH + "; " + FF, "Cavamax W8"),
+ ash(AP, "9003-39-8", "Povidone", ["PVP", "Polyvinylpyrrolidone"], "Binder and film former for tablets, hair styling and coatings.", PH + "; " + PC, "Plasdone K-12; K-17; K-25; K-29/32; K-90; C-12; C-17; C-30; PVP K series"),
+ ash(AP, "25086-89-9", "Copovidone", ["PVP/VA copolymer"], "Tablet binder and film former.", PH + "; " + PC, "Plasdone S-630; PVP/VA"),
+ ash(AP, "25249-54-1", "Crospovidone", ["PVPP", "Polyvinylpolypyrrolidone"], "Tablet disintegrant and beverage clarifier.", PH + "; " + FF, "Polyplasdone Ultra; XL; Ultra-102; XL-102; Polyclar"),
+ ash(AP, "872-50-4", "N-Methyl-2-pyrrolidone", ["NMP"], "Solvent for coatings, electronics cleaning, battery electrodes and drug formulations.", EL + "; " + CO + "; " + PH, "Pharmasolve; m-pyrol"),
+ ash(AR, "109-99-9", "Tetrahydrofuran", ["THF"], "Solvent and raw material for spandex fiber and PVC coatings.", CI + "; " + PL, "THF"),
+ ash(AR, "96-48-0", "gamma-Butyrolactone", ["GBL"], "Solvent and raw material for pyrrolidones.", CI + "; " + EL, "BLO"),
+ ash(AR, "616-45-5", "2-Pyrrolidone", [], "Solvent and raw material for vinylpyrrolidone.", CI, "2-pyrol"),
+ ash(AR, "3445-11-2", "N-(2-Hydroxyethyl)-2-pyrrolidone", ["HEP"], "Solvent for coatings and cleaners.", CO + "; " + CL, "HEP solvent"),
+ ash(AR, "6837-24-7", "N-Cyclohexyl-2-pyrrolidone", ["CHP"], "Solvent for photoresist stripping and textile dyeing.", EL + "; " + TX, "CHP solvent"),
+ ash(AR, "88-12-0", "N-Vinyl-2-pyrrolidone", ["NVP", "Vinylpyrrolidone"], "Monomer for PVP and UV-cured coatings.", CI + "; " + CO, "v-pyrol"),
+ ash(AR, "2235-00-9", "N-Vinylcaprolactam", ["NVC"], "Monomer for UV-cured inks and gas hydrate inhibitors.", CO + "; " + OG, "v-cap"),
+ ash(AR, "765-12-8", "Triethylene glycol divinyl ether", ["DVE-3"], "Reactive diluent for UV-cured coatings.", CO, "rapi-cure DVE-3"),
+ ash(AR, "2687-94-7", "N-Octyl-2-pyrrolidone", ["NOP"], "Low-foam wetting agent for cleaners and agricultural sprays.", CL + "; " + AG, "surfadone LP-100"),
+ ash(AR, "2687-96-9", "N-Dodecyl-2-pyrrolidone", [], "Wetting agent and surfactant booster.", CL, "surfadone LP-300"),
+ ash(AR, "9011-16-9", "Methyl vinyl ether-maleic anhydride copolymer", ["PVM/MA"], "Polymer for denture adhesives, toothpaste and hair care.", PC + "; " + PH, "Gantrez AN"),
+])
+MC = "https://www.m-chemical.co.jp/en/products/departments/mcc/spma/product/1216660_88837.html"
+MEDESC = "Monomer for acrylic resins, coatings, adhesives and inks."
+ME = [("80-62-6", "Methyl methacrylate", "MMA", "M"), ("97-63-2", "Ethyl methacrylate", "EMA", "E"), ("97-88-1", "n-Butyl methacrylate", "BMA", "B"),
+      ("97-86-9", "Isobutyl methacrylate", "IBMA", "IB"), ("585-07-9", "tert-Butyl methacrylate", "TBMA", "TB"), ("688-84-6", "2-Ethylhexyl methacrylate", "EHMA", "EH"),
+      ("142-90-5", "Lauryl methacrylate", "LMA", "L"), ("2495-37-6", "Benzyl methacrylate", "BZMA", "BZ"), ("3683-12-3", "2-Phenylethyl methacrylate", "PEMA", "PE"),
+      ("7534-94-3", "Isobornyl methacrylate", "IBOMA", "IBX"), ("106-91-2", "Glycidyl methacrylate", "GMA", "G"), ("2455-24-5", "Tetrahydrofurfuryl methacrylate", "THFMA", "THF"),
+      ("96-05-9", "Allyl methacrylate", "AMA", "A"), ("868-77-9", "2-Hydroxyethyl methacrylate", "HEMA", "HO; Methacrylic Ester HISS"), ("27813-02-1", "Hydroxypropyl methacrylate", "HPMA", "HP"),
+      ("6976-93-8", "2-Methoxyethyl methacrylate", "MEMA", "MT"), ("2370-63-0", "2-Ethoxyethyl methacrylate", "EEMA", "ET"), ("97-90-5", "Ethylene glycol dimethacrylate", "EGDMA", "ED"),
+      ("1189-08-8", "1,3-Butylene glycol dimethacrylate", "1,3-BDMA", "BD"), ("3290-92-4", "Trimethylolpropane trimethacrylate", "TMPTMA", "TMP"), ("352-87-4", "2,2,2-Trifluoroethyl methacrylate", "3FEMA", "3FE")]
+write("company-grades-mitsubishi-methacrylates", "Mitsubishi Chemical methacrylic esters page (m-chemical.co.jp)", MC,
+      "Mitsubishi Chemical names each ester but prints no CAS, so the CAS is the one for that chemical. The alkyl mixture (SL) and the glycerol dimethacrylate prototype are left out. No plant named.",
+      [rec("Mitsubishi Chemical", "", "", "", MC, cas, nm, [ab], MEDESC, PL + "; " + CO, trade="Methacrylic Ester " + tr) for cas, nm, ab, tr in ME]
+      + [rec("Mitsubishi Chemical", "", "", "", MC, "79-41-4", "Methacrylic acid", ["MAA"], "Monomer for acrylic polymers, coatings and water-treatment polymers.", PL + "; " + CO, trade="MAA")])
