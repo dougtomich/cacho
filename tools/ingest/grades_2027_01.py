@@ -484,3 +484,25 @@ write("company-grades-shell-neodol", "Shell NEODOL alcohols and ethoxylates broc
  nd("66455-14-9", "Alcohols, C12-13, ethoxylated", "Nonionic surfactant for detergents.", CL, "NEODOL 23-2"),
  nd("68131-39-5", "Alcohols, C12-15, ethoxylated", "Nonionic surfactant for laundry and cleaning products.", CL + "; " + PC, "NEODOL 25-3; NEODOL 25-7"),
 ])
+OL = "https://olinepoxy.com/product-market-segments/liquid-resins/"; OS = "https://olinepoxy.com/products/solid-epoxy-resins/"
+write("company-grades-olin-epoxy", "Olin Epoxy liquid and solid resin pages (olinepoxy.com)", OL,
+      "Olin's pages give the resin chemistry but print no CAS; the CAS is the one for the chemical Olin names (bisphenol A epoxy resin, or diglycidyl ether of bisphenol A for D.E.R. 332). Modified, novolac and unstated grades are left out. No plant named.", [
+ rec("Olin", "", "", "", OL, "25068-38-6", "Bisphenol A-epichlorohydrin epoxy resin", ["Bisphenol A liquid epoxy resin", "BPA epoxy resin"], "Base resin for coatings, composites, adhesives and electrical parts.", CO + "; " + PL + "; " + EL,
+     trade="D.E.R. 330; D.E.R. 330-EL; D.E.R. 331; D.E.R. 331-EL; D.E.R. 336; D.E.R. 383"),
+ rec("Olin", "", "", "", OS, "25068-38-6", "Bisphenol A-epichlorohydrin epoxy resin", ["Solid bisphenol A epoxy resin"], "Solid resin for powder coatings and can coatings.", CO,
+     trade="D.E.R. 661; D.E.R. 661-E; D.E.R. 662; D.E.R. 662-E; D.E.R. 662-UH; D.E.R. 663-UE; D.E.R. 6116; D.E.R. 6145; D.E.R. 6155; D.E.R. 6224; D.E.R. 6625; D.E.R. 6635"),
+ rec("Olin", "", "", "", OL, "1675-54-3", "Bisphenol A diglycidyl ether", ["BADGE", "DGEBA"], "High-purity epoxy for electronics and specialty composites.", EL + "; " + PL, trade="D.E.R. 332"),
+])
+BH = "https://www.borealisgroup.com/storage/Industries/Healthcare-literature/SummaryDataSheet_Healthcare_062025.pdf"
+BM = "https://www.borealisgroup.com/storage/Polyolefins/Polymer-Solutions/Plastomers/CPM-BROCH_Polymer_Modifiers_220922_v2.pdf"
+write("company-grades-borealis", "Borealis Bormed healthcare summary sheet and polymer modifiers brochure (borealisgroup.com)", BH,
+      "Grade names per polymer type as Borealis groups them; the CAS is the one for that polymer type. The terpolymer grade is left out. Neither document names a plant.", [
+ rec("Borealis", "", "", "", BH, "9003-07-0", "Polypropylene", ["PP homopolymer"], "Medical and pharma packaging grades.", PL + "; " + PH, trade="Bormed DM55pharm; Bormed HD800CF; Bormed HD850MO; Bormed HD810MO; Bormed HF840MO; Bormed HG820MO"),
+ rec("Borealis", "", "", "", BH, "9010-79-1", "Propylene-ethylene copolymer", ["PP random copolymer", "PP heterophasic copolymer", "Soft PP"], "Clear and soft medical packaging, syringes and film.", PL + "; " + PH,
+     trade="Bormed RB801CF; Bormed RD804CF; Bormed RD808CF; Bormed RD834CF; Bormed RE816CF; Bormed RF825MO; Bormed RF830MO; Bormed RG835MO; Bormed RJ880MO; Bormed BJ868MO; Bormed SC820CF; Bormed SC876CF; Bormed SB815MO; SA233CF; SD233CF; SB330CF"),
+ rec("Borealis", "", "", "", BH, "9002-88-4", "Polyethylene", ["HDPE", "LDPE"], "Bottles, closures and film for pharma packaging.", PL + "; " + PH, trade="Bormed HE2581-PH; Bormed HE7541-PH; Bormed HE9621-PH; Bormed LE6607-PH; Bormed LE6609-PH; Bormed LE6600-PH"),
+ rec("Borealis", "", "", "", BM, "26221-73-8", "Ethylene-1-octene copolymer", ["Polyolefin plastomer", "POE", "POP"], "Soft modifier for film, compounds, cable and medical bags.", PL,
+     trade="Queo 6201LA-P; Queo 6800LA; Queo 7001LA; Queo 7007LA; Queo 8201; Queo 8201LA; Queo 8203; Queo 8210; Queo 8230; Queo 0201; Queo 0201FX; Queo 0203; Queo 0207LA; Queo 0210; Queo 0210LA; Queo 0219; Queo 0230; Queo 1007; Bormed PL8830-PH"),
+ rec("Borealis", "", "", "", BM, "24937-78-8", "Ethylene-vinyl acetate copolymer", ["EVA"], "Flexible grades for film, foam, hot melts and cable.", PL + "; " + CO,
+     trade="OE5309; OE5312I; OE5315I; OE5515; OE5118I; OE5318I; OE5518; OE5918; OE5325I; OE5328I; OE5528I; OE5828; OE5928"),
+])

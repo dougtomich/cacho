@@ -1,0 +1,78 @@
+{
+ "source": {
+  "id": "company-grades-olin-epoxy",
+  "name": "Olin Epoxy liquid and solid resin pages (olinepoxy.com)",
+  "url": "https://olinepoxy.com/product-market-segments/liquid-resins/",
+  "license": "company-facts",
+  "licenseUrl": "https://github.com/dougtomich/cacho/blob/data-expansion/PROGRESS.md",
+  "retrieved": "2027-01-01",
+  "note": "Olin's pages give the resin chemistry but print no CAS; the CAS is the one for the chemical Olin names (bisphenol A epoxy resin, or diglycidyl ether of bisphenol A for D.E.R. 332). Modified, novolac and unstated grades are left out. No plant named."
+ },
+ "records": [
+  {
+   "cas": "25068-38-6",
+   "name": "Bisphenol A-epichlorohydrin epoxy resin",
+   "synonyms": [
+    "Bisphenol A liquid epoxy resin",
+    "BPA epoxy resin"
+   ],
+   "co": "Olin",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "D.E.R. 330; D.E.R. 330-EL; D.E.R. 331; D.E.R. 331-EL; D.E.R. 336; D.E.R. 383",
+   "cat": "Coatings, inks and adhesives; Plastics and polymers; Electronics",
+   "desc": "Base resin for coatings, composites, adhesives and electrical parts.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://olinepoxy.com/product-market-segments/liquid-resins/"
+  },
+  {
+   "cas": "25068-38-6",
+   "name": "Bisphenol A-epichlorohydrin epoxy resin",
+   "synonyms": [
+    "Solid bisphenol A epoxy resin"
+   ],
+   "co": "Olin",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "D.E.R. 661; D.E.R. 661-E; D.E.R. 662; D.E.R. 662-E; D.E.R. 662-UH; D.E.R. 663-UE; D.E.R. 6116; D.E.R. 6145; D.E.R. 6155; D.E.R. 6224; D.E.R. 6625; D.E.R. 6635",
+   "cat": "Coatings, inks and adhesives",
+   "desc": "Solid resin for powder coatings and can coatings.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://olinepoxy.com/products/solid-epoxy-resins/"
+  },
+  {
+   "cas": "1675-54-3",
+   "name": "Bisphenol A diglycidyl ether",
+   "synonyms": [
+    "BADGE",
+    "DGEBA"
+   ],
+   "co": "Olin",
+   "site": "",
+   "city": "",
+   "region": "",
+   "cc": "ZZ",
+   "act": "Sells (catalog)",
+   "plant": "Plant not stated",
+   "trade": "D.E.R. 332",
+   "cat": "Electronics; Plastics and polymers",
+   "desc": "High-purity epoxy for electronics and specialty composites.",
+   "soldIn": "",
+   "hs": "",
+   "year": "2026",
+   "url": "https://olinepoxy.com/product-market-segments/liquid-resins/"
+  }
+ ]
+}

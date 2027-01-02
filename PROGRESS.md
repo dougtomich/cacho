@@ -823,6 +823,9 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 - OxyChem: 13 grade records from its other-essentials page (calcium chloride brands at Ludington, food-grade caustic soda at Taft, Wichita and New Johnsonville, muriatic acid and Textone sodium chlorite at Wichita, food-grade caustic potash at Taft, ACL chlorinated isocyanurates, sodium silicate grades).
 - Shell: 5 ShellSol solvent grades (A100, A150, T/TD, D60, D90) from its datasheets, plus NEODOL alcohol and ethoxylate grade names on the 7 Geismar rows already in the table.
 - Dow: every solvent in its oxygenated solvents guide was already in the table except DOWANOL EPh6-M, now added.
+- Olin: D.E.R. epoxy resins, 18 liquid and solid bisphenol A grades plus D.E.R. 332 (Olin names the chemistry but prints no CAS, so the CAS is the one for that chemical; modified and novolac grades left out).
+- Borealis: 60 grade names (Bormed healthcare PP and PE, Queo plastomers, EVA) on 5 rows, CAS by polymer type.
+- Could not read: Covestro brochures, Westlake epoxy pages, the Olin stewardship manual has no CAS.
 - build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 53 rows now carry more than one grade name.
 
 ## Blockers
