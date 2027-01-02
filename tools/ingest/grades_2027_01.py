@@ -424,3 +424,13 @@ write("company-grades-nouryon-initiators", "Nouryon initiators for thermoplastic
  rec(NO, "", "", "", NI, cas, name, [], _idesc(name), PL, trade=tr)
  for tr, name, cas in (l.split("|") for l in INIT.splitlines())
 ])
+BR = "Braskem"; BP = "https://www.braskem.com/portal/principal/arquivos/HRP_15-015_v02_Polypropylene_Brochure_iPad.pdf"
+PPH = "Inspire 6025; FF030F2; INSPIRE 6025N; INSPIRE 6021N; INSPIRE 6022N; D218; F006EC2; F008F; H521; D040A; D080T; D115A; D130C; D180A2; D180M; CP250H; CP360H; CP1200B; FT120WB2; FT120WV; FT120W2; F180A; FT200WV; ZS-751; FPT300F; CP350WV; FPT350WV3; 5E16S; F350HC2; F1000HC"
+PPC = ("TI4003F; Inspire 114; TI4015F; TI4005P2; TI4007G; TI4020N; TI4040WT; TI4150WR; TI4350P; TI4900M; TI6035NB; TI6120Q4; TI6200Q4; TI6350WV; TI6550WV; TI4700P2; "
+       "TI6800WV; KN-501; C7054-07NA; C702-20; C702-20NA; C7079-25RNA; C719-35RN HP; C700-35N; C7100-50NA; C758-80NA; TI2150C; TI2350C; TI2600C; TI2900C; TI7100M; "
+       "6D20; R131-02A; 6D83G; 6D83K; RP650; RP250; RP350; DS6D81; DS6D82; DS6D21; DR376.01; TR3350CW2; TR3350MS; R7021-50RNA; R7022-50RNA; R7023-50RNA")
+write("company-grades-braskem-pp", "Braskem polypropylene products and properties, North America (braskem.com)", BP,
+      "Grade names per type. The brochure lists US units (Marcus Hook PA, Neal WV, Oyster Creek TX, La Porte TX, Seadrift TX) without saying which grade each makes.", [
+ rec(BR, "", "", "", BP, "9003-07-0", "Polypropylene", ["PP homopolymer", "Polypropylene homopolymer"], "Homopolymer grades for film, fiber, injection molding and thermoforming.", PL + "; " + TX, trade=PPH),
+ rec(BR, "", "", "", BP, "9010-79-1", "Propylene-ethylene copolymer", ["Polypropylene impact copolymer", "Polypropylene random copolymer", "PP copolymer"], "Impact and random copolymer grades for car parts, containers, caps and clear packaging.", PL, trade=PPC),
+])

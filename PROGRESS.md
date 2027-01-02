@@ -819,6 +819,7 @@ Doug said yes (Dec 31) to a job on GitHub's servers that fetches what the worksp
 
 ### Run 61 (2027-01-02, 02:30 UTC): catalog grades round 2 (Doug sent "Add catalog grades" again after PR #12 merged)
 - New rolling PR off data-expansion. Nouryon: 66 grade records from three brochures (crosslinking peroxides 14, initiators for thermoplastics 36, metal alkyls 16), every CAS already in the table from the Dec 31 Nouryon pass, so they add grade names only.
+- Braskem: 77 North American polypropylene grade names (30 homopolymer, 47 impact and random copolymer) on two rows; the brochure lists 5 US units without tying grades to them.
 - build_master.py now keeps every grade name when several sources describe the same chemical, company and plant (it used to keep only the first), so grade lists like "Trigonox 101; 101-50D-PD; 101-45B-GR" show on one row. 53 rows now carry more than one grade name.
 
 ## Blockers
